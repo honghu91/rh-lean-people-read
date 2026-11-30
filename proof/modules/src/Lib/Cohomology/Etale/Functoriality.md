@@ -18,7 +18,7 @@
 
 ### L43 mapExactFunctor_mapExactFunctor
 
-按 L33 归纳。零次两边都是把原态射送到同一个复合函子的像。升次时，以短正合列的扩张类作 Yoneda 复合。正合函子保持这个复合，并把扩张类送到像短正合列的扩张类。连续两次取短正合列的像就是取复合函子的像，低次类又由归纳相同，故升次后的两边相同。 [Lean 源码](/?file=src%2FLib%2FCohomology%2FEtale%2FFunctoriality.lean&view=source&end=44#L43)
+按维数移位归纳。零次两边都把原态射送到同一复合函子的像。升次时，正合函子保持 Yoneda 复合，并把短正合列的扩张类送到像短正合列的扩张类。连续两次取像列等于取复合函子的像列，低次类的两种像由归纳假设相等，故升次类的两种像也相等。 [Ext 类的维数移位归纳](/proof/notes?file=src%2FLib%2FCohomology%2FEtale%2FFunctoriality.lean#l33-hdimension_shift_induction) · [Lean 源码](/?file=src%2FLib%2FCohomology%2FEtale%2FFunctoriality.lean&view=source&end=44#L43)
 
 ### L46 mapExactFunctor_naturality
 

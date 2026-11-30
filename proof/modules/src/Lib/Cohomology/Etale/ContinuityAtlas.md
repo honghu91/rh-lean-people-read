@@ -18,7 +18,7 @@
 
 ### L39 IsCohomContinuous
 
-在任意小滤过指标的逆系统上，设各项到 $X$ 的态射相对仿射，且锥在忘却到点函子后是极限。要求相应的上同调正向系统映到该极限的上同调时，满足每个级别的 `ContinuousUpTo`，即每个次数的余极限比较都是双射。 [Lean 源码](/?file=src%2FLib%2FCohomology%2FEtale%2FContinuityAtlas.lean&view=source&end=41#L39)
+取任意小滤过指标上的逆系统，各项到 $X$ 的结构态射相对仿射，并给出忘却到点函子后为极限的锥。要求局部常值系数上同调的正向系统到极限上同调的比较满足每个级别的 `ContinuousUpTo`。等价地，每个次数的余极限比较都是双射。 [按次数规定的连续性条件](/proof/notes?file=src%2FLib%2FCohomology%2FEtale%2FFilteredColimits.lean#l31-continuousupto) · [Lean 源码](/?file=src%2FLib%2FCohomology%2FEtale%2FContinuityAtlas.lean&view=source&end=41#L39)
 
 ### L49 IsCohomContinuous.of_isRelAffine
 
@@ -50,4 +50,4 @@
 
 用 `Envelope.exists_functorial_test` 同时给 $B_j$ 和 $B_\infty$ 取函子性的测试包络 $B\to E(B)$。对测试环的映射都可经包络分解。记 $p_j:h_{E(B_j)}\to D_j$ 为包络所给的态射。$D_j$ 上落在 $q$ 像中的测试点可以选取一份到拉回的提升，因而经该包络提升。由 $q$ 的上同调稠密性和稠密性对原像的性质，每个 $p_j$ 是上同调覆盖。对顶点同样得到稠密的 $h_{E(B_\infty)}\to D_\infty$。由包络的自然性，$\operatorname{colim}_j E(B_j)\to E(B_\infty)$ 诱导反向态射，前一稠密图由此经过极限箭头 $\lim_j p_j$。可对每个投影到 $D_j$ 检验两个复合相同。故极限箭头的像也上同调稠密。
 
-这些覆盖的源由测试环 $E(B_j)$ 代表，所以 `continuousUpTo_locConstCoeff` 给源在所需级别的连续性。对每个正整数 $m+1$，取 $p_j$ 的 $(m+1)$ 重纤维积。逐点取纤维幂是从 $m+1$ 点到一点的箭头所余表示的函子，故保持极限。每个 $p_j$ 相对仿射，因为它是代表态射、同构及 $q$ 的基变换的复合。各纤维幂到第一因子的投影也相对仿射，由纤维积逐次基变换得到，因此这些幂到 $Y$ 都相对仿射。归纳假设给这些纤维幂在低一级的连续性。最后用 `ContinuousUpTo.of_cech`，把覆盖源和各 Čech 项的结果传到 $D_j$ 的下一级，完成归纳。 [Lean 源码](/?file=src%2FLib%2FCohomology%2FEtale%2FContinuityAtlas.lean&view=source&end=120#L92)
+覆盖源由测试环 $E(B_j)$ 代表，故 `continuousUpTo_locConstCoeff` 给出源在当前级别的连续性。对每个正整数 $m+1$，取 $p_j$ 的 $(m+1)$ 重纤维幂。逐点取纤维幂是从 $m+1$ 点到一点的箭头所余表示的函子，故保持极限。每个 $p_j$ 由可表态射、同构及 $q$ 的基变换复合得到，因而相对仿射。各纤维幂到第一因子的投影也由逐次基变换而相对仿射，所以这些纤维幂到 $Y$ 均相对仿射。归纳假设给每个纤维幂在低一级的连续性。由 Čech 连续性引理，覆盖源及各纤维幂的结果给出 $D_j$ 在当前级别的连续性，完成归纳。 [由覆盖及其 Čech 项推出连续性](/proof/notes?file=src%2FLib%2FCohomology%2FEtale%2FFilteredColimits.lean#l48-continuousuptoof_cech) · [Lean 源码](/?file=src%2FLib%2FCohomology%2FEtale%2FContinuityAtlas.lean&view=source&end=120#L92)

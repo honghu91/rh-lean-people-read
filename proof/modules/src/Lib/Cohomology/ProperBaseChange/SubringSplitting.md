@@ -30,7 +30,7 @@
 
 ### L46 aicSubrings.exists_split_mayer_vietoris
 
-写 $A=B$ 的底层子环，$I=JA$。假设命题所需分裂不存在。对 $t\in K$，记 $C_t$ 为 $A[t]$ 在 $K$ 中的整闭包。由 `integralClosure_subring_le_iff`，它是含 $A,t$ 的最小整闭子环。由于 $K$ 代数闭，它绝对整闭。
+设 $K$ 代数闭，$D$ 的整除关系全可比，素数 $\ell$ 在 $D$ 可逆，且 $B$ 是含 $\gamma(D)$ 的绝对整闭子环，未达到 $K$ 的赋值子环条件。写 $A$ 为 $B$ 的底层子环，$I=JA$。反设不存在所需分裂。对 $t\in K$，记 $C_t$ 为 $A[t]$ 在 $K$ 中的整闭包。由 `integralClosure_subring_le_iff`，它是 $K$ 中含 $A,t$ 的最小整闭子环。因 $K$ 代数闭，$C_t$ 绝对整闭。
 
 设 $t,t^{-1}$ 都在 $A$ 之外，令 $s=t^{-1}$，取 $B_1=C_t$、$B_2=C_s$、$B_3=C_t\vee C_s$。二者都严格扩大 $A$。任一含 $A$ 的赋值子环 $V\subseteq K$ 含 $t$ 或 $s$，且整闭，故含 $B_1$ 或 $B_2$。于是同时属于 $B_1,B_2$ 的元素属于所有这样的 $V$，由 `eq_iInf_of_isIntegrallyClosedIn` 属于 $A$，从而 $B_1\cap B_2=A$。由 `IsAIC.isLocalization_away` 及各 $C_t$ 的极小性，$B_3=B_1[1/t]=B_2[1/s]$，故也绝对整闭。$B_1,B_2$ 均包含于 $A[t,s]$ 在 $K$ 中的整闭包，故 $B_3$ 整于 $A[t,s]$。
 
@@ -40,7 +40,7 @@
 $$
 a(1-t)=1,\qquad (a-1)(s-1)=1,\qquad B_1=A[1/a],
 $$
-且 $a(a-1)\in I$ 或每个 $r\in I$ 都有 $\varepsilon+r\varepsilon^2=1$ 的解，则可用 `line_mayer_vietoris`。其理想假设来自 `exists_map_dvd_of_mem_map`，因为任意 $I$ 的扩张理想由 $D$ 中 $J$ 的像生成，而这些生成元的整除在 $D$ 中可比。$\ell$ 在 $A$ 中为单位，因为它在 $D$ 中为单位。引理直接给出限制之差的满射性。若两片上的局部常值函数在 $B_3/JB_3$ 的谱上像相同，则对每个 $c\in\mathbb Z/\ell$，两函数的 $c$ 纤维是相容的开闭集。引理给出 $k_c\in A$，使这两纤维分别是 $k_c$ 在两片商谱上的基本开集。由两片覆盖，$\operatorname{Spec}(A/I)$ 的每一点落于唯一一个 $D(k_c)$，故赋值 $c$ 得到局部常值的粘合函数。覆盖也保证在两片限制均为零的函数为零。由此前的假设，这些条件中的任一情形对这样的 $t,s$ 都会产生矛盾。
+且 $a(a-1)\in I$ 或对每个 $r\in I$ 均可解 $\varepsilon+r\varepsilon^2=1$。其理想条件来自 `exists_map_dvd_of_mem_map`，因为 $I$ 的任意扩张由 $D$ 中 $J$ 的像生成，而整除在 $D$ 中可比。$\ell$ 在 $A$ 中为单位，因为它在 $D$ 中为单位。引理给出两限制之差的满射。若两片的局部常值函数在 $B_3/JB_3$ 的谱上限制相同，则对每个 $c\in\mathbb Z/\ell$，两函数的 $c$ 纤维是相容的开闭集。引理给出 $k_c\in A$，使两个纤维分别为 $k_c$ 在两片商谱上的基本开集。两片覆盖 $\operatorname{Spec}(A/I)$，所以每点落在唯一一个 $D(k_c)$ 中，按 $c$ 取值即得局部常值粘合函数。覆盖也使两个限制联合单射。由此得到所需短正合列及分裂，与反设矛盾。 [射影线上的 Mayer–Vietoris 引理](/proof/notes?file=src%2FLib%2FCohomology%2FProperBaseChange%2FKummerLine.lean#l64-line_mayer_vietoris) · [全可比整除下的扩张理想](/proof/notes?file=src%2FLib%2FCohomology%2FEtale%2FTestRings.lean#l30-exists_map_dvd_of_mem_map)
 
 现对任意 $b\in A$，若 $b,1-b$ 都非单位，则 $b\ne0,1$，并可取
 $$

@@ -22,13 +22,13 @@
 
 ### L40 hasFlatBaseChange_reprFunctor
 
-`FP` 要求对每组标量环、每个平坦变换模、每个系数函子及次数的系数变换双射。L34 已在这些任意数据下给出双射，取为所需见证。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FAlgebra%2FTensorCohomology.lean&view=source&end=41#L40)
+`FP` 要求对每组标量环、每个平坦变换模、每个系数函子及次数，系数变换都是双射。L34 在这些任意数据下给出双射，故自由可表函子满足此条件。 [平坦系数变换条件的定义](/proof/notes?file=src%2FLib%2FPadicComparison%2FDescent%2FReductionModP.lean#l48-fp) · [Lean 源码](/?file=src%2FLib%2FGeneral%2FAlgebra%2FTensorCohomology.lean&view=source&end=41#L40)
 
 ### L45 Ten.devissage
 
 对短正合列 $0\to N_1\to N_2\to N_3\to0$，取 Ext 在第一变量上的长正合列，并把每一项张量上 $M$。$M$ 平坦，故起点的单射和随后各处的正合性仍成立。另一条长正合列使用张量后的系数。两条序列的各竖箭头取系数变换映射。
 
-横箭头是与相应的零次态射或短正合列扩张类作 Yoneda 复合，均与系数的推前交换。在纯张量上，系数变换正是沿 $v\mapsto m\otimes v$ 推前，由此证明各方块交换，再由加法推广到所有张量。于是得到长正合列间的态射。`four_lemma` 给出中项前 $r$ 个条件和核项前 $r-1$ 个条件推出商项前 $r$ 个条件，此处条件按单射与满射交替排列。`five_lemma` 给出核项各次双射时，中项各次双射与商项各次双射等价。若 $N$ 为零对象，源与目标群都为零，比较自动双射。这三点给出 `Devissage`。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FAlgebra%2FTensorCohomology.lean&view=source&end=56#L45)
+横箭头由与相应的零次态射或短正合列的扩张类作 Yoneda 复合给出，均与系数推前交换。对纯张量，系数变换正是沿 $v\mapsto m\otimes v$ 推前，故各方块交换，再由加法推广到所有张量。由此得到两条长正合列的态射。`four_lemma` 表明中间项的前 $r$ 个条件和核项的前 $r-1$ 个条件推出商项的前 $r$ 个条件，其中条件按单射与满射交替。`five_lemma` 表明核项逐次双射时，中间项逐次双射等价于商项逐次双射。零对象的 Ext 群两边都是零，因此比较双射。这些条件给出 `Devissage`。 [逐次比较的 dévissage 条件](/proof/notes?file=src%2FLib%2FGeneral%2FAlgebra%2FCechDescent.lean#l170-devissage) · [Lean 源码](/?file=src%2FLib%2FGeneral%2FAlgebra%2FTensorCohomology.lean&view=source&end=56#L45)
 
 ### L60 IsAcyclicAt
 
@@ -40,4 +40,4 @@
 
 ### L69 Comparison.IsBijective.baseChangeMap_bijective_iff
 
-在每个次数使用 L26 的交换方块。上方是把已知双射的比较张量上 $M$，所以是双射。左边是 $N$ 的系数变换，由 `FP` 和平坦性为双射。因此右边的系数变换双射等价于下方在已张量的系数之间的比较双射。对所有次数取此等价，即得结论。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FAlgebra%2FTensorCohomology.lean&view=source&end=72#L69)
+每个次数应用系数比较的交换方块。上方是把已知双射的比较张量上 $M$，故为双射。左边是 $N$ 的系数变换，由 `FP` 和平坦性为双射。因此右边的系数变换是双射，当且仅当下方在张量系数之间的比较是双射。逐次应用即得结论。 [平坦系数变换与比较的交换方块](/proof/notes?file=src%2FLib%2FGeneral%2FAlgebra%2FTensorCohomology.lean#l26-basechangemap_pull) · [Lean 源码](/?file=src%2FLib%2FGeneral%2FAlgebra%2FTensorCohomology.lean&view=source&end=72#L69)

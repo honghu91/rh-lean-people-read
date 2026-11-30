@@ -42,7 +42,7 @@
 
 ### L60 HasCohomDenseImage
 
-在测试环上取限制后 $u$ 的点态像子函子，要求它对 L44 的局部常值系数满足 `IsCohomDense`。 [Lean 源码](/?file=src%2FLib%2FCohomology%2FEtale%2FTestCohomology.lean&view=source#L60)
+在测试环上取 $u$ 的逐点像子函子，要求它对 L44 的局部常值系数满足 `IsCohomDense`。也就是沿每个可表点映射取像子函子的原像，要求原像的包含在取自由阿贝尔群后诱导逐次上同调双射。 [上同调稠密的定义](/proof/notes?file=src%2FLib%2FCohomology%2FEtale%2FDefs.lean#l149-iscohomdense) · [Lean 源码](/?file=src%2FLib%2FCohomology%2FEtale%2FTestCohomology.lean&view=source#L60)
 
 ### L64 pointsToBase
 

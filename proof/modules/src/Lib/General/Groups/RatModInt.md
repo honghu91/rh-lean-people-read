@@ -46,7 +46,7 @@ $n>0$ 时，$1/n+\mathbb Z$ 的加法阶为 $n$。应用 `addOrderOf_period_div`
 
 ### L51 QZ.bijective_ofZMod_comp
 
-在同态上后复合 L40 单射，因为 L45 可逐点消去。给定 $f:A\to\mathbb Q/\mathbb Z$，有 $nf(a)=f(na)=0$。由 L48，每个 $f(a)$ 有 L40 的原像，且由 L45 原像唯一。让 $a$ 映到此原像。零与加法等式在复合 L40 后成立，由单射性在原像中也成立，故这是所需同态。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FGroups%2FRatModInt.lean&view=source&end=53#L51)
+设 $A$ 的每个元素都被非零自然数 $n$ 杀掉。对同态后复合 L40 是单射，因为 L45 可逐点消去。给定加法同态 $f:A\to\mathbb Q/\mathbb Z$，有 $nf(a)=f(na)=0$。由 L48，每个 $f(a)$ 有 L40 的原像，且由 L45 唯一。把 $a$ 送到此原像。保持零和加法的等式在复合 L40 后成立，由单射性也在原像中成立，故得到所需的加法同态。 [被模数杀掉的元素都有原像](/proof/notes?file=src%2FLib%2FGeneral%2FGroups%2FRatModInt.lean#l48-qzexists_ofzmod) · [Lean 源码](/?file=src%2FLib%2FGeneral%2FGroups%2FRatModInt.lean&view=source&end=53#L51)
 
 ### L59 card_hom_QZ
 

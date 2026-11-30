@@ -38,7 +38,7 @@
 
 ### L55 IsTest.localization
 
-`of_isLocalization` 把绝对整闭的取根性质传给局部化，约化性也由局部化保持。由 L52、L44 和 L49，局部化环本身具备幂等可比性。因此仍为测试环。 [Lean 源码](/?file=src%2FLib%2FCohomology%2FEtale%2FTestRings.lean&view=source&end=56#L55)
+`of_isLocalization` 把绝对整闭的取根性质传给局部化，约化性也由局部化保持。每个局部化元素与某个原环元素的像相伴，因此 L44、L49 将幂等可比性传给局部化。三项合起来得到测试环。 [局部化元素与原环的像相伴](/proof/notes?file=src%2FLib%2FCohomology%2FEtale%2FTestRings.lean#l52-exists_associated_localization) · [Lean 源码](/?file=src%2FLib%2FCohomology%2FEtale%2FTestRings.lean&view=source&end=56#L55)
 
 ### L58 IsTest.quotient
 
@@ -48,7 +48,7 @@
 
 令 $L=A_{\mathfrak p}$。由 L55，$L$ 仍是测试环，且它是局部环。比较任意 $x,y\in L$ 时，见证幂等元 $e$ 和 $1-e$ 至少一个可逆。若 $e$ 可逆，$x\mid ey$ 给 $x\mid y$。若 $1-e$ 可逆，另一条给 $y\mid x$。因此 $L$ 为预赋值环。
 
-若 $xy=0$，按两种整除方向分别得到 $y^2=0$ 或 $x^2=0$。$L$ 约化，故一个因子为零，这使 $L$ 成为整环。它的取根性质仍由测试条件给出，故绝对整闭。其分式域也是局部化，继承该取根性质，因此代数闭。取该域中对应的赋值子环，由 `equivInteger`，它与 $L$ 同构。沿同构传递 $A$ 代数及局部化结构，得到要求的赋值子环。 [Lean 源码](/?file=src%2FLib%2FCohomology%2FEtale%2FTestRings.lean&view=source&end=76#L65)
+若 $xy=0$ 且 $x\mid y$，写 $y=xz$，则 $y^2=xyz=0$。若 $y\mid x$，同理 $x^2=0$。$L$ 约化且为素理想处的非零局部环，故它是整环。测试条件给 $L$ 的绝对整闭性。其分式域也是局部化，继承首一正次数多项式取根性质，故代数闭。取该域中对应的赋值子环，由 `equivInteger`，它与 $L$ 同构。沿同构传递 $A$ 代数及局部化结构，得到所需的赋值子环。 [Lean 源码](/?file=src%2FLib%2FCohomology%2FEtale%2FTestRings.lean&view=source&end=76#L65)
 
 ### L78 类型类实例 L78
 

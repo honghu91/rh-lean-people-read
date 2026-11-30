@@ -30,7 +30,7 @@
 
 ### L55 projSpace.exists_eq_single_of_mul_eq_zero
 
-由 L26 取单位坐标 $v_j$。在给定等式中取 $i=j$ 并消去 $v_j$，得 $w_1=jw_0$。向量 $w$ 的两个坐标生成单位理想，所以 $w_0$ 是单位。原等式于是给 $(j-i)v_i=0$。若 $v_i\ne0$，将 $j-i$ 看成 $k$ 中的标量，域的非零标量作用可逆，故该标量为零。由 $k$ 的特征零，$i=j$。于是 $\sum_i v_i=v_j$，$w_0\sum_i v_i$ 为单位。向量 $v$ 和 $w$ 分别化为仅第 $j$ 项为 $1$ 的向量和 $(1,j)$ 的单位倍，这给出所求的两个射影点。 [Lean 源码](/?file=src%2FLib%2FCohomology%2FPointClass%2FLocusEquations.lean&view=source&end=64#L55)
+设 $k$ 是特征零的域，$A$ 为局部 $k$ 代数。设 $v,w$ 的坐标各生成单位理想，且对每个 $i$ 都有 $(w_1-iw_0)v_i=0$。由 L26 取单位坐标 $v_j$。在该等式取 $i=j$ 并消去 $v_j$，得 $w_1=jw_0$。$w$ 的坐标生成单位理想，故 $w_0$ 为单位。原等式消去这个单位后给 $(j-i)v_i=0$。若 $v_i\ne0$，域 $k$ 的非零标量作用可逆，故 $j-i$ 在 $k$ 中等于零。由特征零，$i=j$。于是 $\sum_i v_i=v_j$，$w_0\sum_i v_i$ 为单位。向量 $v$ 和 $w$ 分别是仅第 $j$ 项为 $1$ 的向量和 $(1,j)$ 的单位倍，给出所求的射影点对。 [Lean 源码](/?file=src%2FLib%2FCohomology%2FPointClass%2FLocusEquations.lean&view=source&end=64#L55)
 
 ### L70 projSpace.stdChart
 
@@ -42,7 +42,7 @@
 
 ### L83 projSpace.lineProductMap
 
-对两代表 $v,w$，用 $w_0\sum_i v_i$ 作首坐标，其余坐标取 $(w_1-iw_0)v_i$。为证明新坐标生成 $A$ 的单位理想，由 `map_eq_top_iff_fields` 检验任意到域的取值后不能将其全部杀掉。在域中如果其余坐标全为零，L55 保证首坐标是单位。改变任一个代表时，整个新向量乘相应的单位，所以其射影类不变。有限和、乘法以及来自 $k$ 的标量均与代数映射相容，因此这个构造自然。 [Lean 源码](/?file=src%2FLib%2FCohomology%2FPointClass%2FLocusEquations.lean&view=source&end=89#L83)
+对代表 $v,w$，取首坐标 $w_0\sum_i v_i$，其余坐标为 $(w_1-iw_0)v_i$。由域值判据，证明这些坐标生成 $A$ 的单位理想，只须核对任意到域的取值后不会全部为零。在域中若其余坐标全为零，L55 保证首坐标为单位。以单位缩放任一个代表时，新向量整体乘相应单位，故射影类不变。有限和、乘法及来自 $k$ 的标量均与代数映射相容，故构造自然。 [借助域值检验单位理想](/proof/notes?file=src%2FLib%2FGeneral%2FGeometry%2FOpenSubfunctors.lean#l100-map_eq_top_iff_fields) · [Lean 源码](/?file=src%2FLib%2FCohomology%2FPointClass%2FLocusEquations.lean&view=source&end=89#L83)
 
 ### L93 eq_comp_structureMap_of_ker_le
 

@@ -12,7 +12,7 @@ $I_u$ 每个条目只可能是 $0$ 或 $1$。系数同态保持这两个值，�
 
 ### L27 inclMatrix_transpose_mul_self
 
-由 L24，$I_u^{\mathsf T}I_u$ 的 $(i,j)$ 项是 $I_u$ 在 $(u(i),j)$ 的值，即 $u(i)=u(j)$ 时为 $1$。因 $u$ 单射，等价于 $i=j$，所以乘积是单位阵。[Lean 源码 · 证明](/?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FBlockMatrices.lean&view=source#L27)
+由取行公式，$I_u^{\mathsf T}I_u$ 的 $(i,j)$ 项是 $I_u$ 在 $(u(i),j)$ 的值，即 $u(i)=u(j)$ 时为 $1$，否则为 $0$。$u$ 单射，故该乘积为单位阵。 [左乘转置坐标矩阵的取行公式](/proof/notes?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FBlockMatrices.lean#l24-inclmatrix_transpose_mul) · [Lean 源码 · 证明](/?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FBlockMatrices.lean&view=source#L27)
 
 ### L31 residueDatum
 
@@ -20,7 +20,7 @@ $I_u$ 每个条目只可能是 $0$ 或 $1$。系数同态保持这两个值，�
 
 ### L36 extendGL
 
-扩展矩阵为 $E(g)=I+I_u(g-I)I_u^{\mathsf T}$。由 $I_u^{\mathsf T}I_u=I$，展开 $E(g)E(h)$ 并合并括号中的 $(g-I)+(h-I)+(g-I)(h-I)$，得到 $E(gh)$。单位阵保持，因此 $E(g^{-1})$ 是 $E(g)$ 的逆，构成一般线性群之间的同态。[Lean 源码 · 定义](/?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FBlockMatrices.lean&view=source&end=37#L34)
+扩展矩阵为 $E(g)=I+I_u(g-I)I_u^{\mathsf T}$。由 $I_u^{\mathsf T}I_u=I$，展开 $E(g)E(h)$，将括号中的 $(g-I)+(h-I)+(g-I)(h-I)$ 化为 $gh-I$，即得 $E(gh)$。单位阵保持，故 $E(g^{-1})$ 是 $E(g)$ 的双侧逆。这给出一般线性群的同态。 [坐标矩阵的左逆](/proof/notes?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FBlockMatrices.lean#l27-inclmatrix_transpose_mul_self) · [Lean 源码 · 定义](/?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FBlockMatrices.lean&view=source&end=37#L34)
 
 ### L39 extendGL_mul_inclMatrix
 
@@ -48,7 +48,7 @@ $I_u$ 每个条目只可能是 $0$ 或 $1$。系数同态保持这两个值，�
 
 ### L62 submatrix_mul_of_mem_rangeParabolic
 
-取乘积 $xT$ 在行 $u(i)$、列 $f(j)$ 的项。由 L59，求和中的像外列对该行贡献零。把剩余列唯一写成 $u(k)$，就得到 $x$ 的 $(u,u)$ 块乘 $T$ 的 $(u,f)$ 子矩阵。[Lean 源码 · 证明](/?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FBlockMatrices.lean&view=source&end=64#L62)
+取乘积 $xT$ 在行 $u(i)$、列 $f(j)$ 的项。由成员判据，求和中在像外的中间指标贡献为零。将余下指标唯一写为 $u(k)$，得 $x$ 的 $(u,u)$ 块乘 $T$ 的 $(u,f)$ 子矩阵。 [二块抛物子群的成员判据](/proof/notes?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FBlockMatrices.lean#l59-mem_rangeparabolic_iff) · [Lean 源码 · 证明](/?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FBlockMatrices.lean&view=source&end=64#L62)
 
 ### L67 index_rangeParabolic
 

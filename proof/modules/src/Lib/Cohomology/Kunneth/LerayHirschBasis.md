@@ -6,7 +6,7 @@
 
 ### L27 lerayHirsch_bijective_of_fields
 
-记 $L$ 为局部常值 $\mathbb Z/\ell$ 系数。在测试环 $c$ 的 Leray–Hirsch 映射的定义域中，由 `sectionEquiv` 把系数视为 $\operatorname{Spec}c$ 上局部常值函数的有限支撑族。对任意素点 $P$，$\kappa(P)$ 上的局部常值函数是常数。由域上的假设，$c$ 上任意总上同调类 $y$ 限制到 $\kappa(P)$ 后有唯一的有限支撑常系数族，记为 $m_P$。
+设 $A$ 是绝对整闭局部整环，素数 $\ell$ 在 $A$ 中可逆。记 $L$ 为局部常值 $\mathbb Z/\ell$ 系数，固定由齐次类给出的 Leray–Hirsch 映射，并假设所用上同调可逐点检测。对测试环 $c$，用 `sectionEquiv` 将映射的定义域识别为 $\operatorname{Spec}c$ 上局部常值函数的有限支撑族。对每个素点 $P$，$\kappa(P)$ 上的局部常值函数都是常数。由域上的双射假设，$c$ 上任意总上同调类 $y$ 限制到 $\kappa(P)$ 后对应唯一的有限支撑常系数族 $m_P$。 [上同调逐点检测的条件](/proof/notes?file=src%2FLib%2FCohomology%2FProperBaseChange%2FPointwiseTests.lean#l35-isdetectedatpoints)
 
 对任何局部常值系数族 $m$，其 Leray–Hirsch 像限制到 $\kappa(P)$ 等于在 $m(P)$ 处的域上 Leray–Hirsch 像。因为 $\operatorname{Spec}\kappa(P)\to\operatorname{Spec}c$ 的像为 $P$，系数限制就是在 $P$ 求值，而由 `lerayHirsch_mapRange_comp`，Yoneda 乘积和求和都与这一步相容。因此 $m_P=m(P)$ 等价于 $y-\mathrm{LH}(m)$ 的各次数在 $P$ 为零。
 
@@ -22,7 +22,7 @@
 
 ### L79 TestOver.hasCoveringPoints
 
-给定带 $A$-结构的环 $B$，对它的底层环用 `Envelope.exists_functorial_test` 取一个测试包络 $B\to E(B)$。复合 $A\to B\to E(B)$ 给它 $A$-结构。任何从 $B$ 到 $A$-测试环 $C$ 的代数映射都可在底层环上通过包络分解。该分解的第二箭头保 $A$-结构，因为与 $B\to E(B)$ 的复合等于原来的代数映射。因此这是测试对象中的分解，给出所需逐点满射性。 [Lean 源码](/?file=src%2FLib%2FCohomology%2FKunneth%2FLerayHirschBasis.lean&view=source&end=83#L79)
+给定带 $A$ 结构的环 $B$，对其底层环取测试包络 $B\to E(B)$，由复合 $A\to B\to E(B)$ 赋予包络 $A$ 结构。任意从 $B$ 到 $A$ 测试环 $C$ 的代数映射都可在底层环上通过包络分解。分解的第二箭头保 $A$ 结构，因为与 $B\to E(B)$ 的复合等于原来的代数映射。因此它是测试对象中的分解，给出所需逐点满射性。 [函子化测试包络](/proof/notes?file=src%2FLib%2FCohomology%2FEtale%2FTestEnvelope.lean#l56-envelopeexists_functorial_test) · [Lean 源码](/?file=src%2FLib%2FCohomology%2FKunneth%2FLerayHirschBasis.lean&view=source&end=83#L79)
 
 ### L85 isAffinelyCovered_projLinePow
 
@@ -30,4 +30,4 @@
 
 ### L90 isDetectedAtPoints_projLine
 
-射影线自然同构于以单元素集编号的射影线积。用这个同构作基变换方块的同构边，将 `isProperOver_projLinePow` 的固有性传给射影线。取恒为零的理想族，其零点条件在所有测试点成立，故零点轨迹上同调稠密。应用 `IdealFamily.isDetectedAtPoints_of_proper`，系数比较取恒等，在整个零点轨迹上双射，即得逐点检测。 [Lean 源码](/?file=src%2FLib%2FCohomology%2FKunneth%2FLerayHirschBasis.lean&view=source&end=94#L90)
+射影线自然同构于以单元素集编号的射影线积。用该同构作基变换方块的同构边，将 `isProperOver_projLinePow` 的固有性传给射影线。取恒为零的理想族，零点条件在所有测试点成立，故其零点轨迹上同调稠密。系数比较取恒等，在该轨迹上双射。应用固有函子的逐点检测定理即得结论。 [固有函子的逐点检测定理](/proof/notes?file=src%2FLib%2FCohomology%2FProperBaseChange%2FPointwiseTests.lean#l48-idealfamilyisdetectedatpoints_of_proper) · [Lean 源码](/?file=src%2FLib%2FCohomology%2FKunneth%2FLerayHirschBasis.lean&view=source&end=94#L90)

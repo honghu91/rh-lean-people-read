@@ -20,7 +20,7 @@
 
 ### L47 SemilocalField
 
-这是有限多个非阿基米德局部域的乘积满足的一组条件。$F$ 是局部紧的可分完备可度量交换拓扑环，配有 Borel 加法 Haar 测度。指定紧开子环 $\mathcal O$，其测度为 $1$。指定 $\varpi\in\mathcal O$，要求它在 $F$ 中可逆，且其正整数次幂趋于零。对子环嵌入还要求赋值对条件，用于矩阵的整格换基。 [Lean 源码 · 半局部域的环、测度和整数子环条件](/?file=src%2FLib%2FGeneral%2FTopology%2FLocalDefs.lean&view=source&end=56#L44)
+这是有限多个非阿基米德局部域的乘积满足的一组条件。$F$ 是局部紧的可分完备可度量交换拓扑环，配有 Borel 加法 Haar 测度。指定紧开子环 $\mathcal O$，其测度为 $1$。指定 $\varpi\in\mathcal O$，要求它在 $F$ 中可逆，且其正整数次幂趋于零。还要求 $\mathcal O$ 在 $F$ 中满足赋值对条件。 [赋值对的定义](/proof/notes?file=src%2FLib%2FGeneral%2FGroups%2FValuationPair.lean#l382-isvaluationpair) · [Lean 源码 · 半局部域的环、测度和整数子环条件](/?file=src%2FLib%2FGeneral%2FTopology%2FLocalDefs.lean&view=source&end=56#L44)
 
 ### L61 IsIntegralUnit
 
