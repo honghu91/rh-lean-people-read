@@ -2,7 +2,7 @@
 
 ### L14 hypSigns
 
-在指标集的两份副本上，第一份标记 $+1$，第二份标记 $-1$。这给出 $p$ 个双曲平面的标准符号。 [Lean 源码 · 定义两个符号块](/?file=src%2FLib%2FWeil%2FMixedModel%2FHyperbolicSpace.lean&view=source&end=14#L13)
+在指标集的两份副本上，第一份标记 $+1$，第二份标记 $-1$。指标集的基数为 $|p|$，所以这给出 $|p|$ 个双曲平面的标准符号。 [Lean 源码 · 定义两个符号块](/?file=src%2FLib%2FWeil%2FMixedModel%2FHyperbolicSpace.lean&view=source&end=14#L13)
 
 ### L23 hypSpace
 
@@ -20,7 +20,7 @@ X_f=\begin{pmatrix}1&-c\\ \eta&c\bar\eta\end{pmatrix},
 X_f^{-1}=\begin{pmatrix}\bar\eta&1\\ \bar c\eta&-\bar c\end{pmatrix}.
 $$
 
-矩阵乘积为单位矩阵。计算 $X_f^*JX_f$ 时，两个交叉项都抵消，对角块分别为 $\eta+\bar\eta=1$ 和 $-c\bar c(\eta+\bar\eta)=1$。因此有限型为单位矩阵。无穷和有限标架合在一起给出所需空间。 [Lean 源码 · 写出两处的标架及其逆并检查 Gram 等式](/?file=src%2FLib%2FWeil%2FMixedModel%2FHyperbolicSpace.lean&view=source&end=28#L20)
+上面两个矩阵相乘为单位矩阵。计算 $X_f^*JX_f$ 时，两个交叉项都抵消，对角块分别为 $\eta+\bar\eta=1$ 和 $-c\bar c(\eta+\bar\eta)=1$。因此有限型为单位矩阵。无穷和有限标架合在一起给出所需空间。 [范数为负一的整有限伊代尔](/proof/notes?file=src%2FLib%2FAdelic%2FWitt%2FSpaceOperations.lean#l180-weilnormnegone) · [范数等式](/proof/notes?file=src%2FLib%2FAdelic%2FWitt%2FSpaceOperations.lean#l186-star_normnegone_mul_self) · [迹一元的有限整性](/proof/notes?file=src%2FLib%2FWeil%2FConstruction%2FFiniteHeisenberg.lean#l49-traceoneadele_mem) · [迹一等式](/proof/notes?file=src%2FLib%2FWeil%2FConstruction%2FFiniteHeisenberg.lean#l52-traceoneadele_add_star) · [Lean 源码 · 写出两处的标架及其逆并检查 Gram 等式](/?file=src%2FLib%2FWeil%2FMixedModel%2FHyperbolicSpace.lean&view=source&end=28#L20)
 
 ### L30 signs_comp_refl
 
@@ -32,7 +32,7 @@ $$
 
 ### L38 isOrthoIntegral_hypSpace
 
-标准双曲标架的无穷矩阵是酉矩阵，其逆也酉。有限矩阵及其逆的明式仅由 $0,1,c,\eta$ 及其共轭经环运算构成。由有限整环的共轭稳定性，两者逐项整。 [Lean 源码 · 对显式标架和逆矩阵检验正交整性](/?file=src%2FLib%2FWeil%2FMixedModel%2FHyperbolicSpace.lean&view=source&end=39#L38)
+标准双曲标架的无穷矩阵是酉矩阵，其逆也酉。有限矩阵及其逆的明式仅由 $0,1,c,\eta$ 及其共轭经环运算构成。由有限整环的共轭稳定性，两者逐项整。 [整有限阿代尔环在共轭下稳定](/proof/notes?file=src%2FLib%2FAdelic%2FAdeles%2FAdeleTopology.lean#l161-star_mem_%C3%B4) · [Lean 源码 · 对显式标架和逆矩阵检验正交整性](/?file=src%2FLib%2FWeil%2FMixedModel%2FHyperbolicSpace.lean&view=source&end=39#L38)
 
 ### L42 IsOrthoIntegral.of_stdForm
 
@@ -52,4 +52,4 @@ $$
 
 ### L64 IsOrthoIntegral.of_eq_submatrix_mul
 
-从 $A$ 按单射选择若干列，仍是正交归一组，且有限整性保留。再右乘满足条件的 $C$，按乘积引理保持正交整性。用给定等式替换成 $B$ 即得。 [Lean 源码 · 选取不同的列后使用乘积引理](/?file=src%2FLib%2FWeil%2FMixedModel%2FHyperbolicSpace.lean&view=source&end=66#L63)
+从 $A$ 按单射选择若干列，仍是正交归一组，且有限整性保留。再右乘满足条件的 $C$，按乘积引理保持正交整性。用给定等式替换成 $B$ 即得。 [乘积保持正交整性](/proof/notes?file=src%2FLib%2FWeil%2FMixedModel%2FHyperbolicSpace.lean#l56-isorthointegralmul) · [Lean 源码 · 选取不同的列后使用乘积引理](/?file=src%2FLib%2FWeil%2FMixedModel%2FHyperbolicSpace.lean&view=source&end=66#L63)

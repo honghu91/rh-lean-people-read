@@ -6,7 +6,7 @@
 
 一个对由无穷权 $-c$、点 $z$、自守特征标 $\nu$ 及其 tame 部分 $\psi$ 确定。无穷位有限，且每个 $c_\tau\le\lfloor4b\rfloor$，所以权向量 $c$ 只有有限多种。点 $z\in[1,t_D]$ 也只有有限多种。
 
-对每个实际出现的 $c$ 固定一个代表对 $(\nu_c,\psi_c,z_c)$。对任意具有该权的对，$\nu\nu_c^{-1}$ 无穷权为零，tame 部分 $\psi\psi_c^{-1}$ 仍支撑在所选位点。因此这个商属于该固定支集上的有限 tame 特征标群。原来的对可由 $c,z$ 和这个商恢复。由到三个有限集合之积的单射，所有对组成有限集。 [Lean 源码 · 按权选择代表并映入有限乘积](/?file=src%2FNew%2FExchange%2FLValueRatio.lean&view=source&end=18#L13)
+对每个实际出现的 $c$ 固定一个代表对 $(\nu_c,\psi_c,z_c)$。对任意具有该权的对，$\nu\nu_c^{-1}$ 无穷权为零，驯部分 $\psi\psi_c^{-1}$ 仍支撑在所选位点。因此这个商连同其驯部分属于该固定支集上的有限驯特征标群。原来的对可由 $c,z$ 和这份商数据恢复。由到三个有限集合之积的单射，所有对组成有限集。 [特征标对的定义](/proof/notes?file=src%2FNew%2FSeesaw%2FIndexTypes.lean#l115-datapair) · [固定支集上的驯特征标有限](/proof/notes?file=src%2FLib%2FClassField%2FHeckeCharacter%2FCharacterConjugates.lean#l107-autcharfinite_tamechars) · [Lean 源码 · 按权选择代表并映入有限乘积](/?file=src%2FNew%2FExchange%2FLValueRatio.lean&view=source&end=18#L13)
 
 ## 幂的定义及其证明字段
 
@@ -40,4 +40,4 @@
 
 ### L47 Data.Pair.ratio
 
-对符号 $s=\pm1$，扭转比为 $|L^{S\cup Q}(z,(\nu\vartheta^s)^{-1})|/|L^S(z,\nu^{-1})|$，其中 $S$ 是所选位点。两侧都删去 $S$ 及其共轭的 Euler 因子，分子再删去 $Q$ 及其共轭处的因子。 [Lean 源码 · 扭转比定义](/?file=src%2FNew%2FExchange%2FLValueRatio.lean&view=source&end=48#L45) · [被删的 Euler 因子](/proof/notes?file=src%2FLib%2FClassField%2FHeckeL%2FAutCharLFunction.lean#l51-autcharl)
+对符号 $s=\pm1$，扭转比为 $|L^{S\cup Q}(z,(\nu\vartheta^s)^{-1})|/|L^S(z,\nu^{-1})|$，其中 $S$ 是所选位点。两侧都删去 $S$ 及其共轭的 Euler 因子，分子再删去 $Q$ 及其共轭处的因子。所得实数比视为复数。 [扭转比的非零性与实数性](/proof/notes?file=src%2FNew%2FExchange%2FTriangleLevelExponent.lean#l125-datapairratio_ne_zero_and_real) · [Lean 源码 · 扭转比定义](/?file=src%2FNew%2FExchange%2FLValueRatio.lean&view=source&end=48#L45) · [被删的 Euler 因子](/proof/notes?file=src%2FLib%2FClassField%2FHeckeL%2FAutCharLFunction.lean#l51-autcharl)

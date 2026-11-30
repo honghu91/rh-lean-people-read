@@ -22,7 +22,7 @@
 
 ### L41 H2
 
-将上边界子模 $B^2$ 沿 $Z^2$ 的包含映射拉回，得到 $Z^2$ 中同时为上边界的子模。对 $Z^2$ 除以这个子模，得到定义中的第二连续上同调模。 [Lean 源码](/?file=src%2FLib%2FClassField%2FGaloisCohomology%2FContinuousCocycles.lean&view=source#L41)
+将上边界子模 $B^2$ 沿 $Z^2$ 的包含映射拉回，得到 $Z^2$ 中同时为上边界的子模。对 $Z^2$ 除以这个子模，得到定义中的第二连续上同调模。 [连续二余循环](/proof/notes?file=src%2FLib%2FClassField%2FGaloisCohomology%2FContinuousCocycles.lean#l29-z2) · [连续一上链产生的上边界](/proof/notes?file=src%2FLib%2FClassField%2FGaloisCohomology%2FContinuousCocycles.lean#l35-b2) · [Lean 源码](/?file=src%2FLib%2FClassField%2FGaloisCohomology%2FContinuousCocycles.lean&view=source#L41)
 
 ### L47 pairMapZ1
 
@@ -30,7 +30,7 @@
 
 ### L52 pairMapH2
 
-对 $F:G^2\to M$ 取 $F'(h,k)=u(F(\phi(h),\phi(k)))$。由于 $\phi$ 连续、$u$ 从离散空间出发，连续性保留。将 $\phi$ 对积的相容性和 $u$ 的等变性代入 L29 的等式，得 $F'$ 仍为余循环。若 $F=dc$，逐项代入得 $F'=d(u\circ c\circ\phi)$，后者的原像连续。因此子模 $B^2$ 在这项映射下送入新上边界，逐点定义的线性映射下降到商上。 [Lean 源码](/?file=src%2FLib%2FClassField%2FGaloisCohomology%2FContinuousCocycles.lean&view=source&end=53#L52)
+对 $F:G^2\to M$ 取 $F'(h,k)=u(F(\phi(h),\phi(k)))$。由于 $\phi$ 连续、$u$ 从离散空间出发，连续性保留。将 $\phi$ 对积的相容性和 $u$ 的等变性代入 L29 的等式，得 $F'$ 仍为余循环。若 $F=dc$，逐项代入得 $F'=d(u\circ c\circ\phi)$，后者的原像连续。因此子模 $B^2$ 在这项映射下送入新上边界，逐点定义的线性映射下降到商上。 [二余循环的恒等式](/proof/notes?file=src%2FLib%2FClassField%2FGaloisCohomology%2FContinuousCocycles.lean#l29-z2) · [第二连续上同调的商模](/proof/notes?file=src%2FLib%2FClassField%2FGaloisCohomology%2FContinuousCocycles.lean#l41-h2) · [Lean 源码](/?file=src%2FLib%2FClassField%2FGaloisCohomology%2FContinuousCocycles.lean&view=source&end=53#L52)
 
 ### L58 actionRep
 
@@ -38,4 +38,4 @@
 
 ### L63 charRep
 
-把 $\chi(g)\in R^\times$ 忘却为 $R$ 中的元素，然后按 L58 使用 $R$ 在 $M$ 上的标准标量作用。所以 $g$ 在 $M$ 上按 $\chi(g)$ 数乘。 [Lean 源码](/?file=src%2FLib%2FClassField%2FGaloisCohomology%2FContinuousCocycles.lean&view=source#L63)
+把 $\chi(g)\in R^\times$ 忘却为 $R$ 中的元素，然后按 L58 使用 $R$ 在 $M$ 上的标准标量作用。所以 $g$ 在 $M$ 上按 $\chi(g)$ 数乘。 [作用诱导表示的构造](/proof/notes?file=src%2FLib%2FClassField%2FGaloisCohomology%2FContinuousCocycles.lean#l58-actionrep) · [Lean 源码](/?file=src%2FLib%2FClassField%2FGaloisCohomology%2FContinuousCocycles.lean&view=source#L63)

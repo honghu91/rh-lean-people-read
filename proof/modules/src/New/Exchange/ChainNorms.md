@@ -33,7 +33,7 @@ Cq^{m(k_1-tr)-k_m}\delta^m\frac{w_m}{w_0w_1^m},
 \qquad C=w_0(1)\left(\frac{w_1(1)}{\delta(1)}\right)^m.
 $$
 
-[辅助 Gram 因子的定义](/proof/notes?file=src%2FNew%2FExchange%2FCharacterLiftNorm.lean#l62-auxpairlevelindicator_support_and_normsq "从这组定义或引理的第一条中文小节开始") · [Lean 源码 · 代入指数和归一化](/?file=src%2FNew%2FExchange%2FChainNorms.lean&view=source&end=37#L16)
+[辅助 Gram 因子的定义](/proof/notes?file=src%2FNew%2FExchange%2FCharacterLiftNorm.lean#l79-auxpairgramfactor) · [Lean 源码 · 代入指数和归一化](/?file=src%2FNew%2FExchange%2FChainNorms.lean&view=source&end=37#L16)
 
 ### L42 Data.inner_iotaAtLevel
 
@@ -45,8 +45,8 @@ $$
 \qquad d=\dim(\text{末端权表示}).
 $$
 
-因子 $d$ 是末端 Weyl 基编号的基数。[代数形式提升的定义](/proof/notes?file=src%2FNew%2FSeesaw%2FGradingsOfY.lean#l141-dataiotaatlevel) · [主同余层的指数](/proof/notes?file=src%2FNew%2FSeesaw%2FGradingsOfY.lean#l183-levelplacescard_gl_levelmodulus) · [Lean 源码 · 换算内积](/?file=src%2FNew%2FExchange%2FChainNorms.lean&view=source&end=47#L39)
+因子 $d$ 是末端 Weyl 基编号的基数。 [层形式内积与 Petersson 内积的比较](/proof/notes?file=src%2FNew%2FExchange%2FAlgebraicPartDefs.lean#l76-levelplaceslevelforminner_eq_petersson) · [代数形式提升的定义](/proof/notes?file=src%2FNew%2FSeesaw%2FGradingsOfY.lean#l141-dataiotaatlevel) · [主同余层的指数](/proof/notes?file=src%2FNew%2FSeesaw%2FGradingsOfY.lean#l183-levelplacescard_gl_levelmodulus) · [Lean 源码 · 换算内积](/?file=src%2FNew%2FExchange%2FChainNorms.lean&view=source&end=47#L39)
 
 ### L53 Data.iotaAtLevel_injective
 
-若 $\iota_\vartheta y=0$，L42 对 $x=y$ 给出 $[K_0:J_m]d\|uy\|^2=0$。层指数与非零权表示维数都为正，故 $uy=0$。该链在主网格的公共基空间上单射，因而 $y=0$。线性映射的核为零，得到单射性。[带权链的单射性](/proof/notes?file=src%2FNew%2FExchange%2FTriangleNorms.lean#l47-istriangleeq_zero_of_weightedchain) · [Lean 源码 · 取自内积后应用链的单射性](/?file=src%2FNew%2FExchange%2FChainNorms.lean&view=source&end=55#L49)
+若 $\iota_\vartheta y=0$，L42 对 $x=y$ 给出 $[K_0:J_m]d\|uy\|^2=0$。层指数与非零权表示维数都为正，故 $uy=0$。该链在主网格的公共基空间上单射，因而 $y=0$。线性映射的核为零，得到单射性。 [末层提升的内积公式](/proof/notes?file=src%2FNew%2FExchange%2FChainNorms.lean#l42-datainner_iotaatlevel) · [带权链的单射性](/proof/notes?file=src%2FNew%2FExchange%2FTriangleNorms.lean#l47-istriangleeq_zero_of_weightedchain) · [Lean 源码 · 取自内积后应用链的单射性](/?file=src%2FNew%2FExchange%2FChainNorms.lean&view=source&end=55#L49)
