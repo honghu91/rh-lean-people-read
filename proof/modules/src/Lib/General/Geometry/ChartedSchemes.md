@@ -2,7 +2,7 @@
 
 ### L23 Comparison.isClosedClass
 
-对目标范畴上的阿贝尔群值函子 $N$，在两个源范畴上分别用 $\psi$ 与 $\psi'$ 预合成。函子范畴的正合性逐对象判定，所以两个预合成函子都正合。用 $N$ 对 $\eta$ 逐点取像，得到所需的自然比较映射。此时 `Comparison.devissage` 的 `isClosedClass` 分量给出所求结论。零函子满足各阶双射，且短正合列的首项满足条件时，中项与末项的条件等价。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FGeometry%2FChartedSchemes.lean&view=source&end=24#L23)
+给定沿源范畴之间的函子定义的比较 $c$。对目标范畴上的阿贝尔群值函子 $N$，在两个源范畴上分别用 $\psi$ 与 $\psi'$ 预合成。函子范畴的正合性逐对象判定，所以两个预合成函子都正合。用 $N$ 对 $\eta$ 逐点取像，得到所需的自然比较映射。此时 `Comparison.devissage` 的 `isClosedClass` 分量给出所求结论。零函子满足各阶双射，且短正合列的首项满足条件时，中项与末项的条件等价。 [比较同构的 dévissage 引理](/proof/notes?file=src%2FLib%2FGeneral%2FAlgebra%2FCechDescent.lean#l176-comparisondevissage) · [Lean 源码](/?file=src%2FLib%2FGeneral%2FGeometry%2FChartedSchemes.lean&view=source&end=24#L23)
 
 ### L28 Comparison.IsBijectiveOn
 

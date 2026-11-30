@@ -14,4 +14,4 @@
 
 ### L33 columnDatum_mul_ite_eq
 
-设 $F$ 在 $H$ 的左乘下不变。若 $z$ 满足补列条件，则 $z=1+(z-1)EE^{\mathsf T}$。这个式子使 L27 的支撑条件等价于 $w\varphi(z)=w$。由 $\det(I+AB)=\det(I+BA)$，$z$ 的行列式是其 $e$ 行列方块的行列式。若 $z$ 不可逆，$\chi(\det z)=0$。若 $z$ 可逆，则支撑条件和补列条件合起来恰是 $z\in H$，在这里 $F(z^{-1}y)=F(y)$。因此列数据乘补列指示函数和 $F(y)$，等于 $\mathbf1_H(z)\chi(\det z)F(z^{-1}y)$，右边只在 $z\in H$ 时求值。[Lean 源码 · 改写成块行列式并按可逆性讨论](/?file=src%2FNew%2FRows%2FPartnerCut.lean&view=source&end=43#L30)
+设 $F$ 在 $H$ 的左乘下不变。若 $z$ 满足补列条件，则 $z=1+(z-1)EE^{\mathsf T}$。用 $E^{\mathsf T}E=I$ 可从该式读出，L27 的支撑等式等价于 $w\varphi(z)=w$。由 $\det(I+AB)=\det(I+BA)$，$z$ 的行列式是其 $e$ 行列方块的行列式。若 $z$ 不可逆，则其行列式不是单位，故 $\chi(\det z)=0$。若 $z$ 可逆，则支撑条件和补列条件合起来恰是 $z\in H$，在这里 $F(z^{-1}y)=F(y)$。因此列数据乘补列指示函数和 $F(y)$，等于 $\mathbf1_H(z)\chi(\det z)F(z^{-1}y)$，右边只在 $z\in H$ 时求值。[Lean 源码 · 改写成块行列式并按可逆性讨论](/?file=src%2FNew%2FRows%2FPartnerCut.lean&view=source&end=43#L30)

@@ -10,4 +10,4 @@
 
 ### L22 H.sum_map_eq_zero_of_relationLocus
 
-设 $j$ 是关系子函子的包含，$x\in H^n(Y,F)$。所求和的拉回为 $j^*(\sum_i c_i f_i^*x)=\sum_i c_i(f_i\circ j)^*x$。上同调映射对自由阿贝尔群函子之间的态射可加，又尊重复合。上一条 `relationLocus_sum_eq_zero` 说明对应的态射之和为零，所以拉回为零。假设保证 $j^*$ 在第 $n$ 次单射，原和也为零。 [Lean 源码](/?file=src%2FLib%2FCohomology%2FEtale%2FRelations.lean&view=source&end=24#L22)
+设 $j$ 是关系子函子的包含，$x\in H^n(Y,F)$。所求和的拉回为 $j^*(\sum_i c_i f_i^*x)=\sum_i c_i(f_i\circ j)^*x$。上同调映射对自由阿贝尔群函子之间的态射可加，又尊重复合。上一条 `relationLocus_sum_eq_zero` 说明对应的态射之和为零，所以拉回为零。假设此包含是系数 $F$ 的上同调等价，故 $j^*$ 在第 $n$ 次单射，原和也为零。 [关系子函子的自由阿贝尔群恒等式](/proof/notes?file=src%2FLib%2FCohomology%2FEtale%2FRelations.lean#l17-relationlocus_sum_eq_zero) · [上同调等价的定义](/proof/notes?file=src%2FLib%2FCohomology%2FEtale%2FDefs.lean#l102-iscohomequiv) · [Lean 源码](/?file=src%2FLib%2FCohomology%2FEtale%2FRelations.lean&view=source&end=24#L22)
