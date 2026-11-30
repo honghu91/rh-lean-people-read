@@ -138,7 +138,7 @@ $\sigma_v$ 固定 $K$，而 $\iota$ 在 $K$ 上是指定包含。故 $\Phi_v=\io
 
 ### L156 Parameters.expand_pow_cyclotomic
 
-若 $p\mid N$ 为素数，复数 $\alpha$ 满足 $\alpha^p$ 的阶为 $N$ 当且仅当 $\alpha$ 的阶为 $pN$。这是因为取 $p$ 次幂将阶除以它与 $p$ 的最大公因数，且 $p\mid N$。因此 $\Phi_N(X^p)$ 与 $\Phi_{pN}(X)$ 有相同的根。每个根都单一，且多项式首一，故两者相等。它们的整数系数相同，沿系数映射在任意交换环都成立。重复 $k$ 次即得 $\Phi_N(X^{p^k})=\Phi_{Np^k}(X)$，$k=0$ 时是恒等式。 [Lean 源码 · 单步的圆分展开与对 $k$ 归纳](/?file=src%2FNew%2FData%2FDifferent.lean&view=source&end=158#L154)
+若 $N=0$，两边的圆分多项式均为常数 $1$。设 $N>0$，且素数 $p\mid N$。若复数 $\alpha$ 的 $p$ 次幂有阶 $N$，则 $\alpha$ 有有限阶。取 $p$ 次幂会把元素的阶除以它与 $p$ 的最大公因数，所以 $\alpha^p$ 的阶为 $N$ 当且仅当 $\alpha$ 的阶为 $pN$。因此 $\Phi_N(X^p)$ 与 $\Phi_{pN}(X)$ 的复根相同。后者的根均为单根，前者的根也为单根，因为 $\Phi_N$ 的根为单根且 $X^p$ 的导数在非零根处非零。两者均首一，故相等。比较整数系数，再映入任意交换环。重复 $k$ 次即得 $\Phi_N(X^{p^k})=\Phi_{Np^k}(X)$，$k=0$ 时是恒等式。 [Lean 源码 · 单步的圆分展开与对 $k$ 归纳](/?file=src%2FNew%2FData%2FDifferent.lean&view=source&end=158#L154)
 
 ### L162 Parameters.expand_towerDeg_cyclotomic
 
@@ -152,7 +152,7 @@ $$
 |\Phi|=\varphi(N_1)=3^{c_s}2^s\varphi(N_0).
 $$
 
-[圆分特征标给出的位点群同构](#l127-parametersgalofplace "从这组定义或引理的第一条中文小节开始") · [Lean 源码 · 计算无穷位数](/?file=src%2FNew%2FData%2FDifferent.lean&view=source&end=170#L166)
+[圆分特征标给出的位点群同构](#l131-parametersplacemulequiv) · [Lean 源码 · 计算无穷位数](/?file=src%2FNew%2FData%2FDifferent.lean&view=source&end=170#L166)
 
 ### L174 Parameters.card_placeClass_eq
 
@@ -310,7 +310,7 @@ $$
 u_a(z-z^a)=\iota\left(z^{(1-a)/2}-z^{(a-1)/2}\right)
 $$
 
-被共轭固定，因为括号中的两项互为共轭。取 $c=\prod_{a\ne1}u_a$，得到 $\bar c c=1$，且 $cy$ 是这些共轭固定元的乘积，故 $\overline{cy}=cy$。 [引用引理 · 从本原根取得整元 $\iota$](/proof/notes?file=src%2FLib%2FAdelic%2FAdeles%2FCoprimeValuation.lean#l231-stablyunram "从这组定义或引理的第一条中文小节开始") · [Lean 源码 · 对圆分根逐个调整相位](/?file=src%2FNew%2FData%2FDifferent.lean&view=source&end=342#L334)
+被共轭固定，因为括号中的两项互为共轭，取差后与 $\iota$ 一起变号。取 $c=\prod_{a\ne1}u_a$，得到 $\bar c c=1$，且 $cy$ 是这些共轭固定元的乘积，故 $\overline{cy}=cy$。 [引用引理 · 从本原根取得整元 $\iota$](/proof/notes?file=src%2FLib%2FAdelic%2FAdeles%2FCoprimeValuation.lean#l235-stablyunramexists_i_c%E2%82%80) · [Lean 源码 · 对圆分根逐个调整相位](/?file=src%2FNew%2FData%2FDifferent.lean&view=source&end=342#L334)
 
 ### L346 Parameters.ϖ
 

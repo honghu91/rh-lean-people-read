@@ -75,4 +75,4 @@ $$
 |\rho_v(y)|=|\widetilde\rho_v(x^n)|=|\widetilde\rho_v(x)|^n .
 $$
 
-用上一条对 $\chi_f(x)^n$ 的公式，应用 $\iota$ 并取绝对值，得到 $|\iota(\chi_f(x))|^n=(\prod_v|\widetilde\rho_v(x)|)^n$。两侧底数为正且 $n>0$，取根即得 $|\iota(\chi_f(x))|=\prod_v|\widetilde\rho_v(x)|$。 [共轭后的权嵌入](/proof/notes?file=src%2FLib%2FClassField%2FPlaces%2FUnramifiedCharacters.lean#l109-weightembedding) · [比较有限阿代尔的赋值及局部延拓的绝对值](/proof/notes?file=src%2FLib%2FClassField%2FPlaces%2FUnramifiedCharacters.lean#l81-adeleextension_algebramap "从这组定义或引理的第一条中文小节开始") · [Lean 源码 · 比较两侧的 $n$ 次幂并取根](/?file=src%2FLib%2FClassField%2FHeckeCharacter%2FSplittingCharOnU1.lean&view=source&end=82#L79)
+用上一条对 $\chi_f(x)^n$ 的公式，应用 $\iota$ 并取绝对值，得到 $|\iota(\chi_f(x))|^n=(\prod_v|\widetilde\rho_v(x)|)^n$。两侧底数为正且 $n>0$，取根即得 $|\iota(\chi_f(x))|=\prod_v|\widetilde\rho_v(x)|$。 [共轭后的权嵌入](/proof/notes?file=src%2FLib%2FClassField%2FPlaces%2FUnramifiedCharacters.lean#l109-weightembedding) · [比较有限阿代尔的赋值及局部延拓的绝对值](/proof/notes?file=src%2FLib%2FClassField%2FPlaces%2FUnramifiedCharacters.lean#l87-norm_adeleextension_eq_iff) · [Lean 源码 · 比较两侧的 $n$ 次幂并取根](/?file=src%2FLib%2FClassField%2FHeckeCharacter%2FSplittingCharOnU1.lean&view=source&end=82#L79)

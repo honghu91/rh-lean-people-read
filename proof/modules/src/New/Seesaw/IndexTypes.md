@@ -210,7 +210,7 @@ $$
 \pi\bar\pi=(a+b\mathbf i)(a-b\mathbf i)=a^2+b^2=N.
 $$
 
-[Mathlib 源码 · 费马两平方和定理](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/NumberTheory/SumTwoSquares.lean#L29-L35) · [引用引理 · 整环中的 $\mathbf i$](/proof/notes?file=src%2FLib%2FAdelic%2FAdeles%2FCoprimeValuation.lean#l231-stablyunram "从这组定义或引理的第一条中文小节开始") · [Lean 源码 · 构造 $\pi$](/?file=src%2FNew%2FSeesaw%2FIndexTypes.lean&view=source&end=175#L172)
+[Mathlib 源码 · 费马两平方和定理](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/NumberTheory/SumTwoSquares.lean#L29-L35) · [引用引理 · 整数环中的 $\mathbf i$](/proof/notes?file=src%2FLib%2FAdelic%2FAdeles%2FCoprimeValuation.lean#l235-stablyunramexists_i_c%E2%82%80) · [Lean 源码 · 构造 $\pi$](/?file=src%2FNew%2FSeesaw%2FIndexTypes.lean&view=source&end=175#L172)
 
 ### L178 Data.π
 
@@ -260,7 +260,7 @@ $$
 \qquad \operatorname{tame}(\mu_j^0)=\omega^j.
 $$
 
-这里用乘法时权相加、驯部分相乘，以及 $w_j(v)=w_0(v)+jh$。 [引用引理 · 权与驯部分的乘法及取幂](/proof/notes?file=src%2FLib%2FClassField%2FHeckeCharacter%2FCharacterConjugates.lean#l52-autcharhasweightone "从这组定义或引理的第一条中文小节开始") · [引用引理 · 分裂特征标在 $U(1)$ 上的权](/proof/notes?file=src%2FLib%2FClassField%2FHeckeCharacter%2FSplittingCharOnU1.lean#l43-weildataupsilonu1_hasweight "从这组定义或引理的第一条中文小节开始") · [Lean 源码 · 计算 $\mu_j^0$ 的权和驯部分](/?file=src%2FNew%2FSeesaw%2FIndexTypes.lean&view=source&end=215#L208)
+这里用乘法时权相加、驯部分相乘，以及 $w_j(v)=w_0(v)+jh$。 [引用引理 · 权与驯部分的乘法](/proof/notes?file=src%2FLib%2FClassField%2FHeckeCharacter%2FCharacterConjugates.lean#l54-autcharhasweightmul) · [引用引理 · 权与驯部分的取幂](/proof/notes?file=src%2FLib%2FClassField%2FHeckeCharacter%2FCharacterConjugates.lean#l61-autcharhasweightzpow) · [引用引理 · 分裂特征标在 $U(1)$ 上的权](/proof/notes?file=src%2FLib%2FClassField%2FHeckeCharacter%2FSplittingCharOnU1.lean#l43-weildataupsilonu1_hasweight) · [Lean 源码 · 计算 $\mu_j^0$ 的权和驯部分](/?file=src%2FNew%2FSeesaw%2FIndexTypes.lean&view=source&end=215#L208)
 
 ### L218 Data.liftChar
 
@@ -332,7 +332,7 @@ $X_j$ 除末坐标以外的指标取 $\mathrm{Fin}(n_j-1)$，有 $n_j-1$ 个元�
 
 ### L274 Data.card_rowIndex
 
-$Y_0$ 的行指标由 $\varrho$ 对双曲指标、$X_0$ 的 $n_0=k$ 个指标及一个中间指标组成。其基数是 $2\varrho+k+1$。由于 $m=2^{e+1}\ge2$，有 $2\varrho=2(m/2-1)=m-2$。代回得到 $2\varrho+k+1=m+k-1=r$。 [双曲部分与中间块的指标](/proof/notes?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FExtendColumns.lean#l32-kroneckerpi_one "从这组定义或引理的第一条中文小节开始") · [Lean 源码 · 枚举行指标并代入 $k+m=r+1$](/?file=src%2FNew%2FSeesaw%2FIndexTypes.lean&view=source&end=274#L251)
+$Y_0$ 的行指标由 $\varrho$ 对双曲指标、$X_0$ 的 $n_0=k$ 个指标及一个中间指标组成。其基数是 $2\varrho+k+1$。由于 $m=2^{e+1}\ge2$，有 $2\varrho=2(m/2-1)=m-2$。代回得到 $2\varrho+k+1=m+k-1=r$。 [双曲部分与中间块的指标](/proof/notes?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FExtendColumns.lean#l51-shapebesselindex) · [Lean 源码 · 枚举行指标并代入 $k+m=r+1$](/?file=src%2FNew%2FSeesaw%2FIndexTypes.lean&view=source&end=274#L251)
 
 ### L276 行指标数的尺度界
 
