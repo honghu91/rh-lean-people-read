@@ -38,7 +38,7 @@ L25 的标准代表就是在原类中选取的元素。将其送回商群得到�
 
 ### L38 QZChar
 
-在 $\mathbb Q/\mathbb Z$ 取平凡作用，则连续一次余循环等式就是 $f(gh)=f(g)+f(h)$。所以该记号表示取值于离散 $\mathbb Q/\mathbb Z$ 的连续加法特征群。 [Lean 源码](/?file=src%2FLib%2FClassField%2FGaloisCohomology%2FCyclicClass.lean&view=source#L38)
+在 $\mathbb Q/\mathbb Z$ 取平凡作用，则连续一次余循环等式就是 $f(gh)=f(g)+f(h)$。所以该记号表示取值于离散 $\mathbb Q/\mathbb Z$ 的连续加法特征群。 [连续一余循环的定义](/proof/notes?file=src%2FLib%2FClassField%2FGaloisCohomology%2FContinuousCocycles.lean#l21-z1) · [Lean 源码](/?file=src%2FLib%2FClassField%2FGaloisCohomology%2FCyclicClass.lean&view=source#L38)
 
 ### L44 cyclicClass
 
@@ -51,4 +51,4 @@ $$
 
 因为代入代表函数后每项相消。若 $w$ 是不变向量，$\rho(g)w=w$，故 $c_\chi(g,h)w$ 满足带 $\rho$ 的二余循环等式。该函数连续，因为进位是离散特征值的函数。就 $w$ 而言逐点线性，故所得类对 $w$ 可加。
 
-给定 $\chi,\psi$，令 $b(g)=\mathrm{carry}(\chi(g),\psi(g))$。由 L35，$r_{\chi+\psi}=r_\chi+r_\psi-b$，故 $c_{\chi+\psi}-c_\chi-c_\psi$ 等于 $b(gh)-b(g)-b(h)$。乘以 $w$ 后，这是连续一上链 $g\mapsto-b(g)w$ 的上边界，仍用 $w$ 不变。因此在 $H^2$ 中三项之差为零，给出对特征的可加性。零特征和零向量显然给零类，于是得到所求的双加法映射。 [Lean 源码](/?file=src%2FLib%2FClassField%2FGaloisCohomology%2FCyclicClass.lean&view=source&end=49#L44)
+给定 $\chi,\psi$，令 $b(g)=\mathrm{carry}(\chi(g),\psi(g))$。由 L35，$r_{\chi+\psi}=r_\chi+r_\psi-b$，故 $c_{\chi+\psi}-c_\chi-c_\psi$ 等于 $b(gh)-b(g)-b(h)$。乘以 $w$ 后，这是连续一上链 $g\mapsto-b(g)w$ 的上边界，仍用 $w$ 不变。因此在 $H^2$ 中三项之差为零，给出对特征的可加性。零特征和零向量显然给零类，于是得到所求的双加法映射。 [进位的恒等式](/proof/notes?file=src%2FLib%2FClassField%2FGaloisCohomology%2FCyclicClass.lean#l35-qzcast_carry) · [由连续一上链得到上边界](/proof/notes?file=src%2FLib%2FClassField%2FGaloisCohomology%2FContinuousCocycles.lean#l35-b2) · [Lean 源码](/?file=src%2FLib%2FClassField%2FGaloisCohomology%2FCyclicClass.lean&view=source&end=49#L44)

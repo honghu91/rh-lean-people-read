@@ -1,6 +1,6 @@
 # Hermitian 对合与酉群矩阵的范数
 
-这里的矩阵范数是 Euclidean 算子范数。保持 Hermitian 对合的矩阵满足一个显式逆式，由此可同时控制矩阵、其逆和行列式。 [Hermitian 对合与其范数等式](#l36-isherminvolutionisunit "从这组定义或引理的第一条中文小节开始")
+这里的矩阵范数是 Euclidean 算子范数。保持 Hermitian 对合的矩阵满足一个显式逆式，由此可同时控制矩阵、其逆和行列式。 [Hermitian 对合的定义](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FHaar%2FUnitaryNorm.lean#l12-isherminvolution) · [逆矩阵的算子范数](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FHaar%2FUnitaryNorm.lean#l46-unorm_inv) · [行列式的绝对值](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FHaar%2FUnitaryNorm.lean#l41-unorm_det)
 
 ### L12 IsHermInvolution
 
@@ -44,11 +44,11 @@ $J^*J=J^2=I$，同样 $JJ^*=I$，因此 $J$ 对标准 Euclidean 内积也是酉�
 
 ### L41 U.norm_det
 
-对 $g\in U(J)$，在 $g^*Jg=J$ 中取行列式。由于 $\det J\ne0$，约去它得 $\overline{\det g}\det g=1$，因此 $|\det g|=1$。 [Lean 源码 · 用保持形式的行列式落在单位圆上](/?file=src%2FLib%2FDiscreteSeries%2FHaar%2FUnitaryNorm.lean&view=source&end=42#L41)
+对 $g\in U(J)$，在 $g^*Jg=J$ 中取行列式。由于 $\det J\ne0$，约去它得 $\overline{\det g}\det g=1$，因此 $|\det g|=1$。 [对合矩阵的行列式非零](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FHaar%2FUnitaryNorm.lean#l22-isherminvolutiondet_ne_zero) · [Lean 源码 · 用保持形式的行列式落在单位圆上](/?file=src%2FLib%2FDiscreteSeries%2FHaar%2FUnitaryNorm.lean&view=source&end=42#L41)
 
 ### L46 U.norm_inv
 
-由群的等式 $g^*Jg=J$ 和 $J^{-1}=J$，得到 $g^{-1}=Jg^*J$。左右乘 Euclidean 酉矩阵 $J$ 保持算子范数，取共轭转置也保持它，所以 $\|g^{-1}\|=\|g\|$。 [Lean 源码 · 用显式逆式与两个酉乘法的等距性](/?file=src%2FLib%2FDiscreteSeries%2FHaar%2FUnitaryNorm.lean&view=source&end=48#L46)
+由群的等式 $g^*Jg=J$ 和 $J^{-1}=J$，得到 $g^{-1}=Jg^*J$。左右乘 Euclidean 酉矩阵 $J$ 保持算子范数，取共轭转置也保持它，所以 $\|g^{-1}\|=\|g\|$。 [对合矩阵本身是 Euclidean 酉矩阵](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FHaar%2FUnitaryNorm.lean#l38-isherminvolutionmem_unitary) · [Lean 源码 · 用显式逆式与两个酉乘法的等距性](/?file=src%2FLib%2FDiscreteSeries%2FHaar%2FUnitaryNorm.lean&view=source&end=48#L46)
 
 ### L50 U.one_le_norm
 

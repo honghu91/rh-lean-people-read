@@ -22,7 +22,7 @@ $$
 N_{E/F}(x)=T_0(x)^2+T_0(ix)^2 .
 $$
 
-这由 $T_0(x)=(x+\bar x)/2$ 与 $T_0(ix)=i(x-\bar x)/2$ 展开即得。因而通过 $F_v\to M_w$ 的连续映射，上一步的值落在 $M_w$ 中两平方和的闭包。若 $u\notin T$，该值已是 $p$。若 $u\in T$，该值为 $q^{-1}$，再乘整体范数 $B^2+m^2=qp$，便得到 $p$。乘以固定整体范数保持范数值域的闭包，因为范数可乘且乘法连续。固定的 $w$ 任意，故 Hasse 范数定理给 $p$ 在 $M$ 中为两平方和。 [稳定非分歧域中的平方根 $i$](/proof/notes?file=src%2FLib%2FAdelic%2FAdeles%2FCoprimeValuation.lean#l235-stablyunramexists_i_c%E2%82%80) · [迹与范数的共轭公式](/proof/notes?file=src%2FLib%2FAdelic%2FAdeles%2FRationalPoints.lean#l135-trace_maximalreal_eq_add_star)
+这由 $T_0(x)=(x+\bar x)/2$ 与 $T_0(ix)=i(x-\bar x)/2$ 展开即得。因而通过 $F_v\to M_w$ 的连续映射，上一步的值落在 $M_w$ 中由 $M$ 的两平方和形成的闭包。若 $u\notin T$，该值已是 $p$。若 $u\in T$，该值为 $q^{-1}$，再乘整体范数 $B^2+m^2=qp$，便得到 $p$。乘以固定整体范数保持范数值域的闭包，因为范数可乘且乘法连续。固定的 $w$ 任意，故 Hasse 范数定理给 $p$ 在 $M$ 中为两平方和。 [稳定非分歧域中的平方根 $i$](/proof/notes?file=src%2FLib%2FAdelic%2FAdeles%2FCoprimeValuation.lean#l235-stablyunramexists_i_c%E2%82%80) · [迹与范数的共轭公式](/proof/notes?file=src%2FLib%2FAdelic%2FAdeles%2FRationalPoints.lean#l135-trace_maximalreal_eq_add_star)
 
 若 $\mu$ 在 $F$ 中是平方，直接取 $M=F$，所得两平方通过常数嵌入给出所求。若 $\mu$ 不是平方，取 $M=F[J]/(J^2-\mu)$，这是数域，且 $m=J$。两种情形所得等式均是所述二次代数内的范数方程。
 

@@ -10,11 +10,11 @@
 
 ### L26 IsCarriedBy
 
-要求每个指数 $\alpha$ 都有一个 $k$ 项分解，分解项的 $N$ 值之积至少为 $H$ 的 $\alpha$ 次系数的范数。分解可随 $\alpha$ 选择。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FAlgebra%2FDepthBounds.lean&view=source#L26)
+要求每个指数 $\alpha$ 都有一个 $k$ 项分解，分解项的 $N$ 值之积至少为 $H$ 的 $\alpha$ 次系数的范数。分解可随 $\alpha$ 选择。 [指数分解及乘积下界](/proof/notes?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FPartialDerivComm.lean#l78-haslargesplit) · [Lean 源码](/?file=src%2FLib%2FGeneral%2FAlgebra%2FDepthBounds.lean&view=source#L26)
 
 ### L28 IsCarriedBy.mul
 
-给定 $\alpha$，乘积系数是所有 $a+b=\alpha$ 的系数乘积之和，该有限和至少有分解 $(0,\alpha)$。由超度量不等式，存在一项，其范数至少为和的范数。用 $H$、$H'$ 的假设分别分解该项的 $a,b$，再由 L19 拼接。由乘法范数公式和 L16，可把所得下界降到乘积系数的范数。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FAlgebra%2FDepthBounds.lean&view=source&end=31#L28)
+给定 $\alpha$，乘积系数是所有 $a+b=\alpha$ 的系数乘积之和，该有限和至少有分解 $(0,\alpha)$。由超度量不等式，存在一项，其范数至少为和的范数。用 $H$、$H'$ 的假设分别分解该项的 $a,b$，再由 L19 拼接。由乘法范数公式和 L16，可把所得下界降到乘积系数的范数。 [拼接两个指数分解](/proof/notes?file=src%2FLib%2FGeneral%2FAlgebra%2FDepthBounds.lean#l19-haslargesplitmul) · [放宽乘积的下界](/proof/notes?file=src%2FLib%2FGeneral%2FAlgebra%2FDepthBounds.lean#l16-haslargesplitmono) · [Lean 源码](/?file=src%2FLib%2FGeneral%2FAlgebra%2FDepthBounds.lean&view=source&end=31#L28)
 
 ### L37 exists_monomial_max_norm_coeff
 
@@ -30,7 +30,7 @@
 
 ### L64 coeff_subst_linearSeries
 
-在 `jet_subst_linearSeries` 中取一行矩阵 $(c_x)$ 和微分单项式 $D$。左侧的 jet 是 $[z^D]g(\sum_xc_xz_x)$ 乘 $\prod_xD_x!$。右侧的转置代换把微分单项式化为 $(\prod_xc_x^{D_x})X^{|D|}$，其 jet 是 $(\prod_x c_x^{D_x})|D|!\,[t^{|D|}]g$。阶乘在特征零域中非零，两边除以 $\prod_xD_x!$ 即得公式。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FAlgebra%2FDepthBounds.lean&view=source&end=68#L64)
+在 `jet_subst_linearSeries` 中取一行矩阵 $(c_x)$ 和微分单项式 $D$。左侧的 jet 是 $[z^D]g(\sum_xc_xz_x)$ 乘 $\prod_xD_x!$。右侧的转置代换把微分单项式化为 $(\prod_xc_x^{D_x})X^{|D|}$，其 jet 是 $(\prod_x c_x^{D_x})|D|!\,[t^{|D|}]g$。阶乘在特征零域中非零，两边除以 $\prod_xD_x!$ 即得公式。 [线性代换的 jet 公式](/proof/notes?file=src%2FLib%2FGeneral%2FAlgebra%2FJetChainRule.lean#l40-jet_subst_linearseries) · [Lean 源码](/?file=src%2FLib%2FGeneral%2FAlgebra%2FDepthBounds.lean&view=source&end=68#L64)
 
 ### L70 rescale_subst_linearSeries
 
