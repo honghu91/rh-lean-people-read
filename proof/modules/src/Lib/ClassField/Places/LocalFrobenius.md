@@ -43,5 +43,5 @@
 ### L81 IsLocalGalois.frobenius_spec
 
 记 $B=A\cap\Omega$ 为上方赋值环，$O=B\cap K$，$R=B/\mathfrak m_B$，$r=O/\mathfrak m_O$，$q=|r|$。$\Gamma$ 保持 $B$，且在离散拓扑下连续作用，因为每个代数元素的稳定子开。由不动域性质，$B^\Gamma=O$。由 `Algebra.IsInvariant.isIntegral_of_profinite`，$B$ 整于 $O$，从而 $R$ 代数于 $r$。约化后，$g$ 是 $q$-Frobenius 恰当且仅当对每个 $\bar x\in R$ 有 $g\bar x=\bar x^q$，因为在 $B$ 中的两元素约化相等恰当且仅当其差的赋值小于 $1$。代数扩张 $R/r$ 上的 $q$ 次幂是自同构，应用 `stabilizerHom_surjective_of_profinite` 将它提升到 $\varphi\in\Gamma$。
-+
-+令 $C$ 为 $\varphi$ 的整数幂生成的闭子群。$B^C$ 的元素约化后由 $q$ 次幂固定，所以其约化在 $r$ 中。这是因为 $X^q-X$ 的 $q$ 个根已经全在 $r$ 中。因此任意 $g\in\Gamma$ 在 $R$ 上的作用固定 $B^C$ 的约化。再次应用同一个提升引理，这次对 $C$ 及其不变环，取 $s\in C$ 与 $g$ 在 $R$ 上作用相同。于是 $s^{-1}g$ 在惯性群中。紧群中非负幂的闭包已等于 $C$，故可用 $\varphi^n$ 逼近 $s$。右乘固定惯性元素 $s^{-1}g$ 后，得到 $\varphi^ni$ 的稠密性。 [Lean 源码](/?file=src%2FLib%2FClassField%2FPlaces%2FLocalFrobenius.lean&view=source&end=105#L81)
+
+令 $C$ 为 $\varphi$ 的整数幂生成的闭子群。$B^C$ 的元素约化后由 $q$ 次幂固定，所以其约化在 $r$ 中。这是因为 $X^q-X$ 的 $q$ 个根已经全在 $r$ 中。因此任意 $g\in\Gamma$ 在 $R$ 上的作用固定 $B^C$ 的约化。再次应用同一个提升引理，这次对 $C$ 及其不变环，取 $s\in C$ 与 $g$ 在 $R$ 上作用相同。于是 $s^{-1}g$ 在惯性群中。紧群中非负幂的闭包已等于 $C$，故可用 $\varphi^n$ 逼近 $s$。右乘固定惯性元素 $s^{-1}g$ 后，得到 $\varphi^ni$ 的稠密性。 [Lean 源码](/?file=src%2FLib%2FClassField%2FPlaces%2FLocalFrobenius.lean&view=source&end=105#L81)
