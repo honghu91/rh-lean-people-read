@@ -34,8 +34,8 @@ $$
 |\iota(h_K\langle\Xi,\operatorname{pr}_L\Xi'\rangle)|_\ell\le e^\beta.
 $$
 
-若 $u=0$，投影为零。下设 $u\ne0$，所以 $\dim L=1$。选取在 $\ell$ 处为整的一组类代表 $s_i$，令 $v=\sum_i T_{s_i^{-1}}\Xi'$。各平移保持 $\ell$ 处整性，因为所选代表在此处为局部单位，额外特征标因子也是单位。由 $T_z u=u$ 与伴随恒等式，$\operatorname{pr}_L v=h_K\operatorname{pr}_L\Xi'$。 [Lean 源码 · 选择整代表、取和及计算投影](/?file=src%2FNew%2FSelmer%2FRankOneDenominator.lean&view=source&end=55#L48)
+若 $u=0$，投影为零。下设 $u\ne0$，所以 $\dim L=1$。选取在 $\ell$ 处为整的一组类代表 $s_i$，令 $v=\sum_i T_{s_i^{-1}}\Xi'$。各平移保持 $\ell$ 处整性，因为所选代表在此处属于局部积分群，中心平移保持测试格，额外的行列式特征标因子也是单位。由 $T_z u=u$ 与伴随恒等式，$\operatorname{pr}_L v=h_K\operatorname{pr}_L\Xi'$。 [选取局部整类代表](/proof/notes?file=src%2FLib%2FAdelic%2FCuspForms%2FClassReps.lean#l95-exists_reps_integralabove) · [行列式特征标的局部范数](/proof/notes?file=src%2FNew%2FSeesaw%2FIntegralAway.lean#l34-autcharhasweightnorm_padic_det) · [Lean 源码 · 选择整代表、取和及计算投影](/?file=src%2FNew%2FSelmer%2FRankOneDenominator.lean&view=source&end=55#L48)
 
 需要验证 $v$ 在 $L^\perp$ 上满足分母条件的测试要求。固定一个允许的 Hecke 位点，取 $y$ 同时在标签幂等元的像、测试 Hecke 算子的核及 $L^\perp$ 中。把 $\langle v,y\rangle$ 中每项的中心作用移到右边，得到 $\langle \Xi',\sum_i T_{s_i}y\rangle$。中心平移与标签投影和 Hecke 算子交换，故此和仍在前两个子空间。再与任意核 $K_g$ 配对，中心变换把它变成与一整组平移核的配对。整组核在类和中给出平移后的 $u$，而 $u$ 在中心作用下不变，所以这个配对因 $y\perp L$ 为零。于是 $\sum_i T_{s_i}y$ 属于 theta 映射的核。用 $\Xi'$ 原有的测试条件，得 $\langle v,y\rangle=0$。 [Lean 源码 · 交换性与用平移核检测 theta 核](/?file=src%2FNew%2FSelmer%2FRankOneDenominator.lean&view=source&end=66#L56)
 
-因此在一维分母条件中可取左族为 $\Xi$、右族为 $v$。左族逐嵌入整，右族在指定嵌入整且已验证测试条件。一阶行列式就是 $\langle\Xi,\operatorname{pr}_L v\rangle=h_K\langle\Xi,\operatorname{pr}_L\Xi'\rangle$。源空间 $U(1)$ 的秩为 $1$，指数界为 $e^\beta$，结论成立。 [Lean 源码 · 将两个见证代入一维分母界](/?file=src%2FNew%2FSelmer%2FRankOneDenominator.lean&view=source&end=66#L43)
+因此在一维分母条件中可取左族为 $\Xi$、右族为 $v$。左族逐嵌入整，右族在指定嵌入整且已验证测试条件。一阶行列式就是 $\langle\Xi,\operatorname{pr}_L v\rangle=h_K\langle\Xi,\operatorname{pr}_L\Xi'\rangle$。源空间 $U(1)$ 的秩为 $1$，指数界为 $e^\beta$，结论成立。 [测试形式的定义](/proof/notes?file=src%2FNew%2FSelmer%2FFitTwists.lean#l44-auxpairistestform) · [Lean 源码 · 将两个见证代入一维分母界](/?file=src%2FNew%2FSelmer%2FRankOneDenominator.lean&view=source&end=66#L43)

@@ -2,7 +2,7 @@
 
 ### L17 crystalline_defect_le
 
-设 $L$ 为晶体格，测试格的允许跳跃为 $U$，$L$ 的允许跳跃为 $U'$。两侧有共同低窗、符号相反的远窗。远窗的起点按字母取 $b+\delta$ 或 $G+\delta$。记 $r_L=\operatorname{rank}_O L$，$I=[G_\ell:j(\Gamma)]=ef$，其中 $e,f$ 来自图卡。要界的是晶体余循环除以与全部测试格杯积为余边界的部分后的归一化长度。源码的尺度条件让小素数、大赋值和小赋值分别使用不同的局部估计。 [Lean 源码 · 假设和结论](/?file=src%2FNew%2FSelmer%2FCrystallineBound.lean&view=source&end=30#L11)
+设 $L$ 为晶体格，测试格的允许跳跃为 $U$，$L$ 的允许跳跃为 $U'$。两侧有共同低窗 $[-\eta,\eta]$，以及符号相反、宽度 $W$、起点按厚薄取 $b+\delta$ 或 $G+\delta$ 的远窗。记 $r_L=\operatorname{rank}_O L$，设 $j$ 是开嵌入。Kummer 图卡的分歧指数和剩余度为 $e,f$，满足 $I=[G_\ell:j(\Gamma)]=ef$ 与 $e\le h$。尺度条件是 $Q>0$、$99(Q^2+(W+1)Q+Q+W+m)\le h$、$99h^3\le G$、$99G(h^3+1)\le b$、$2\log(4b)<m$、$\delta<\eta$、$99((\eta+W)Q+\eta+h)\le h^3$。假设 $U,U'$ 的负跳跃均满足 $2u\le-h$ 且 $L$ 每个嵌入的低窗重数至多 $\mu$，或者 $U'$ 在每个嵌入都包含于 $[-\eta,0]$。对于厚位置，以及 $ell>Q$ 时的所有位置，厚薄和符号都可从图卡字母读出。图卡无分歧且 $\ell\ge7$，或 $\ell\le Q$ 且字母上的符号恒定。小素数下还要求后面用到的三连厚字母排除条件。要界的是晶体余循环除以与全部晶体测试格的杯积为余边界的部分后的归一化长度。 [杯积正交子模](/proof/notes?file=src%2FLib%2FPadicHodge%2FHerr%2FGaloisLattices.lean#l72-liftcuporthogonal) · [Lean 源码 · 假设和结论](/?file=src%2FNew%2FSelmer%2FCrystallineBound.lean&view=source&end=30#L11)
 
 令
 
@@ -20,7 +20,7 @@ $$
 
 **情形三，$\ell>Q$ 且 $v<h^3$。** 取 $a=2(v+1)$。因为 $2b<\ell(v+1)$ 且 $b$ 远大于 $G h^3$，有 $\ell\ge9G$。这排除在 $0$ 和 $\pm(G+\delta)$ 附近的指定窗口里出现非零 $\ell$ 倍数。若 $\pm(b+\delta)$ 附近有这样的倍数，其绝对值落入 $(b-30h^3,b+30h^3]$，于是定义 $v$ 的乘积会因该因子贡献至少 $h^3$，矛盾。故可应用少低跳跃判据。 [Lean 源码 · 排除窗口内的倍数](/?file=src%2FNew%2FSelmer%2FCrystallineBound.lean&view=source&end=69#L65)
 
-若 $v\ge\lfloor h/5\rfloor$ 且每个嵌入的低窗重数 $\le\mu$，少低跳跃判据给出归一化长度至多 $11f(\mu(a+1)+r_L(W+1))$。由尺度条件，$a+1\le6v$、$W+1\le K$，且无分歧时 $I=f$，所以该量也受 $Iy$ 控制。若这些条件失败，原假设给出 $U'$ 全在 $[-\eta,0]$，或者 $v<\lfloor h/5\rfloor$ 且所有负跳跃满足 $2u\le-h$。在后一种情况下 $a$ 太小而 $[-a,0)$ 中没有跳跃。两种情形均由同一判据得到缺陷为零。合并即得
+若 $v\ge\lfloor h/5\rfloor$ 且每个嵌入的低窗重数 $\le\mu$，少低跳跃判据给出归一化长度至多 $11f(\mu(a+1)+r_L(W+1))$。由尺度条件，$a+1\le6v$、$W+1\le K$，且无分歧时 $I=f$，所以该量也受 $Iy$ 控制。若这些条件失败，原假设给出 $U'$ 全在 $[-\eta,0]$，或者 $v<\lfloor h/5\rfloor$ 且两侧的所有负跳跃满足 $2u\le-h$。后一情形有 $a=2(v+1)\le2\lfloor h/5\rfloor<h/2$，故两侧在 $[-a,0)$ 中都没有跳跃。两种情形均由同一判据得到缺陷为零。合并即得
 
 $$
 \operatorname{normLength}_O\!\left(Z_f^1(L)/(Z_f^1(L)\cap Q_{\rm cup}^{\perp})\right)\le I\,y,

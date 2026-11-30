@@ -4,7 +4,7 @@
 
 为每个 $v\in S$ 选一个 $S$ 单位 $u_v$，使它在 $v$ 的赋值为某个固定非平凡幂，在 $S$ 的其他处为 $1$。这可对单坐标指数向量应用 `exists_valuation_eq_exp_mul`。取测试点 $(u_v,0)$。无穷处的其余测试点取基本单位配整数 $0$，另对 Dirichlet 定理选定的无穷处 $w_0$ 取 $(1,1)$。以测试点作行、$M$ 作列组成方阵。
 
-有限处那一块是对角阵，且对角非零，因为各 $M_v$ 恰在 $v$ 单位上消失。无穷处测试点在每个有限处为单位，故左下块为零。在无穷处块中，基本单位的行给对数值，$(1,1)$ 的行全为 $1$。把每列乘该处的重数后，`finrank_mul_regulator_eq_det` 给行列式的绝对值为 $[K:\mathbb Q]$ 乘调节子，故非零。列的重数也非零，所以原无穷处块可逆。整块上三角矩阵有非零行列式，故若 $M$ 有线性关系，在这些测试点求值即迫使全部系数为零。 [Lean 源码](/?file=src%2FLib%2FClassField%2FGreenbergWiles%2FEquivariantUnits.lean&view=source&end=34#L22)
+有限处那一块是对角阵，且对角非零，因为各 $M_v$ 恰在 $v$ 单位上消失。无穷处测试点在每个有限处为单位，故左下块为零。在无穷处块中，基本单位的行给对数值，$(1,1)$ 的行全为 $1$。把每列乘该处的重数后，调节子公式给行列式的绝对值为 $[K:\mathbb Q]$ 乘调节子，故非零。列的重数也非零，所以原无穷处块可逆。整块上三角矩阵有非零行列式，故若 $M$ 有线性关系，在这些测试点求值即迫使全部系数为零。 [Lean 源码](/?file=src%2FLib%2FClassField%2FGreenbergWiles%2FEquivariantUnits.lean&view=source&end=34#L22)
 
 ### L41 PlaceAboveS.bijective_orbits
 

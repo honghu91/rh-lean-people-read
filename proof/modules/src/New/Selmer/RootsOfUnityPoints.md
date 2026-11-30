@@ -26,16 +26,16 @@ a(j+1)\big(\log\|F\|_{\rho_{j+1}}-\log\|F\|_{\rho_j}\big)
 \ge (1-\ell)\log r>0.
 $$
 
-对 $j$ 求和，调和级数发散使右侧最终超过由 $\|F\|_{\rho_0}\ge\prod_k y_k$、$\|F\|_{\rho_N}\le1$ 给出的固定总界。故 $N$ 足够大时存在一个单位根使所有 $|F_k(\zeta-1)|_\ell\ge r y_k$。只需扩大 $O$ 使它含用到的本原单位根，次数界与 $F_k$ 的次数无关。 [Lean 源码 · Gauss 范数支配和调和级数](/?file=src%2FNew%2FSelmer%2FRootsOfUnityPoints.lean&view=source&end=64#L50)
+对 $j$ 求和，调和级数发散使右侧最终超过由 $\|F\|_{\rho_0}\ge\prod_k y_k$、$\|F\|_{\rho_N}\le1$ 给出的固定总界。故对所有充分大的 $N$，只要 $O$ 含 $\ell^N$ 阶本原单位根，就存在 $\zeta^{\ell^N}=1$ 使所有 $|F_k(\zeta-1)|_\ell\ge r y_k$。该门槛只依赖 $\ell,r$ 和各下界 $y_k$。 [Lean 源码 · Gauss 范数支配和调和级数](/?file=src%2FNew%2FSelmer%2FRootsOfUnityPoints.lean&view=source&end=64#L50)
 
 [Lean 源码](/?file=src%2FNew%2FSelmer%2FRootsOfUnityPoints.lean&view=source&end=64#L21)
 
 ### L72 exists_roots_of_unity_ellVal_le
 
-设有限多个多项式 $F_{k,d}$，$1\le d\le m$，在各自给定的近 $1$ 点 $u_{k,d}$ 上赋值 $\le B_k$，且逐坐标有 $\ell\mid(u_{k,d,j}-1)^a$。还给首一多项式 $D_n$，次数和 $\le L$。要在同一个单位根向量 $\zeta$ 的各次幂上保留这些赋值界，仅多付 $\delta$。取 $r$ 足够接近 $1$，使 $r^q,r^{L+1}>\ell^{-\delta}$，且 $r^{da}>|\ell|_\ell$ 及 $r^{\ell-1}>|\ell|_\ell$。 [Lean 源码 · 统一半径和归纳目标](/?file=src%2FNew%2FSelmer%2FRootsOfUnityPoints.lean&view=source&end=88#L66)
+固定 $\delta>0$、维数上限 $q$ 与有限多个赋值界 $B_k$。设每个整多项式 $F_{k,d}$ 的指标满足 $1\le d\le m$，至多有 $q$ 个变量，在给定整点 $u_{k,d}$ 上赋值 $\le B_k$，且逐坐标有 $\ell\mid(u_{k,d,j}-1)^a$。另给整系数首一多项式 $D_n$，次数和 $\le L$。要在同一个 $\ell^N$ 次单位根向量 $\zeta$ 的各次幂上保留这些赋值界，仅增加 $\delta$。取 $0<r<1$ 且足够接近 $1$，使 $r^q,r^{L+1}>\ell^{-\delta}$，且对每个允许的 $d$ 有 $r^{da}>|\ell|_\ell$ 及 $r^{\ell-1}>|\ell|_\ell$。 [Lean 源码 · 统一半径和归纳目标](/?file=src%2FNew%2FSelmer%2FRootsOfUnityPoints.lean&view=source&end=88#L66)
 
 逐个替换坐标。设当前要替换第 $j$ 个。对每个 $(k,d)$ 取一个 $x$ 满足 $x^d=u_{k,d,j}$、$|x-1|_\ell\le r$。若全部根离 $1$ 更远，把首一多项式 $(X^d-u_{k,d,j})^a$ 在 $1$ 处按根分解，所得范数将大于 $r^{da}>|\ell|_\ell$，与假设的整除矛盾。将当前的多元多项式改写为只变动此坐标的 $G_{k,d}(T)$，其中第 $j$ 坐标用 $(1+T)^d$。在 $T=x-1$ 处仍取到原来的值，所以 $G_{k,d}$ 的半径 $r$ Gauss 范数至少为此前保证的下界。 [Lean 源码 · 在半径内找 $d$ 次根](/?file=src%2FNew%2FSelmer%2FRootsOfUnityPoints.lean&view=source&end=100#L89)
 
-加上多项式 $\prod_n D_n(1+T)$，它首一、次数至多 $L$，其 Gauss 范数至少 $r^L$。同时应用上一命题，选同一个 $\zeta_j$ 使所有 $G_{k,d}(\zeta_j-1)$ 保住此前下界的 $r$ 倍，且 $|\prod_n D_n(\zeta_j)|_\ell\ge r^{L+1}$。各因子都为整，故每个 $|D_n(\zeta_j)|_\ell\ge r^{L+1}$。至多 $q$ 次替换，$F_{k,d}$ 的范数总共只损失因子 $r^q$。将这些范数界换成赋值，即得 $v_\ell(F_{k,d}(\zeta^d))\le B_k+\delta$ 和 $v_\ell(D_n(\zeta_j))\le\delta$。 [Lean 源码 · 同时选取和控制累计损失](/?file=src%2FNew%2FSelmer%2FRootsOfUnityPoints.lean&view=source&end=105#L92)
+加上多项式 $\prod_n D_n(1+T)$，它首一、次数至多 $L$，其 Gauss 范数至少 $r^L$。同时应用上一命题，在每个归纳步选同一个 $\zeta_j$ 使所有 $G_{k,d}(\zeta_j-1)$ 保住此前下界的 $r$ 倍，且 $|\prod_n D_n(\zeta_j)|_\ell\ge r^{L+1}$。各因子都为整，故每个 $|D_n(\zeta_j)|_\ell\ge r^{L+1}$。至多 $q$ 次替换，$F_{k,d}$ 的范数下界总共只损失因子 $r^q$。归纳中用到的下界只有有限多组，可按上一命题统一选择足够大的 $N$ 和足够大的 $O$，使每个坐标都满足 $\zeta_j^{\ell^N}=1$。换成赋值即得 $v_\ell(F_{k,d}(\zeta^d))\le B_k+\delta$ 和 $v_\ell(D_n(\zeta_j))\le\delta$。 [单位根上同时保住范数下界](#l21-exists_root_of_unity_eval_large) · [Lean 源码 · 同时选取和控制累计损失](/?file=src%2FNew%2FSelmer%2FRootsOfUnityPoints.lean&view=source&end=105#L92)
 
 [Lean 源码](/?file=src%2FNew%2FSelmer%2FRootsOfUnityPoints.lean&view=source&end=105#L72)
