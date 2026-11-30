@@ -1,6 +1,6 @@
 # 范数一环面上的自守特征标
 
-设 $E$ 是带 CM 型 $(\Phi_v)_v$ 的 CM 域，$G=U(1)(\mathbb A)=\{u:u\bar u=1\}$。记 $R=U(1)(E)$ 在 $G$ 中的像，$K_\varnothing$ 为有限部分处处整的子群。给定有限位点集 $S$，$K_S$ 是其中在 $S$ 上约化为 $1$ 的子群。自守特征标 $\mu$ 是 $G\to\mathrm U(1)$ 的连续同态，在 $R$ 上平凡。说 $\mu$ 具有无穷权 $e=(e_v)_v$ 与驯部分 $\psi=(\psi_w)_w$，是指 $\psi$ 只有有限支撑，且对 $u\in K_\varnothing$ 有
+设 $E$ 是带 CM 型 $(\Phi_v)_v$ 的 CM 域，$G=U(1)(\mathbb A)=\{u:u\bar u=1\}$。记 $R$ 为 $U(1)(E)$ 在 $G$ 中的像，$K_\varnothing$ 为有限部分处处整的子群。给定有限位点集 $S$，$K_S$ 是其中在 $S$ 上约化为 $1$ 的子群。自守特征标 $\mu$ 是 $G\to\mathrm U(1)$ 的连续同态，在 $R$ 上平凡。说 $\mu$ 具有无穷权 $e=(e_v)_v$ 与驯部分 $\psi=(\psi_w)_w$，是指 $\psi$ 只有有限支撑，且对 $u\in K_\varnothing$ 有
 
 $$
 \mu(u)=A_e(u)\prod_w\psi_w(u_w\bmod w),\qquad
@@ -99,7 +99,7 @@ $$
 
 ### L115 AutChar.HasWeight.exists_pow_eq_prod
 
-设 $u\in G$ 的无穷分量恒为 $1$。取有限集 $S$ 包含 $\psi$ 的支撑。令 $n=|G/(R K_S)|>0$，于是 $u^n\in R K_S$。写 $u^n=a b$，其中 $a\in R$，$b\in K_S$。取域中的范数一元 $\gamma$，其对角像为 $a^{-1}$，于是 $b=u^n\gamma$。$b$ 的有限部分为整单位，故各乘法赋值都为 $1$。 [数学证明 · 驯层类群有限](/proof/notes?file=src%2FLib%2FClassField%2FHeckeCharacter%2FCharacterLevels.lean#l52-finite_u1_classgroup) · [Lean 源码 · 用有限商群的阶得到分解与整单位](/?file=src%2FLib%2FClassField%2FHeckeCharacter%2FCharacterConjugates.lean&view=source&end=121#L115)
+设 $\mu$ 具有无穷权 $e$ 和驯部分 $\psi$，且 $u\in G$ 的无穷分量恒为 $1$。取有限集 $S$ 包含 $\psi$ 的支撑。令 $n=|G/(R K_S)|>0$，于是 $u^n\in R K_S$。写 $u^n=a b$，其中 $a\in R$，$b\in K_S$。取域中的范数一元 $\gamma$，其对角像为 $a^{-1}$，于是 $b=u^n\gamma$。$b$ 的有限部分为整单位，故各乘法赋值都为 $1$。 [数学证明 · 驯层类群有限](/proof/notes?file=src%2FLib%2FClassField%2FHeckeCharacter%2FCharacterLevels.lean#l52-finite_u1_classgroup) · [Lean 源码 · 用有限商群的阶得到分解与整单位](/?file=src%2FLib%2FClassField%2FHeckeCharacter%2FCharacterConjugates.lean&view=source&end=121#L115)
 
 由于 $\mu(a)=1$、$b\in K_S$，有 $\mu(u)^n=\mu(b)=A_e(b)$。由 $u$ 的无穷分量条件，$b_v=\Phi_v(\gamma)$，所以
 
@@ -111,7 +111,7 @@ $$
 
 ### L127 AutChar.HasWeight.norm_padic_eq_prod
 
-给定域嵌入 $\iota:\mathbb C\hookrightarrow\mathbb C_p$。写 $\rho_v=\iota\circ\Phi_v$，令 $x_v$ 表示把 $u$ 的有限阿代尔部分取 $\rho_v$ 所诱导的位点，再应用该嵌入在完备化上的延拓所得的值。从上一条取 $n$ 与 $\gamma$。由于 $u^n\gamma$ 的有限部分各处为单位，在该局部延拓下绝对值为 $1$，即
+设 $\mu$ 具有无穷权 $e$ 和某个驯部分，$u$ 的无穷分量恒为 $1$。给定域嵌入 $\iota:\mathbb C\hookrightarrow\mathbb C_p$。写 $\rho_v=\iota\circ\Phi_v$，令 $x_v$ 表示把 $u$ 的有限阿代尔部分取 $\rho_v$ 所诱导的位点，再应用该嵌入在完备化上的延拓所得的值。从上一条取 $n$ 与 $\gamma$。由于 $u^n\gamma$ 的有限部分各处为单位，在该局部延拓下绝对值为 $1$，即
 
 $$
 |x_v|^n|\rho_v(\gamma)|=1.
@@ -125,15 +125,15 @@ $$
 =\left(\prod_v|x_v|^{-e_v}\right)^n .
 $$
 
-两侧底数正且 $n>0$，取 $n$ 次根得到所需的逐位点乘积。 [引用引理 · 局部嵌入的延拓及其绝对值与赋值的关系](/proof/notes?file=src%2FLib%2FClassField%2FPlaces%2FUnramifiedCharacters.lean#l79-adeleextension "从这组定义或引理的第一条中文小节开始") · [Lean 源码 · 对幂等式取 $p$ 进绝对值](/?file=src%2FLib%2FClassField%2FHeckeCharacter%2FCharacterConjugates.lean&view=source&end=133#L125)
+两侧底数正且 $n>0$，取 $n$ 次根得到所需的逐位点乘积。 [局部嵌入延拓到有限阿代尔的定义](/proof/notes?file=src%2FLib%2FClassField%2FPlaces%2FUnramifiedCharacters.lean#l79-adeleextension) · [引用引理 · 延拓后的绝对值与赋值的关系](/proof/notes?file=src%2FLib%2FClassField%2FPlaces%2FUnramifiedCharacters.lean#l87-norm_adeleextension_eq_iff) · [Lean 源码 · 对幂等式取 $p$ 进绝对值](/?file=src%2FLib%2FClassField%2FHeckeCharacter%2FCharacterConjugates.lean&view=source&end=133#L125)
 
 ### L140 AutChar.HasWeight.norm_map_eq_one
 
-对任意环同态 $\sigma:\mathbb C\to\mathbb C$，在 $\mu(u)^n$ 的公式两侧应用 $\sigma$。$\sigma\circ\Phi_v$ 仍是 $E$ 的复嵌入，故范数一元 $\gamma$ 在它下的绝对值是 $1$。于是 $|\sigma(\mu(u))|^n=1$，由 $n>0$ 得 $|\sigma(\mu(u))|=1$。 [Lean 源码 · 对每个因子使用范数一元在复嵌入下的模](/?file=src%2FLib%2FClassField%2FHeckeCharacter%2FCharacterConjugates.lean&view=source&end=143#L138)
+设 $\mu$ 具有给定的无穷权及驯部分，$u$ 的无穷分量恒为 $1$。对任意环同态 $\sigma:\mathbb C\to\mathbb C$，在 $\mu(u)^n$ 的公式两侧应用 $\sigma$。$\sigma\circ\Phi_v$ 仍是 $E$ 的复嵌入，故范数一元 $\gamma$ 在它下的绝对值是 $1$。于是 $|\sigma(\mu(u))|^n=1$，由 $n>0$ 得 $|\sigma(\mu(u))|=1$。 [Lean 源码 · 对每个因子使用范数一元在复嵌入下的模](/?file=src%2FLib%2FClassField%2FHeckeCharacter%2FCharacterConjugates.lean&view=source&end=143#L138)
 
 ### L148 AutChar.HasWeight.exists_conj
 
-设 $\sigma\in\operatorname{Aut}(\mathbb C)$ 与位点置换 $p$ 满足 $\sigma\circ\Phi_v=\Phi_{p(v)}$。令 $e'=e\circ p^{-1}$，$\psi'_w=\sigma\circ\psi_w$。构造乘法同态
+设 $\mu$ 具有无穷权 $e$ 和驯部分 $\psi$，且 $\sigma\in\operatorname{Aut}(\mathbb C)$ 与位点置换 $p$ 满足 $\sigma\circ\Phi_v=\Phi_{p(v)}$。令 $e'=e\circ p^{-1}$，$\psi'_w=\sigma\circ\psi_w$。构造乘法同态
 
 $$
 \chi(u)=A_{e'}(u)\,\sigma\!\left(\frac{\mu(u)}{A_e(u)}\right).

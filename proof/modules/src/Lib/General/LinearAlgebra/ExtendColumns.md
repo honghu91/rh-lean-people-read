@@ -102,7 +102,7 @@ $c-\bar c$ 的实部为零。由复指数范数公式 $\|\exp z\|=\exp(\operator
 
 ### L116 agreeWithOneOn
 
-由定义单位矩阵满足要求。设 $x,y$ 都在规定位置与单位矩阵相同，固定 $r(i,j)$。比较 $(xy^{-1})_{ij}$ 与 $(yy^{-1})_{ij}$。对中间指标 $k$，若 $r(i,k)$，则 $x_{ik}=y_{ik}$。其余的 $k$ 上，$y^{-1}_{kj}=0$。为证明这点，把满足 $r(i,-)$ 的指标赋层级 $0$，其余赋 $1$。当行 $k$ 在层级 $1$ 而列 $l$ 在层级 $0$ 时，假设的关系传递条件给出 $r(k,l)$，因两指标不同，$y_{kl}=\delta_{kl}=0$。所以 $y$ 按这两层分块上三角，逆矩阵亦然。这样对每个 $k$，两乘积的相应求和项相同。故 $(xy^{-1})_{ij}=\delta_{ij}$，由对商封闭性成群。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FExtendColumns.lean&view=source&end=119#L116)
+由定义单位矩阵满足要求。设 $x,y$ 都在规定位置与单位矩阵相同，固定 $r(i,j)$。比较 $(xy^{-1})_{ij}$ 与 $(yy^{-1})_{ij}$。对中间指标 $k$，若 $r(i,k)$，则 $x_{ik}=y_{ik}$。其余的 $k$ 上，$y^{-1}_{kj}=0$。为证明这点，把满足 $r(i,-)$ 的指标赋层级 $0$，其余赋 $1$。当行 $k$ 在层级 $1$ 而列 $l$ 在层级 $0$ 时，此时 $r(i,l)Rightarrow r(i,k)lor r(k,l)$ 的前提成立，析取的第一项不成立，故 $r(k,l)$。因两指标不同，$y_{kl}=\delta_{kl}=0$。所以 $y$ 按这两层分块上三角，逆矩阵亦然。这样对每个 $k$，两乘积的相应求和项相同。故 $(xy^{-1})_{ij}=\delta_{ij}$，由对商封闭性成群。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FExtendColumns.lean&view=source&end=119#L116)
 
 ### L122 unitriangular
 

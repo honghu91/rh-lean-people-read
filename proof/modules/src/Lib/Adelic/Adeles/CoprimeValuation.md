@@ -1,6 +1,6 @@
 # 有限位、完备化与 CM 共轭
 
-设 $E$ 为数域，$\mathcal O_E$ 为其整数环。对有限位 $w$，记 $E_w$ 为完备化，$\mathcal O_w$ 为局部整数环。赋值采用乘法记法，较深的可除性对应较小的赋值。后半部分用 5040 次单位根构造一个全局整元，其与共轭的差处处可逆。 [有限位、局部完备化与整环的定义](#l29-cmtype "从这组定义或引理的第一条中文小节开始")
+设 $E$ 为数域，$\mathcal O_E$ 为其整数环。对有限位 $w$，记 $E_w$ 为完备化，$\mathcal O_w$ 为局部整数环。赋值采用乘法记法，较深的可除性对应较小的赋值。后半部分用 5040 次单位根构造一个全局整元，其与共轭的差处处可逆。 [有限位的定义](#l32-finplace) · [局部完备化的定义](#l54-locfield) · [局部整数环的定义](#l57-locint)
 
 ## 从数域到阿代尔
 
@@ -152,7 +152,7 @@ $\mathcal O_w$ 是完备化内赋值至多一的元素构成的子环。 [Lean �
 
 ### L132 continuous_v
 
-完备化的赋值满射到带零的离散乘法赋值群。赋值拓扑使集合 $v(x)<\gamma$ 成为零处的开条件。若 $x\ne0$，则当 $v(y-x)<v(x)$ 时有 $v(y)=v(x)$，故赋值在非零元附近局部常值。这给出连续性。 [Lean 源码 · 应用满射赋值的连续性判据](/?file=src%2FLib%2FAdelic%2FAdeles%2FCoprimeValuation.lean&view=source&end=133#L132)
+完备化的赋值群是离散的乘法群再添上零。零的邻域由小于正阈值的值构成。因此 $v(x)<\gamma$ 给出完备化在零处的开邻域。若 $x\ne0$，则当 $v(y-x)<v(x)$ 时有 $v(y)=v(x)$，故赋值在非零元附近局部常值。这给出连续性。 [Lean 源码 · 应用满射赋值的连续性判据](/?file=src%2FLib%2FAdelic%2FAdeles%2FCoprimeValuation.lean&view=source&end=133#L132)
 
 ### L135 finite_natCast_mem
 
@@ -295,7 +295,7 @@ $$
 
 ### L250 conjLoc
 
-若 $\bar u=w$，数域共轭把 $u$ 下的元素送到 $w$ 下。将它用前面局部映射的构造延拓，得到 $E_u\to E_w$。 [Lean 源码 · 对 CM 共轭应用局部完备化映射](/?file=src%2FLib%2FAdelic%2FAdeles%2FCoprimeValuation.lean&view=source&end=250#L248)
+若 $\bar u=w$，数域共轭把赋值取在 $u$ 的数域映到赋值取在 $w$ 的同一个数域。将它用前面局部映射的构造延拓，得到 $E_u\to E_w$。 [Lean 源码 · 对 CM 共轭应用局部完备化映射](/?file=src%2FLib%2FAdelic%2FAdeles%2FCoprimeValuation.lean&view=source&end=250#L248)
 
 ### L252 v_conjLoc
 

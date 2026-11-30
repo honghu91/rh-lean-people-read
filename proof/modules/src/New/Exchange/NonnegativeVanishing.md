@@ -1,8 +1,8 @@
-# 非负定方向的中心系数为何消失
+# 负定型之外的中心系数消失
 
 ### L21 centreCoeff_eq_zero_of_not_negative
 
-设 $X$ 沿 $b$ 条线分裂到 $Z$，目标空间 $Y$ 的负号数为 $b+\operatorname{negCount}(Z)$，且有一个正号。设各无穷位的角色权 $\mu_\tau$ 严格小于 $Z$ 的正号数。给定可逆指标 $T$，若它在某个无穷位不能由负定型表示，要证其中心系数为零。
+设 $X$ 沿 $b$ 条线分裂到 $Z$，目标空间 $Y$ 的负号数为 $b+\operatorname{negCount}(Z)$，且有一个正号。设各无穷位的角色权 $\mu_\tau$ 严格小于 $Z$ 的正号数。取带有定理所定角色扭转的可积 theta 项。若可逆指标 $T$ 在某个无穷位不能由负定型表示，要证其中心系数为零。
 
 若没有有理矩阵 $x$ 使 $x^*J_Yx=T$，轨道求和为空。否则选这样的 $x$。在不满足负定型条件的无穷位 $\tau$，其像的 Gram 型有正方向。归一化一个正向量，用 Witt 等距把它送到 $Y$ 的一个正坐标。经此换基，记框架为 $w$。[Lean 源码 · 判断空轨道并选定正方向](/?file=src%2FNew%2FExchange%2FNonnegativeVanishing.lean&view=source&end=38#L16)
 

@@ -4,7 +4,7 @@
 
 设 $\mathfrak p$ 为沿 $\rho$ 拉回的极大理想，$n=|D.T|$。好素位条件给 $r,n\notin\mathfrak p$，故 $v(r)=v(n)=1$。它还给素数 $p$、整数 $b$ 和另一素位 $\mathfrak w\ne\mathfrak p$，使两理想都含 $p,\beta-b$，且 $\beta-b$ 与 $\bar\beta-b$ 互素。于是 $v(p)<1$、$p\nmid n$、$v(\Phi_{v_0}(\bar\beta-b))=1$。另选 $t\in\mathfrak w\setminus\mathfrak p$，则 $v(\Phi_{v_0}(t))=1$。
 
-把自守形式沿乘 $i$ 平均，取 $H=(B+B(i\,\cdot,i\,\cdot))/2$。由原形式的对称关系，$H$ 与 $B$ 有相同的 Riemann 形式。它具有正性，格受整数环作用保持，该作用的共轭是伴随，且 $\beta+\bar\beta=1$，所以满足 `hasMultiplicativeNorm_of_expanding` 的 Hermitian 作用条件。对偶格模周期格受 $n$ 杀掉，由 `dualLattice_periodLattice` 及挠子群阶数的消去性质可见。$H$ 的对偶格同样满足这一点。
+将原形式与其沿乘 $i$ 的拉回取平均，取 $H=(B+B(i\,\cdot,i\,\cdot))/2$。由原形式的对称关系，$H$ 与 $B$ 有相同的 Riemann 形式。它具有正性，格受整数环作用保持，该作用的共轭是伴随，且 $\beta+\bar\beta=1$，所以满足 `hasMultiplicativeNorm_of_expanding` 的 Hermitian 作用条件。对偶格模周期格受 $n$ 杀掉，由 `dualLattice_periodLattice` 及挠子群阶数的消去性质可见。$H$ 的对偶格同样满足这一点。
 
 为验证膨胀条件，给任意正半径，由 `exists_pow_eq_span_inv_lt` 取 $\mathfrak w^k=(a)$，其中 $a$ 非单位，且所有复嵌入下 $a$ 的逆任意小。令 $c=\bar a$。因为 $p,\beta-b\in\mathfrak w$，$a$ 整除相应的 $k$ 次幂，故 $c\mid p^k$，且 $c$ 与 $a$ 互素，因为 $\beta-b$ 和 $\bar\beta-b$ 互素。$c$ 的复线性乘法之逆由各共轭 CM 嵌入的倒数组成，沿连续的复乘表示趋近于零。
 
