@@ -6,7 +6,7 @@
 
 ### L22 exists_ideal_le_ker_iff_factors
 
-沿 $a:\operatorname{Spec}S\to X$ 拉回闭浸入 $i$。拉回仍为闭浸入，因此等同于某个 $\operatorname{Spec}(S/I)\to\operatorname{Spec}S$。若 $i$ 局部有限表示，拉回也如此，商映射是满射的有限表示环映射，故其核 $I$ 有限生成。对任意 $\gamma:S\to B$，拉回的泛性质将经 $i$ 的分解等同于经这个闭子概形的分解，再由 L15 把后者改写为 $I\subseteq\ker\gamma$。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FGeometry%2FConstantFunctions.lean&view=source&end=29#L22)
+沿 $a:\operatorname{Spec}S\to X$ 拉回闭浸入 $i$。拉回仍为闭浸入，因此等同于某个 $\operatorname{Spec}(S/I)\to\operatorname{Spec}S$。若 $i$ 局部有限表示，拉回也如此，商映射是满射的有限表示环映射，故其核 $I$ 有限生成。对任意 $\gamma:S\to B$，拉回的泛性质将经 $i$ 的分解等同于经这个闭子概形的分解，再由 L15 把后者改写为 $I\subseteq\ker\gamma$。 [通过闭子概形分解的核判据](/proof/notes?file=src%2FLib%2FGeneral%2FGeometry%2FConstantFunctions.lean#l15-le_ker_iff_factors) · [Lean 源码](/?file=src%2FLib%2FGeneral%2FGeometry%2FConstantFunctions.lean&view=source&end=29#L22)
 
 ### L36 exists_hom_of_rel
 

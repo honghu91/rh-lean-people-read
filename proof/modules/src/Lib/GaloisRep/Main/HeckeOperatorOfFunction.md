@@ -6,7 +6,7 @@
 
 ### L19 HasHeckePolyAt.isMonicOfDegree
 
-写 $N=|n|$。给定 Hecke 多项式数据，形式在该处球形，且 $T_{w,0}f=t_0f$。`heckeGL_zero` 将零号算子在球形空间上的作用认作恒等，故 $t_0f=f$。因 $f\ne0$，复标量作用的单射性给出 $t_0=1$。应用 L15，次数 $N$ 的系数为 $1$，次数更高的系数全为零，故首一且次数为 $N$。 [Lean 源码](/?file=src%2FLib%2FGaloisRep%2FMain%2FHeckeOperatorOfFunction.lean&view=source&end=22#L19)
+写 $N=|n|$。给定 Hecke 多项式数据，形式在该处球形，且 $T_{w,0}f=t_0f$。`heckeGL_zero` 将零号算子在球形空间上的作用认作恒等，故 $t_0f=f$。因 $f\ne0$，复标量作用的单射性给出 $t_0=1$。应用 L15，次数 $N$ 的系数为 $1$，次数更高的系数全为零，故首一且次数为 $N$。 [零号 Hecke 算子](/proof/notes?file=src%2FLib%2FWeil%2FUnramified%2FHeckeGL.lean#l195-heckegl_zero) · [Lean 源码](/?file=src%2FLib%2FGaloisRep%2FMain%2FHeckeOperatorOfFunction.lean&view=source&end=22#L19)
 
 ### L24 Weight.nodup_jumps
 
@@ -30,4 +30,4 @@
 $$
 b'=\left(\sum_{q}F(q_{\mathrm{out}})[a(q_{\mathrm{out}})]\right)b,
 $$
-其中 $q$ 遍历 `HasFiniteCosets` 给出的有限支撑陪集。将群代数左乘 $[a(q_{\mathrm{out}})]$ 后取陪集函数，得到原函数预合成 $g\mapsto a(q_{\mathrm{out}})^{-1}g$，即 L35 的左平移。故 $b'$ 的陪集函数为题设 $\varphi$。在表示中，群代数乘法变成算子复合，括号内的元素作用正是对应 Hecke 算子，故在层空间上等于所给限制算子与 $T$ 的乘积。 [Lean 源码](/?file=src%2FLib%2FGaloisRep%2FMain%2FHeckeOperatorOfFunction.lean&view=source&end=50#L47)
+其中 $q$ 遍历 `HasFiniteCosets` 给出的有限支撑陪集。将群代数左乘 $[a(q_{\mathrm{out}})]$ 后取陪集函数，得到原函数预合成 $g\mapsto a(q_{\mathrm{out}})^{-1}g$，即 L35 的左平移。故 $b'$ 的陪集函数为题设 $\varphi$。在表示中，群代数乘法变成算子复合，括号内的元素作用正是对应 Hecke 算子。题设给出该算子在层空间上的限制，所以层空间上的作用等于此限制算子与 $T$ 的乘积。 [群代数元素的算子展开](/proof/notes?file=src%2FLib%2FShimura%2FHeckeTower%2FGroupRingOperators.lean#l23-asalgebrahom_eq_sum_support) · [Lean 源码](/?file=src%2FLib%2FGaloisRep%2FMain%2FHeckeOperatorOfFunction.lean&view=source&end=50#L47)

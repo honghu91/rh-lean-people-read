@@ -6,7 +6,7 @@
 
 选定位点 $w$ 上，取剩余矩阵为块三角的整矩阵 $k$，且其 $\iota$ 基块为 $x$。块零集正是 $\iota$ 的像。用于定义 $\mathrm{chosenGLRep}$ 的群元素在选定位点取 $x$，在其他选定位点与扭转位点取 $1$。
 
-块三角条件保证 $k\iota$ 的像外行均为零，像内的基块等于 $\iota x$。于是辅助对的有限作用公式给出来自基块的标量 $\psi_w(\det x)^{-1}$，其余位置的因子均为 $1$。利用前提将 $\pi(k)$ 作用在代数形式上的值换成 $f$ 的右平移，便得到 $\mathrm{HasParahoricType}$ 所需的公式。[Lean 源码 · 证明](/?file=src%2FNew%2FTrace%2FLabelRigidity.lean&view=source&end=25#L12)
+块三角条件保证 $k\iota$ 的像外行均为零，像内的基块等于 $\iota x$。于是辅助对的有限作用公式给出来自基块的标量 $\psi_w(\det x)^{-1}$，其余位置的因子均为 $1$。利用前提将 $\pi(k)$ 作用在代数形式上的值换成 $f$ 的右平移，便得到 $\mathrm{HasParahoricType}$ 所需的公式。 [辅助提升的有限作用公式](/proof/notes?file=src%2FNew%2FSiegelWeil%2FAuxPairVanishing.lean#l37-auxpairsmul_chosenglrep_eq) · [Lean 源码 · 证明](/?file=src%2FNew%2FTrace%2FLabelRigidity.lean&view=source&end=25#L12)
 
 ### L29 Data.HasRigidLabels
 
@@ -18,6 +18,6 @@
 
 ### L42 Data.hasRigidLabels_spaceY_zero
 
-对 $Y_0$，使用平凡扭转下到 $Y_m$ 的逐级提升及层限制 $\mathrm{iotaAtLevel}$。已知此提升单射，并在层外分裂位点产生由原特征系统确定的共同球形多项式。
+对 $Y_0$，使用平凡扭转下到 $Y_m$ 的逐级提升及层限制 $\mathrm{iotaAtLevel}$。已知此提升单射，并在层外分裂位点产生由原特征系统确定的共同球形多项式。 [末端提升的单射性](/proof/notes?file=src%2FNew%2FExchange%2FChainNorms.lean#l53-dataiotaatlevel_injective) · [末端提升的球形多项式](/proof/notes?file=src%2FNew%2FExchange%2FCharacterLiftNorm.lean#l91-dataexists_issphericalwith_iota)
 
-选定位点的剩余矩阵按提升链分块。零号块的指标正是原行，逐级提升的块三角作用公式把零号块作用还原为源形式的 $\mathrm{principalRep}$，每个新增块给相应的 $\omega_w^l\circ\det$。底块扭转为平凡字符。全部新增块字符的阶整除 $M_\omega$。若两新增块字符相同，其指数之差给平凡的 $\omega_w$ 幂，由指数差的允许范围与非平凡性引理可知两指数相同。故字符族单射，应用本原标签唯一性得结论。[逐级提升的块三角作用](/proof/notes?file=src%2FNew%2FSeesaw%2FGradingsOfY.lean#l111-dataalgformrep_iota) · [Lean 源码 · 应用](/?file=src%2FNew%2FTrace%2FLabelRigidity.lean&view=source&end=53#L40)
+选定位点的剩余矩阵按提升链分块。零号块的指标正是原行，逐级提升的块三角作用公式把零号块作用还原为源形式的 $\mathrm{principalRep}$，每个新增块给相应的 $\omega_w^l\circ\det$。底块扭转为平凡字符。全部新增块字符的阶整除 $M_\omega$。若两新增块字符相同而指数不同，其指数之差给出 $\omega_w$ 的平凡幂，指数的绝对值非零且至多为 $8m$，与选定位点上这类幂的非平凡性矛盾。故字符族单射，应用本原标签唯一性得结论。 [选定位点上的幂非平凡性](/proof/notes?file=src%2FNew%2FData%2FChosenPlaceLevels.lean#l86-dataomega_zpow_ne_one) · [逐级提升的块三角作用](/proof/notes?file=src%2FNew%2FSeesaw%2FGradingsOfY.lean#l111-dataalgformrep_iota) · [Lean 源码 · 应用](/?file=src%2FNew%2FTrace%2FLabelRigidity.lean&view=source&end=53#L40)

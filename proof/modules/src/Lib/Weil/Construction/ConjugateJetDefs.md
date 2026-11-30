@@ -6,7 +6,7 @@
 
 ### L21 IsTightFrame
 
-给有限族 $(w_i)$、重数 $m_i$ 和整数 $M$。首先要求 $\alpha^{-1}w_i$ 都有限整。其次，在 CM 型的嵌入坐标中，以 $w_i$ 的嵌入向量作列，要求外积之和满足
+给有限族 $(w_i)$、自然数重数 $m_i$ 和自然数 $M$。首先要求 $\alpha^{-1}w_i$ 都有限整。其次，在 CM 型的嵌入坐标中，以 $w_i$ 的嵌入向量作列，要求加权外积之和满足
 
 $$
 \sum_i m_i\,\Phi_\sigma(w_i)\overline{\Phi_\tau(w_i)}=M\delta_{\sigma,\tau}.
@@ -20,14 +20,14 @@ $$
 
 ### L30 Space.VacuumExpansion
 
-对给定 $F$、整数 $N$ 和 $\delta\in E$，这组数据选非空有限指标集 $J$、有限平移 $x_j$ 与公共自然数系数 $m$。各 $\delta x_j$ 整，且 $|J|=N^{2fn}$，其中 $f$ 为无穷位数、$n$ 为秩。设 $v_0$ 为真空，$T_x$ 为有限 Heisenberg 平移。要求对每个复线性泛函 $\ell$，
+对给定 $F$、自然数 $N$ 和 $\delta\in E$，这组数据选非空有限指标集 $J$、有限平移 $x_j$ 与公共自然数乘数 $m$。各 $\delta x_j$ 整，且 $|J|=N^{2fn}$，其中 $f$ 为无穷位数、$n$ 为秩。设 $v_0$ 为真空，$T_x$ 为有限 Heisenberg 平移，其阿代尔向量的有限分量用 $\alpha$ 缩放。要求对每个复线性泛函 $\ell$，
 
 $$
 \sum_{j\in J}m\,\ell(T_{x_j}v_0)\,T_{-x_j}F
 =|J|\ell(F)\,v_0.
 $$
 
-该恒等式用有限平移表示对任意泛函的真空重建。 [Lean 源码 · 指标、整性、基数及正交重建](/?file=src%2FLib%2FWeil%2FConstruction%2FConjugateJetDefs.lean&view=source&end=36#L27)
+该恒等式用有限平移表示对任意泛函的真空重建。 [有限 Heisenberg 平移的向量](/proof/notes?file=src%2FLib%2FWeil%2FConstruction%2FPairDefs.lean#l40-finvec) · [Lean 源码 · 指标、整性、基数及正交重建](/?file=src%2FLib%2FWeil%2FConstruction%2FConjugateJetDefs.lean&view=source&end=36#L27)
 
 ### L40 Space.IsJetConjugate
 

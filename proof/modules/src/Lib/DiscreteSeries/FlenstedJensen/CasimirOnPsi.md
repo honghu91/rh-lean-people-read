@@ -6,7 +6,7 @@
 
 ### L21 casimir_dsCoeffSmooth
 
-固定酉元 $g$，令 $a$ 为它的符号块对角部分。对邻近的酉元 $y$，$a^{-1}y$ 仍严格增生，因此在系数的 Flensted–Jensen 积分中可以使用同一个 $a$。设 $\mu=\lambda+\rho$、$\Lambda=\mu-2\rho_c$。将被积函数视作取值于 $C(K,\mathbb C)$ 的局部解析函数 $F$，其在 $k$ 的值是
+设 $\lambda$ 满足间距条件。固定酉元 $g$，令 $a$ 为它按符号划分后的块对角部分。对邻近的酉元 $y$，$a^{-1}y$ 的 Hermitian 实部仍正定，因此在系数的 Flensted–Jensen 积分中可以使用同一个 $a$。设 $\mu=\lambda+\rho$、$\Lambda=\mu-2\rho_c$。将被积函数视作取值于 $C(K,\mathbb C)$ 的局部解析函数 $F$，其在 $k$ 的值是
 
 $$
 F_k(y)=\frac{m_\Lambda(ak)\overline{m_\Lambda(k)}}{m_{-\mu}(k^{-1}a^{-1}yk)} .
