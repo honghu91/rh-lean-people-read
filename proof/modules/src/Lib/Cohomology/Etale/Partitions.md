@@ -72,11 +72,11 @@ $g$ 通过其逐点像分解。$g$ 为单态射，故到像的第一箭头逐点
 
 沿任意点 $k:A\to B$ 拉回这两个子函子，就是在 $h_B$ 中取杀掉幂等元 $\iota(k)e$ 或其补元的态射。故只需证明这种并集的包含为上同调等价。若 $e=0$ 或 $1$，该并集为整个可表函子，直接由 of_top_le 得结论。否则 HasPartitions 给出杀掉 $e$ 与 $1-e$ 的两个通用截取 $\pi:A\to B,\rho:A\to D$。环映射均满射，核分别包含于 $(e),(1-e)$，两理想交为零，故乘积映射单射。若两个目标值分别沿各映射由 $x,y$ 提升，则 $x+e(y-x)$ 同时命中两值，故该乘积映射双射。HasPartitions 因而给出 $F(A)\to F(B)\times F(D)$ 双射。
 
-由 pointMap_bijective_of_existsUnique，两个子函子分别由通用截取代表。projective_and_eval_bijective 说明其自由群函子投射，且系数上的 Hom 可通过在 $\pi,\rho$ 上求值读取。用 mayer_vietoris_shortExact 把两侧的直和满射到并集的自由群函子，故并集上的 Hom 也可由这两处的值唯一确定。把 $F(A)$ 的限制与这两处求值复合，恰是已证双射的 $F(A)\to F(B)\times F(D)$，故零阶上同调限制双射。交中的任一态射同时杀掉 $e$ 与 $1-e$，目标环因而为零。由 HasPartitions.eq_zero_of_zero_ring，交的各阶上同调为零。由 isCohomEquiv_quotient_of_acyclic，并的正阶上同调与两个投射函子的直和相同，故亦为零。结合 isBijective_reprBy_iff，得并集的包含为等价。 [Lean 源码](/?file=src%2FLib%2FCohomology%2FEtale%2FPartitions.lean&view=source&end=137#L121)
+逐点唯一分解说明两个子函子分别由通用截取代表。因此对应的自由阿贝尔群函子投射，且 Hom 由在 $\pi,\rho$ 上求值计算。Mayer–Vietoris 短正合列使从并集的 Hom 到两片 Hom 的限制单射，因为两片直和满射到并集。限制与从 $F(A)$ 的比较复合之后，恰是已证双射的 $F(A)\to F(B)\times F(D)$。因此并集的零次比较双射。交中的任一态射同时杀掉 $e$ 和 $1-e$，故目标环为零。由零环的消失结论，交的各阶上同调为零。短正合列的长正合性使并集的正次上同调与两个投射项直和的正次上同调相同，故亦为零。可表函子的上同调在正次也为零。这与零次双射合起来给出并集包含的上同调等价。 [子函子交与并的 Mayer–Vietoris 短正合列](/proof/notes?file=src%2FLib%2FCohomology%2FEtale%2FPartitions.lean#l19-mayer_vietoris_shortexact) · [仅有零环点时的上同调消失](/proof/notes?file=src%2FLib%2FCohomology%2FEtale%2FPartitions.lean#l114-haspartitionseq_zero_of_zero_ring) · [Lean 源码](/?file=src%2FLib%2FCohomology%2FEtale%2FPartitions.lean&view=source&end=137#L121)
 
 ### L142 HasPartitions.hasZariskiDescent
 
-固定点 $y\in Y(A)$，令 $U_y$ 为沿该点的反像。$\kappa(A)$ 中使「杀掉 $a$ 的态射」和 $U_y$ 的并集稠密的 $a$ 构成理想 $I$。零在其中，因为每个态射都杀掉零。对于线性组合，用两个稠密子函子的交；其中一个态射若不在 $U_y$，则同时杀掉两元素，故也杀掉线性组合，应用密度单调性。
+设 $F$ 对 $\iota$ 满足幂等分割条件，且 $\eta:\iota\to\kappa$ 逐对象单射。假设 $\kappa$ 中的整除可比性可由 $\iota$ 中的幂等元实现。要验证 Zariski 下降，固定点 $y\in Y(A)$，令 $U_y$ 为沿该点的反像。把 $\kappa(A)$ 中使「杀掉 $a$ 的态射」与 $U_y$ 的并集稠密的 $a$ 组成集合 $I$。零在其中，因为所有态射都杀掉零。作线性组合时，取两稠密子函子的交。交中的态射若不属于 $U_y$，就杀掉两个元素，因而杀掉线性组合。由稠密性的单调性，$I$ 是理想。
 
 若 $I$ 被极大理想 $m$ 包含，Zariski 局部性给出 $g\notin m$，使每个令 $g$ 可逆的态射都属于 $U_y$。由 exists_idempotent_dvd_of_notMem，取 $\iota(A)$ 的幂等元 $e$，使 $\eta_A(e)\notin m$ 且 $g\mid\eta_A(e)$。按 HasPartitions.isCohomDense_partition，对每个来自相应稠密并集的态射分两种情形。杀掉 $e$ 的由自然性杀掉 $\eta_A(e)$。杀掉 $1-e$ 的送 $\eta_A(e)$ 到 $1$，从而送其因子 $g$ 到单位，自己落在 $U_y$。故 $\eta_A(e)\in I$，矛盾。于是 $I$ 为全环，杀掉 $1$ 的态射与 $U_y$ 的并集稠密。
 

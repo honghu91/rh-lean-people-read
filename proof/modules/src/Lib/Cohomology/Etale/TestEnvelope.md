@@ -24,10 +24,10 @@
 
 ### L47 Envelope.IsSolutionClosed.isTest
 
-首一正次数多项式映入 $V$ 后仍首一同次数，在测试环 $V$ 有根。按编号 $m+2$ 写成系数方程，其中系数个数包括最高次项系数。闭包给出来自 $W$ 的根，单射性将等式拉回 $W$。比较条件在 $V$ 给出了编号 $0$ 的解，闭包给出来自 $W$ 的解。其幂等性由单射性拉回，两个整除关系由 L41 拉回。最后约化性沿单射从 $V$ 传给 $W$。 [Lean 源码](/?file=src%2FLib%2FCohomology%2FEtale%2FTestEnvelope.lean&view=source&end=51#L47)
+若 $V$ 是零环，单射使 $W$ 也是零环，测试环的三项条件直接成立。否则，首一正次数多项式映入 $V$ 后仍首一同次数，并在该测试环中有根。记 $m$ 为包括首项在内的系数个数，写作编号 $m+2$ 的方程。解闭包给出来自 $W$ 的根，单射性把等式拉回 $W$。$V$ 中的比较条件给出编号 $0$ 的解，闭包给出来自 $W$ 的解。幂等性由单射性拉回，两条整除关系由 L41 拉回。最后约化性沿单射从 $V$ 传到 $W$。 [Lean 源码](/?file=src%2FLib%2FCohomology%2FEtale%2FTestEnvelope.lean&view=source&end=51#L47)
 
 ### L56 Envelope.exists_functorial_test
 
-固定所有形如 $Q=R_o[\text{形式名字}]/I$ 且为测试环的候选商。对任意环 $S$，令 $E(S)$ 为对所有 $(Q,S\to Q)$ 取这些 $Q$ 的积，取 $\theta_S$ 为对应各坐标映射的乘积。对 $f:S\to S'$，沿 $(Q,S'\to Q)\mapsto(Q,S\xrightarrow fS'\to Q)$ 重取坐标，给出 $E(f)$。恒等与复合逐坐标核对，也给出 $\theta$ 的自然性。测试环条件对积逐坐标成立。 [测试环条件对乘积保持](/proof/notes?file=src%2FLib%2FCohomology%2FEtale%2FTestRings.lean#l38-istestpi)
+给定环族 $R_o$，取所有形如 $Q=R_o[\text{形式名字}]/I$ 且为测试环的候选商。对任意环 $S$，令 $E(S)$ 为对所有 $(Q,S\to Q)$ 取这些 $Q$ 的积，$\theta_S$ 是对应坐标映射的乘积。对 $f:S\to S'$，沿 $(Q,S'\to Q)\mapsto(Q,S\xrightarrow{f}S'\to Q)$ 重取坐标，得到 $E(f)$。恒等与复合逐坐标成立，也给出 $\theta$ 的自然性。由测试环的乘积性质，$E(S)$ 为测试环。 [测试环条件对乘积保持](/proof/notes?file=src%2FLib%2FCohomology%2FEtale%2FTestRings.lean#l38-istestpi)
 
 对给定的到测试环的映射 $\phi:R_o\to A$，L34 给出延拓和解闭核商。由 L47，这个核商是测试环，故它连同 $R_o$ 到核商的映射出现在 $E(R_o)$ 的一个坐标中。投影到该坐标再沿核商嵌入 $A$，所得 $\psi$ 与 $\theta_{R_o}$ 复合即为 $\phi$。 [Lean 源码](/?file=src%2FLib%2FCohomology%2FEtale%2FTestEnvelope.lean&view=source&end=62#L56)

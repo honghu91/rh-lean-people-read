@@ -22,13 +22,13 @@ $R\to B$ 若把 $M$ 中各元素变为单位，局部化的 lift 使它经 $R\to
 
 ### L42 isRelAffine_zeroPoints
 
-在给定点 $y\in X(R')$ 处，将 $I$ 沿它对应的底环映射送到 $R'$，取所得子集作消失条件，单位条件取空。zeroPoints 的定义给出该判据，套用 isRelAffine_of_zero_unit_locus。 [Lean 源码](/?file=src%2FLib%2FCohomology%2FEtale%2FAcyclicTests.lean&view=source&end=43#L42)
+对点 $y\in X(R')$，沿该点的结构环映射把 $I$ 送到 $R'$，将所得子集作为零化条件，并取空的单位条件。零点子函子的定义正给出该判据。由零化与单位轨迹的相对仿射性，零点子函子的包含相对仿射。 [由零化和单位条件得到相对仿射性](/proof/notes?file=src%2FLib%2FCohomology%2FEtale%2FAcyclicTests.lean#l31-isrelaffine_of_zero_unit_locus) · [Lean 源码](/?file=src%2FLib%2FCohomology%2FEtale%2FAcyclicTests.lean&view=source&end=43#L42)
 
 ### L50 isFilteredColimit_locConstSpec
 
 先证消失检测。给第 $j$ 阶段的局部常值函数 $x$，设其在余锥顶点拉回为零。$x^{-1}(0)$ 是开闭集，可写成一个幂等元 $e$ 的零点集。对顶点的每个素理想，沿谱映射得到的点都落在该零点集，因此 $e$ 的像在所有素理想中，故幂零。它又幂等，所以等于零。由假设 $e$ 在某个后继阶段已等于零，所以上述函数在那里拉回为零。
 
-再证满射。谱上的局部常值函数由开闭集上的常值指示函数生成（locallyConstant_mem_of_indicator）。给顶点的一个幂等元，先取某阶段的代表 $d$。关系 $d^2-d=0$ 在顶点成立，因而在某个后继阶段已成立。在该阶段用所得幂等元取开闭集指示函数，它拉回到相应的顶点指示函数。于是比较映射满射，每个原像又有某阶段的代表。两条性质给出 IsFilteredColimit。 [Lean 源码](/?file=src%2FLib%2FCohomology%2FEtale%2FAcyclicTests.lean&view=source&end=58#L50)
+再证满射。谱上的局部常值函数由开闭集上的常值指示函数生成。给顶点幂等元取一个阶段代表 $d$。关系 $d^2-d=0$ 在顶点成立，故在某个后继阶段已成立。在该阶段由所得幂等元取开闭集指示函数，它拉回为对应的顶点指示函数。于是比较映射满射，每个原像又有阶段代表。连同消失检测即得滤过余极限。 [局部常值函数由开闭集指示函数生成](/proof/notes?file=src%2FLib%2FCohomology%2FEtale%2FTestRings.lean#l21-locallyconstant_mem_of_indicator) · [Lean 源码](/?file=src%2FLib%2FCohomology%2FEtale%2FAcyclicTests.lean&view=source&end=58#L50)
 
 ### L62 locConstClass
 
@@ -64,4 +64,4 @@ $B$ 是测试环且测试嵌入充分忠实，因此 $h_B$ 的恒等点给出可
 
 ### L115 continuousUpTo_locConstCoeff
 
-由 IsTest.filtered_colimit，所有阶段和余极限均为测试环。对它们的可表函子应用 IsAcyclicOver.of_bijective，也就是在恒等点上的无环性。正次群都为零，自动满足滤过余极限判据。零次由 locConstClass 双射识别成谱上的局部常值函数，且 map_locConstClass 使识别与阶段间所有态射相容。环余极限具有元素可提升和零元素最终消失两种性质，因此可用 isFilteredColimit_locConstSpec。将结论传回零次上同调，再用 isFilteredColimit_iff_bijective 得各次比较双射，因而在每一级都连续。 [Lean 源码](/?file=src%2FLib%2FCohomology%2FEtale%2FAcyclicTests.lean&view=source&end=124#L115)
+由测试环对滤过余极限封闭，所有阶段及余极限均为测试环。对各环对应的可表函子用 L103，取恒等为点态双射。正次上同调都为零，自动满足滤过余极限判据。零次比较双射地识别成谱上的局部常值函数，且 L73 使识别与阶段间的映射相容。环余极限的元素都可在阶段提升，映为零的元素在后继阶段已消失。L50 将这些性质传给局部常值函数，再传回零次上同调。由滤过余极限的双射判据，逐次比较均为双射，故在每一级都连续。 [滤过余极限的逐元素双射判据](/proof/notes?file=src%2FLib%2FCohomology%2FEtale%2FFilteredColimits.lean#l39-isfilteredcolimit_iff_bijective) · [Lean 源码](/?file=src%2FLib%2FCohomology%2FEtale%2FAcyclicTests.lean&view=source&end=124#L115)

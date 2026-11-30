@@ -2,7 +2,7 @@
 
 ### L22 EtaleChart.isCohomEquiv_univPoint
 
-用 EtaleChart.exists_univPoint 取平展图坐标环 $R$ 到平方零扩张 $R\oplus R^e$ 的通用截面 $\mu$。它在投影后为恒等，通用点映射逐点双射。若某个 $\mu(f_i)$ 经测试成为单位，则其底代数分量也是单位，故 $f$ 的像生成单位理想。反过来，在这些生成单位理想的点上，经底代数投影仍生成单位理想。由 isCohomEquiv_someUnitLocus，加入某个分量为单位的子函子保持上同调。再用通用点映射的逐点双射性和 relFreeAb.excision 得到图上的相对上同调等价。复合给结论。 [Lean 源码](/?file=src%2FLib%2FCohomology%2FHodge%2FPointClass.lean&view=source&end=29#L22)
+用平展图的通用点取坐标环 $R$ 到平方零扩张 $R\oplus R^e$ 的映射 $\mu$。底代数投影是其左逆，通用点映射逐点双射。若某个 $\mu(f_i)$ 在测试上为单位，其底代数分量也是单位，故 $f$ 的像生成单位理想。生成单位理想的条件也沿底代数投影保持，因此可用单位轨迹的上同调等价引理，将某个分量为单位的子函子包含到较大的轨迹中。通用点的逐点双射性与相对切除给出第二个等价。复合即得图上的相对上同调等价。 [某个分量为单位的轨迹给出的上同调等价](/proof/notes?file=src%2FLib%2FCohomology%2FHodge%2FDepthVanishing.lean#l77-iscohomequiv_someunitlocus) · [Lean 源码](/?file=src%2FLib%2FCohomology%2FHodge%2FPointClass.lean&view=source&end=29#L22)
 
 ### L31 EtaleChart.symbolClass_eq_of_cutsOutLocus
 
@@ -52,4 +52,4 @@ HodgeH 的拉回就是 H.map。上同调对第一变量反变，因此 H.map_com
 
 对有限集归纳。空集的补集为全函子，相对商的映射 $\pi$ 为零。加入 $z\notin s$ 时，令 $V=\mathrm{offPoints}(s)$，则 $U=\mathrm{offPoints}(\{z\})\cap V$。因为 $V$ 含 $z$，切除将支撑在 $z$ 的类双射地限制到 $V$ 上相应的相对上同调。取其中的类 $x$，使它与 $\xi$ 在 $V$ 上限制相同。二者的差限制为零，三重对象 $U\subseteq V\subseteq X$ 的长正合列给出支撑在 $s$ 的类 $y$，使 $\xi$ 是 $x,y$ 的相对像之和。
 
-对任一点 $w$，用原假设给出的局部图和函数。在图上限制一个支撑于不含 $w$ 的点集的类，这一限制为零：逐域值测试时，若某像属于该点集，就与 $w$ 的像不同，因而已进入局部符号所用的被除去子函子。故对应相对自由群态射为零。这样 $x$ 在 $z$ 的重数等于原类在 $z$ 的重数，$y$ 在每个 $w\in s$ 的重数等于原类在该点的重数。分别用单点公式和归纳假设，再用 $\pi$ 的复合相容性与线性相加。 [Lean 源码](/?file=src%2FLib%2FCohomology%2FHodge%2FPointClass.lean&view=source&end=121#L103)
+对任一点 $w$ 取原假设给出的局部图和函数。若另一项的支撑集合不含 $w$，它在这张图的相对限制为零。确实，沿任意到域的取值，若图中点的像来自该支撑集合，它就不同于 $w$ 的像。由分离性，在进一步的域取值后仍不同，故属于图上避开该点的子函子。依局部符号的相对包含条件，这个域值点应落在 $U$ 中，却又属于被 $U$ 排除的支撑，矛盾。因此每次域值取值都避开该支撑，对应的相对自由阿贝尔群映射逐生成元为零。于是 $x$ 在 $z$ 的重数等于原类在 $z$ 的重数，$y$ 在每个 $w\in s$ 的重数等于原类在该点的重数。分别应用单点公式与归纳假设，再沿 $\pi$ 线性相加。 [单点类的重数公式](/proof/notes?file=src%2FLib%2FCohomology%2FHodge%2FPointClass.lean#l91-ispointsummap_eq_smul_pointclass) · [Lean 源码](/?file=src%2FLib%2FCohomology%2FHodge%2FPointClass.lean&view=source&end=121#L103)
