@@ -2,16 +2,16 @@
 
 ### L14 sum_out_mul
 
-$G$ 的元素 $a$ 通过左乘置换右 $H$-陪集。$a q_{\mathrm{out}}$ 与置换后陪集的选定代表相差一次右 $H$ 乘法，所以 $f$ 在两者上相等。沿该置换重编号有限和即得。 [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FCrystalline%2FNonUnitalUnits.lean&view=source&end=17#L14)
+设 $G/H$ 有限，$f$ 在右乘 $H$ 时不变。$G$ 的任一元素 $a$ 通过左乘置换左陪集。$a q_{\mathrm{out}}$ 与置换后陪集的选定代表相差一个右乘的 $H$ 元素，所以 $f$ 在两者上相等。沿该置换重编号有限和即得。 [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FCrystalline%2FNonUnitalUnits.lean&view=source&end=17#L14)
 
 ### L22 mem_span_fixed
 
-令 $\Gamma_U=j^{-1}(U)$，其在 $\Gamma$ 中指数有限。记 $A^U$ 为 $U$ 的不动子域。对 $a\in A^U$，$ay$ 受 $\Gamma_U$ 固定，因为作用半线性且 $y$ 受固定。因此
+令 $G$ 以域自同构作用在域 $A$ 上，$\Gamma$ 通过 $j:\Gamma\to G$ 在 $A$ 向量空间上半线性作用，记此作用为 $\tau$。取有限指数子群 $U\le G$，并假设逐点固定 $A^U$ 的元素均在 $U$ 中。令 $\Gamma_U=j^{-1}(U)$。映射 $j$ 诱导 $\Gamma/\Gamma_U\hookrightarrow G/U$，所以 $\Gamma_U$ 的指数有限。设 $y$ 受 $\Gamma_U$ 固定。对 $a\in A^U$，由半线性知 $ay$ 也受 $\Gamma_U$ 固定。于是
 $$
 v(a)=\sum_{q\in\Gamma/\Gamma_U}\tau(q_{\mathrm{out}})(ay)
 =\sum_q (j(q_{\mathrm{out}})\cdot a)\,\tau(q_{\mathrm{out}})y
 $$
-受 $\Gamma$ 固定，第一式用 L14 左平移即可验证。各系数函数 $a\mapsto j(q_{\mathrm{out}})\cdot a$ 是彼此不同的乘法同态。如果两个相同，$j(r_{\mathrm{out}})^{-1}j(q_{\mathrm{out}})$ 逐点固定 $A^U$，由假设属于 $U$，于是 $q=r$。由乘法同态的线性独立性，这些系数函数在各 $a$ 上的取值向量张成 $A^{\Gamma/\Gamma_U}$。选出单位陪集坐标向量的一个线性组合，将同样的线性组合用于 $v(a)$，得到 $\tau(1)y=y$，故在固定向量的 $A$-张成中。 [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FCrystalline%2FNonUnitalUnits.lean&view=source&end=34#L22)
+受 $\Gamma$ 固定，因为 L14 应用于函数 $g\mapsto\tau(g)(ay)$。各系数函数 $a\mapsto j(q_{\mathrm{out}})\cdot a$ 是彼此不同的乘法同态。若两个函数相等，$j(r_{\mathrm{out}})^{-1}j(q_{\mathrm{out}})$ 逐点固定 $A^U$，由假设属于 $U$，于是 $q=r$。这些乘法同态在 $A$ 上线性独立。若它们的取值向量未张成坐标空间 $A^{\Gamma/\Gamma_U}$，就有非零线性泛函消去所有取值向量，给出矛盾的线性关系。因此单位陪集的坐标向量是取值向量的线性组合。将同样的组合用于 $v(a)$，只留下单位陪集代表对 $y$ 的作用，即 $y$，故 $y$ 在固定向量的 $A$-张成中。 [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FCrystalline%2FNonUnitalUnits.lean&view=source&end=34#L22)
 
 ### L38 unitsMapNonUnital
 

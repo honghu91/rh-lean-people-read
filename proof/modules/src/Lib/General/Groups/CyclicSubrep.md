@@ -14,7 +14,7 @@
 
 ### L18 compactMean_mem_cyclicSpan
 
-把表示空间映到循环子空间的商。由于循环子空间对所有群元的作用稳定，$\rho(t)\rho(g)x$ 对每个 $t\in K$ 的商像都为零。光滑表示下紧群平均可用 `map_compactMean_of_const` 计算，故均值的商像仍为零。商映射核就是循环子空间。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FGroups%2FCyclicSubrep.lean&view=source&end=21#L18)
+设 $x$ 属于循环子空间。把表示空间映到循环子空间的商。由于循环子空间对所有群元的作用稳定，$\rho(t)\rho(g)x$ 对每个 $t\in K$ 的商像都为零。光滑表示下紧群平均可用 `map_compactMean_of_const` 计算，故均值的商像仍为零。商映射核就是循环子空间。 [常值情形下的紧群平均公式](/proof/notes?file=src%2FLib%2FGeneral%2FGroups%2FCompactMean.lean#l52-map_compactmean_of_const) · [Lean 源码](/?file=src%2FLib%2FGeneral%2FGroups%2FCyclicSubrep.lean&view=source&end=21#L18)
 
 ### L25 smoothVectorRep
 

@@ -2,7 +2,7 @@
 
 ### L14 mem_range_seriesToCp
 
-来自整数系数级数的每个系数都在 $\mathbb C_p$ 的赋值环内，故范数至多 $1$。反过来，将每个满足此界的系数视为赋值环的元素，在各指数上组装出幂级数。一元指数与单变量多重指数一一对应，逐系数嵌入恰恢复 $f$。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FAlgebra%2FJetChainRule.lean&view=source&end=15#L14)
+来自 $\mathbb C_p$ 的赋值环上的一元级数的每个系数，嵌入 $\mathbb C_p$ 后范数都至多 $1$。反过来，将每个满足此界的系数视为赋值环的元素，在各指数上组装出幂级数。一元指数与单变量多重指数一一对应，逐系数嵌入恰恢复 $f$。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FAlgebra%2FJetChainRule.lean&view=source&end=15#L14)
 
 ### L17 map_pderiv
 
@@ -18,7 +18,7 @@
 
 ### L28 pderiv_subst
 
-在系数环取离散拓扑，幂级数取逐系数拓扑。可代换假设使两侧关于 $F$ 连续，偏导、乘法与有限求和也连续，故满足等式的 $F$ 构成闭集。多项式在该拓扑中稠密，因此只须对多项式验证。常数两边为零，单变量 $X_i$ 时两边均为 $\partial_k a_i$。等式对和封闭，对积则由两侧的 Leibniz 法则及代换保持乘法得到。按多项式的生成归纳后，由闭性延及所有幂级数。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FAlgebra%2FJetChainRule.lean&view=source&end=34#L28)
+设被代换的变量只有有限多个，代换族 $a$ 满足 `HasSubst`。要证 $\partial_k(F(a))=\sum_i(\partial_iF)(a)\partial_ka_i$。在系数环取离散拓扑，幂级数取逐系数拓扑。可代换假设使代换关于 $F$ 连续，偏导、乘法与有限求和也连续，故满足等式的 $F$ 构成闭集。多项式在该拓扑中稠密，因此只须对多项式验证。常数两边为零，单变量 $X_i$ 时两边均为 $\partial_k a_i$。等式对和封闭，对积则由两侧的 Leibniz 法则及代换保持乘法得到。按多项式的生成归纳后，由闭性延及所有幂级数。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FAlgebra%2FJetChainRule.lean&view=source&end=34#L28)
 
 ### L40 jet_subst_linearSeries
 
@@ -26,4 +26,4 @@
 $$
 \partial_{z_k}G=\sum_i M_{ik}(\partial_iF)(Mz).
 $$
-对每个 $\partial_iF$ 用归纳假设，再把 $\partial_i$ 移回多项式一侧，得到乘子 $\sum_i M_{ik}X_i$，恰为 `linSubst M` 给该变量的像。由多项式归纳成立。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FAlgebra%2FJetChainRule.lean&view=source&end=43#L40)
+对每个 $\partial_iF$ 用归纳假设，再把 $\partial_i$ 移回多项式一侧，得到乘子 $\sum_i M_{ik}X_i$，恰为 `linSubst M` 给该变量的像。由多项式归纳成立。 [乘变量与对级数求偏导的对应](/proof/notes?file=src%2FLib%2FGeneral%2FAlgebra%2FZerosCostDegree.lean#l164-jet_mul_x) · [Lean 源码](/?file=src%2FLib%2FGeneral%2FAlgebra%2FJetChainRule.lean&view=source&end=43#L40)

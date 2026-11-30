@@ -10,8 +10,8 @@
 
 ### L17 apply_eq_pow_of_isFrob
 
-由 $\ell\nmid M$ 得 $M\ne0$，再由 L14 得 $M$ 的赋值为 $1$。对 $\varphi$ 使用 `IsFrob.cycCharMod_eq`，得其模 $M$ 圆分特征为 $q$。圆分特征的作用公式遂给每个 $z^M=1$ 的 $z$ 满足 $\varphi(z)=z^q$。 [Lean 源码](/?file=src%2FLib%2FClassField%2FPlaces%2FFrobeniusOnRoots.lean&view=source&end=18#L17)
+设 $\varphi$ 为在剩余域上诱导 $q$ 次幂的算术 Frobenius。由 $\ell\nmid M$ 得 $M\ne0$，再由 L14 得 $M$ 的赋值为 $1$。对 $\varphi$ 使用 `IsFrob.cycCharMod_eq`，得其模 $M$ 圆分特征为 $q$。圆分特征的作用公式遂给每个 $z^M=1$ 的 $z$ 满足 $\varphi(z)=z^q$。 [Frobenius 的模圆分特征](/proof/notes?file=src%2FLib%2FClassField%2FPlaces%2FCyclotomicCharacter.lean#l74-isfrobcyccharmod_eq) · [Lean 源码](/?file=src%2FLib%2FClassField%2FPlaces%2FFrobeniusOnRoots.lean&view=source&end=18#L17)
 
 ### L20 exists_apply_eq_pow
 
-由 `IsLocalGalois.frobenius_spec` 取算术 Frobenius $\varphi$，$\varphi^n i$（$i$ 在惯性群中）在绝对 Galois 群内稠密。因剩余域有 $\ell$ 个元素，$\varphi^ni$ 在剩余域上施行 $\ell^n$ 次幂，故由 L17 有 $(\varphi^n i)(z)=z^{\ell^n}$。作用在固定代数元素 $z$ 的轨道映射局部常值，故使其取值属于 $\{z^{\ell^n}:n\in\mathbb N\}$ 的群元素构成闭集。该闭集包含上述稠密集，遂为整个群。 [Lean 源码](/?file=src%2FLib%2FClassField%2FPlaces%2FFrobeniusOnRoots.lean&view=source&end=23#L20)
+设 $\ell\nmid M$ 且 $z^M=1$。由 `IsLocalGalois.frobenius_spec` 取算术 Frobenius $\varphi$，$\varphi^n i$（$i$ 在惯性群中）在绝对 Galois 群内稠密。因剩余域有 $\ell$ 个元素，$\varphi^ni$ 在剩余域上施行 $\ell^n$ 次幂，故由 L17 有 $(\varphi^n i)(z)=z^{\ell^n}$。作用在固定代数元素 $z$ 的轨道映射局部常值，故使其取值属于 $\{z^{\ell^n}:n\in\mathbb N\}$ 的群元素构成闭集。该闭集包含上述稠密集，遂为整个群。 [Frobenius 的幂与惯性生成稠密集](/proof/notes?file=src%2FLib%2FClassField%2FPlaces%2FLocalFrobenius.lean#l81-islocalgaloisfrobenius_spec) · [Lean 源码](/?file=src%2FLib%2FClassField%2FPlaces%2FFrobeniusOnRoots.lean&view=source&end=23#L20)
