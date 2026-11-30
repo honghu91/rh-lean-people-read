@@ -2,6 +2,10 @@
 
 本文按数学论证的顺序整理 Levent Alpöge 的 `grh-compact` 项目中 `New.grh` 及其推论。各节给出所用引理及其推导，算术几何和解析部分的底层构造可从相应引理继续展开。文中链接对应 Lean 源码版本 `72fead102f663d5c7a407964a13dc0cf9d977207`。
 
+## 序言
+
+（待补充）
+
 ## 定理与证明思路
 
 **定理（右半平面无零点）。** 设 $q\ge1$，$\chi$ 为模 $q$ 的狄利克雷特征标。若 $\operatorname{Re}s>\tfrac12$，则 $L(s,\chi)\ne0$。对主特征标须排除极点 $s=1$。 [命题定义](/proof/notes?file=src%2FStatements.lean#l6-dirichletlnonvanishingrightofhalf) · [右半平面无零点定理的证明](#%E8%AF%81%E6%98%8E%E5%8F%B3%E5%8D%8A%E5%B9%B3%E9%9D%A2%E6%97%A0%E9%9B%B6%E7%82%B9)
