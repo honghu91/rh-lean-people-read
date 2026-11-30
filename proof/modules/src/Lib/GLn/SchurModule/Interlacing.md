@@ -28,7 +28,7 @@ $$
 
 时，左边为零。右边由权先提出 $a^{\lambda_i}b^{\lambda_{i+1}}$，因此还须在变换前的代入式中取 $b^{\gamma_i}$。同时取行变量 $X$ 的指数，使两列 $i,i+1$ 的指数都为 $\gamma_i+\gamma_{i+1}$，其余列等于 $\gamma$。
 
-一个候选项 $\delta$ 必须满足 $\delta_i+\delta_{i+1}=\gamma_i+\gamma_{i+1}$，且其他坐标均等于 $\gamma$。该项已从行 $y$ 的代入取得 $b^{\delta_i}$，故贡献到目标系数要求 $\delta_i\le\gamma_i$。若严格小于，则 $\delta_{i+1}>\gamma_{i+1}$，按所用字典序有 $\delta>\gamma$，与首指数的定义矛盾。因此唯一可能贡献的是 $\delta=\gamma$。其余行的系数只需取 $b=0$ 的值，故右边恰给 $F_\gamma\ne0$，矛盾。
+候选项 $\delta$ 满足 $\delta_i+\delta_{i+1}=\gamma_i+\gamma_{i+1}$，且其余坐标等于 $\gamma$。行 $y$ 的代入已贡献 $b^{\delta_i}$，故目标系数的贡献要求 $\delta_i\le\gamma_i$。若严格小于，则 $\delta_{i+1}>\gamma_{i+1}$，按列的字典序有 $\delta>\gamma$，与首指数定义矛盾。唯一可能贡献的是 $\delta=\gamma$。其余行的系数只需取 $b=0$ 的值，故右边给出 $F_\gamma\ne0$，矛盾。 [由最大不同列比较指数](/proof/notes?file=src%2FLib%2FGLn%2FSchurModule%2FBordering.lean#l23-polyrepcolumnorder_lt_of_eq_above)
 
 于是每个 $\gamma_i$ 都不超过 $\lambda_i-\lambda_{i+1}$ 的截断非负差，正是交错条件。整个论证只比较形式系数，因此适用于任意交换环。 [Lean 源码 · 逐层提取参数与行变量的系数并排除更大的指数](/?file=src%2FLib%2FGLn%2FSchurModule%2FInterlacing.lean&view=source&end=42#L31)
 

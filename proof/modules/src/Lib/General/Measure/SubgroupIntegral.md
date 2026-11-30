@@ -40,14 +40,14 @@ $N$ 左固定 $F$ 表示 $F(\gamma g)=F(g)$ 对所有 $\gamma\in N$、$g\in G$ �
 
 ### L60 setIntegral_char
 
-设 $M$ 开，且 $\chi(x+y)=\chi(x)\chi(y)$。若 $\chi$ 在 $M$ 上恒等于一，被积函数是常数，积分为 $\nu(M)$ 的实数化。否则选 $m\in M$ 使 $\chi(m)\ne1$。上一条使积分 $I=\int_M\chi$ 等于 $\int_M\chi(m+x)=\chi(m)I$。因 $\chi(m)-1\ne0$，有 $I=0$。 [Lean 源码 · 使用子群内的平移比较两个积分](/?file=src%2FLib%2FGeneral%2FMeasure%2FSubgroupIntegral.lean&view=source&end=63#L57)
+设 $M$ 开，$\nu$ 是平移不变的 Borel 测度，且 $\chi(x+y)=\chi(x)\chi(y)$。若 $\chi$ 在 $M$ 上恒为一，积分为 $\nu(M)$ 的实数化，测度无穷时按 Lean 的积分约定取零。否则选 $m\in M$ 使 $\chi(m)\ne1$。子群上的平移换元使 $I=\int_M\chi$ 等于 $\int_M\chi(m+x)=\chi(m)I$。由 $\chi(m)-1\ne0$ 得 $I=0$。 [子群上的积分平移不变](/proof/notes?file=src%2FLib%2FGeneral%2FMeasure%2FSubgroupIntegral.lean#l53-setintegral_add_mem) · [Lean 源码 · 使用子群内的平移比较两个积分](/?file=src%2FLib%2FGeneral%2FMeasure%2FSubgroupIntegral.lean&view=source&end=63#L57)
 
 ### L65 setIntegral_eq_finsum
 
-设 $M$ 紧、$L$ 开，且 $F$ 在 $M$ 内对 $L\cap M$ 的每个陪集恒定。$M/(L\cap M)$ 是紧离散空间，故有有限个陪集。取代表 $q$，其陪集上的函数值恒为 $F(q)$，而由平移不变性，每个陪集的测度均为 $\nu(L\cap M)$。把积分拆成有限个陪集的和，得到
+设环境为 Hausdorff 拓扑加法群，$M$ 紧，$L$ 开。函数 $F$ 取值于实 Banach 空间，在 $M$ 内对 $L\cap M$ 的每个陪集恒定。$M/(L\cap M)$ 是紧离散空间，故有有限个陪集。取代表 $q$，其陪集上的函数值恒为 $F(q)$，而由平移不变性，每个陪集的测度均为 $\nu(L\cap M)$。把积分拆成有限个陪集的和，得到
 
 $$
-\int_M F\,d\nu=\nu(L\cap M)\sum_{q\in M/(L\cap M)}F(q).
+\int_M F\,d\nu=\nu_{\mathbb R}(L\cap M)\cdot\sum_{q\in M/(L\cap M)}F(q).
 $$
 
-每个陪集包含于 $M$，且是可测集，故在紧集有限测度的假设下各常值项可积。 [Lean 源码 · 按有限陪集分解，平移回 $L\cap M$](/?file=src%2FLib%2FGeneral%2FMeasure%2FSubgroupIntegral.lean&view=source&end=75#L65)
+这里 $\nu_{\mathbb R}$ 是测度的实数值，乘法为实标量作用。每个陪集是 $M$ 内的可测集，$\nu$ 在紧集上有限，故各常值项可积。 [Lean 源码 · 按有限陪集分解，平移回 $L\cap M$](/?file=src%2FLib%2FGeneral%2FMeasure%2FSubgroupIntegral.lean&view=source&end=75#L65)

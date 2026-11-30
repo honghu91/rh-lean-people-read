@@ -2,9 +2,9 @@
 
 ### L21 integral_conj_weightMinors_mul_dsCoeff
 
-设 $\nu$ 对顺序 $-l$ 为 $K$ 优势权，$\Lambda=\lambda+\rho-2\rho_c$。假定 $\nu=\Lambda$，或 $\nu-\Lambda$ 不在根锥。选择严格顺序 $o$，使 $l_i>l_j$ 时 $o_i<o_j$，并取 $N=\langle o,\nu-\Lambda\rangle\ge0$。若 $\nu=\Lambda$，取 $o=-l$，有 $N=0$。另一情形由根锥的定义可选 $o$ 使 $N>0$。因为 $l$ 互异，这些条件确定同一坐标顺序，所以 $\nu$ 对 $o$ 仍优势，$-\mu$ 对 $-o$ 优势。 [根锥的定义](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FFlenstedJensen%2FRepresentationDefs.lean#l233-hcparamrootcone) · [Lean 源码 · 选择检测根锥的整数顺序](/?file=src%2FLib%2FDiscreteSeries%2FFlenstedJensen%2FKTypeProjection.lean&view=source&end=31#L16)
+设 $x,b$ 属于符号酉群，$l=2\lambda$ 满足间隙条件，$\nu$ 对顺序 $-l$ 为 $K$ 优势权。记最低权为 $\Lambda=\lambda+\rho-2\rho_c$，并记 $\mu=\lambda+\rho$。假定 $\nu=\Lambda$，或 $\nu-\Lambda$ 不在根锥。选择整数顺序 $o$，使 $l_i>l_j$ 时 $o_i<o_j$，并取 $N=\langle o,\nu-\Lambda\rangle\ge0$。若 $\nu=\Lambda$，取 $o=-l$，有 $N=0$。否则由根锥的定义选 $o$ 使 $N>0$。因为 $l$ 的条目互异，顺序确定，$\nu$ 对 $o$ 仍优势，$-\mu$ 对 $-o$ 优势。 令 $m_w$ 为权主子式乘积，$c_\Lambda=\int_K|m_\Lambda(k)|^2\,dk$ 为归一化常数。 [系数积分的定义](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FFlenstedJensen%2FRepresentationDefs.lean#l106-hcparamflenstedjensen) · [根锥的定义](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FFlenstedJensen%2FRepresentationDefs.lean#l233-hcparamrootcone) · [Lean 源码 · 选择检测根锥的整数顺序](/?file=src%2FLib%2FDiscreteSeries%2FFlenstedJensen%2FKTypeProjection.lean&view=source&end=31#L16)
 
-用实解析曲线 $b(t)$ 从单位元走到题设的 $b$。投影积分与预期右边作为 $t$ 的函数都实解析，左边使用系数在每个酉矩阵处解析并对紧群积分。故只需在 $b(t)$ 足够接近单位元时证明等式。令 $a$ 为 $x$ 的符号块对角部分，$z=a^{-1}x$。对 $\psi_\lambda(xkb(t))$ 选块对角因子 $ak$，因 $k^{-1}zk b(t)$ 对所有 $k\in K$ 仍严格增生。展开系数积分并合并两个紧群变量，得到原投影等于
+以实解析曲线 $b(t)$ 从单位元连到 $b$。投影积分及所求右边作为 $t$ 的函数都实解析，左侧由系数的解析性和紧群上的解析族积分得到。故由恒等定理，只须在 $b(t)$ 充分接近单位元时证明等式。令 $a$ 为 $x$ 的符号块对角部分，$z=a^{-1}x$。对 $\psi_\lambda(xkb(t))$ 取块对角因子 $ak$，因为 $k^{-1}zk b(t)$ 对所有 $k\in K$ 一致保持严格增生。展开系数积分并重排两个紧群变量，得原投影等于 [从单位元出发的实解析曲线](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FHolomorphic%2FHolomorphicExtension.lean#l68-exists_analytic_path)
 
 $$
 \frac1{c_\Lambda}\iint_{K^2}

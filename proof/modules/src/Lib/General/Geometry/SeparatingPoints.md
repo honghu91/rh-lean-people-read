@@ -6,13 +6,13 @@
 
 ### L21 exists_countable_residue_point
 
-由 `SpecToEquivOfField`，域值点从其像点 $z$ 的剩余域分解，得到 $\kappa(z)\to K$。取包含像点的仿射开 $W$。L14 给坐标环可数，茎是其局部化，元素由分子与分母表示，故可数。$\kappa(z)$ 是该茎的商，因而可数。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FGeometry%2FSeparatingPoints.lean&view=source&end=24#L21)
+由 `SpecToEquivOfField`，域值点经过其像点 $z$ 的剩余域分解，给出 $\kappa(z)\to K$。取包含像点的仿射开 $W$，其坐标环可数。茎是坐标环的局部化，元素由分子和分母表示，所以可数。$\kappa(z)$ 是该茎的商，因而可数。 [仿射开集的截面环可数](/proof/notes?file=src%2FLib%2FGeneral%2FGeometry%2FSeparatingPoints.lean#l14-countable_sections) · [Lean 源码](/?file=src%2FLib%2FGeneral%2FGeometry%2FSeparatingPoints.lean&view=source&end=24#L21)
 
 ### L29 exists_generic_member
 
-先给出局部构造。任取开集 $V$ 和 $c\in\overline V\cap U$。在 $\phi(c)$ 周围取仿射开 $W$，用全纯性和局部连通性选 $c$ 的连通开邻域 $N\subset U$，使 $\phi(N)$ 落在 $W$，且每个 $f\in\Gamma(W,\mathcal O)$ 沿 $\phi$ 的取值在 $N$ 全纯。非零值集合 $D_f$ 开，由 `closure_residualEq`，在余稠密集上 $D_f$ 与其闭包的成员条件一致。L14 给这些 $f$ 可数，由 Baire 性可选 $b\in N\cap V$ 同时满足所有条件。若 $f$ 在 $N$ 某处非零，恒等定理使它在 $b$ 的每个邻域某处非零，故 $b\in\overline{D_f}$，继而 $b\in D_f$。因此每个包含 $\phi(e)$ 的基本开集（$e\in N$）也包含 $\phi(b)$，即 $\phi(b)$ 的像点专化到这些 $\phi(e)$ 的像点。
+设复点族在非空连通开集 $U$ 上全纯。任取开集 $V$ 和 $c\in\overline V\cap U$。在 $\phi(c)$ 周围取仿射开 $W$，选 $c$ 的连通开邻域 $N\subset U$，使 $\phi(N)$ 落在 $W$，且每个 $f\in\Gamma(W,\mathcal O)$ 沿 $\phi$ 的取值在 $N$ 全纯。每个非零值集合 $D_f$ 开，其闭包与自身之差是无处稠密集。仿射截面环可数，由 Baire 性可取 $b\in N\cap V$ 同时避开这些差集。若 $f$ 在 $N$ 某处取值非零，恒等定理使其在 $b$ 的任意邻域某处非零。于是 $b\in\overline{D_f}$，进而 $b\in D_f$。所以每个包含 $\phi(e)$ 的基本开集（$e\in N$）也包含 $\phi(b)$，即 $\phi(b)$ 的像点专化到各 $\phi(e)$ 的像点。 [仿射开集的截面环可数](/proof/notes?file=src%2FLib%2FGeneral%2FGeometry%2FSeparatingPoints.lean#l14-countable_sections)
 
-以 $V=U$ 先得到一个 $b\in U$。固定此 $b$，令 $G$ 为满足「在自身某个开邻域上所有像点都是 $\phi(b)$ 的专化」的点集。$G$ 开且与 $U$ 相交。对任意 $c\in\overline G\cap U$，用局部构造并取 $V=G$，得到 $b'\in G$，它的像点专化到 $c$ 附近的像点。$\phi(b)$ 的像点又专化到 $\phi(b')$ 的像点，故由传递性 $c\in G$。连通性给 $U\subseteq G$，即结论。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FGeometry%2FSeparatingPoints.lean&view=source&end=48#L29)
+以 $V=U$ 用局部构造取 $b\in U$。固定此点，令 $G\subseteq U$ 为满足「在某个开邻域上所有像点都是 $\phi(b)$ 的专化」的参数集。它非空且开。对任意 $c\in\overline G\cap U$，用局部构造并取 $V=G$，得 $b'\in G$，其像点专化到 $c$ 附近的像点。$\phi(b)$ 的像点专化到 $\phi(b')$ 的像点，由传递性得 $c\in G$。所以 $G$ 在 $U$ 中也闭，连通性给 $G=U$。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FGeometry%2FSeparatingPoints.lean&view=source&end=48#L29)
 
 ### L53 IsDenseFamily.surjective
 
@@ -24,8 +24,8 @@
 
 ### L72 IsSeparatingFamily.hom_ext
 
-因 $G$ 在 $S$ 上分离，$f,g$ 的等化子是 $X$ 的闭子概形。每个 $e_z$ 由给定等式通过等化子，所以 L53 给等化子到 $X$ 满射。约化源上的分离外延引理 `ext_of_isDominant_of_isSeparated` 将等化子上的等式传到整个 $X$。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FGeometry%2FSeparatingPoints.lean&view=source&end=74#L72)
+因 $G$ 在 $S$ 上分离，$f,g$ 的等化子是 $X$ 的闭子概形。每个 $e_z$ 由给定等式经等化子分解，故由稠密族的满射判据，等化子到 $X$ 满射。$X$ 约化，等化子到 $X$ 占优，因而由 `ext_of_isDominant_of_isSeparated`，$f,g$ 在整个 $X$ 上相等。 [普遍闭态射的稠密族满射判据](/proof/notes?file=src%2FLib%2FGeneral%2FGeometry%2FSeparatingPoints.lean#l53-isdensefamilysurjective) · [Lean 源码](/?file=src%2FLib%2FGeneral%2FGeometry%2FSeparatingPoints.lean&view=source&end=74#L72)
 
 ### L79 IsSeparatingFamily.exists_map_of_coords
 
-用 `exists_hom_projSpace` 将 $W$ 写成超平面束沿 $f:X\to\mathbb P^\iota_S$ 的拉回，用 `exists_isClosedImmersion` 将 $M$ 写成同束沿闭浸入 $j:G\to\mathbb P^\iota_S$ 的拉回。对应复点坐标相同，且基点在 $S$ 上相同，所以 $f(e_z)=j(p_z)$。由复点稠密，$f^{-1}(j(G))$ 稠密。约化性及 `exists_lift_of_dense_preimage` 让 $f$ 经 $j$ 分解为 $d$。消去单态射 $j$ 得 $d(e_z)=p_z$，并由拉回复合得 $d^*M=W$。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FGeometry%2FSeparatingPoints.lean&view=source&end=87#L79)
+线性系 $W$ 是标准超平面线性系沿 $f:X\to\mathbb P^\iota_S$ 的拉回，给出射影嵌入的线性系 $M$ 是标准线性系沿闭浸入 $j:G\to\mathbb P^\iota_S$ 的拉回。对应复点的齐次坐标相同，且在 $S$ 上有同一基点，所以 $f(e_z)=j(p_z)$。由复点稠密，$f^{-1}(j(G))$ 稠密。$X$ 约化，故 $f$ 经 $j$ 分解为 $d$。消去单态射 $j$ 得 $d(e_z)=p_z$，由拉回复合得 $d^*M=W$。 [线性系给出到射影空间的态射](/proof/notes?file=src%2FLib%2FGeneral%2FGeometry%2FProjectiveSpace.lean#l290-linebundleislinearsystemexists_hom_projspace) · [射影嵌入给出闭浸入](/proof/notes?file=src%2FLib%2FGeneral%2FGeometry%2FTensorPowers.lean#l36-linebundleisprojembeddingexists_isclosedimmersion) · [约化源上的稠密逆像与分解](/proof/notes?file=src%2FLib%2FGeneral%2FGeometry%2FReducedClosure.lean#l105-exists_lift_of_dense_preimage) · [Lean 源码](/?file=src%2FLib%2FGeneral%2FGeometry%2FSeparatingPoints.lean&view=source&end=87#L79)
