@@ -11,7 +11,7 @@ $$
 \prod_{w\nmid\infty}|x_w|_w .
 $$
 
-无穷部分使用复坐标。有限位的乘积只在有限多个非单位坐标上需要计算。每个坐标的绝对值都乘法，两个伊代尔的有限非单位位置之并仍有限，所以乘积也乘法，并且单位元的模为一。 [Lean 源码 · 定义模并利用有限支撑验证乘法性](/?file=src%2FLib%2FAdelic%2FAdeles%2FAdelicAbs.lean&view=source&end=18#L13)
+Lean 中的阿代尔环在每个无穷位使用复坐标，这一模在无穷位一律取模平方。有限位的乘积只需计算有限多个非单位分量。每个坐标的绝对值都乘法，两个伊代尔的有限非单位位置之并仍有限，所以乘积也乘法，且单位元的模为一。 [Lean 源码 · 定义模并利用有限支撑验证乘法性](/?file=src%2FLib%2FAdelic%2FAdeles%2FAdelicAbs.lean&view=source&end=18#L13)
 
 ### L20 ideleAbs_nonneg_and_ne_zero
 
@@ -27,11 +27,11 @@ $$
 
 ### L28 continuous_ideleAbs
 
-有限分量处处为单位的伊代尔构成单位元附近的开子群条件。那里模只取无穷位的有限乘积，而坐标投影和取模平方连续，所以在单位元连续。由乘法性，用平移把单位元处的连续性搬到任意点。 [Lean 源码 · 在全有限单位开集内化为无穷位连续函数](/?file=src%2FLib%2FAdelic%2FAdeles%2FAdelicAbs.lean&view=source&end=31#L28)
+有限分量处处为局部单位的伊代尔构成开子群。在该子群上，模只取无穷位的有限乘积，而坐标投影和取模平方连续，故模在单位元连续。由乘法性，平移将单位元处的连续性传到任意点。 [Lean 源码 · 在全有限单位开集内化为无穷位连续函数](/?file=src%2FLib%2FAdelic%2FAdeles%2FAdelicAbs.lean&view=source&end=31#L28)
 
 ### L35 ideleAbs_toAdele
 
-对全虚数域的非零有理点 $x\in E^\times$，它的主伊代尔在各位取 $x$ 的局部像。每个无穷位对应一对共轭嵌入，局部贡献正是复数模平方。将有限位按素理想重编以后，所有因子的乘积就是数域乘积公式的左边，故等于一。 [Lean 源码 · 将主伊代尔的坐标识别为乘积公式的各项](/?file=src%2FLib%2FAdelic%2FAdeles%2FAdelicAbs.lean&view=source&end=37#L33)
+设 $E$ 为全虚数域，每个无穷位已选定一个复嵌入。对 $x\in E^\times$，主伊代尔在各位取 $x$ 的局部像。每个无穷位对应一对共轭嵌入，归一化局部绝对值为复数模平方。将有限位按非零素理想重编后，乘积正是数域乘积公式的左边，故等于一。 [Lean 源码 · 将主伊代尔的坐标识别为乘积公式的各项](/?file=src%2FLib%2FAdelic%2FAdeles%2FAdelicAbs.lean&view=source&end=37#L33)
 
 ### L39 ideleAbs_star
 
@@ -39,4 +39,4 @@ $$
 
 ### L42 ideleAbs_eq_one_of_mem_unitary
 
-若 $\bar x x=1$，则乘法性和共轭不变性给出 $|x|_{\mathbb A}^2=1$。因为模严格正，所以 $|x|_{\mathbb A}=1$。 [Lean 源码 · 对酉等式取模及非负平方根](/?file=src%2FLib%2FAdelic%2FAdeles%2FAdelicAbs.lean&view=source&end=43#L42)
+设 $E$ 为 CM 域。若 $\bar x x=1$，则乘法性和共轭不变性给出 $|x|_{\mathbb A}^2=1$。因为模严格正，所以 $|x|_{\mathbb A}=1$。 [伊代尔的模在共轭下不变](/proof/notes?file=src%2FLib%2FAdelic%2FAdeles%2FAdelicAbs.lean#l39-ideleabs_star) · [Lean 源码 · 对酉等式取模及非负平方根](/?file=src%2FLib%2FAdelic%2FAdeles%2FAdelicAbs.lean&view=source&end=43#L42)

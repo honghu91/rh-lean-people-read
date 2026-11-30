@@ -8,7 +8,7 @@
 
 ### L35 isRowType_auxPair
 
-固定 $1\le j\le m$。在嵌入 $\sigma$，第 $q$ 个跳点记为 $u=\lfloor t/2\rfloor-\operatorname{cmSign}(\sigma)(\varsigma_q+w_j)$。若 $q+1<k$，则 $\varsigma_q=\lfloor k/2\rfloor-1-q$，从而 $|\operatorname{cmSign}(\sigma)u+w_j|\le t$，属于高窗口。其他 $q$ 对应 $i=q+2-k\in[1,m]$，此时 $\varsigma_q=h_2-w_i$，$\varsigma_q+w_j=h_2+(j-i)h$。由半间隙和尺度，得 $h_2/2\le |u|\le h_2^2$，属于低窗口。高窗口离零的距离超过 $2h_2^2$，所以每个嵌入的低跳点至多 $m$ 个；乘 $k\le r$ 给计数界。最后，$\sigma$ 与 $\bar\sigma$ 在同一 $q$ 的两个跳点相加为 $2\lfloor t/2\rfloor\ge0$，故至多一个为负。逐个 $q$ 计数即得两个嵌入的负跳点总数至多 $r$。[跳点窗口的条件](/proof/notes?file=src%2FNew%2FSelmer%2FDeterminantBound.lean#l64-isrowtype) · [Lean 源码 · 按参数的两段公式估计](/?file=src%2FNew%2FRows%2FSeparation.lean&view=source&end=41#L32)
+固定 $1\le j\le m$。在嵌入 $\sigma$，第 $q$ 个跳点为 $u=\lfloor t/2\rfloor-\operatorname{cmSign}(\sigma)(\varsigma_q+w_j)$，其中 $0\le q<r$。若 $q+1<k$，则 $\varsigma_q=\lfloor k/2\rfloor-1-q$。将它代入，用 $k\le t$ 得 $|\operatorname{cmSign}(\sigma)u+w_j|\le t$，属于高窗口。其余 $q$ 对应 $i=q+2-k\in[1,m]$，有 $\varsigma_q=h_2-w_i$，所以 $\varsigma_q+w_j=h_2+(j-i)h$。由半间隙和尺度界得 $h_2/2\le |u|\le h_2^2$，属于低窗口。高窗口离零超过 $2h_2^2$，故每个嵌入上绝对值至多 $2h_2^2$ 的跳点数至多 $r+1-k=m$。乘 $k\le r$，得所需低跳点计数界 $rm$。最后，$\sigma$ 与 $\bar\sigma$ 在同一 $q$ 的跳点之和为 $2\lfloor t/2\rfloor\ge0$，故每对至多一个为负。按 $r$ 对计数，两嵌入的负跳点总数至多 $r$。 [低、高跳点窗口及计数条件](/proof/notes?file=src%2FNew%2FSelmer%2FDeterminantBound.lean#l64-isrowtype) · [行参数的分段公式](/proof/notes?file=src%2FNew%2FSeesaw%2FIndexTypes.lean#l126-datarowparameter) · [Lean 源码 · 按参数的两段公式估计](/?file=src%2FNew%2FRows%2FSeparation.lean&view=source&end=41#L32)
 
 ### L44 Data.eSign
 
@@ -20,7 +20,7 @@
 
 ### L51 Data.linePair
 
-构造三个角色与取值点组成的对。无符号一项取 $\nu=\mu_j^0\upsilon^n$、$z=\mathrm{heckeCount}$，其中 $n=j+\lfloor(t-11m-1)/2\rfloor$，故 $\nu$ 的负权参数为 $w_j(\tau)-n$。符号 $s$ 的一项取 $\nu=\upsilon^{-e_s}\chi^{sj}$、$z=e_s$，负权参数处处为 $e_s$。这些角色都在所选位点之外驯平凡，尺度条件使 $1\le z\le t$ 且 $z$ 不超过逐位负权参数。[Lean 源码 · 三个对及参数界](/?file=src%2FNew%2FRows%2FSeparation.lean&view=source&end=59#L49)
+固定提升指标 $j$。构造特征标与取值点的三个对。无符号一项取 $\nu=\mu_j^0\upsilon^n$、$z=\mathrm{heckeCount}$，其中 $n=j+\lfloor(t-11m-1)/2\rfloor$，故 $\nu$ 的负权参数为 $w_j(\tau)-n$。符号 $s$ 的一项取 $\nu=\upsilon^{-e_s}\chi^{sj}$、$z=e_s$，负权参数处处为 $e_s$。这些特征标的驯部分在所选位点之外平凡。数据的尺度界给 $1\le z\le t$，且每处负权参数都介于 $z$ 与 $4b$ 之间，所以三个对符合定义。 [Lean 源码 · 三个对及参数界](/?file=src%2FNew%2FRows%2FSeparation.lean&view=source&end=59#L49)
 
 ### L63 Data.heckeValueProd
 
@@ -28,7 +28,7 @@
 
 ### L73 Data.exists_isFlat
 
-设 $n$ 的基数为 $2z$ 且 $4\le2z\le t_D$，$\chi$ 为无穷权为零的 tame 特征标。取 $\nu=\chi\,\upsilon^{-z}$，其中 $\upsilon=\mathrm{upsilonU1}$ 的无穷权在每个无穷位均为 $1$。于是 $\nu$ 的无穷权处处为 $-z$。$\upsilon$ 的 tame 部分平凡，故 $\nu$ 的 tame 部分仍为 $\chi$ 的 tame 部分。取点 $z$、每处权参数均为 $z$，得 $\mathrm{rankTwist}(\nu,n)=\nu\upsilon^z=\chi$。由 $2z=|n|$ 和秩范围，满足提升秩条件；逐处权参数为 $z$ 就是平坦条件。其余高度界由 $z\le t_D$ 及数据的尺度成立。 [Lean 源码 · 用权为 1 的特征标修正无穷权](/?file=src%2FNew%2FRows%2FSeparation.lean&view=source&end=78#L71)
+设有限指标集 $n$ 的基数为 $2z$，且 $4\le2z\le t_D$，$\chi$ 为无穷权零且驯部分支撑于所选位点的特征标。取 $\nu=\chi\,\upsilon^{-z}$，其中 $\upsilon=\mathrm{upsilonU1}$ 在每个无穷位的权为 $1$，驯部分平凡。因此 $\nu$ 的无穷权处处为 $-z$，驯部分与 $\chi$ 相同。以 $z$ 为取值点和每处负权参数，得到 $\mathrm{rankTwist}(\nu,n)=\nu\upsilon^z=\chi$。条件 $2z=|n|$ 和给定秩界保证提升秩条件，逐处负权参数为 $z$ 给出平坦条件。余下的权上界由 $z\le t_D$ 和数据尺度保证。 [Lean 源码 · 用权为 1 的特征标修正无穷权](/?file=src%2FNew%2FRows%2FSeparation.lean&view=source&end=78#L71)
 
 ## 平凡扭转提供的负高度
 
@@ -40,16 +40,16 @@ $$
 B_0-\sum_\tau\operatorname{jetSize}(w_0(\tau)).
 $$
 
-选一个与 $p$ 提升秩相同的平坦对 $q$。设 $I_q=\mathrm{intAlgPart}_q(1)$，取非零辅助数 $H=I_q/\|u_p\|^2$。在各有限位点，$H\|u_p\|^2=I_q$；整测度引理给出 $I_q$ 的绝对值至多为 $1$，所以局部对数上界可取零。 [Lean 源码 · 选平坦对与共同辅助数](/?file=src%2FNew%2FRows%2FSeparation.lean&view=source&end=89#L80) · [引用引理 · 整测度在平凡特征标处的取值](/proof/notes?file=src%2FNew%2FExchange%2FTriangleLevelExponent.lean#l40-datatamecharisintegralmeasurenorm_apply_one_le)
+选一个与 $p$ 提升秩相同且秩扭转为平凡特征的平坦对 $q$。设 $I_q=\mathrm{intAlgPart}_q(1)$，它非零，平凡提升的平方范数也非零。取共同辅助数 $H=I_q/\|u_p\|^2$。在各有限嵌入下，$H\|u_p\|^2=I_q$。整测度引理给 $I_q$ 的局部绝对值至多 $1$，所以局部对数上界均可取零。 [平坦对的构造](/proof/notes?file=src%2FNew%2FRows%2FSeparation.lean#l73-dataexists_isflat) · [整测度在平凡特征标处的取值界](/proof/notes?file=src%2FNew%2FExchange%2FTriangleLevelExponent.lean#l40-datatamecharisintegralmeasurenorm_apply_one_le) · [归一化代数部分非零](/proof/notes?file=src%2FNew%2FExchange%2FTriangleLevelExponent.lean#l137-datapairintalgpart_ne_zero) · [Lean 源码 · 选平坦对与共同辅助数](/?file=src%2FNew%2FRows%2FSeparation.lean&view=source&end=89#L80)
 
-对任意复自同构，若它不固定基虚二次域 $K$，与复共轭复合后便固定 $K$，所有取值的绝对值不变。故可对 $p,q$ 使用同一个固定 $K$ 的自同构下的平凡提升范数公式。两个对秩相同，所以该公式中的共同主常数相消。平坦对的权差为零，其误差至多为 $4f$；秩一对的误差至少为 $-4f$。因此有
+对任意复域自同构，若它在基虚二次域 $K$ 上为共轭嵌入，则在其输出复合复共轭，便得到固定 $K$ 的自同构，且所有取值的绝对值不变。于是可用同一个固定 $K$ 的自同构计算 $p,q$ 的平凡提升范数。两个对的提升秩相同，范数公式中的公共常数相消。平坦对的权差为零，其误差至多 $4f$，秩一对的误差至少为 $-4f$。因此
 
 $$
 \log|\sigma(\|u_q\|^2)|-\log|\sigma(\|u_p\|^2)|
 \le 8f-\sum_\tau \operatorname{jetSize}(c_p(\tau)-p.z).
 $$
 
-计算 $I_q$ 的归一化，产生 $\log(\mathrm{chosenGroupOrder})+8fq.z\log g_{\mathrm{Prod}}$。秩一条件和尺度比较给出 $w_0(\tau)\le c_p(\tau)-p.z$，故由 jet 大小的单调界可将每个减项换成 $\operatorname{jetSize}(w_0(\tau))$。正的三项和 $\log(\mathrm{chosenGroupOrder})+8f q.z\log g_{\mathrm{Prod}}+8f$ 至多为 $B_0$。于是同一个 $H$ 的全部复共轭也满足命题所需的高度界。 [引用引理 · 同秩平凡提升的对数范数](/proof/notes?file=src%2FNew%2FExchange%2FAlgebraicPartConjugates.lean#l52-datapairlog_norm_map_norm_sq_triviallift) · [引用引理 · 固定 $K$ 的绝对值比较](/proof/notes?file=src%2FNew%2FRows%2FMemberKernels.lean#l37-parametersexists_algequiv_norm_eq) · [Lean 源码 · 归一化与比较 jet 大小](/?file=src%2FNew%2FRows%2FSeparation.lean&view=source&end=95#L87)
+计算 $I_q$ 的归一化，在共轭对数界中加上 $\log(\mathrm{chosenGroupOrder})+8fq.z\log g_{\mathrm{Prod}}$。秩一条件和尺度界给出 $w_0(\tau)\le c_p(\tau)-p.z$。大小比较引理取零附加量，给 $\operatorname{jetSize}(w_0(\tau))$ 不超过相应的减项。又 $\log(\mathrm{chosenGroupOrder})+8f q.z\log g_{\mathrm{Prod}}+8f\le B_0$，所以同一个 $H$ 的所有复共轭下的对数也满足所需高度界。 [同秩平凡提升的对数范数式](/proof/notes?file=src%2FNew%2FExchange%2FAlgebraicPartConjugates.lean#l52-datapairlog_norm_map_norm_sq_triviallift) · [固定虚二次域的自同构可用于比较绝对值](/proof/notes?file=src%2FNew%2FRows%2FMemberKernels.lean#l37-parametersexists_algequiv_norm_eq) · [jet 大小的比较](/proof/notes?file=src%2FNew%2FColumns%2FSizeEstimates.lean#l55-datajetsize_le_add) · [Lean 源码 · 归一化与比较 jet 大小](/?file=src%2FNew%2FRows%2FSeparation.lean&view=source&end=95#L87)
 
 [Lean 源码](/?file=src%2FNew%2FRows%2FSeparation.lean&view=source&end=95#L83)
 
@@ -57,7 +57,7 @@ $$
 
 ### L107 Data.cosetKernelSum_eq_fNatural
 
-固定一项 $i$，设它用于迹角色的矩阵分解为 $i_1=uw$，其中 $w$ 是剩余行固定矩阵。按填入的正、负指标，将载体与添块的 $W_j$ 重编号为明确的符号分解。角色有恒等式
+固定选择 $i$，设其剩余矩阵在共同模平方下分解为 $i_1=uw$，其中 $w$ 是用于行固定的矩阵。按填入的正、负指标，将载体与添块的 $W_j$ 重编号为符号分解。特征标满足恒等式
 
 $$
 \mathrm{bigChar}(\vartheta,j)\upsilon^m
@@ -94,9 +94,9 @@ $$
 \int \overline{F F_i^\natural}\,\theta^\circ(\zeta)=0.
 $$
 
-先用辅助提升的单射性及有限维性，说明该提升与其伴随的复合在源层空间满射。因此任意 $F$ 可经辅助下降取得。下降的调和多项式与已知全纯数据相容，给 $\bar F$ 的权 $k=\mathrm{conjHolWeight}$；令 $w=\mathrm{kernelWeight}$，L169 给各 $F_i^\natural$ 权 $k-w$。两权满足全纯隔离所需的优势性、间隙和大小条件。[Lean 源码 · 由辅助提升得到共轭形式的全纯型](/?file=src%2FNew%2FRows%2FSeparation.lean&view=source&end=214#L195) · [两权的间隙及界](/proof/notes?file=src%2FNew%2FExchange%2FGridModuli.lean#l78-dataconjholweight_kernelweight_bounds)
+用辅助提升的单射性，得到该提升与其伴随在源层空间上的复合单射。源层空间有限维，所以复合满射。于是任意 $F$ 可写成某个目标形式的辅助下降。利用下降的调和多项式和全纯数据的相容性，得到 $\bar F$ 的全纯权 $k=\mathrm{conjHolWeight}$。令 $w=\mathrm{kernelWeight}$，L169 给每个 $F_i^\natural$ 的全纯权 $k-w$。这两权满足隔离所需的优势性、间隙和大小条件。 [辅助提升的单射性](/proof/notes?file=src%2FNew%2FExchange%2FCharacterLiftNorm.lean#l147-dataauxlift_injective) · [两种权的间隙与大小界](/proof/notes?file=src%2FNew%2FExchange%2FGridModuli.lean#l78-dataconjholweight_kernelweight_bounds) · [Lean 源码 · 由辅助下降得到复共轭形式的全纯权](/?file=src%2FNew%2FRows%2FSeparation.lean&view=source&end=214#L195)
 
-若 $F\ne0$，在 $\bar F$ 选近极大点，得到全局模的两倍上界。每个模至少达此处的点 $z$ 都避开尖点，第一极小值达到载体逼近的阈值。于是可选依赖 $z$ 的 $K=\sum_i c_i F_i^\natural(z\,\cdot)$ 近似固定 $K_0$。为应用隔离引理，要证 $\int\overline{\bar F(z u)}K(u)M_w(u)\,du=0$。这里被积的全局部分是良型形式乘这些 $F_i^\natural$ 的线性组合，均为主层上的快速衰减形式。用小空间的稳定范围再生公式，把实卷积写成有限的全局核周期。对于每个类、每个基多项式，选仅在此类有一项的表，以该项读出指定 Weyl 基多项式。原假设取共轭就消去该周期。所有可积项的有限和也为零。[Lean 源码 · 近极大点、逼近和稳定范围再生](/?file=src%2FNew%2FRows%2FSeparation.lean&view=source&end=229#L215) · [Lean 源码 · 单类表消去核周期](/?file=src%2FNew%2FRows%2FSeparation.lean&view=source&end=236#L230)
+若 $F\ne0$，给 $\bar F$ 选一个非零近极大点，其模的两倍控制全局模。任一点 $z$ 处的函数模若至少达到该近极大点的函数模，其第一极小值达到载体逼近的阈值。于是可用依赖 $z$ 的 $K=\sum_i c_i F_i^\natural(z\,\cdot)$ 逼近固定的 $K_0$。取 $M_w$ 为权对应的全纯主子式。为应用隔离引理，要证 $\int\overline{\bar F(z u)}K(u)M_w(u)\,du=0$。对应的全局函数由 $F$ 与各 $F_i^\natural$ 的乘积作线性组合，在公共主同余层上均快速衰减。小空间的稳定范围再生公式将无穷位卷积写成有限的全局核周期。对每个类与基多项式，选只在该类上非零的一项表，使其对应指定的 Weyl 基多项式。原假设在取共轭后消去该周期。有限和的各项均可积，故整个卷积为零。 [近极大点的第一极小值界](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FHolomorphic%2FNearMaximum.lean#l27-exists_near_max) · [小空间 theta 核的稳定范围再生公式](/proof/notes?file=src%2FLib%2FWeil%2FFock%2FReproducingFormula.lean#l100-reproducing_formula_modkernel) · [Lean 源码 · 近极大点、逼近和稳定范围再生](/?file=src%2FNew%2FRows%2FSeparation.lean&view=source&end=229#L215) · [Lean 源码 · 单类表消去核周期](/?file=src%2FNew%2FRows%2FSeparation.lean&view=source&end=236#L230)
 
 隔离引理遂给 $|K_0(1)|\le(4(5b)^{7\nu}+1)\epsilon$，与载体逼近给出的严格反向界矛盾。因此 $F=0$。[近极大点的隔离](/proof/notes?file=src%2FNew%2FRows%2FSparseThetaSum.lean#l62-isolation) · [载体近似中的严格界](/proof/notes?file=src%2FNew%2FRows%2FNaturalFormNear.lean#l65-dataexists_fnatural_approx)
 

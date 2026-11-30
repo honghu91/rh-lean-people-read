@@ -4,7 +4,7 @@
 
 ### L20 Data.GaugeLe.restrictToY_of_diag
 
-设 $d$ 在权嵌入下的矩阵为末坐标对角阵，在 $\overline{l(\tau)}$ 属于 $\pi$ 的支集时末对角元为 $N$，其余为 $1$。设 $\phi$ 在以 $d$ 平移的格中 gauge 至多为 $c$。计算 $Y_m$ 上 $g$ 的限制值时，把它嵌入 $X_m$ 的块对角点，再用分支交织公式把 $d^{-1}$ 移过分支矩阵。该移动在位点 $\tau$ 只引入末坐标的 $\operatorname{branchExp}(\tau)$ 次幂。由于 $\bar\pi$ 的局部阶数在被选处为一次、其余为零，这个因子的范数与限制映射中的 $\Phi_\tau(\bar\pi)^{-\operatorname{branchExp}(\tau)}$ 恰抵销。剩下的分支矩阵系数全整，其算子 gauge 至多为 $1$，于是限制后的 gauge 仍至多为 $c$。 [Lean 源码 · 分支交织、局部赋值抵销和整矩阵界](/?file=src%2FNew%2FSeesaw%2FLiftCharacters.lean&view=source&end=33#L20) · [限制映射及归一化](/proof/notes?file=src%2FNew%2FColumns%2FColumnDefs.lean#l93-datarestricttoy)
+固定在素数 $p$ 上的嵌入。设有限酉点 $d$ 在权嵌入下只有末对角元可能不是 $1$，且该元在 $\overline{l(\tau)}$ 属于 $\pi$ 的支集时为 $N$，否则为 $1$。设 $\phi$ 在以 $d$ 平移的格中 gauge 至多为 $c$。计算 $Y_m$ 上 $g$ 的限制值时，将 $g$ 嵌入 $X_m$ 的块对角点，再用分支交织公式把 $d^{-1}$ 移过分支矩阵。此时在位点 $\tau$ 引入末坐标的逆元的 $\operatorname{branchExp}(\tau)$ 次幂。在 $\overline{l(\tau)}$ 除尽 $\pi$ 时，$\Phi_\tau(\bar\pi)$ 与 $N$ 在该 $p$ 进嵌入下局部范数相同，否则前者的局部范数为 $1$。因此交织公式给出的标量范数与限制定义中的 $\Phi_\tau(\bar\pi)^{-\operatorname{branchExp}(\tau)}$ 的范数恰好相等。剩下的分支矩阵系数全整，算子 gauge 至多为 $1$，故在未平移的格上，限制的 gauge 至多为 $c$。 [限制映射及其归一化](/proof/notes?file=src%2FNew%2FColumns%2FColumnDefs.lean#l93-datarestricttoy) · [整数分支矩阵的交织公式](/proof/notes?file=src%2FLib%2FGLn%2FBranching%2FBranching.lean#l230-exists_branching_matrix) · [Lean 源码 · 分支交织、局部赋值比较及整矩阵界](/?file=src%2FNew%2FSeesaw%2FLiftCharacters.lean&view=source&end=33#L20)
 
 ### L37 Data.GaugeLe.restrictToY
 
@@ -18,11 +18,11 @@
 
 ### L55 Data.nonInducedPlaces
 
-在指定的 $N$ 进嵌入下，对每个无穷位点 $\tau$ 取其诱导有限位点 $l(\tau)$ 的共轭，组成有限集合 $S_N=\{\overline{l(\tau)}:\tau\in\Phi\}$。 [Lean 源码 · 取所有诱导位点的共轭像](/?file=src%2FNew%2FSeesaw%2FLiftCharacters.lean&view=source&end=55#L53)
+在指定的 $p$ 进嵌入下，对 CM 型中的每个 $\tau$ 取其诱导有限位点 $l(\tau)$ 的共轭，得到有限集合。随后取 $p=N$，记此时的集合为 $S_N=\{\overline{l(\tau)}:\tau\in\Phi\}$。 [权嵌入诱导的有限位点](/proof/notes?file=src%2FNew%2FExchange%2FCrudeModularData.lean#l73-datainducedplace) · [Lean 源码 · 取所有诱导位点的共轭像](/?file=src%2FNew%2FSeesaw%2FLiftCharacters.lean&view=source&end=55#L53)
 
 ### L57 Data.isSplitLevel_nonInducedPlaces
 
-由 $N\equiv1\bmod N_1d$，$N$ 完全分裂。每个 $w\mid N$ 的剩余域为 $\mathbb F_N$，$N$ 在 $w$ 处的阶数为一次，而且任意这样的 $w$ 可从一个已选诱导位点经无穷位点作用并允许一次共轭得到。因此 $S_N\cup\bar S_N$ 是所有 $N$ 上位点。又两个直接诱导位点不会互为共轭，因为它们在 CM 二次子域上的限制相同，而 $N$ 在该二次域分裂，其两个限制不同。故 $S_N$ 与其共轭不交，满足分裂层的条件。 [Lean 源码 · 覆盖、剩余域与共轭不交](/?file=src%2FNew%2FSeesaw%2FLiftCharacters.lean&view=source&end=61#L57)
+专取 $N$ 进嵌入。由 $N\equiv1\bmod N_1d$，$N$ 在 $E$ 完全分裂。每个 $w\mid N$ 的剩余域为 $\mathbb F_N$，$N$ 在 $w$ 处的阶数为一次。CM 型给出的诱导位点加上其共轭穷尽 $N$ 上的位点，故 $S_N\cup\bar S_N$ 是所有 $N$ 上位点。两个直接诱导位点不会互为共轭，因为它们在虚二次子域上的限制相同，而 $N$ 在该二次域分裂，两个共轭位点在该子域上的限制不同。因此 $S_N$ 与其共轭不交，满足分裂层的条件。 [分裂层的局部条件](/proof/notes?file=src%2FNew%2FSeesaw%2FNamesAtSplitLevel.lean#l25-issplitlevel) · [Lean 源码 · 覆盖、剩余域与共轭不交](/?file=src%2FNew%2FSeesaw%2FLiftCharacters.lean&view=source&end=61#L57)
 
 ### L67 Data.diagPointN
 
@@ -49,7 +49,7 @@ d_{j,w}^{-1}k_wd_{j,w}=
 \begin{pmatrix}A&Nb\\c/N&u\end{pmatrix}.
 $$
 
-它为整且末列模 $N$ 等于末基向量，当且仅当 $A,b,c,u$ 为整、末行 $(c,u)$ 模 $N$ 等于标准末行。若 $\bar w\mid\pi$，则 $d_{j,w}=1$，末列条件仍在 $k_w$ 上。酉条件将它转写为 $k^{-1}_{\bar w}$ 的末行条件。因此覆盖所有相关位点后，得到指标非零的局部等价式。 [Lean 源码 · 对角共轭、降模和酉逆的逐项条件](/?file=src%2FNew%2FSeesaw%2FLiftCharacters.lean&view=source&end=95#L84)
+在 $w\mid\pi$ 时，上式为整且其末列模 $N$ 等于末基向量，当且仅当 $A,b,c,u$ 为整且末行 $(c,u)$ 模 $N$ 等于标准末行。若 $\bar w\mid\pi$，则 $d_{j,w}=1$，需要 $k_w$ 为整且其末列满足同余。酉条件把末列同余转写为 $k^{-1}_{\bar w}$ 的末行同余。每个共轭对恰有一处除尽 $\pi$，所以逐处的这些条件等价于指标非零。 [Lean 源码 · 对角共轭、降模和酉逆的逐项条件](/?file=src%2FNew%2FSeesaw%2FLiftCharacters.lean&view=source&end=95#L84)
 
 ### L97 Data.atPlaces_conj_mem_mirabolic
 
@@ -61,7 +61,7 @@ $$
 
 ### L112 Data.fourierOp_mem_column
 
-设 $\phi$ 被列层固定。取任一列层元素 $k$，它共轭后在 $S_N$ 的分量属于 mirabolic。为应用 Fourier 和的换元引理，需要验证当局部矩阵 $a,b$ 使共轭后的 $akb$ 仍在 mirabolic 时，对应的整体作用仍固定 $\phi$。相对于 $k$ 的改动支撑在 $N$ 上。用末列指标的等价式分别检查改动和其逆，可得在 $N$ 上为整，且满足 $\pi$ 处的列层同余。支集条件使它在选择位点也满足层的要求，所以改动属于列层。于是 Fourier 和的换元引理给出 $k$ 固定 $F\phi$。对所有 $k$ 成立，故 $F\phi$ 仍是列形式。 [数学证明 · mirabolic 下的 Fourier 和换元](/proof/notes?file=src%2FNew%2FSeesaw%2FNamesAtSplitLevel.lean#l178-issplitlevelmirabolic_fix_fourierop) · [Lean 源码 · 验证改动属于列层](/?file=src%2FNew%2FSeesaw%2FLiftCharacters.lean&view=source&end=123#L110)
+设 $\phi$ 被列层固定，取列层元素 $k$。它在 $S_N$ 处的分量经 $d_0^{-1}$ 共轭后属于 mirabolic 子群。设 $a,b$ 是 Fourier 换元引理所给的局部元素，$g_a,g_b$ 是它们经共轭嵌入后的整体像。要证明，当 $g_a k g_b$ 的共轭局部分量仍属 mirabolic 时，$g_a k g_b$ 固定 $\phi$。改动 $g_a k g_b k^{-1}$ 支撑在 $N$ 上，其共轭局部分量及其逆均在 mirabolic 子群中。对二者用末列指标的等价式，得到该改动在 $N$ 上为整可逆，且满足 $\pi$ 处的列层同余。选择位点与 $N$ 上位点不交，所以它也属于选择层。于是改动属于列层，$g_a k g_b$ 固定 $\phi$，换元引理遂给出 $k$ 固定 $F\phi$。对所有 $k$ 成立，所以 Fourier 算子保持列空间。 [mirabolic 子群下的 Fourier 和换元](/proof/notes?file=src%2FNew%2FSeesaw%2FNamesAtSplitLevel.lean#l178-issplitlevelmirabolic_fix_fourierop) · [支撑在层素数上时的选择层条件](/proof/notes?file=src%2FNew%2FColumns%2FChainValuation.lean#l166-datamem_chosenlevel_of_supportedon) · [Lean 源码 · 验证改动属于列层](/?file=src%2FNew%2FSeesaw%2FLiftCharacters.lean&view=source&end=123#L110)
 
 ### L128 Data.exists_indexDvd_fourierOp_pow
 
@@ -73,7 +73,7 @@ $$
 
 在双陪集代表上选有理整化坐标，使原整格的规范条件成为 Weyl 系数逐个整。给某个坐标乘 $N$ 的幂，指数取该基指标的末坐标总权重。Weyl 表示在对角矩阵上按填表权重分解，所以这个幂足以吸收 $D d_S$ 到 $D$ 的末坐标差。全体坐标的缩放矩阵为对角阵，行列式是 $N^{t_{a_*}}$，于是从对角整矩阵得到所需的指数见证。 [引用引理 · 行列式给出指数见证](/proof/notes?file=src%2FNew%2FCore%2FModuleIndex.lean#l68-indexdvdof_det_dvd) · [Lean 源码 · 正规化类代表并计算对角权重](/?file=src%2FNew%2FSeesaw%2FLiftCharacters.lean&view=source&end=151#L132)
 
-取 $S$ 为 $\pi$ 的支集，得 $\mathcal A_1$ 到 $\mathcal A_D$ 的一次代价。对 $\phi\in\mathcal A_D$，展开一次 $F$，每项的加法特征标值范数为 $1$，相应整平移不增加 Weyl gauge，共同对角因子将格改为 $\mathcal A_{D d_{S_N}}$。又 $F$ 保持列层。用上式及指数的拉回、复合，每次要求 $F$ 的输出落回 $\mathcal A_D$ 至多再付 $t_{a_*}$。归纳到 $\varrho+1$ 次，可取 $\ell=(\varrho+2)t_{a_*}$ 作为指数。 [Lean 源码 · 初始格切换、逐次拉回并展开 Fourier 算子](/?file=src%2FNew%2FSeesaw%2FLiftCharacters.lean&view=source&end=161#L152)
+取 $S$ 为 $\pi$ 的支集，得从 $\mathcal A_1$ 到 $\mathcal A_D$ 的初始指数界。对 $\phi\in\mathcal A_D$，展开一次 $F$，每项的加法特征标值范数为 $1$，相应整平移不增加 Weyl gauge，共同对角因子使其落在 $\mathcal A_{D d_{S_N}}$。又 $F$ 保持列层。由上式，将一次 $F$ 的输出要求为 $\mathcal A_D$ 中的元素，拉回到输入端至多增加指数 $t_{a_*}$。把这些指数见证依次复合，归纳得到从 $\mathcal A_1$ 到 $F^{\varrho+1}$ 对 $\mathcal A_D$ 的原像的重组满足以 $N^\ell$ 为界的指数整除条件，可取 $\ell=(\varrho+2)t_{a_*}$。 [指数整除允许合成重组矩阵](/proof/notes?file=src%2FNew%2FCore%2FModuleIndex.lean#l20-indexdvd) · [Lean 源码 · 初始格切换、逐次拉回并展开 Fourier 算子](/?file=src%2FNew%2FSeesaw%2FLiftCharacters.lean&view=source&end=161#L152)
 
 交换两个坐标的置换矩阵使 Weyl 对角表示共轭，所以各 $t_a$ 相等。对所有 $a$ 求和，得到全部填表盒数的和，至多为 $\dim_{\mathbb C}\mathcal C\cdot fa$，这里右端的 $a$ 是数据的高度尺度。因初始秩为 $k$，$t_{a_*}\le\dim\mathcal C\cdot fa/k$。再用尺度条件 $(\varrho+2)a/k\le4mb$，故 $\ell\le4mfb\dim\mathcal C$。 [Lean 源码 · 用坐标对称性平均并吸收尺度](/?file=src%2FNew%2FSeesaw%2FLiftCharacters.lean&view=source&end=169#L162)
 
@@ -85,4 +85,4 @@ $$
 
 ### L178 Data.spaceChar_rankTwist
 
-$X_j$ 的秩 $n_j=k+j(t+1)$ 为偶数。于是秩扭转加入的半秩指数，在形成该秩的空间特征标时恰被抵销。剩余特征标就是原链特征标的基变换 $x\mapsto\nu(x/\bar x)$。 [Lean 源码 · 用偶秩代入秩扭转恒等式](/?file=src%2FNew%2FSeesaw%2FLiftCharacters.lean&view=source&end=180#L176)
+$X_j$ 的秩 $n_j=k+j(t+1)$ 为偶数。对任意链指标 $i$，将该秩的秩扭转作用于链特征标，再取对应空间特征标。偶秩使秩扭转加入的半秩指数在形成空间特征标时恰好抵销，余下原链特征标的基变换 $x\mapsto\nu(x/\bar x)$。 [偶秩下取空间特征标消去秩扭转](/proof/notes?file=src%2FLib%2FClassField%2FHeckeCharacter%2FLocalCharacters.lean#l16-spacechar_ranktwist) · [Lean 源码 · 用偶秩代入秩扭转恒等式](/?file=src%2FNew%2FSeesaw%2FLiftCharacters.lean&view=source&end=180#L176)

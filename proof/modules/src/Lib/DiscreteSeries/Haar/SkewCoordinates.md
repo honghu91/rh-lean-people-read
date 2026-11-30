@@ -15,11 +15,11 @@ $$
 
 ### L20 exists_U_coe_eq
 
-若 $X^*JX=J$，则 $J^{-1}X^*J$ 是 $X$ 的左逆。有限阶方阵有左逆即为可逆，所以 $X$ 属于保持 $J$ 的酉群，且其群元素的底层矩阵正是 $X$。 [Lean 源码 · 由保持形式的矩阵等式构造酉群元素](/?file=src%2FLib%2FDiscreteSeries%2FHaar%2FSkewCoordinates.lean&view=source#L20)
+设 $J$ 是 Hermitian 对合。若 $X^*JX=J$，则 $J^{-1}X^*J$ 是 $X$ 的左逆。有限阶方阵有左逆即为可逆，所以 $X$ 属于保持 $J$ 的酉群，且其群元素的底层矩阵正是 $X$。 [Hermitian 对合可逆](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FHaar%2FUnitaryNorm.lean#l36-isherminvolutionisunit) · [Lean 源码 · 由保持形式的矩阵等式构造酉群元素](/?file=src%2FLib%2FDiscreteSeries%2FHaar%2FSkewCoordinates.lean&view=source#L20)
 
 ### L22 isClosedEmbedding_U
 
-在全体矩阵中，$X^*JX=J$ 是闭条件，且该条件蕴含可逆性。逆矩阵在这组矩阵上由连续公式 $J^{-1}X^*J$ 给出，因此只记底层矩阵仍保留原酉群拓扑。由此 $U(J)$ 闭嵌入矩阵空间。 [Lean 源码 · 用可逆 $J$ 的酉群闭嵌入引理](/?file=src%2FLib%2FDiscreteSeries%2FHaar%2FSkewCoordinates.lean&view=source#L22)
+对 Hermitian 对合 $J$，在全体矩阵中 $X^*JX=J$ 是闭条件，且该条件蕴含可逆性。逆矩阵在这组矩阵上由连续公式 $J^{-1}X^*J$ 给出，因此只记底层矩阵仍保留原酉群拓扑。由此 $U(J)$ 闭嵌入矩阵空间。 [Lean 源码 · 用可逆 $J$ 的酉群闭嵌入引理](/?file=src%2FLib%2FDiscreteSeries%2FHaar%2FSkewCoordinates.lean&view=source#L22)
 
 ### L24 continuous_U_iff_matrix
 

@@ -24,4 +24,4 @@ $$
 
 ### L29 酉群测度右不变
 
-对 $h\in U(J)$，右平移 $g\mapsto gh$ 是双射，且 $h^*Jh=J$。在 Cayley 测度的双边乘法不变定理中取左因子为单位元、右因子为 $h$，得到该右平移保测。 [数学证明 · 双边乘法形式的保测定理](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FHaar%2FCompactDualMeasure.lean#l173-measurepreserving_haaru) · [Lean 源码 · 将保测定理用于右平移](/?file=src%2FLib%2FDiscreteSeries%2FHaar%2FHaarMass.lean&view=source&end=30#L29)
+设 $J$ 是 Hermitian 对合，$h\in U(J)$。在 Cayley 测度的双边乘法不变定理中取左因子为单位元、右因子为 $h$，则右平移 $g\mapsto gh$ 保测。 [Cayley 测度在双边乘法下不变](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FHaar%2FCompactDualMeasure.lean#l173-measurepreserving_haaru) · [Lean 源码 · 将保测定理用于右平移](/?file=src%2FLib%2FDiscreteSeries%2FHaar%2FHaarMass.lean&view=source&end=30#L29)

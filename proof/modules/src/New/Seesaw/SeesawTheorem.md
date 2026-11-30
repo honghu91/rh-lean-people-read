@@ -14,7 +14,7 @@
 
 ### L39 Data.exists_stage_cut
 
-固定 $k<m$。记 $Y=Y_k$ 的给定分级，$S=Y.\operatorname{besselFin}$，$J=\operatorname{levelY}(\vartheta,k)$。截断引理的输入是紧开层 $A$、包含 $A$ 的层外整子群，以及一个紧集 $D_0$。每个相关非零点都须能左乘 $S$ 的元素进入 $D_0$。另外，对 $x\in D_0$，需要存在 $r\ge0$，使 $(x u x^{-1})^{q^r}\in A$ 对所有 $u\in J$ 成立。这些输入给出有限的 $T\subset G_f(Y)/J$，它在 $S\cap A$ 下稳定，代表元满足层外整性，并且每个相关非零点的覆盖重数整除某个 $q$ 的幂。覆盖重数数的是使该点落入 $S$ 的平移后的 $T$ 的陪集数。 [引用引理 · 从紧集与共轭幂条件得到有限截断](/proof/notes?file=src%2FNew%2FSeesaw%2FIntegralAsCosetSum.lean#l17-covermultiplicity "从这组定义或引理的第一条中文小节开始")
+固定 $k<m$。记 $Y=Y_k$ 的给定分级，$S=Y.\operatorname{besselFin}$，$J=\operatorname{levelY}(\vartheta,k)$。截断引理需要包含 $J$ 的紧开层 $A$、包含 $A$ 的层外整子群，以及该子群中的紧集 $D_0$。每个相关非零点都须能左乘 $S$ 的元素进入 $D_0$。另外，对 $x\in D_0$，需要存在 $r\ge0$，使 $(x u x^{-1})^{q^r}\in A$ 对所有 $u\in J$ 成立。这些条件给出有限集 $T\subset G_f(Y)/J$，它在 $S\cap A$ 下稳定，代表元满足层外整性。定义覆盖重数为 $S/(S\cap A)$ 中使给定点落入平移 $rT$ 的陪集 $r(S\cap A)$ 的个数，若无穷则记为零。对 $T$ 中的点及每个相关非零点，覆盖重数均整除某个 $q$ 的幂。 [由紧集和共轭幂条件得到有限截断](/proof/notes?file=src%2FNew%2FSeesaw%2FIntegralAsCosetSum.lean#l26-exists_cut_covermultiplicity_dvd)
 
 **第零层。** 取 $A=D_0=K(g)$，即选定位点处的主同余层。$J$ 包含在此层，$K(g)$ 中的元素处处整，且共轭不改变 $K(g)$，所以可取指数 $r=0$。Filling 的支撑定理保证在初始点 $y_0\in K(g)$ 时，每个非零的 Poincaré 项都能由 $S$ 移入 $K(g)$。第零列层嵌入 $Y_0$ 后包含在 $A$ 中，于是可应用截断引理。 [Lean 源码 · 第零列层的嵌入及非零支撑](/?file=src%2FNew%2FSeesaw%2FSeesawTheorem.lean&view=source&end=51#L44)
 
@@ -34,7 +34,7 @@ $$
 
 ### L81 Data.exists_isAdmissibleComb_unfolding
 
-给定无穷变量的系数函数 $a$，以及有限陪集元组上的向量值函数 $S_0(y)$。假设测试函数 $z$ 所给的已展开 Bessel 周期在可积时等于 $a(\xi)L(S_0(y))$，其中 $L$ 线性，初始点在 $K(g)$ 中，末点为单位。要证明，第 $k$ 层提升的配对积分等于 $\kappa L(w)$，其中 $\kappa$ 与扭转和 $S_0$ 无关。$w$ 是以在 $q$ 外整的陪集代表求得的 $S_0(y)$ 的可容许组合，分母参数 $1$，且无扭转支撑时大小至多 $K_*^k$。若某线性作用在各项上对应前 $k$ 层的列层作用，则它固定 $w$。 [Lean 源码 · 周期假设以及系数与不变性结论](/?file=src%2FNew%2FSeesaw%2FSeesawTheorem.lean&view=source&end=89#L77)
+固定 $k\le m$ 及其分级。给定无穷变量的系数函数 $a$ 和有限陪集元组上的向量值函数 $S_0(y)$。设 $\phi$ 为分歧列，$z$ 为相应权的测试形式，$L$ 为线性泛函。假设在初始点属于 $K(g)$、末点为单位时，$z$ 与展开函数的乘积一旦可积，其 Bessel 周期就等于 $a(\xi)L(S_0(y))$。要证第 $k$ 层提升与测试形式的配对积分等于 $\kappa L(w)$，其中 $\kappa$ 只依赖固定数据和 $a$，与扭转和 $S_0$ 无关。$w$ 由以在 $q$ 外整的陪集代表求得的 $S_0(y)$ 作可容许组合，分母参数为 $1$，且扭转支集为空时各复共轭下系数的绝对值和至多 $K_*^k$。在这些取值上实现前 $k$ 层列层作用的任一线性映射都固定 $w$。 [Lean 源码 · 周期假设以及系数与不变性结论](/?file=src%2FNew%2FSeesaw%2FSeesawTheorem.lean&view=source&end=89#L77)
 
 **起点。** $k=0$ 时取 $w=S_0(1)$ 与 $\kappa=a(1)$。Poincaré 积分公式将这一层的配对化为初始 Bessel 周期；它在单位元处正是题设的表达式。单项的系数是 $1$，所以分母、大小和空层作用条件均成立。 [Lean 源码 · 第零层用 Poincaré 周期和单项组合](/?file=src%2FNew%2FSeesaw%2FSeesawTheorem.lean&view=source&end=94#L90)
 
@@ -44,9 +44,9 @@ $$
 S_1(y)=\sum_{t\in T_\vartheta}\nu(t)^{-1}\,S_0\bigl(y[k\leftarrow t]\bigr).
 $$
 
-同时无穷积分产生一个新的只依赖无穷变量和固定开层的函数，作为归纳假设的系数函数。这里 $y[k\leftarrow t]$ 表示只替换第 $k$ 个陪集。积分公式可用，是因为截断集稳定、非零项处有非零覆盖重数，而且内层 Bessel 展开提供下一层所假设的周期等式。将归纳假设应用于 $S_1$，即可得到所需的配对积分。 [引用引理 · theta 提升交换配对](/proof/notes?file=src%2FLib%2FWeil%2FLift%2FArrow.lean#l80-isarrowintegral_mul_formlift_swap) · [引用引理 · Bessel 周期的有限截断公式](/proof/notes?file=src%2FNew%2FSeesaw%2FIntegralAsCosetSum.lean#l67-gradingexists_integral_eq_sum_over_cut) · [Lean 源码 · 替换第 $k$ 个坐标并将内层周期送入归纳假设](/?file=src%2FNew%2FSeesaw%2FSeesawTheorem.lean&view=source&end=114#L95)
+同时无穷积分产生一个新的只依赖无穷变量和固定开层的函数，作为归纳假设的系数函数。这里 $y[k\leftarrow t]$ 表示只替换第 $k$ 个陪集。截断集稳定，非零项上覆盖重数非零，故可用截断公式。各截断陪集有在 $q$ 外整的代表，故替换后的元组仍可用于生成可容许组合。内层 Bessel 展开提供归纳所需的周期等式。应用归纳假设于 $S_1$，得到所需的配对积分。 [交换 theta 提升与测试形式的配对](/proof/notes?file=src%2FLib%2FWeil%2FLift%2FArrow.lean#l80-isarrowintegral_mul_formlift_swap) · [Bessel 周期的有限截断公式](/proof/notes?file=src%2FNew%2FSeesaw%2FIntegralAsCosetSum.lean#l67-gradingexists_integral_eq_sum_over_cut) · [Lean 源码 · 替换第 $k$ 个坐标并将内层周期送入归纳假设](/?file=src%2FNew%2FSeesaw%2FSeesawTheorem.lean&view=source&end=114#L95)
 
-**对系数和层作用的控制。** 因 $\nu(t)$ 正且整除某个 $q$ 的幂，$\nu(t)^{-1}$ 在 $q$ 外整。若 $Q=\varnothing$，截断集由整格稳定子中的陪集组成，并可注入模 $(\bar\pi_G)$ 的矩阵类。该环有 $g^f$ 个元素，矩阵的秩至多 $n_m$，故截断集的基数至多 $(g^f)^{n_m^2}=K_*$。每个倒数权重至多 $1$，所以这一层将大小上界从 $K_*^k$ 放宽到 $K_*^{k+1}$。此外，第 $k$ 个列层的嵌入属于 $S\cap A$，它置换 $T_\vartheta$，且保持覆盖重数。重排上述有限和后，$S_1$ 的作用条件就只剩前 $k$ 层，归纳假设给出最终不变性。 [数学证明 · 层外分母](/proof/notes?file=src%2FNew%2FSeesaw%2FIntegralAway.lean#l21-div_mem_integralaway) · [Lean 源码 · 用主同余指数计数并重排截断和](/?file=src%2FNew%2FSeesaw%2FSeesawTheorem.lean&view=source&end=126#L115)
+因 $\nu(t)$ 正且整除某个 $q$ 的幂，$\nu(t)^{-1}$ 在 $q$ 外整。若 $Q=\varnothing$，截断集由整格稳定子中的陪集组成，并通过取模 $(\bar\pi_G)$ 注入矩阵类。该环有 $g^f$ 个元素，所用方阵的边长至多 $n_m$，故截断集的基数至多 $(g^f)^{n_m^2}=K_*$。每个倒数权重至多 $1$，所以这一层将大小上界从 $K_*^k$ 放宽到 $K_*^{k+1}$。此外，第 $k$ 个列层的像属于 $S\cap A$，它置换 $T_\vartheta$ 且保持覆盖重数。重排有限和后，$S_1$ 的等变性只涉及前 $k$ 层。归纳假设给出最终不变性。 [分母整除层范数幂时的层外整性](/proof/notes?file=src%2FNew%2FSeesaw%2FIntegralAway.lean#l21-div_mem_integralaway) · [覆盖重数的 Bessel 不变性](/proof/notes?file=src%2FNew%2FSeesaw%2FIntegralAsCosetSum.lean#l19-covermultiplicity_smul) · [Lean 源码 · 用主同余指数计数并重排截断和](/?file=src%2FNew%2FSeesaw%2FSeesawTheorem.lean&view=source&end=126#L115)
 
 [Lean 源码](/?file=src%2FNew%2FSeesaw%2FSeesawTheorem.lean&view=source&end=126#L81)
 
@@ -68,7 +68,7 @@ $$
 c=\operatorname{normUnit}\!\left(\frac{a C}{K_*^{2m}}\right).
 $$
 
-在 $c a w_\vartheta$ 的组合中，可以把 $K_*^{2m}$ 吸收到系数中，余下统一因子是 $a C/K_*^{2m}$ 的规范化值。因此该组合使用未缩放的 $\mathrm{reducedVacuum}(t)$，分母参数 $1$，大小至多 $K_*^{3m}$。这个 $c$ 对所有扭转相同。 [数学证明 · 配对求值的统一分母与常数](/proof/notes?file=src%2FNew%2FSeesaw%2FGoodDatumExists.lean#l43-dataexists_isadmissiblecomb_reducedvacuum) · [数学证明 · 用规范化单位吸收分母](/proof/notes?file=src%2FNew%2FSeesaw%2FAdmissibleComb.lean#l79-isadmissiblecombnormunit_smul) · [Lean 源码 · 复合展开和统一缩放](/?file=src%2FNew%2FSeesaw%2FSeesawTheorem.lean&view=source&end=145#L137)
+将两层组合合并后，$w_\vartheta$ 由 $C\,\mathrm{reducedVacuum}(t)$ 生成，分母参数 $K_*^{2m}$，大小参数 $K_*^m$。在 $c a w_\vartheta$ 的组合中，把 $K_*^{2m}$ 乘到系数上，余下统一因子是 $a C/K_*^{2m}$ 的规范化值。该值为零或有限阶，所以保留层外整性，且各复共轭下的模至多一。于是改用未缩放的 $\mathrm{reducedVacuum}(t)$，分母参数为 $1$，大小至多 $K_*^{3m}$。这个 $c$ 对所有扭转相同。 [配对求值给出的统一分母与常数](/proof/notes?file=src%2FNew%2FSeesaw%2FGoodDatumExists.lean#l43-dataexists_isadmissiblecomb_reducedvacuum) · [用规范化单位吸收分母](/proof/notes?file=src%2FNew%2FSeesaw%2FAdmissibleComb.lean#l79-isadmissiblecombnormunit_smul) · [Lean 源码 · 复合展开和统一缩放](/?file=src%2FNew%2FSeesaw%2FSeesawTheorem.lean&view=source&end=145#L137)
 
 配对求值的等变性把有限陪集上的列层作用送到配对核的作用，所以递推得到的不变性也固定 $c a w_\vartheta$。合适数据的存在引理于是给出 $\Psi$，使对 $c a w_\vartheta$ 作配对提升等于用 $\Psi$ 作正定链的组合。最后，对任意测试向量，用上述内积等式及 Poincaré 的线性性，将 $c$ 移入输入 $\mathcal P(c\phi)$。取所有测试向量，得到末层形式相等。再用限制映射 $R$ 的定义，便有
 
