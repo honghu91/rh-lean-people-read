@@ -10,9 +10,9 @@
 
 ### L25 exists_isCoincidenceSet
 
-对每个图，在其通用点上用 $X$ 的分离性选重合理想 $J$，沿任意图坐标环同态后重合正等价于消掉 $J$。图的坐标环是有限型 $k$ 代数，故诺特，$J$ 有有限个极小素理想。对每个这种素理想 $\mathfrak p$，用零点定理取 $k$ 点 $o$ 使 $\mathfrak p\subseteq\ker o$。收集所有图的这些点成有限集。每个都消去 $J$，因此确是重合点。
+设 $k$ 代数闭，$X$ 分离，所有对偶数值重合点都常值，且有限张 étale 图覆盖全部域值重合点。在每张图的通用点上，用分离性选重合理想 $J$，沿图坐标环的同态取像后，两像相等恰等价于消去 $J$。图的坐标环是有限型 $k$ 代数，故诺特，$J$ 有有限个极小素理想。对每个这样的 $\mathfrak p$，用零点定理取 $k$ 点 $o$ 使 $\mathfrak p\subseteq\ker o$。收集各图的这些点成有限集。每点都消去 $J$，因此确为重合点。
 
-反过来，给域值重合点，选择包含它的图，写成坐标环到域的映射 $\phi$。其素核含 $J$，故含某个上述 $\mathfrak p$。在选定的 $o$ 处，任一消去 $J$ 的切向量都给对偶数环值重合点。由假设它是常值，图的可表单射性使环映射的 $\varepsilon$ 分量逐项为零。于是 `exists_mem_colon_of_tangent` 给某个 $b\notin\ker o$，且 $b\,\ker o\subseteq J$。因为 $b\notin\mathfrak p$ 而 $\mathfrak p$ 素，得 $\ker o\subseteq\mathfrak p\subseteq\ker\phi$。由 `eq_comp_structureMap_of_ker_le`，$\phi$ 是沿 $k\to K$ 的 $o$ 的延拓。最后对偶数环的条件就是原假设，故得到 L19 全部条件。 [Lean 源码](/?file=src%2FLib%2FCohomology%2FWoodsHole%2FIsolatedCoincidences.lean&view=source&end=41#L25)
+反过来，给域值重合点，将它写成所覆盖图的坐标环到域的映射 $\phi$。其素核含 $J$，故含某个上述 $\mathfrak p$。在对应的 $o$ 处，任一消去 $J$ 的切向量都给对偶数值重合点。它按假设为常值，图的单射性使环映射的 $\varepsilon$ 分量逐项为零。由 `exists_mem_colon_of_tangent`，存在 $b\notin\ker o$ 且 $b\,\ker o\subseteq J$。因为 $b\notin\mathfrak p$ 而 $\mathfrak p$ 素且包含 $J$，得 $\ker o\subseteq\mathfrak p\subseteq\ker\phi$。由 `eq_comp_structureMap_of_ker_le`，$\phi$ 是沿 $k\to K$ 的 $o$ 的延拓。对偶数值条件就是原假设，故得 L19 的全部条件。 [由切向量消失控制冒号理想](/proof/notes?file=src%2FLib%2FGeneral%2FAlgebra%2FTangentNakayama.lean#l10-exists_mem_colon_of_tangent) · [Lean 源码](/?file=src%2FLib%2FCohomology%2FWoodsHole%2FIsolatedCoincidences.lean&view=source&end=41#L25)
 
 ### L45 HasJacobianRatio
 

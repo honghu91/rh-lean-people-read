@@ -4,7 +4,7 @@
 
 选取为 $X$ 作图的子函子 $V$。把它限制到 $A$ 上的测试代数后，仍局部覆盖 $X$。包含映射是单射，且离开闭纤维的条件对两者都只取决于测试代数。由 `ComparedTheory.isGood_iff_of_locally_bijective` 和 $P$ 的刻画 $b$，只需证明 $P$ 对 $V$ 的自由阿贝尔群值函子成立。按 `IsCharting` 的第二项，沿限制函子拉回闭类后，只需对每张图做这件事。
 
-若图的坐标环是 $B_0$，基变换泛性质 `pointMap_algBaseChange_unit_bijective` 将图在这些测试上的点与 $B=A\otimes_k B_0$ 代表的点一一对应。由 `exists_isStandardEtale_mvPolynomial`，每个素点 $x$ 有一个基本开邻域 $D(a_x)$，使 $B[1/a_x]$ 在某个有限变量的 $A$ 上多项式环上是标准 étale。由谱的拟紧性取有限子覆盖。进一步局部化得到的 $B[1/(a_x f)]$ 仍是标准 étale。标准呈现将这个环写成对多项式环再添一个变量、除以一条关系并局部化所得的环。相应单位开函子由该局部化代表。利用 `MvPolynomial.finSuccEquiv`、点上已经成立的 $P$ 以及 `ComparedTheory.isGood_standard_etale`，得 $P$ 对这些单位开函子成立。
+若图的坐标环为 $B_0$，基变换泛性质 `pointMap_algBaseChange_unit_bijective` 将图在测试上的点与 $B=A\otimes_k B_0$ 所表示的点一一对应。由 `exists_isStandardEtale_mvPolynomial`，每个素点 $x$ 有一个基本开邻域 $D(a_x)$，使 $B[1/a_x]$ 在一个有限变量的 $A$ 上多项式环上标准 étale。由谱拟紧性取有限子覆盖。进一步局部化为 $B[1/(a_x f)]$ 后仍是标准 étale。标准呈现先添一个变量，再除以一条关系并局部化。相应单位开函子由该局部化表示。利用 `MvPolynomial.finSuccEquiv`、结构点上已成立的 $P$ 及 `ComparedTheory.isGood_standard_etale`，得 $P$ 对这些单位开函子成立。 [图在基变换后的点对应](/proof/notes?file=src%2FLib%2FCohomology%2FEtale%2FConnectedComponents.lean#l52-pointmap_algbasechange_unit_bijective) · [标准 étale 图上的比较](/proof/notes?file=src%2FLib%2FCohomology%2FProjectiveLine%2FNormalizationPullback.lean#l510-comparedtheoryisgood_standard_etale)
 
 这些单位开的交可写成 $D(a_x(fa_y g))$，仍在同族内。由 `IsClosedClass.freeAb_iSup`，$P$ 对有限子覆盖 $D(a_x)$ 的并成立。在测试点的任一极大理想处，收缩到 $B$ 的素理想落入子覆盖某项。对应 $a_x$ 成为单位后，测试点进入这个并。因此由同一个割除引理将 $P$ 从并推至整个基变换后的图，再用图表条件和前一步割除推至 $X$。 [Lean 源码](/?file=src%2FLib%2FCohomology%2FSmoothBaseChange%2FSmoothBaseChange.lean&view=source&end=47#L30)
 
@@ -18,7 +18,7 @@
 
 ### L71 isCohomEquiv_generic_fibre
 
-由 $\ell$ 在 $A$ 可逆取得 `InvertsPrime`。复合 $\Omega\to\overline{\mathbb Q}_\ell\to\mathbb C_\ell$，使 $A$ 在 $\mathbb C_\ell$ 上忠实作用，由 `hasLineFormula_locallyConstant` 得局部常值系数的直线公式。记 $\kappa$ 为把 $\Omega$-测试上的上同调与 $A$-测试上的上同调比较的限制。由 `Comparison.devissage`，$\kappa$ 在每个次数都双射的函子组成闭类 $P$。
+设 $A$ 为 $\Omega$ 的赋值子环，素数 $p$ 在其极大理想中，另有素数 $\ell$ 在 $A$ 可逆。由此取 `InvertsPrime`，并复合 $\Omega\to\overline{\mathbb Q}_\ell\to\mathbb C_\ell$，使 $A$ 在 $\mathbb C_\ell$ 上忠实作用。由 `hasLineFormula_locallyConstant` 得局部常值系数的直线公式。以 $\kappa$ 表示把 $\Omega$ 测试上的上同调与 $A$ 测试上的上同调相比的限制。由 `Comparison.devissage`，$\kappa$ 在每个次数双射的函子组成闭类 $P$。
 
 先把 $P(\mathbb Z[X])$ 改写为离开闭纤维的相对消没条件。因 $p$ 属于 $A$ 的极大理想，在 $\Omega$-代数上 $p$ 成为单位，所以每个这种测试点位于 $\mathrm{offClosedFibre}(X)$。反向用 `exists_comap_intQpBar_eq` 从 $v(p)<1$ 得到 $A$ 由秩一的 $p$-进赋值限制而来，因此对任意 $0\ne a\in A$，极大理想包含于 $\sqrt{(a)}$。若测试点离开闭纤维，极大理想在测试环中生成单位理想，于是 $(a)$ 的根理想之像也生成单位理想。由像的根理想包含关系，$a$ 的像是单位。故 $A$ 的结构映射唯一延至分式域 $\Omega$。由 `hasUnivPoints_structurePt` 和分式环映射的唯一性，这样取出的测试点满足 `HasUnivPoints.isBijective` 的普遍性质。将比较与 $\mathrm{offClosedFibre}(X)\hookrightarrow X$ 的包含复合，得到原限制的比较。
 

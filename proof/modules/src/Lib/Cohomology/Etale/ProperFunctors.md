@@ -2,7 +2,7 @@
 
 ### L18 IsProperOver.isRelAffine_pointMap
 
-用固有性的闭对角线条件，在任意一对点的基环上选理想 $I$。两点沿任一环映射像相等，当且仅当它消去 $I$，因而对角线像是只带零化方程的轨迹（单位约束为空）。由 `isRelAffine_of_zero_unit_locus`，其包含相对可表。对角线映射通过其像的同构以及函子乘积的标准同构得到，基变换保留相对可表性。再用 `of_diag`，点 $y$ 诱导的可表函子到 $Z$ 的映射相对可表。 [Lean 源码](/?file=src%2FLib%2FCohomology%2FEtale%2FProperFunctors.lean&view=source&end=22#L18)
+用固有性的闭对角线条件，在任意一对点的基环上选理想 $I$。两点沿环映射取像后相等，当且仅当该映射消去 $I$。因此对角线像只由零化方程切出，单位约束为空。由 `isRelAffine_of_zero_unit_locus`，其包含相对仿射。对角线通过这个像的同构以及标准乘积同构得到，基变换保持相对仿射性。再用 `of_diag`，点 $y$ 诱导的可表函子到 $Z$ 的映射相对仿射。 [零化和单位轨迹的相对仿射性](/proof/notes?file=src%2FLib%2FCohomology%2FEtale%2FAcyclicTests.lean#l31-isrelaffine_of_zero_unit_locus) · [Lean 源码](/?file=src%2FLib%2FCohomology%2FEtale%2FProperFunctors.lean&view=source&end=22#L18)
 
 ### L26 IsProperOver.of_isPullback
 
@@ -16,14 +16,14 @@
 
 ### L49 IsProperOver.hasCohomDenseImage_of_surjective
 
-取 $Y$ 的统一覆盖点 $a\in Y(T)$。给定代数闭域 $K$ 的赋值子环 $O$ 及 $y\in Z(O)$，先在 $K$ 中用满射性提升 $y_K$ 为 $x\in Y(K)$。$x$ 的基环映射通过 $y_K$，所以取值于 $O$。由 $Y$ 的赋值覆盖得到 $T\to O$ 实现 $x$。$c(a)$ 沿该箭头的像与 $y$ 在 $K$ 中相等，用 $Z$ 的 `injective_map_valuationSubring` 得它们在 $O$ 中已相等。由 L18 与 `hasCohomDenseImage_of_lifts`，$c(a)$ 的点映射在局部常值系数的意义下有稠密像。自然性使这个像包含于 $c$ 的像，故 $c$ 也有稠密像。 [Lean 源码](/?file=src%2FLib%2FCohomology%2FEtale%2FProperFunctors.lean&view=source&end=53#L49)
+取 $Y$ 的统一覆盖点 $a\in Y(T)$。给定代数闭域 $K$ 的赋值子环 $O$ 及 $y\in Z(O)$，先用满射性把 $y_K$ 提升为 $x\in Y(K)$。$x$ 的基环映射经 $y_K$ 分解，故取值于 $O$。由 $Y$ 的赋值覆盖得到 $T\to O$ 实现 $x$。$c(a)$ 在该映射下的像与 $y$ 在 $K$ 中相等，由 $Z$ 的 `injective_map_valuationSubring`，两者在 $O$ 中就相等。由 L18 和 `hasCohomDenseImage_of_lifts`，$c(a)$ 的点映射对于局部常值系数有稠密像。自然性使这个像包含在 $c$ 的像中，故 $c$ 也有稠密像。 [赋值点提升推出上同调稠密](/proof/notes?file=src%2FLib%2FCohomology%2FProperBaseChange%2FValuativeDensity.lean#l522-isrelaffinehascohomdenseimage_of_lifts) · [Lean 源码](/?file=src%2FLib%2FCohomology%2FEtale%2FProperFunctors.lean&view=source&end=53#L49)
 
 ### L58 IsProperOver.exists_placeSpace_cover
 
-取 $Z$ 的统一覆盖点 $a\in Z(T)$。对每个 $q\in\operatorname{Spec}T$ 取 $K_q=\overline{\kappa(q)}$，令 $P=\prod_qK_q$，$\xi$ 是 $a$ 在 $P$ 上的像。域的积绝对平坦，此处各 $K_q$ 又是代数闭的，`IsTest.exists_valuationSubring_atPrime` 配合乘积测试环结构给各剩余域的代数闭性。对 $P$ 的每个允许的赋值位 $j$，$a$ 在其剩余域的像的结构映射落入 $O_j$。用赋值覆盖选 $u_j:T\to O_j$ 实现该点。以所有 $u_j$ 的积把 $a$ 送到 $\prod_jO_j$，得 $z$。沿各剩余域坐标，$z$ 与 $\xi$ 的像相等。各坐标联合单射，故 `ext_of_jointly_injective` 给出交换式。
+取 $Z$ 的统一覆盖点 $a\in Z(T)$。对每个 $q\in\operatorname{Spec}T$ 取 $K_q=\overline{\kappa(q)}$，令 $P=\prod_qK_q$，以 $\xi$ 记 $a$ 在 $P$ 上的像。域的积绝对平坦。各因子都是代数闭域，所以 $P$ 上的任一首一多项式可逐坐标取根。余类域上的首一多项式可提升为这样的首一多项式，故每个剩余域也代数闭。对 $P$ 的每个允许的剩余位 $j$，$a$ 在其剩余域的像的结构映射落入 $O_j$。用赋值覆盖选 $u_j:T\to O_j$ 实现此点。把所有 $u_j$ 取积并作用于 $a$，得 $\prod_jO_j$ 上的点 $z$。沿各剩余域坐标，$z$ 与 $\xi$ 的像相等。各坐标联合单射，故 `ext_of_jointly_injective` 给出所需交换式。
 
 位空间本身固有（`isProperOver_placeSpace`），由 L49 只需其位空间映射在各代数闭域 $L$ 上满射。任取 $y\in Z(L)$，用整个 $L$ 作赋值环得到实现 $y$ 的 $T\to L$。用 `exists_factor_residueField` 把它经某个 $\kappa(q)$ 分解，再用 `IsAlgClosed.lift` 延到 $K_q\to L$。经投影得到 $P\to L$，再经其核对应的剩余域分解。取这个剩余域的平凡赋值位，把 $\prod_jO_j$ 投影到该位再送入 $L$。它的商类在位空间中，且由 $z,\xi$ 的交换式、剩余域分解和延拓的相容性，其像正为 $y$。 [Lean 源码](/?file=src%2FLib%2FCohomology%2FEtale%2FProperFunctors.lean&view=source&end=75#L58)
 
 ### L80 IsProperOver.isCohomContinuous
 
-取 $Z$ 的统一赋值覆盖点 $a$，L18 给点映射相对可表。任给赋值子环的点 $y$，先通过覆盖性找环映射使 $a$ 在分式域中实现 $y$ 的像。因赋值子环到其分式域的点映射单射，该环映射已在赋值子环上实现 $y$。因此 `hasCohomDenseImage_of_lifts` 给稠密像，再用 `IsCohomContinuous.of_atlas` 得局部常值系数下关于过滤极限的连续性。 [Lean 源码](/?file=src%2FLib%2FCohomology%2FEtale%2FProperFunctors.lean&view=source&end=82#L80)
+取 $Z$ 的统一赋值覆盖点 $a$，L18 给点映射的相对仿射性。给定赋值子环上的点 $y$，先用覆盖性找环映射使 $a$ 在分式域中实现 $y$ 的像。由赋值子环到分式域的点映射单射，这个环映射已在子环上实现 $y$。`hasCohomDenseImage_of_lifts` 给出稠密像，再用 `IsCohomContinuous.of_atlas` 得到局部常值系数下的过滤极限连续性。 [从稠密的可表图册推出连续性](/proof/notes?file=src%2FLib%2FCohomology%2FEtale%2FContinuityAtlas.lean#l92-iscohomcontinuousof_atlas) · [Lean 源码](/?file=src%2FLib%2FCohomology%2FEtale%2FProperFunctors.lean&view=source&end=82#L80)

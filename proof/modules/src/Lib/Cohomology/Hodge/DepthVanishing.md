@@ -12,7 +12,7 @@
 
 令 $A=c.\mathrm{baseAlg}$。在平坦 $A$-代数 $B$ 的范畴比较 $B\mapsto(B,B^\iota)$ 与原 Hodge 测试。用外代数的标准基将 $\bigwedge_B B^\iota$ 自然地识别为有限个 $B\otimes_A A$ 的积。两边共同考察 $h_c$ 中使某个 $f_i$ 成单位的子函子 $W$。对一个单位条件 $g$，单位轨迹在两边分别由倒置 $g$ 的测试或代数表示。对其可表对象，比较在表示对象的系数上双射，故在上同调上双射。单位轨迹两两相交对应 $gh$，全轨迹对应 $1$。闭类由此把比较的双射性从这些可表轨迹传到它们并的相对自由阿贝尔群（freeAb_iSup、relFreeAb.shortExact）。同法可将平坦基变性质传到该相对自由群。
 
-在平坦代数一边，取系数 $B\mapsto B\otimes_A M$ 并记所得群为 $H^n(M)$。对每个 $f_i$，在倒置 $f_i$ 的系数下，单位轨迹由 $B[1/f_i]$ 表示，且这一局部化使系数不变，故其包含是上同调等价。$W$ 含有该轨迹，于是相对群在倒置 $f_i$ 后消失。由平坦基变和局部化判据，每一原类被 $f_i$ 的某个幂杀掉，故 $(f_i)_i$ 含于该类零化理想的根。若 $r$ 在 $M$ 上正则，$0\to M\xrightarrow{r}M\to M/rM\to0$ 张量平坦 $B$ 后仍正合，长正合列给出低次商群消失时 $r$ 在 $H^n(M)$ 上正则（eq_of_tensorPush_eq）。应用 depth_vanishing 得 $H^n(A)=0$。由上同调保持该有限积和前述比较双射，原 Hodge 相对群也为零。 [Lean 源码](/?file=src%2FLib%2FCohomology%2FHodge%2FDepthVanishing.lean&view=source&end=75#L33)
+在平坦代数一边，取系数 $B\mapsto B\otimes_A M$ 并记所得群为 $H^n(M)$。对每个 $f_i$，在倒置 $f_i$ 的系数下，单位轨迹由 $B[1/f_i]$ 表示，且这一局部化使系数不变，故其包含是上同调等价。$W$ 含有该轨迹，于是相对群在倒置 $f_i$ 后消失。由平坦基变和局部化判据，每一原类被 $f_i$ 的某个幂杀掉，故 $(f_i)_i$ 含于该类零化理想的根。若 $r$ 在 $M$ 上正则，$0\to M\xrightarrow{r}M\to M/rM\to0$ 张量平坦 $B$ 后仍正合。长正合列给出低次商群消失时 $r$ 在 $H^n(M)$ 上正则。应用深度消失引理得 $H^n(A)=0$。由上同调保持该有限积和前述比较双射，原 Hodge 相对群也为零。 [弱正则序列的抽象深度消失](/proof/notes?file=src%2FLib%2FCohomology%2FHodge%2FDepthVanishing.lean#l21-depth_vanishing) · [Lean 源码](/?file=src%2FLib%2FCohomology%2FHodge%2FDepthVanishing.lean&view=source&end=75#L33)
 
 ### L77 isCohomEquiv_someUnitLocus
 
