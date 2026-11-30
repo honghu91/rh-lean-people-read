@@ -2,7 +2,7 @@
 
 ### L15 SplitPlaces.card_trivialised_of_isHigmanProjective
 
-令 $\Delta=G/U$，$E$ 为 $\Omega^U$ 的 $N$ 单位群，$X$ 为 `PlaceAboveS` 的 $U$ 轨道集。因为 $U$ 在有限群 $V$ 上作用平凡，$G$ 的表示下降为 $\Delta$ 的表示 $W$。因 $\ell$ 为素数且 $\ell V=0$，$V$ 是 $\mathbb F_\ell$ 向量空间。Higman 条件给一个加法映射 $\tau:V\to V$，满足
+假设 $V$ 有限，被素数 $\ell$ 消去，$U$ 作用平凡，且 $\rho(z)-n$ 在 $V$ 上单射。假设任一固定于全部指定 Frobenius 的 $\ell$ 次根 $w$，只要 $\ell w$ 是固定域的 $N$ 单位，就有 $zw-nw$ 被 $U$ 固定，此处单位群按加法写。令 $\Delta=G/U$，$E$ 为 $\Omega^U$ 的 $N$ 单位群，$X$ 为 `PlaceAboveS` 的 $U$ 轨道集。因为 $U$ 在 $V$ 上作用平凡，$G$ 的表示下降为 $\Delta$ 的表示 $W$。因 $\ell V=0$，$V$ 是 $\mathbb F_\ell$ 向量空间。Higman 条件给一个加法映射 $\tau:V\to V$，满足
 $$
 \sum_{\delta\in\Delta} W_\delta\tau(W_{\delta^{-1}}a)=a
 \qquad(a\in V).
@@ -38,4 +38,4 @@ $$
 
 **取等。** 再设 $z$ 在 $\mu_\ell$ 上按 $n$ 次幂作用，且 $K$ 全虚。若 $y$ 是 $E\times\mathbb Z$ 的扭元，其整数分量为零，单位分量为某个 $s$ 次单位根。$z$ 在 $\mu_{\ell s}$ 上由某整数指数作用，该指数模 $\ell$ 为 $n$，故对任何等变 $h$ 有 $\rho(z)h(y)=nh(y)$，于是 $h(y)=0$。这给 $H_0=H$。
 
-对 $(a,v)\in\ker j$，在 $(0,1)$ 求值得 $v=0$。取 $V$ 的 $\mathbb F_\ell$ 基 $(e_k)_k$，令 $f_k(i,\delta)$ 为 $\tau(W_{\delta^{-1}}a_i)$ 的第 $k$ 个坐标。在 $(y,0)$ 上对 $j(a,0)=0$ 应用 $\tau$ 并取该坐标，得到 $\sum_{i,\delta}\beta(y)_{i,\delta} f_k(i,\delta)=0$。$K$ 全虚故 $\Omega^U$ 也全虚。互反律的逆向部分对每个 $f_k$ 和 $e_k$ 给一个平凡化余循环，在 $\gamma_i$ 的值为 $\sum_\delta W_\delta(f_k(i,\delta)e_k)$。将这些余循环相加，先按基展开再用 Higman 恒等式，所得值恰为 $a_i$。因此 $r$ 满射，两个计数公式的各因子分别相等，给出精确计数。 [Lean 源码](/?file=src%2FLib%2FClassField%2FGreenbergWiles%2FProjectiveCount.lean&view=source&end=81#L15)
+对 $(a,v)\in\ker j$，在 $(0,1)$ 求值得 $v=0$。取 $V$ 的 $\mathbb F_\ell$ 基 $(e_k)_k$，令 $f_k(i,\delta)$ 为 $\tau(W_{\delta^{-1}}a_i)$ 的第 $k$ 个坐标。在 $(y,0)$ 上对 $j(a,0)=0$ 应用 $\tau$ 并取该坐标，得到 $\sum_{i,\delta}\beta(y)_{i,\delta} f_k(i,\delta)=0$。$K$ 全虚故 $\Omega^U$ 也全虚。互反律的逆向部分对每个 $f_k$ 和 $e_k$ 给一个平凡化余循环，在 $\gamma_i$ 的值为 $\sum_\delta W_\delta(f_k(i,\delta)e_k)$。将这些余循环相加，先按基展开再用 Higman 恒等式，所得值恰为 $a_i$。因此 $r$ 对 $\ker j$ 满射，两个计数公式的各因子分别相等，给出精确计数。 [由幂剩余关系构造余循环](/proof/notes?file=src%2FLib%2FClassField%2FGreenbergWiles%2FSplitPrimeReciprocity.lean#l47-splitplacespower_residue_reciprocity) · [Lean 源码](/?file=src%2FLib%2FClassField%2FGreenbergWiles%2FProjectiveCount.lean&view=source&end=81#L15)

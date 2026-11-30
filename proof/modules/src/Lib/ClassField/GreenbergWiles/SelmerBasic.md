@@ -6,7 +6,7 @@
 
 ### L26 exists_isTameGeneratorFor
 
-由 `exists_uniformiser` 取底域一致化元 $\pi$，在 $\Omega$ 中取 $y^m=\pi$。将 $y$ 乘给定的原始 $m$ 次单位根 $\zeta$，仍是 $\pi$ 的 $m$ 次根。对分解群固定域的局部结构使用 `exists_inertia_smul_eq_of_pow_eq`，得到某个惯性元素把 $y$ 送到 $\zeta y$。此元素满足 L20 的两项条件。 [Lean 源码](/?file=src%2FLib%2FClassField%2FGreenbergWiles%2FSelmerBasic.lean&view=source&end=30#L26)
+先取底域一致化元 $\pi$，在 $\Omega$ 中取 $y^m=\pi$。将 $y$ 乘给定的原始 $m$ 次单位根 $\zeta$，仍是 $\pi$ 的 $m$ 次根。对分解群固定域的局部结构应用惯性作用引理，得到某个惯性元素把 $y$ 送到 $\zeta y$。此元素满足 L20 的两项条件。 [一致化元的存在](/proof/notes?file=src%2FLib%2FClassField%2FPlaces%2FDecompositionLocal.lean#l134-isplaceoverexists_uniformiser) · [惯性在一致化元的根上的作用](/proof/notes?file=src%2FLib%2FClassField%2FPlaces%2FTameInertia.lean#l66-islocalgaloisexists_inertia_smul_eq_of_pow_eq) · [Lean 源码](/?file=src%2FLib%2FClassField%2FGreenbergWiles%2FSelmerBasic.lean&view=source&end=30#L26)
 
 ### L34 PlaceAboveS
 
@@ -22,7 +22,7 @@
 
 ### L46 DiscreteModule.Z1.eq_zero_on_decompGroup
 
-连续余循环的零点集合是开子群。假设它包含该处的惯性和一个算术 Frobenius，故 `decompGroup_le` 给它包含整个分解群。 [Lean 源码](/?file=src%2FLib%2FClassField%2FGreenbergWiles%2FSelmerBasic.lean&view=source&end=48#L46)
+连续余循环的零点集合是开子群，因余循环恒等式而对乘积和逆封闭，因取值空间离散而开。假设它包含该处的惯性和一个算术 Frobenius，故它包含整个分解群。 [由惯性和 Frobenius 确定分解群的包含关系](/proof/notes?file=src%2FLib%2FClassField%2FPlaces%2FDecompositionLocal.lean#l193-isplaceoverdecompgroup_le) · [Lean 源码](/?file=src%2FLib%2FClassField%2FGreenbergWiles%2FSelmerBasic.lean&view=source&end=48#L46)
 
 ### L52 selmerZ1
 
@@ -32,7 +32,7 @@
 
 由作用的连续性及 $V$ 有限，取在 $V$ 上作用平凡的开正规子群。再与模 $3$ 圆分特征的核相交，记结果为 $U$。$U$ 中无复共轭，因为复共轭在 $\mu_3$ 上作用为反演。令 $F=\Omega^U$。在 $F$ 的有限处中，取有限集 $T$ 包含 $S$ 上方各处，并使有限伊代尔群由主伊代尔与在 $T$ 外为单位的伊代尔生成。
 
-对每个所考察的余循环，记录它在 $\Gamma/U$ 各选定代表的逆元上的值，以及在每个 $w\in T$ 所选处分解群（在 $U$ 内）上的限制。第一组记录取值于有限集合，第二组由 `finite_Z1_local` 各只有有限种。若两个余循环记录相同，差 $z$ 的两组记录均为零。它在 $U$ 上是连续同态，因为 $U$ 平凡作用于系数。该同态在 $T$ 的分解群上为零，在 $T$ 外的惯性也为零，因为底处不在 $S$，并且 $U$ 中无复共轭。由 `QZChar.eq_zero_of_unramified_off`，$z|_U=0$。对任何 $g$，取其陪集代表 $r$，则 $z(r^{-1})=z(r^{-1}g)=0$。余循环等式及 $r^{-1}$ 作用可逆，故 $z(g)=0$。这样得到到有限记录集的单射。 [局部条件判零引理](/proof/notes?file=src%2FLib%2FClassField%2FGlobal%2FAvatars.lean#l72-qzchareq_zero_of_unramified_off) [Lean 源码](/?file=src%2FLib%2FClassField%2FGreenbergWiles%2FSelmerBasic.lean&view=source&end=73#L58)
+对每个所考察的余循环，记录它在 $\Gamma/U$ 各选定代表的逆元上的值，以及在每个 $w\in T$ 所选处分解群（在 $U$ 内）上的限制。第一组记录取值于有限集合，每项局部记录也只有有限种。若两个余循环记录相同，差 $z$ 的两组记录均为零。它在 $U$ 上是连续同态，因为 $U$ 平凡作用于系数。该同态在 $T$ 的分解群上为零，在 $T$ 外的惯性也为零，因为底处不在 $S$，并且 $U$ 中无复共轭。由整体判零引理，$z|_U=0$。对任何 $g$，取其陪集代表 $r$，则 $z(r^{-1})=z(r^{-1}g)=0$。余循环等式及 $r^{-1}$ 作用可逆，故 $z(g)=0$。这样得到到有限记录集的单射。 [局部余循环的有限性](/proof/notes?file=src%2FLib%2FClassField%2FLocalDuality%2FRealPlaceSymbols.lean#l141-islocalgaloisfinite_z1_local) · [由局部条件判定整体同态为零](/proof/notes?file=src%2FLib%2FClassField%2FGlobal%2FAvatars.lean#l72-qzchareq_zero_of_unramified_off) · [Lean 源码](/?file=src%2FLib%2FClassField%2FGreenbergWiles%2FSelmerBasic.lean&view=source&end=73#L58)
 
 ### L78 sUnits
 
@@ -64,7 +64,7 @@
 
 ### L128 SplitPlaces.decompGroup_le
 
-同一底处上的上方处由 $G$ 传递作用。用搬运 $A_i$ 到 $B$ 的元素共轭 $\phi_i$，得到 $B$ 的 Frobenius，因 $U$ 正规它仍属于 $U$。题设给 $B$ 的惯性也在 $U$ 内，而 $U$ 开，故 `decompGroup_le` 给出结论。 [Lean 源码](/?file=src%2FLib%2FClassField%2FGreenbergWiles%2FSelmerBasic.lean&view=source&end=130#L128)
+同一底处上的上方处由 $G$ 传递作用。用搬运 $A_i$ 到 $B$ 的元素共轭 $\phi_i$，得到 $B$ 的 Frobenius，因 $U$ 正规它仍属于 $U$。题设给 $B$ 的惯性也在 $U$ 内，而 $U$ 开，故该处的分解群包含在 $U$ 中。 [由惯性和 Frobenius 确定分解群的包含关系](/proof/notes?file=src%2FLib%2FClassField%2FPlaces%2FDecompositionLocal.lean#l193-isplaceoverdecompgroup_le) · [Lean 源码](/?file=src%2FLib%2FClassField%2FGreenbergWiles%2FSelmerBasic.lean&view=source&end=130#L128)
 
 ### L134 SplitPlaces.liftToSubgroup
 

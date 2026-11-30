@@ -10,11 +10,11 @@
 
 ### L33 SplitPlaces.apply_inertia_eq_zero
 
-取 $g$ 把 $A$ 搬到所选的 $A_i$，则 $\tau'=g\tau g^{-1}$ 在 $A_i$ 的惯性中。$v_i\nmid N$ 且 $m\mid N$，故 $v_i\nmid m$。$A_i$ 的惯性包含在 $U$，所以作用在 $V$ 上平凡，余循环 $z$ 限制于此群便可加。$V$ 离散又使连续的 $z$ 局部常值。由 L23，$z(\tau')$ 是 $z(\gamma)=0$ 的倍数。用 `cocycle_conj_eq_smul` 共轭回去，因 $\tau'$ 在 $V$ 上作用平凡，得到 $z(\tau)=\rho(g^{-1})z(\tau')=0$。 [Lean 源码](/?file=src%2FLib%2FClassField%2FGreenbergWiles%2FSplitPrimeReciprocity.lean&view=source&end=41#L33)
+取 $g$ 把 $A$ 搬到所选的 $A_i$，则 $\tau'=g\tau g^{-1}$ 在 $A_i$ 的惯性中。$v_i\nmid N$ 且 $m\mid N$，故 $v_i\nmid m$。$A_i$ 的惯性包含在 $U$，所以作用在 $V$ 上平凡，余循环 $z$ 限制于此群便可加。$V$ 离散又使连续的 $z$ 局部常值。由 L23，$z(\tau')$ 是 $z(\gamma)=0$ 的倍数。用余循环的共轭公式共轭回去，因 $\tau'$ 在 $V$ 上作用平凡，得到 $z(\tau)=\rho(g^{-1})z(\tau')=0$。 [温和惯性值的倍数公式](#l23-istamegeneratorforexists_apply_eq_nsmul) · [Lean 源码](/?file=src%2FLib%2FClassField%2FGreenbergWiles%2FSplitPrimeReciprocity.lean&view=source&end=41#L33)
 
 ### L47 SplitPlaces.power_residue_reciprocity
 
-令 $F=\Omega^U$，$\Delta=G/U$。对 $\delta\in\Delta$ 选代表 $\sigma_\delta$。由 `liftToSubgroup`，分裂族在 $F$ 上由 $\theta=(i,\delta)$ 编号，记其处、Frobenius 和温和惯性元素为 $w_\theta$、$\phi_\theta=\sigma_\delta^{-1}\phi_i\sigma_\delta$、$\gamma_\theta=\sigma_\delta^{-1}\gamma_i\sigma_\delta$。这些 $w_\theta$ 彼此不同且都在 $N$ 外。所选分解群包含于 $U$，因此 $\gamma_i,\gamma_\theta\in U$，而 $w_\theta$ 与 $v_i$ 的归一化阶在底域相容。
+假设 $V$ 被 $m$ 消去，$U$ 在 $V$ 上作用平凡。令 $F=\Omega^U$，$\Delta=G/U$。对 $\delta\in\Delta$ 选代表 $\sigma_\delta$。由 `liftToSubgroup`，分裂族在 $F$ 上由 $\theta=(i,\delta)$ 编号，记其处、Frobenius 和温和惯性元素为 $w_\theta$、$\phi_\theta=\sigma_\delta^{-1}\phi_i\sigma_\delta$、$\gamma_\theta=\sigma_\delta^{-1}\gamma_i\sigma_\delta$。这些 $w_\theta$ 彼此不同且都在 $N$ 外。所选分解群包含于 $U$，因此 $\gamma_i,\gamma_\theta\in U$，而 $w_\theta$ 与 $v_i$ 的归一化阶在底域相容。
 
 **构造幂剩余符号。** 由于 $U$ 固定 $\mu_m$，`exists_kummer_chars` 给加法 Kummer 映射 $x\mapsto\kappa_x$，定义在 $F^\times$ 上，取值于 $U$ 的连续 $\mathbb Z/m$ 值特征，且对 $r^m=x$ 有 $\zeta_m^{\kappa_x(q)}=q(r)/r$。取 $b(y)_i=\kappa_y(\phi_i)$，立即得到所需根式等式和 $b$ 的加法性。
 
@@ -33,9 +33,9 @@ $$
 $$
 \sum_\theta \operatorname{ord}_{w_\theta}(x)\,\psi(\phi_\theta)=0.
 $$
-把它沿上述嵌入的单射性读回 $\mathbb Z/m$。由两个局部计算和余循环共轭公式，$\kappa_x(\gamma_\theta)=\lambda(\rho(\sigma_\delta^{-1})c(\gamma_i))$，因为 $\gamma_i$ 在 $V$ 上作用平凡。因此上式恰是 $\lambda$ 作用在所求和式后得到的零等式。每个 $V\to\mathbb Q/\mathbb Z$ 的加法同态都因 $mV=0$ 分解经过 $\mathbb Z/m$，而它们分离 $V$ 的元素，故原来的 $V$ 值和式也为零。 [Artin 和式引理](/proof/notes?file=src%2FLib%2FClassField%2FGlobal%2FAvatars.lean#l83-sum_ord_smul_frob_eq_zero)
+把它沿上述嵌入的单射性读回 $\mathbb Z/m$。由余循环共轭公式，$\kappa_x(\gamma_\theta)=\lambda(\rho(\sigma_\delta^{-1})c(\gamma_i))$，因为 $\gamma_i$ 在 $V$ 上作用平凡。由第一个局部公式，$\operatorname{ord}_{w_\theta}(x)$ 模 $m$ 等于 $\chi_m(\sigma_\delta)\kappa_x(\gamma_\theta)$。第二个公式中 $\kappa_y(\phi_\theta)$ 的圆分因子正好是其逆，故相乘时抵消。于是上式恰是 $\lambda$ 作用在所求和式后得到的零等式。每个 $V\to\mathbb Q/\mathbb Z$ 的加法同态都因 $mV=0$ 分解经过 $\mathbb Z/m$，而它们分离 $V$ 的元素，故原来的 $V$ 值和式也为零。 [Artin 和式引理](/proof/notes?file=src%2FLib%2FClassField%2FGlobal%2FAvatars.lean#l83-sum_ord_smul_frob_eq_zero)
 
-**由关系构造余循环。** 再设 $F$ 全虚，给定 $f:\iota\times\Delta\to\mathbb Z/m$，且对每个 $N$ 单位 $y$ 有 $\sum_\theta b(\delta y)_i f(\theta)=0$。在 $w_\theta$ 选阶为 $1$、局部 Artin 像为 $\phi_\theta^{-1}$ 的局部元素 $\xi_\theta$。令 $e_\theta$ 为 $\chi_m(\sigma_\delta) f(\theta)$ 的标准非负整数代表，取有限伊代尔
+**由关系构造余循环。** 再设 $F$ 全虚，给定 $f:\iota\times\Delta\to\mathbb Z/m$，且对每个 $N$ 单位 $y$ 有 $\sum_\theta b(\delta y)_i f(\theta)=0$。在 $w_\theta$ 选归一化阶为 $1$、其局部 Artin 像在阿贝尔化中等于 $\phi_\theta^{-1}$ 的局部元素 $\xi_\theta$。令 $e_\theta$ 为 $\chi_m(\sigma_\delta) f(\theta)$ 的标准非负整数代表，取有限伊代尔
 $$
 \alpha=\prod_\theta \operatorname{locIdele}_{w_\theta}(\xi_\theta)^{e_\theta}.
 $$

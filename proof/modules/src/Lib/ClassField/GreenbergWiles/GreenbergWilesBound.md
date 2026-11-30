@@ -2,7 +2,7 @@
 
 ### L23 SplitPlaces.hasFewCocycles_of_central
 
-令 $G=\operatorname{Gal}(\Omega/K)$，并记 $T_D(W)$ 为限制到开子群 $D$ 后的平凡化余循环群，仍使用 $\Omega$ 中 $N$ 上方及无穷处，惯性条件取 $I\cap D$。全体参数沿用原分裂族 $s$。因为 $r>0$，$\ell\mid\ell^r$，而 $z$ 的 $\ell$ 进圆分特征为 $1$，所以 $z$ 固定 $\mu_\ell$。把 $s$ 的幂指数降为 $\ell$ 得分裂族 $S$，其余处与 Frobenius 数据不变，$U$ 固定 $\mu_\ell$，且 $\ell\mid N$。
+设 $K$ 全虚，原分裂族 $s$ 对应模数 $\ell^r$，且能检测固定域的 $N$ 单位的 $\ell^r$ 次根。系数模 $V$ 有限，被 $\ell^r$ 消去，$U$ 在其上作用平凡，且 $\rho(z)-1$ 在其上单射。设 $z$ 在 $G/U$ 中的像居中，且其 $\ell$ 进圆分特征为 $1$。令 $G=\operatorname{Gal}(\Omega/K)$，并记 $T_D(W)$ 为限制到开子群 $D$ 后的平凡化余循环群，仍使用 $\Omega$ 中 $N$ 上方及无穷处，惯性条件取 $I\cap D$。全体参数沿用原分裂族 $s$。因为 $r>0$，$\ell\mid\ell^r$，所以 $z$ 固定 $\mu_\ell$。把 $s$ 的幂指数降为 $\ell$ 得分裂族 $S$，其余处与 Frobenius 数据不变，$U$ 固定 $\mu_\ell$，且 $\ell\mid N$。
 
 先核对降阶后的根条件。单位仍按加法写。若 $\ell x$ 是 $U$ 固定的 $N$ 单位且每个 $\phi_i$ 固定 $x$，则 $\ell^r x$ 也满足原探测条件，故 $U$ 固定 $x$。对任何固定 $\ell x$ 的 $g$，因 $[z,(gz)^{-1}]\in U$，将此交换子固定 $x$ 的等式作用以 $zg$，得 $gzx=zgx$。又 $\ell(gx-x)=0$，$z$ 固定 $\mu_\ell$，故 $z(gx-x)=gx-x$。两式相减得到 $g(zx-x)=zx-x$。因此只要 $g$ 固定 $\ell x$，它就固定 $zx-x$。
 
