@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN" class="proof-page">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>项目证明清单 · grh-compact</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <script defer src="../../queries.js"></script>
+  <script defer src="../../site.js" data-mode="static"></script>
+  <script defer src="../../proof-index.js"></script>
+</head>
+<body>
+  <header class="topbar proof-topbar">
+    <a class="brand" href="../../">
+      <span class="brand-mark" aria-hidden="true">∑</span>
+      <span><strong>GRH 中文证明</strong><small>grh-compact</small></span>
+    </a>
+    <nav class="header-actions" aria-label="文档操作">
+      <a class="header-link" href="../../">证明全文</a>
+    </nav>
+  </header>
+  <main class="proof-index">
+    <section class="paper">
+      <h1>项目证明清单</h1>
+      <p id="proof-index-counts" class="proof-index-counts" role="status">正在读取源码覆盖范围…</p>
+      <p class="proof-index-scope"><span id="proof-index-refresh">进度每 4 秒更新。</span>命题证明按源码声明计数，定义与实例也列入清单，以便核对内嵌的证明。每条声明都可跳到 Lean 源码。</p>
+      <form class="proof-index-controls" id="proof-index-controls" role="search">
+        <label>名称或文件<input name="q" type="search" autocomplete="off" placeholder="例如 IsPolar.landau"></label>
+        <label>类别
+          <select name="category">
+            <option value="all">全部声明</option>
+            <option value="proof">命题证明</option>
+            <option value="instance">类型类实例</option>
+            <option value="other">定义与其他声明</option>
+          </select>
+        </label>
+        <label>进度
+          <select name="state">
+            <option value="all">全部进度</option>
+            <option value="checked">已核对</option>
+            <option value="pending">待整理或排查</option>
+            <option value="placeholder">占位陈述</option>
+          </select>
+        </label>
+        <button type="submit">查找</button>
+      </form>
+      <p id="proof-index-status" role="status"></p>
+      <ul id="proof-index-results" class="proof-index-results" aria-label="匹配的源码声明"></ul>
+      <nav class="proof-index-pagination" aria-label="清单分页">
+        <button type="button" id="proof-index-previous" disabled>上一页</button>
+        <span id="proof-index-page"></span>
+        <button type="button" id="proof-index-next" disabled>下一页</button>
+      </nav>
+    </section>
+  </main>
+</body>
+</html>

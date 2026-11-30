@@ -1,0 +1,1 @@
+{"7":{"statement":{"typeName":"","text":"","definition":null,"equivalent":null,"references":[]},"proof":{"text":"","preview":"by simp [Fintype.sum_eq_add_sum_subtype_ne f 0, ← unitsEquivNeZero.sum_comp]","truncated":false,"line":9,"highlighted":[],"references":[],"walkthrough":[],"application":null}}}

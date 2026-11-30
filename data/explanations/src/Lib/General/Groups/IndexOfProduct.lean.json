@@ -1,0 +1,1 @@
+{"9":{"statement":{"typeName":"","text":"","definition":null,"equivalent":null,"references":[]},"proof":{"text":"","preview":"(Nat.card_congr (QuotientGroup.leftRel_pi H ▸ Setoid.piQuotientEquiv _) ▸ Nat.card_pi :)","truncated":false,"line":11,"highlighted":[],"references":[],"walkthrough":[],"application":null}}}

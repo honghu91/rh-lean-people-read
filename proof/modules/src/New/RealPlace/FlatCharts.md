@@ -1,0 +1,161 @@
+# 局部坐标的纤维质量及近点的尺度
+
+## 近点与逐层权重
+
+### L21 Size.mem_vecsOfSize_of_heisenbergElem
+
+第 $a$ 层 Heisenberg 元作用于 $e_a^*$，相对原向量增加余空间向量 $v$ 和 $e_a$ 方向的 $\beta-\tau h(v,v)$。其更早的对偶坐标都为零，所以再左乘 $\mathcal N_{<a}$ 的元，刚才两个部分的坐标仍保持。若整列差除以单位 $u$ 后有大小 $i$，分别读出这两个部分，得 $v/u$ 和 $(\beta-\tau h(v,v))/u$ 的相同大小界。 [Lean 源码 · 展开 Heisenberg 列并剔除较早层的作用](/?file=src%2FNew%2FRealPlace%2FFlatCharts.lean&view=source&end=26#L19)
+
+### L28 Level.isNear_mul_iff
+
+若 $\xi\in Q_j$，则 $\{u\xi:u\in Q_j\}=Q_j$。所以左陪集 $Q_j(\xi g)$ 与 $Q_jg$ 相同，两者与盒子相交的条件相同。 [Lean 源码 · 在三角子群内换左乘见证](/?file=src%2FNew%2FRealPlace%2FFlatCharts.lean&view=source&end=29#L28)
+
+### L31 Level.IsNear.of_floorGroup_mul
+
+由 $j\le i$，$Q_i\subseteq Q_j$，故第 $i$ 层近蕴含第 $j$ 层近。又 $x\in H_j\subseteq Q_j$，可用上一条将第 $j$ 层近从 $xg$ 送回 $g$。 [Lean 源码 · 层包含及左移不变性](/?file=src%2FNew%2FRealPlace%2FFlatCharts.lean&view=source&end=33#L31)
+
+### L35 Level.measurableSet_isNear
+
+近点集等于 $Q_j$ 乘盒子。$Q_j$ 由矩阵项等式定义为闭集，而盒子紧。在拓扑群中闭集与紧集的这个乘积仍闭，故可测。 [Lean 源码 · 把近点识别为闭集乘紧集](/?file=src%2FNew%2FRealPlace%2FFlatCharts.lean&view=source&end=37#L35)
+
+### L41 Level.upperMeasure_isNear_le
+
+设每个双曲层的近点质量至多 $V$。若 $l=\varrho+1$，上段测度就是 $\mu_H$，顶层盒子条件给质量至多 $1$。再往上取单位点质量，也至多 $1$。 [Lean 源码 · 顶层及空卷积的起点](/?file=src%2FNew%2FRealPlace%2FFlatCharts.lean&view=source&end=45#L39)
+
+对较低的 $l$，将上段写成较高上段与 $\theta_l$ 的卷积。较高因子几乎处处在 $H_{l+1}$。若它乘到 $\sigma c$ 后使之在顶层近，前面的近点结论表明 $\sigma c$ 已在第 $l+1$ 层近。故外层只需在这组 $\sigma$ 上积分，质量至多 $V$。内层由归纳至多 $V^{n-l-1}$，相乘给 $V^{n-l}$，其中 $n=\varrho+1$。 [Lean 源码 · 由支撑限制外层，再乘逐层质量界](/?file=src%2FNew%2FRealPlace%2FFlatCharts.lean&view=source&end=51#L46)
+
+[Lean 源码](/?file=src%2FNew%2FRealPlace%2FFlatCharts.lean&view=source&end=51#L41)
+
+### L53 Level.isOpen_floorValues
+
+设 $w$ 见证 $c\in\mathfrak g_a(x,xy)$。当 $c$ 变化时，只替换 $w$ 的第 $a$ 个对偶坐标为新值。较早对偶坐标仍为零。两组球条件都是连续坐标变换下的开条件，所以在 $(x,y,c)$ 的某个邻域内，新向量仍是见证。这说明联合取值关系开。 [Lean 源码 · 连续改变一个对偶坐标](/?file=src%2FNew%2FRealPlace%2FFlatCharts.lean&view=source&end=55#L53)
+
+### L57 Level.floorValues_mul
+
+对 $\xi\in Q_{a+1}$，将见证 $w$ 换为 $\xi w$，同时将 $x$ 换为 $\xi x$。两份局部坐标都保持。因为较早对偶坐标为零，三角结构保住第 $a$ 坐标及这些零坐标。这样得到同一个可取值，反向用 $\xi^{-1}$。 [Lean 源码 · 搬运见证并保持低层对偶坐标](/?file=src%2FNew%2FRealPlace%2FFlatCharts.lean&view=source&end=61#L57)
+
+### L63 Level.volume_floorValues_ne_zero_ne_top
+
+可取值集合开且包含 $0$，因为零向量满足两条球条件。因此体积正。所有见证都在 $x\overline{\mathcal B}$ 内，其指定坐标落在该紧集的连续像中。紧集体积有限，故可取值集合的体积也有限。 [Lean 源码 · 开集正质量与紧集上界](/?file=src%2FNew%2FRealPlace%2FFlatCharts.lean&view=source&end=66#L63)
+
+### L68 Level.floorWeight_succ
+
+从前 $a$ 层的乘积到前 $a+1$ 层，恰多出第 $a$ 层的体积的 $s$ 次幂。 [Lean 源码 · 拆掉新增的乘积因子](/?file=src%2FNew%2FRealPlace%2FFlatCharts.lean&view=source&end=70#L68)
+
+### L72 Level.floorWeight_ne_zero_and_ne_top
+
+每个可取值集合的体积正且有限，所以其自然数次幂也正且有限。有限个这样的量相乘仍正且有限。 [Lean 源码 · 每个因子和乘积的取值范围](/?file=src%2FNew%2FRealPlace%2FFlatCharts.lean&view=source&end=73#L72)
+
+### L76 Level.floorWeight_mul_left
+
+若 $\xi\in Q_j$，对 $a<j$ 也有 $\xi\in Q_{a+1}$，故左移 $x$ 时所有较早层的可取值集合都保持。逐项比较体积乘积，得权不变。 [Lean 源码 · 对所有乘积因子使用可取值不变性](/?file=src%2FNew%2FRealPlace%2FFlatCharts.lean&view=source&end=77#L75)
+
+### L80 Level.invWeight_mul
+
+定义中的近点条件和权都在 $Q_j$ 左移下保持，因此近点上的倒数以及其余处的零值都保持。 [Lean 源码 · 将两种不变性用于倒数权](/?file=src%2FNew%2FRealPlace%2FFlatCharts.lean&view=source&end=81#L79)
+
+[Lean 源码](/?file=src%2FNew%2FRealPlace%2FFlatCharts.lean&view=source&end=83#L80)
+
+### L84 measurable_floorWeight
+
+可取值关系是开集，故可测。对其中的最后一个坐标取切片测度，对 $(x,y)$ 得可测函数。取自然数幂和有限乘积仍可测。 [Lean 源码 · 切片测度的可测性](/?file=src%2FNew%2FRealPlace%2FFlatCharts.lean&view=source&end=85#L83)
+
+### L87 Level.measurable_invWeight
+
+权函数的倒数可测，再乘近点集的指示函数，仍可测。 [Lean 源码 · 倒数和可测指示函数](/?file=src%2FNew%2FRealPlace%2FFlatCharts.lean&view=source&end=88#L87)
+
+## 纤维界
+
+### L92 Gauge.measurableSet_vecsOfSize
+
+每个标量大小集 $B_j$ 紧且可测。向量大小条件是有限坐标都落在这个集合中的积条件，所以可测。 [Lean 源码 · 紧坐标集合的有限积](/?file=src%2FNew%2FRealPlace%2FFlatCharts.lean&view=source&end=93#L92)
+
+### L95 Gauge.mem_vecsOfSize_of_floorBasis_mulVec
+
+设 $F_bx$ 大小为 $j$。先用 $F_b^*J$ 作用。基伴随和 Gram 矩阵大小都是 $1$，两次逐项计算使结果大小至多 $j+4$。另一方面 $F_b^*JF_b$ 是标准分块 Gram 矩阵，在双曲块交换配对坐标，在正交归一块为恒等。因而其作用只重排这些坐标，得到 $x$ 的同一大小界。 [Lean 源码 · 用层基的 Gram 恒等式恢复坐标](/?file=src%2FNew%2FRealPlace%2FFlatCharts.lean&view=source&end=99#L95)
+
+### L103 Gauge.HasFibreBound
+
+在第 $b$ 层基下，用保测度的坐标图 $k((p,w),z)$ 表示测度 $q$。$p$ 是固定坐标，$w$ 是正交归一坐标，两者用相应的体积测度，$z$ 用纤维测度 $\zeta$。在图的输出中必须能逐项读回 $p,w$，且推回原空间后的测度正是 $q$。对固定 $p,w$，落入大小 $j+4$ 向量集的纤维质量须至多 $\mu(p)$，其中 $\mu$ 可测，并满足 $\int\mu(p)\,dp\le M$。 [Lean 源码 · 坐标图、推前和纤维上界](/?file=src%2FNew%2FRealPlace%2FFlatCharts.lean&view=source&end=106#L101)
+
+### L108 Gauge.setLIntegral_le_of_hasFibreBound
+
+要估计 $\Phi$ 在原空间大小 $j$ 的非负积分。用保持测度的坐标图拉回。若 $F_bx$ 有大小 $j$，上一条给坐标大小至多 $j+4$，而此处 $\Phi(F_bx)\le G(p,w)$。因此固定 $p,w$ 后，对纤维取积分至多 $G(p,w)\mu(p)$。再对 $w$ 积分用上界 $K$，最后对 $p$ 积分用 $M$。得到所求的 $MK$。 [Lean 源码 · 按三个坐标积分并利用大小限制](/?file=src%2FNew%2FRealPlace%2FFlatCharts.lean&view=source&end=118#L108)
+
+### L123 Gauge.hasFibreBound_floorQuadric_of_le
+
+用平坦坐标表示该层二次曲面。固定第一对双曲坐标中自由的 $t$、其余双曲坐标的一半和正交归一坐标 $w$。纤维变量是双曲坐标的另一半和斜共轭变量。若一个纤维非空，选一个基点，其他纤维点都减去此点。这个平移保持纤维 Haar 测度。 [Lean 源码 · 平坦坐标与纤维的平移](/?file=src%2FNew%2FRealPlace%2FFlatCharts.lean&view=source&end=131#L120)
+
+在平坦坐标公式里，固定的 $w$ 的二次项及曲面的公共值在相减时抵消，双曲部分在纤维变量上呈线性。因此平移后的纤维可视为纯双曲零曲面在同一固定坐标上的纤维，且各项大小从 $j+4$ 至多升到 $j+5$。以这份零曲面纤维质量为 $\mu(p)$，它与 $w$ 无关。按积测度对 $p$ 积分，恰得到题设的零曲面截集质量上界 $M$。 [Lean 源码 · 差落到零曲面的大小截集](/?file=src%2FNew%2FRealPlace%2FFlatCharts.lean&view=source&end=131#L125)
+
+### L135 Gauge.hasFibreBound_floorQuadric
+
+平坦坐标中除第一对外的双曲对数在 $[m,m+\varrho]$。所以可以将尺度的零曲面质量条件用于上一引理，大小取 $j+5$，得到 $M=\Lambda^{99n(j+6)}$。 [Lean 源码 · 用度量的纯双曲零曲面界](/?file=src%2FNew%2FRealPlace%2FFlatCharts.lean&view=source&end=136#L133)
+
+### L141 Gauge.hasFibreBound_floorVolume
+
+层基把坐标积测度送成层体积。按固定坐标、正交归一坐标和剩余坐标重排，对剩余坐标只需用大小条件的坐标积盒作界。积分掉固定坐标后，所有非正交归一坐标都各贡献至多 $\operatorname{vol}(B_{j+4})\le\Lambda^{j+5}$。其数目至多 $2+2(m+\varrho)\le20n$。故总质量至多 $\Lambda^{20n(j+5)}\le\Lambda^{99n(j+6)}$。 [Lean 源码 · 对非正交归一坐标使用积盒](/?file=src%2FNew%2FRealPlace%2FFlatCharts.lean&view=source&end=148#L138)
+
+### L153 Gauge.lintegral_heisenbergMeasure_le
+
+把 $\eta_a$ 写成层向量 $v$ 与斜共轭坐标 $\beta$ 的积测度在 $\nu(v,\beta)$ 下的推前。若 $\Phi(\nu(v,\beta))\ne0$，则逆元在 Heisenberg 坐标中的第一项为 $-v$，第二项为 $\operatorname{skewPart}(\tau h(v,v))-\beta$。对逆元使用上面的坐标大小引理，得 $u^{-1}v$ 有大小 $j$，且把逆元的第二坐标减去 $\tau h(v,v)$ 再除以 $u$，也有大小 $j$。 [逆元坐标](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FBruhat%2FBigCell.lean#l211-heisenbergelem_inv) · [Lean 源码 · 由支撑条件读出大小](/?file=src%2FNew%2FRealPlace%2FFlatCharts.lean&view=source&end=165#L150)
+
+固定 $v$，允许的两个斜共轭坐标之差除以 $u$ 后落在 $B_{j+1}$，因为逆元的二次项相消。以大小为 $1$ 的 $\tau\delta^{-1}$ 乘其中一个差，再与另一个差相加，所得在 $B_{j+3}$。斜共轭测度的差集引理于是给纤维质量上界
+
+$$
+\operatorname{md}(u)^{1/2}\operatorname{vol}(B_{j+3})^{1/2}
+\le \operatorname{md}(u)^{1/2}\Lambda^{j+2}.
+$$
+
+用 $v=uw$ 换元还产生 $\operatorname{md}(u)^{k+1+2(\varrho-a-1)}$。这两个模数因子相乘是 $\operatorname{floorModulus}(a,u)$。由 $\Phi\le C\Psi(w)$、$w$ 的大小截集以及其上 $\Psi$ 的积分界 $M$，所求积分至多 $C\operatorname{floorModulus}(a,u)\Lambda^{j+2}M\le CK$。 [斜共轭测度的差集引理](/proof/notes?file=src%2FLib%2FGeneral%2FMeasure%2FPlace.lean#l176-placeskewmeasure_le_of_sub_mem) · [Lean 源码 · 换元、纤维质量和比较](/?file=src%2FNew%2FRealPlace%2FFlatCharts.lean&view=source&end=173#L159)
+
+[Lean 源码](/?file=src%2FNew%2FRealPlace%2FFlatCharts.lean&view=source&end=173#L153)
+
+### L175 Gauge.setLIntegral_orthonormalPart_le
+
+层基的 Gram 矩阵在正交归一块为恒等，所以在图坐标 $x$ 中，$F_{\mathrm{orth}}^*JF_bx$ 正是 $w$ 坐标。将纤维积分界用于 $G(p,w)=\mathbf 1_{B_{j+4}^{\,\iota}}(w)\phi(w)$。拉回的积分域已保证 $w$ 在该截集内，且对每个 $p$，$G$ 的积分至多 $K$。于是结论为 $MK$。 [Lean 源码 · 在正交归一坐标应用纤维积分界](/?file=src%2FNew%2FRealPlace%2FFlatCharts.lean&view=source&end=181#L175)
+
+### L183 Gauge.measurableSet_positionsOfSize
+
+位置集可测。再与连续映射 $x\mapsto (x-I)/g_0$ 对坐标紧集 $B_1$ 的原像取交，得到大小受限的位置集，仍可测。这里 $g_0$ 为层的尺度单位元。 [Lean 源码 · 盒中的位置集和紧集原像](/?file=src%2FNew%2FRealPlace%2FFlatCharts.lean&view=source&end=184#L183)
+
+### L188 Gauge.conj_mul_inv_close_to_one
+
+设 $h$ 为盒中的元素，$g_0$ 为层单位元。由 $(y-I)/g_0$ 有大小 $1$，先得 $y=I+g_0((y-I)/g_0)$ 有大小 $3$。故 $hy$ 的大小至多 $5$，其逆的大小至多 $9$。另一方面 $(x-y)/g_0$ 是两个大小 $1$ 的矩阵之差，大小至多 $2$，左乘 $h$ 后至多 $4$。恒等式
+
+$$
+\frac{hx(hy)^{-1}-I}{g_0}
+=h\frac{x-y}{g_0}(hy)^{-1}
+$$
+
+给出最终的大小界 $4+9+1=14$。 [Lean 源码 · 矩阵乘积与逆的大小](/?file=src%2FNew%2FRealPlace%2FFlatCharts.lean&view=source&end=192#L186)
+
+### L196 Gauge.orbitPoint_mem_vecsOfSize
+
+由 $\sigma g$ 在第 $b+1$ 层近，取 $\xi\in Q_{b+1}$ 使 $k=\xi\sigma g$ 落在盒中。轨道点在保留的层坐标上与 $\sigma^{-1}\xi^{-1}f_{b+1}=gk^{-1}f_{b+1}$ 相同，在其余坐标为零。$k$ 的大小为 $1$，所以 $k^{-1}$ 有大小 $5$。若 $g$ 有大小 $i$，则 $gk^{-1}$ 有大小 $i+6$。$f_{b+1}$ 为坐标向量，取相应列和截去坐标都保持此界。 [Lean 源码 · 用轨道坐标比较引理取矩阵列](/?file=src%2FNew%2FRealPlace%2FFlatCharts.lean&view=source&end=199#L194)
+
+### L203 Gauge.exists_hasMatSize_of_isNear
+
+对 $g$ 的近点见证取分解 $s=\sigma\nu$，其中 $\sigma\in H_j$，$\nu$ 为第 $j$ 层以下的幺幂部分。令 $s'=\sigma\nu\sigma^{-1}$，仍属同一幺幂子群，且 $s'(\sigma g)=sg$ 落在盒中。长为 $j$ 的 Weyl 元素 $w_p$ 与 $\sigma$ 交换。因为 $\sigma\in Q_j$，$w_p^{-1}(\sigma g)$ 继承 $w_p^{-1}g$ 的第 $j$ 层近点条件。将头部大小引理应用于 $\sigma g$，便分别得到 $\sigma g$ 和 $\sigma w_p^{-1}g$ 的大小界 $60n^2,99n^2$。 [头部大小引理](/proof/notes?file=src%2FNew%2FRealPlace%2FSize.lean#l168-sizehasmatsize_of_ishead) · [Lean 源码 · 分解近点见证并交换 Weyl 元素](/?file=src%2FNew%2FRealPlace%2FFlatCharts.lean&view=source&end=209#L201)
+
+### L215 Gauge.hasMatSize_sub_one_of_floorValues
+
+设 $A=ux$、$B=vxy$、$s=vu^{-1}$，尺度单位元为 $g_0$。$A,B$ 均落在盒中，$D=(B-A)/g_0$ 有大小 $2$，而 $s$ 属下方幺幂群。由于 $s^{-1}B=Ay$，
+
+$$
+\frac{y-I}{g_0}=A^{-1}\left(D-\frac{I-s^{-1}}{g_0}B\right).
+$$
+
+为估计 $(I-s^{-1})/g_0$，对每个对偶层指标 $a$ 构造前面坐标为零、当前坐标为 $1$ 的向量 $w$，要求 $w$ 和 $(w-sw)/g_0$ 都有大小至多 $6$。 [Lean 源码 · 矩阵恒等式与逐层消元条件](/?file=src%2FNew%2FRealPlace%2FFlatCharts.lean&view=source&end=223#L211)
+
+若 $a<j$，取 $w=u e_a^*$，使 $sw=v e_a^*$。对 $x,xy$ 分别应用头部对偶列的大小界。尺度比较假设使两列除以 $g_0$ 都有目标尺度下的大小 $1$，故 $w$ 和 $(w-sw)/g_0$ 均有大小至多 $2$。 [头部对偶列的大小](/proof/notes?file=src%2FNew%2FRealPlace%2FSize.lean#l158-sizehead_entries_mem_ofsize) · [Lean 源码 · 较早层用头部估计](/?file=src%2FNew%2FRealPlace%2FFlatCharts.lean&view=source&end=229#L223)
+
+若 $a\ge j$，取给定可取值单位 $c$ 和见证 $w_0$。令 $r=x^{-1}w_0$，$t=(xy)^{-1}w_0$。$r$ 和 $(r-t)/g_0$ 在盒向量集内。选 $w=c^{-1}u w_0=c^{-1}Ar$。三角矩阵 $u$ 保持此前的零坐标和当前的 $c$，而 $c^{-1}$ 将当前坐标归一为 $1$。$w$ 有大小至多 $4$，且
+
+$$
+\frac{w-sw}{g_0}=c^{-1}\left(B\frac{r-t}{g_0}-Dr\right)
+$$
+
+有大小至多 $6$。逐层回代引理于是给 $(I-s^{-1})/g_0$ 的大小界 $10+20\varrho$。再右乘 $B$、与 $D$ 相减和左乘 $A^{-1}$，得到 $19+20\varrho\le99(\varrho+1)$。 [逐层回代引理](/proof/notes?file=src%2FNew%2FRealPlace%2FSize.lean#l115-sizehasmatsize_one_sub_inv) · [Lean 源码 · 较后层用可取值见证](/?file=src%2FNew%2FRealPlace%2FFlatCharts.lean&view=source&end=233#L229)
+
+[Lean 源码](/?file=src%2FNew%2FRealPlace%2FFlatCharts.lean&view=source&end=233#L215)
