@@ -4,7 +4,7 @@
 
 ### L20 Data.norm_mul_gProd_pow_mem_modulus
 
-写 $M=(\bar\pi_G)$ 为基本模数。由 $g_{\rm prod}=\pi_G\bar\pi_G$ 得 $g_{\rm prod}^c\in M^c$。每个扭转素位点的理想范数属于该素理想，逐项相乘给 $q_\vartheta=\mathrm{levelNorm}(\vartheta)\in Q_\vartheta$。故 $q_\vartheta g_{\rm prod}^c\in M^cQ_\vartheta$，正是扭转模数所需的成员条件。[Lean 源码 · 基本主理想与扭转范数相乘](/?file=src%2FNew%2FRows%2FLineArithmetic.lean&view=source&end=23#L20)
+写 $M=(\bar\pi_G)$ 为基本理想，令 $\mathfrak q_\vartheta=\prod_{\mathfrak p\in Q_\vartheta}\mathfrak p$ 为扭转素理想的乘积。由 $g_{\rm prod}=\pi_G\bar\pi_G$ 得 $g_{\rm prod}^c\in M^c$。每个素理想的绝对范数属于该素理想，逐项相乘给 $q_\vartheta=\mathrm{levelNorm}(\vartheta)\in\mathfrak q_\vartheta$。故 $q_\vartheta g_{\rm prod}^c\in M^c\mathfrak q_\vartheta$，即属于扭转模数的理想。 [Lean 源码 · 基本主理想与扭转范数相乘](/?file=src%2FNew%2FRows%2FLineArithmetic.lean&view=source&end=23#L20)
 
 ### L30 Data.lineMultiplier_integral_and_small
 

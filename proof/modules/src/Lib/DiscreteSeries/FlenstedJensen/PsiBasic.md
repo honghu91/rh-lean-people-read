@@ -28,7 +28,7 @@ $$
 
 ### L38 dsCoeff_inv
 
-取极分解 $g=kz$，其中 $k\in K$，$z$ 正定。则 $g^{-1}=z^{-1}k^{-1}$ 且 $z^{-1}$ 仍正定。分别用上一条，$g^{-1}$ 的分子是 $g$ 的分子的共轭。分母中 $u^*z^{-1}u=(u^*zu)^{-1}$，故逆矩阵的权主子式等式给分母也取共轭。归一化常数实且相同，于是 $\psi_\lambda(g^{-1})=\overline{\psi_\lambda(g)}$。 [Lean 源码 · 在两个极分解中逐项取共轭](/?file=src%2FLib%2FDiscreteSeries%2FFlenstedJensen%2FPsiBasic.lean&view=source&end=42#L37)
+取极分解 $g=kz$，$k\in K$ 且 $z$ 正定。则 $g^{-1}=z^{-1}k^{-1}$，且 $z^{-1}$ 正定。分别用极分解积分公式，$g^{-1}$ 的分子是 $g$ 的分子的共轭。因 $u^*z^{-1}u=(u^*zu)^{-1}$，逆矩阵主子式公式也使分母取共轭。归一化常数相同且为实数，于是 $\psi_\lambda(g^{-1})=\overline{\psi_\lambda(g)}$。 [极分解积分公式](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FFlenstedJensen%2FPsiBasic.lean#l28-dscoeff_polar) · [逆矩阵的权主子式共轭关系](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FFlenstedJensen%2FPsiBasic.lean#l16-weightminors_unitary_inv) · [Lean 源码 · 在两个极分解中逐项取共轭](/?file=src%2FLib%2FDiscreteSeries%2FFlenstedJensen%2FPsiBasic.lean&view=source&end=42#L37)
 
 ### L45 dsCoeff_neg
 

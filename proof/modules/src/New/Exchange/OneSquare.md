@@ -16,7 +16,7 @@
 
 ### L59 one_square
 
-设两个端点为 $U_1,U_2$，两条路线分别经 $A,A'$，其中 $\operatorname{rk}A-\operatorname{rk}A'=2e$。假设两端负号数之和等于中间两空间负号数之和，并满足交换定理的秩与权不等式。四条边的角色乘积都等于给定的 $\nu^{-1}\upsilon^{\lfloor(\operatorname{rk}U_1+\operatorname{rk}U_2)/2\rfloor}$，且 $\nu$ 对该模数驯。给定 $f\in U_1$ 的形式空间和 $U_2$ 端的线性泛函 $\ell$，以 $L(x)$ 表示经 $A$ 的提升再下降的值，以 $L'(y)$ 表示经 $A'$ 的下降再提升的值。矩阵 $x$ 按列拆成两条边的单点数据，矩阵 $y$ 按行拆分。[Lean 源码 · 定理及两路线的定义](/?file=src%2FNew%2FExchange%2FOneSquare.lean&view=source&end=72#L46)
+设两端为 $U_1,U_2$，中间空间为 $A,A'$，且 $\operatorname{rk}A-\operatorname{rk}A'=2e$。记 $n=\operatorname{rk}U_1+\operatorname{rk}U_2$，两端合计的负号数为 $q$，并假设它等于两个中间空间合计的负号数。权条件是每个无穷位 $v$ 上 $2q+2\le n\le2\mu(v)+2q$。每个族成员的角色 $\nu$ 对相应模数与权驯，涉及的边角色乘积为 $\nu^{-1}\upsilon^{\lfloor n/2\rfloor}$。给定 $U_1$ 的形式 $f$ 和 $U_2$ 端的线性泛函 $\ell$，以 $L(x)$ 表示经 $A$ 的提升再下降的值，以 $L'(y)$ 表示经 $A'$ 的下降再提升的值。矩阵 $x$ 按列拆成两条边的单点数据，矩阵 $y$ 按行拆分。 [Lean 源码 · 定理及两路线的定义](/?file=src%2FNew%2FExchange%2FOneSquare.lean&view=source&end=72#L46)
 
 **用统一的比例连接积分与第一条路线。** 将端点拼成 $U_1\oplus U_2$，对 $(A,A')$ 应用互补秩交换定理。它给出某个快速衰减的 Fock 向量以及比例 $c\ne0$，满足 $|c|^2=C\,\mathrm{lValueProd}(\nu,e)$。还要把用该向量的积分与固定边型的复合识别。用在加权范数中收敛的多项式向量列逼近。每个多项式可拆成来自两个端点的重编号多项式乘积的线性组合。对乘积项，边的无穷位卷积公式与 Petersson 伴随把两端因子还原成所需的提升和下降。此时对所有扭转、数据和测试形式的积分族都在同一个固定配对所张成的至多一维空间里。由 L33，用加权范数误差控制每个积分的误差。该空间闭，故极限积分族也在其中，给出共同倍数 $\kappa$。[互补秩交换定理](/proof/notes?file=src%2FNew%2FExchange%2FExchangeTheorem.lean#l16-exchange_theorem) · [Lean 源码 · 多项式逼近、闭线性空间与卷积](/?file=src%2FNew%2FExchange%2FOneSquare.lean&view=source&end=99#L71)
 
@@ -28,6 +28,6 @@ $$
 \sum_y\Psi(y)L'(y)=\frac{\kappa}{c}\sum_x\Phi(x)L(x).
 $$
 
-这和行列式等变性合在一起满足 $\mathrm{SquareLaw}$。$\kappa$ 与扭转无关，可以为零，$c$ 非零且其模平方由 $L$ 值积给出。[Lean 源码 · 逐项积分、核的交换和伴随](/?file=src%2FNew%2FExchange%2FOneSquare.lean&view=source&end=134#L112)
+该等式和行列式等变性合在一起给出 $\mathrm{SquareLaw}$。常数 $C,\kappa$ 对全族统一，$\kappa$ 可以为零。$c$ 随族成员选取，非零且其模平方由相应的 $L$ 值积给出。 [theta 方块关系的定义](/proof/notes?file=src%2FNew%2FExchange%2FSquareLawFourier.lean#l69-squarelaw) · [Lean 源码 · 逐项积分、核的交换和伴随](/?file=src%2FNew%2FExchange%2FOneSquare.lean&view=source&end=134#L112)
 
 [Lean 源码](/?file=src%2FNew%2FExchange%2FOneSquare.lean&view=source&end=134#L59)

@@ -6,11 +6,11 @@
 
 ### L23 denseRange_frameCoords
 
-$E^n$ 的对角像在有限阿代尔向量空间稠密，因为每坐标的包含稠密。乘可逆矩阵 $g^{-1}$ 是连续满射，故乘后仍有稠密像。 [Lean 源码](/?file=src%2FLib%2FShimura%2FUniformisation%2FPeriodLattice.lean&view=source&end=24#L23)
+$E^n$ 在有限阿代尔向量空间的对角像稠密，由每个坐标的稠密性和乘积拓扑得到。乘可逆矩阵 $g^{-1}$ 是连续满射，所以复合仍有稠密像。 [数域在有限阿代尔中的稠密性](/proof/notes?file=src%2FLib%2FAdelic%2FAdeles%2FAdeleTopology.lean#l134-denserange_algebramap_finadele) · [Lean 源码](/?file=src%2FLib%2FShimura%2FUniformisation%2FPeriodLattice.lean&view=source&end=24#L23)
 
 ### L26 frameTorsionClass_surjective
 
-给定挠商中的一点，取其阿代尔向量代表。该点在商映射下的原像是一个非空开集，因为整向量子群开。由 L23，此集含有某个框架坐标的像，故该挠点是 `frameTorsionClass` 的值。 [Lean 源码](/?file=src%2FLib%2FShimura%2FUniformisation%2FPeriodLattice.lean&view=source&end=27#L26)
+给定挠商中的一点，取其阿代尔向量代表。该点在商映射下的原像为非空开集，因为整向量子群开。框架坐标的稠密性使此集含某个框架坐标，所以该点是挠类映射的值。 [框架坐标的稠密性](/proof/notes?file=src%2FLib%2FShimura%2FUniformisation%2FPeriodLattice.lean#l23-denserange_framecoords) · [Lean 源码](/?file=src%2FLib%2FShimura%2FUniformisation%2FPeriodLattice.lean&view=source&end=27#L26)
 
 ### L38 toRealVectors_injective
 
@@ -30,7 +30,7 @@ CM 嵌入保持矩阵乘向量中的有限和与乘积，故先在有理坐标�
 
 ### L51 realVecAction_mem_frameLattice
 
-取 $P$ 的有理代表 $y$，其 $g^{-1}y$ 在有限端整。$g'^{-1}Ag$ 的条目全整，因此它把 $g^{-1}y$ 送到整向量，即 $g'^{-1}Ay$ 整。于是 $Ay$ 的实像属于 $g'$ 的框架格。由 L48，该实像是对 $P$ 施给定实向量作用的结果。 [Lean 源码](/?file=src%2FLib%2FShimura%2FUniformisation%2FPeriodLattice.lean&view=source&end=52#L51)
+取 $P$ 的数域向量代表 $y$，则 $g^{-1}y$ 在有限端整。矩阵 $g'^{-1}Ag$ 每项整，所以将 $g^{-1}y$ 送到整向量 $g'^{-1}Ay$。于是 $Ay$ 的实向量像属于 $g'$ 的框架格。由实向量作用与嵌入相容，这正是对 $P$ 施给定实向量作用的结果。 [实向量作用与嵌入相容](/proof/notes?file=src%2FLib%2FShimura%2FUniformisation%2FPeriodLattice.lean#l48-realvecaction_torealvectors) · [Lean 源码](/?file=src%2FLib%2FShimura%2FUniformisation%2FPeriodLattice.lean&view=source&end=52#L51)
 
 ### L54 realVecAction_apply
 
@@ -38,12 +38,12 @@ CM 嵌入保持矩阵乘向量中的有限和与乘积，故先在有理坐标�
 
 ### L58 denseRange_toRealVectors
 
-$E$ 通过 CM 型的各嵌入在无穷向量空间中稠密。有限或任意指标的逐坐标映射，在乘积拓扑下有稠密像，由每个坐标的稠密性得到。 [Lean 源码](/?file=src%2FLib%2FShimura%2FUniformisation%2FPeriodLattice.lean&view=source&end=59#L58)
+$E$ 经 CM 型嵌入在无穷坐标空间中稠密。逐坐标取积，在乘积拓扑下仍有稠密像。 [无穷位嵌入的稠密性](/proof/notes?file=src%2FLib%2FAdelic%2FAdeles%2FMatrixApprox.lean#l35-denserange_%CF%86) · [Lean 源码](/?file=src%2FLib%2FShimura%2FUniformisation%2FPeriodLattice.lean&view=source&end=59#L58)
 
 ### L61 类型类实例 L61
 
-取 $V$ 中任意紧集 $K$。若 $Q(y_\infty)\in K$ 且 $y$ 属于框架格，则 $y_\infty\in Q^{-1}K$，$y_f\in g\widehat{\mathcal O}_E^n$。两者皆紧，因此 $y$ 的全阿代尔对角像落在固定紧集。由 `isCovolOneLattice_ratVectors` 的有限原像性质，仅有限多个 $y$ 能出现。故该格与每个紧集的交有限，结合局部紧性与子空间拓扑，格为离散空间。 [Lean 源码](/?file=src%2FLib%2FShimura%2FUniformisation%2FPeriodLattice.lean&view=source&end=66#L61)
+先取 $S=0$。给定 $V$ 中紧集 $K$，若 $Q(y_\infty)\in K$ 且 $y$ 的框架挠类为零，则 $y_\infty\in Q^{-1}K$，$y_f\in g\widehat{\mathcal O}_E^n$。两者均紧，所以 $y$ 的全阿代尔对角像落入固定紧集。全阿代尔有理格的紧集原像有限，故这样的 $y$ 只有有限多个。框架格与每个紧集的交有限，在局部紧环境的子空间拓扑下因而离散。 [全阿代尔中的有理格](/proof/notes?file=src%2FLib%2FAdelic%2FAdeles%2FRationalPoints.lean#l111-iscovolonelattice_ratvectors) · [Lean 源码](/?file=src%2FLib%2FShimura%2FUniformisation%2FPeriodLattice.lean&view=source&end=66#L61)
 
 ### L68 类型类实例 L68
 
-任意有理向量 $y$ 的框架挠类被某个非零自然数 $m$ 杀掉，所以 $mQ(y_\infty)$ 已属于格，因为零类属于 $S$。在实线性张成内可除去 $m$，故 $Q$ 下的全部有理向量像都在张成内。由 L58 及 $Q$ 是同胚，该集合稠密。环境有限维，实子空间闭，因此这个张成是全空间。与已给的离散性一起即为所需整格实例。 [Lean 源码](/?file=src%2FLib%2FShimura%2FUniformisation%2FPeriodLattice.lean&view=source&end=72#L68)
+现在设任意 $S$ 的类格已知离散。任意数域向量 $y$ 的框架挠类由某个非零自然数 $m$ 消去，故 $mQ(y_\infty)$ 属于类格，因为零类在 $S$ 中。在实线性张成中可除以 $m$，所以张成包含 $Q$ 下所有数域向量的像。由实向量像的稠密性及 $Q$ 为同胚，这些像稠密。环境有限维，实子空间闭，故张成是整个空间。结合所假设的离散性得到整格。 [阿代尔挠类由非零整数消去](/proof/notes?file=src%2FLib%2FShimura%2FUniformisation%2FModuliPoint.lean#l34-exists_nsmul_adelictorsion_eq_zero) · [实向量像的稠密性](/proof/notes?file=src%2FLib%2FShimura%2FUniformisation%2FPeriodLattice.lean#l58-denserange_torealvectors) · [Lean 源码](/?file=src%2FLib%2FShimura%2FUniformisation%2FPeriodLattice.lean&view=source&end=72#L68)

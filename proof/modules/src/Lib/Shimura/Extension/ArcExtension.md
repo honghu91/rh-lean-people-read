@@ -2,9 +2,9 @@
 
 ### L29 exists_section_of_hasThetaCoords
 
-在泛纤维上，加法性给 $s'(nz)=\nu(s'(z))$，且 $\pi(s'(z))=u(z)$。由两束的 Picard 类相等，取比较两束的标架 $w$（`picClass_eq_iff`）。取 $s'$ 的泛纤维复点族的约化闭包 $p:\Gamma\hookrightarrow A'$，记对应稠密复点为 $P(z)$。复合 $\pi p$ 固有，且其像含 $u$ 的稠密泛纤维点族，由 `IsDenseFamily.surjective` 满射。
+设 $s'$ 可加且在周期格上为零，投影满足 $\pi(s'(z))=u(z)$。这里 $\nu=[n]$、$m=n^2$，$n$ 在 $O$ 中可逆。对偶格乘 $n$ 落在周期格内，且对应的平移保持 $N$ 的类。由加法性 $s'(nz)=\nu(s'(z))$。假设 $\nu^*\pi^*N\otimes M^m$ 与 $\nu^*M\otimes\pi^*(N^m)$ 的 Picard 类相同，由 `picClass_eq_iff` 取比较标架 $w$。取 $s'$ 的泛纤维复点族的约化闭包 $p:\Gamma\hookrightarrow A'$，记对应稠密复点为 $P(z)$。因 $A'$ 在底上固有且 $A$ 在底上分离，$\pi$ 固有，故 $\pi p$ 固有，且其像含 $u$ 的稠密泛纤维点族，由 `IsDenseFamily.surjective` 满射。 [Picard 类相等的标架判据](/proof/notes?file=src%2FLib%2FGeneral%2FGeometry%2FProjectiveSpace.lean#l105-linebundlepicclass_eq_iff)
 
-$M$ 的 theta 坐标 $f_j$ 与 $N$ 同型，且至少一个 $f_j(0)\ne0$。由 `exists_sections_of_translation_stable`，取共同非零倍数 $\gamma$ 和 $N$ 的全局截面 $r_j$。它们在 $u(z)$ 的 $i$ 图中取值 $\gamma f_j(z)/\theta_i(z)$（当分母非零），并且在任意域值点的对偶格平移轨道上不会全部消失。把两束沿 $s'$ 的 theta 坐标代入 `riemannForm_eq_of_isFrame`，$w$ 在复点上等于一个常数乘两组坐标的比。按选定的图，该比由分子 $f(nz)\theta(z)^m$ 与分母 $\theta(nz)f(z)^m$ 的相应坐标组成。
+源线束 $N$ 的 theta 型为正，给出射影嵌入的 $M$ 有同型坐标 $f_j$，且至少一个 $f_j(0)\ne0$。由 `exists_sections_of_translation_stable`，取共同非零倍数 $\gamma$ 和 $N$ 的全局截面 $r_j$。它们在 $u(z)$ 的 $i$ 图中取值 $\gamma f_j(z)/\theta_i(z)$（当分母非零），并且在任意域值点的对偶格平移轨道上不会全部消失。把两束沿 $s'$ 的 theta 坐标代入 `riemannForm_eq_of_isFrame`，$w$ 在复点上等于一个常数乘两组坐标的比。按选定的图，该比由分子 $f(nz)\theta(z)^m$ 与分母 $\theta(nz)f(z)^m$ 的相应坐标组成。 [平移稳定性给出全局截面](/proof/notes?file=src%2FLib%2FShimura%2FThetaGroup%2FComplexComparison.lean#l69-exists_sections_of_translation_stable) · [由比较标架得到 theta 坐标比](/proof/notes?file=src%2FLib%2FShimura%2FUniformisation%2FThetaCoords.lean#l134-hasthetacoordsriemannform_eq_of_isframe)
 
 现在证明 $r_j$ 在 $\Gamma$ 中任一域值点投影到 $A$ 后没有共同零点。设在图 $i$ 处全为零。由轨道结论，存在 $z_0$ 在对偶格中，使某个 $r_j$ 在平移后的图 $a$ 不消失。令 $T$ 为 $A'$ 上按 $s'(z_0)$ 平移。因 $nz_0$ 在格中，$\nu T=\nu$。同时 $T$ 在复点上把 $s'(z)$ 移到 $s'(z+z_0)$，并与 $\pi$ 后按 $u(z_0)$ 平移相容。
 
@@ -16,7 +16,7 @@ $$
 $$
 都是正则函数。沿 $P(z)$ 比较时，先代入上面的 $w$ 公式及 $r_j$ 的取值，再用 theta 变换律和 $nz_0$ 在格中。具体地，$\varphi_{b,i,j}$ 化为 $C\gamma^m(f_{b'}(nz)/\theta_{i'}(nz))(f_j(z)/f_b(z))^m$。左边在 $\varphi_{b,i,b}$ 中最后的比值为 $1$，其余坐标的比来自 $g^M_{b_1j}$ 在 $T$ 后的取值。右边的相同比值来自 $\varphi_{b_1,a,j}$ 中的最后一项。剩下的 $f_{b'}/\theta_{i'}$ 是同型 theta 函数的比，格平移不改变它，而 $n(z+z_0)-nz$ 在格中，故两边相等。故由 `IsSeparatingFamily.pointFn_ext`，等式在给定的域值点也成立。左边含原处 $r_b$ 的正次幂，等于零。右边是一个单位乘平移后 $r_j$ 的 $m$ 次幂，且 $m=n^2\ne0$，矛盾。
 
-用满射 $\Gamma\to A$ 与 `exists_picClass_eq_pull_hyperplane`，截面 $r_j$ 给出 $A$ 上到射影空间的态射，其超平面拉回类为 $[N]$。在泛纤维族 $u(z)$ 上，坐标正比于 $f(z)$，与 $s'(z)$ 的 $M$ 坐标相同。由 `IsSeparatingFamily.exists_map_of_coords` 得 $e:A\to A'$ 和 $[e^*M]=[N]$。泛纤维限制的单射性使 $eu(z)=s'(z)$ 在整数环上也成立。$\pi e$ 与恒等在稠密复点族上相同，由分离外延性 $\pi e=1$。 [Lean 源码](/?file=src%2FLib%2FShimura%2FExtension%2FArcExtension.lean&view=source&end=61#L29)
+用满射 $\Gamma\to A$ 与 `exists_picClass_eq_pull_hyperplane`，截面 $r_j$ 给出 $A$ 到射影空间的态射，其超平面束的拉回类为 $[N]$。在泛纤维族 $u(z)$ 上，坐标正比于 $f(z)$，与 $s'(z)$ 的 $M$ 坐标相同。由 `IsSeparatingFamily.exists_map_of_coords` 得 $e:A\to A'$ 和 $[e^*M]=[N]$。泛纤维限制的单射性使 $eu(z)=s'(z)$ 在整数环上也成立。$\pi e$ 与恒等在稠密复点族上相同，由分离外延性得 $\pi e=1$。 [无共同零点的截面给出超平面束的拉回](/proof/notes?file=src%2FLib%2FGeneral%2FGeometry%2FProjectiveSpace.lean#l272-linebundleexists_picclass_eq_pull_hyperplane) · [由分离点族上的射影坐标构造态射](/proof/notes?file=src%2FLib%2FGeneral%2FGeometry%2FSeparatingPoints.lean#l79-isseparatingfamilyexists_map_of_coords) · [Lean 源码](/?file=src%2FLib%2FShimura%2FExtension%2FArcExtension.lean&view=source&end=61#L29)
 
 ### L71 exists_hom_of_hasThetaCoords
 

@@ -2,15 +2,15 @@
 
 ### L16 IsTranslationLift.mul
 
-先用 `IsSectionLift.comp` 复合两个截面提升。基空间上两次平移的复合是按 $z+w$ 平移，由加法结合律。截面端的复合就是 $\Phi\Psi$。 [Lean 源码](/?file=src%2FLib%2FShimura%2FThetaGroup%2FThetaStructure.lean&view=source&end=17#L16)
+用截面提升的复合引理复合两个提升。基空间上两次平移的复合是按 $z+w$ 平移，由加法结合律。截面端的复合就是 $\Phi\Psi$。 [截面提升的复合](/proof/notes?file=src%2FLib%2FShimura%2FThetaGroup%2FSectionLifts.lean#l171-issectionliftcomp) · [Lean 源码](/?file=src%2FLib%2FShimura%2FThetaGroup%2FThetaStructure.lean&view=source&end=17#L16)
 
 ### L19 IsTranslationLift.pow
 
-对 $k$ 归纳。$k=0$ 时是零平移和恒等提升，用 `isSectionLift_pullSections`。递推时把已有提升再与 $\Phi$ 相乘，应用 L16，并用 $(k+1)z=kz+z$。 [Lean 源码](/?file=src%2FLib%2FShimura%2FThetaGroup%2FThetaStructure.lean&view=source&end=20#L19)
+对 $k$ 归纳。$k=0$ 时是零平移和恒等提升，即沿恒等态射拉回截面。递推时把已有提升再与 $\Phi$ 复合，用平移提升的乘法及 $(k+1)z=kz+z$。 [拉回截面给出提升](/proof/notes?file=src%2FLib%2FShimura%2FThetaGroup%2FSectionLifts.lean#l162-issectionlift_pullsections) · [平移提升的乘法](/proof/notes?file=src%2FLib%2FShimura%2FThetaGroup%2FThetaStructure.lean#l16-istranslationliftmul) · [Lean 源码](/?file=src%2FLib%2FShimura%2FThetaGroup%2FThetaStructure.lean&view=source&end=20#L19)
 
 ### L22 exists_isTranslationLift_iff
 
-截面提升给出平移拉回的 Picard 类等于原类（`picClass_eq`）。反过来，局部基环上，类相等可用 `exists_isSectionLift` 取提升。展开 `Pic.pairing` 并用加法交换律，这个类相等正等价于相应平移点与恒等映射的配对为零。 [Lean 源码](/?file=src%2FLib%2FShimura%2FThetaGroup%2FThetaStructure.lean&view=source&end=25#L22)
+截面提升给出平移拉回的 Picard 类等于原类。反过来，在局部基环上，类相等给出一个截面提升。展开 Picard 配对并用加法交换律，这个类相等恰等价于相应平移点与恒等映射的配对为零。 [截面提升保存 Picard 类](/proof/notes?file=src%2FLib%2FShimura%2FThetaGroup%2FSectionLifts.lean#l125-issectionliftpicclass_eq) · [由 Picard 类相等构造截面提升](/proof/notes?file=src%2FLib%2FShimura%2FThetaGroup%2FSectionLifts.lean#l140-exists_issectionlift) · [Picard 配对的定义](/proof/notes?file=src%2FLib%2FShimura%2FAbelianScheme%2FKernelRing.lean#l109-picpairing) · [Lean 源码](/?file=src%2FLib%2FShimura%2FThetaGroup%2FThetaStructure.lean&view=source&end=25#L22)
 
 ### L30 IsThetaStructure
 
@@ -20,21 +20,21 @@
 
 记 $P=\sum_{l\in L_g}U(-l)$。从 $X_l=X_0$ 对两边用 $U(t)$，再乘 $c_t(-l)$，得 $X_{t+l}=c_t(-l)X_t$。对 $t\notin L_g$，应用此式于 $-l$，并用 $c_{-l}(t)=c_t(l)$，可得 $PX_t=(\sum_{l\in L_g}c_t(l)^2)X_t=0$。对 $t\in L_g$，先写 $X_t=X_0$，每个 $U(-l)X_0=X_{-l}=X_0$。所以 $PX_t$ 总在 $RX_0$ 中。因坐标张成，$P$ 的整个像都在此直线中。
 
-设 $v=T(X'_0)$。由交织条件，$U(-l)v=T(X'_{-l})=v$，故 $Pv=|L_g|v$。由 $|L_g|\mid |H|$ 以及 $|H|$ 可逆，$|L_g|$ 也可逆，从而 $v=aX_0$。再用交织条件与 $c_s(0)=1$，得 $T(X'_s)=aX_s$ 对所有 $s$ 成立。应用 `IsSectionLift.pull_eq_of_coordSection` 得 $f^*N'=N$。 [Lean 源码](/?file=src%2FLib%2FShimura%2FThetaGroup%2FThetaStructure.lean&view=source&end=54#L46)
+设 $v=T(X'_0)$。由交织条件，$U(-l)v=T(X'_{-l})=v$，故 $Pv=|L_g|v$。因为 $|L_g|\mid |H|$ 且 $|H|$ 可逆，$|L_g|$ 也可逆，得 $v=aX_0$。再用交织条件及 $c_s(0)=1$，有 $T(X'_s)=aX_s$ 对所有 $s$ 成立。由截面提升对坐标的判据，$f^*N'=N$。 [截面提升的坐标判据](/proof/notes?file=src%2FLib%2FShimura%2FThetaGroup%2FSectionLifts.lean#l145-issectionliftpull_eq_of_coordsection) · [Lean 源码](/?file=src%2FLib%2FShimura%2FThetaGroup%2FThetaStructure.lean&view=source&end=54#L46)
 
 ### L62 IsThetaStructure.pull_eq_of_picClass_eq
 
-由 Picard 类相等用 `exists_isSectionLift` 取 $T$。从两套 theta 结构分别取 $U(m,s)$、$U'(m,s)$。因为 $f$ 可加且把 $\eta(s)$ 送到 $\eta'(s)$，$TU'(m,s)$ 与 $U(m,s)T$ 提升同一态射。用 $A$ 上全局函数为常数以及 `IsSectionLift.exists_eq_smul`，得 $TU'(m,s)=b(m,s)U(m,s)T$。
+由 Picard 类相等取截面提升 $T$。从两套 theta 结构分别取 $U(m,s)$、$U'(m,s)$。因为 $f$ 可加且将 $\eta(s)$ 送到 $\eta'(s)$，$TU'(m,s)$ 与 $U(m,s)T$ 提升同一态射。$A$ 上的全局函数为常数，故两个提升相差一个可逆标量，写成 $TU'(m,s)=b(m,s)U(m,s)T$。 [同一态射的两个提升相差一个单位倍数](/proof/notes?file=src%2FLib%2FShimura%2FThetaGroup%2FSectionLifts.lean#l180-issectionliftexists_eq_smul)
 
-在坐标截面上计算 `U(1,2s) U(-1,0) U(1,s) = U(1,s) U(-1,0)`。两边将 $X_t$ 送到 $X_{s-t}$ 的倍数，系数相等由 $c_s(-t)=c_t(s)$ 和特征的加法乘法公式。坐标张成使它成为算子等式。用上面的比例关系，得到
+在坐标截面上计算 `U(1,2s) U(-1,0) U(1,s) = U(1,s) U(-1,0)`。两边都把 $X_t$ 送到 $X_{s-t}$ 的倍数。由 $c_s(-t)=c_t(s)$ 和每个特征的乘法公式，$c_{2s}(-s-t)=c_{s+t}(s)^2=c_s(-s-t)^2=c_s(-t)^2$，最后一步用 $c_s(-s)=c_s(s)$ 及 $c_s(-s)c_s(s)=1$。再乘 $c_s(t)$，得 $c_s(-t)$，与右侧系数相同。坐标截面张成，所以等式对算子成立。用前面的比例关系，得到
 $$
 TU'(1,s)U'(-1,0)v
 =U(1,2s)TU'(-1,0)U'(1,s)v .
 $$
-两边在移过 $T$ 后都乘同一个标量 $b(1,s)b(-1,0)$。取 $v=X'_{-s}$。由 $c'_0(t)=1$，两边的共同因子是可逆的 $c'_s(s)=c'_s(-s)$，消去得 $T(X'_{2s})=U(1,2s)T(X'_0)$。$|H|$ 为奇数，故倍乘 $2$ 在 $H$ 上双射，所需交织式对所有指标成立。应用 L46 得结论。 [Lean 源码](/?file=src%2FLib%2FShimura%2FThetaGroup%2FThetaStructure.lean&view=source&end=74#L62)
+两边在移过 $T$ 后均含同一可逆标量 $b(1,s)b(-1,0)$。取 $v=X'_{-s}$。由 $c'_0(t)=1$，两边的共同因子为可逆的 $c'_s(s)=c'_s(-s)$，消去得到 $T(X'_{2s})=U(1,2s)T(X'_0)$。$|H|$ 为奇数，故倍乘 $2$ 在 $H$ 上双射，所需交织式对全部指标成立。应用坐标交织判据得结论。 [由坐标交织确定线性系的拉回](/proof/notes?file=src%2FLib%2FShimura%2FThetaGroup%2FThetaStructure.lean#l46-isthetastructurepull_eq_of_intertwines) · [Lean 源码](/?file=src%2FLib%2FShimura%2FThetaGroup%2FThetaStructure.lean&view=source&end=74#L62)
 
 ### L82 IsThetaStructure.card_nsmul_eq_zero_of_lift
 
-令 $n=|H|$，取 $U(s)$ 为 $\eta(s)$ 的 theta 提升。因为 $ns=0$ 且 $\eta$ 可加，L16、L19 给 $\Psi^n$ 和 $(\Psi U(s))^n$ 都是 $ny$ 的平移提升。全局函数为常数，故 `IsSectionLift.exists_eq_smul` 使前者为后者的标量倍。于是 $\Psi^n$ 与 $\Psi U(s)$ 交换。对 $X_0$ 求值，利用 $U(s)X_0=X_s$、$\Psi^n\Psi=\Psi\Psi^n$，再用平移提升 $\Psi$ 的单射性，得 $\Psi^n X_s=U(s)\Psi^n X_0$。
+令 $n=|H|$，取 $U(s)$ 为 $\eta(s)$ 的 theta 提升。因为 $ns=0$ 且 $\eta$ 可加，平移提升的乘方与复合使 $\Psi^n$ 和 $(\Psi U(s))^n$ 都提升按 $ny$ 平移。全局函数为常数，两者相差可逆标量，故 $\Psi^n$ 与 $\Psi U(s)$ 交换。对 $X_0$ 求值，利用 $U(s)X_0=X_s$、$\Psi^n\Psi=\Psi\Psi^n$ 及 $\Psi$ 的单射性，得 $\Psi^n X_s=U(s)\Psi^n X_0$。 [平移提升的乘方](/proof/notes?file=src%2FLib%2FShimura%2FThetaGroup%2FThetaStructure.lean#l19-istranslationliftpow) · [同一态射的两个提升相差一个单位倍数](/proof/notes?file=src%2FLib%2FShimura%2FThetaGroup%2FSectionLifts.lean#l180-issectionliftexists_eq_smul)
 
-对 $\Psi^n$ 应用 L46，得按 $ny$ 平移拉回 $N$ 等于 $N$。因为 $N$ 是射影嵌入，`IsProjEmbedding.ext` 说明该平移等于恒等。沿截面 $y$ 求值得 $y+ny=y$，消去 $y$。 [Lean 源码](/?file=src%2FLib%2FShimura%2FThetaGroup%2FThetaStructure.lean&view=source&end=89#L82)
+对 $\Psi^n$ 用坐标交织判据，得按 $ny$ 平移拉回线性系 $N$ 仍为 $N$。因 $N$ 给出射影嵌入，其外延引理使该平移等于恒等。沿截面 $y$ 求值得 $y+ny=y$，消去 $y$ 即得 $ny=0$。 [由坐标交织确定线性系的拉回](/proof/notes?file=src%2FLib%2FShimura%2FThetaGroup%2FThetaStructure.lean#l46-isthetastructurepull_eq_of_intertwines) · [射影嵌入的态射外延判据](/proof/notes?file=src%2FLib%2FGeneral%2FGeometry%2FTensorPowers.lean#l16-linebundleisprojembeddingext) · [Lean 源码](/?file=src%2FLib%2FShimura%2FThetaGroup%2FThetaStructure.lean&view=source&end=89#L82)

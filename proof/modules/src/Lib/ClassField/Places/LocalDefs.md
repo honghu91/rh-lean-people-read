@@ -10,7 +10,7 @@
 
 ### L38 cycCharMod
 
-先把群元素看作 $\Omega$ 的环自同构，再用模 $N$ 圆分特征。若 $\zeta$ 为原始 $N$ 次单位根，则其像为 $\zeta^a$，其中 $a\in(\mathbb Z/N\mathbb Z)^\times$。复合自同构时指数相乘，所以得到该同态。 [Lean 源码](/?file=src%2FLib%2FClassField%2FPlaces%2FLocalDefs.lean&view=source&end=39#L38)
+设 $N\ne0$ 且 $\Omega$ 中有足够的 $N$ 次单位根。先把群元素看成 $\Omega$ 的环自同构，再取模 $N$ 圆分特征。若 $\zeta$ 是原始 $N$ 次单位根，其像为 $\zeta^a$，其中 $a\in(\mathbb Z/N\mathbb Z)^\times$。复合时指数相乘，所以这是群同态。 [Lean 源码](/?file=src%2FLib%2FClassField%2FPlaces%2FLocalDefs.lean&view=source&end=39#L38)
 
 ### L42 QZChar.toHom
 
@@ -18,7 +18,7 @@
 
 ### L45 QZChar.ker
 
-取 L42 所得群同态的核，即 $\chi(g)=0$ 的元素组成的子群。 [Lean 源码](/?file=src%2FLib%2FClassField%2FPlaces%2FLocalDefs.lean&view=source#L45)
+取特征对应的群同态的核，即所有满足 $\chi(g)=0$ 的元素所成子群。 [特征给出的群同态](/proof/notes?file=src%2FLib%2FClassField%2FPlaces%2FLocalDefs.lean#l42-qzchartohom) · [Lean 源码](/?file=src%2FLib%2FClassField%2FPlaces%2FLocalDefs.lean&view=source#L45)
 
 ### L49 QZChar.abelianLift
 
@@ -42,16 +42,16 @@
 
 ### L78 classOfInv
 
-对性质 `IsClassOfInv` 使用选择算子，指定一个从 $\mathbb Q/\mathbb Z$ 到二次上同调的加法映射。局部情形的构造与性质由相应存在性证明给出。 [Lean 源码](/?file=src%2FLib%2FClassField%2FPlaces%2FLocalDefs.lean&view=source#L78)
+用选择算子从加法映射 $\mathbb Q/\mathbb Z$ 到二次上同调中指定一个满足不变量性质的候选。局部域情形由构造给出见证，从而所选映射满足该性质。 [局部 Brauer 不变量对应的类](/proof/notes?file=src%2FLib%2FClassField%2FLocalDuality%2FRealPlaceSymbols.lean#l55-islocalgaloisisclassofinv_classofinv) · [Lean 源码](/?file=src%2FLib%2FClassField%2FPlaces%2FLocalDefs.lean&view=source#L78)
 
 ### L82 IsLocalArtin
 
-把任一 $\chi$ 沿阿贝尔化求值于 $f(x)$，再经 L78 的映射形成二次上同调类。性质要求此类等于 $x$ 嵌入不变量后所成循环类 $(\chi,x)$ 的相反数。 [Lean 源码](/?file=src%2FLib%2FClassField%2FPlaces%2FLocalDefs.lean&view=source&end=84#L82)
+将任意 $\chi$ 沿阿贝尔化在 $f(x)$ 处求值，再经取不变量所对应的类的映射，得到一个二次上同调类。要求它等于 $x$ 映入固定系数后所得循环类 $(\chi,x)$ 的相反数。 [从不变量取二次上同调类](/proof/notes?file=src%2FLib%2FClassField%2FPlaces%2FLocalDefs.lean#l78-classofinv) · [Lean 源码](/?file=src%2FLib%2FClassField%2FPlaces%2FLocalDefs.lean&view=source&end=84#L82)
 
 ### L92 localArtin
 
-在 $K_v^\times$ 到分解群的拓扑阿贝尔化的同态中使用选择算子。所指定的性质是在预复合 $K^\times\to K_v^\times$ 后满足 L82，系数对应的底域是分解群的固定域。 [Lean 源码](/?file=src%2FLib%2FClassField%2FPlaces%2FLocalDefs.lean&view=source&end=93#L92)
+用选择算子在 $K_v^\times$ 到分解群的拓扑阿贝尔化的同态中指定候选。要求预复合 $K^\times\to K_v^\times$ 后满足局部 Artin 性质，底域取分解群的固定域。选定的处在 $v$ 上方时，相应存在性结果保证所选同态满足此性质。 [所选同态满足局部 Artin 关系](/proof/notes?file=src%2FLib%2FClassField%2FLocal%2FArtinMapAtPlace.lean#l50-isplaceoverislocalartin_localartin) · [Lean 源码](/?file=src%2FLib%2FClassField%2FPlaces%2FLocalDefs.lean&view=source&end=93#L92)
 
 ### L96 placeOver
 
-对谓词 $\operatorname{IsPlaceOver}(A,v)$ 使用选择算子，从 $\Omega$ 的赋值环中指定 $v$ 上方的一个处。存在性在使用此定义性质时另由延拓赋值的引理给出。 [Lean 源码](/?file=src%2FLib%2FClassField%2FPlaces%2FLocalDefs.lean&view=source#L96)
+对谓词 $\operatorname{IsPlaceOver}(A,v)$ 使用选择算子，从 $\Omega$ 的赋值环中取 $v$ 上方的一个处。延拓赋值的存在性保证所选处在 $v$ 上方。 [所选处确实在给定有限位上方](/proof/notes?file=src%2FLib%2FClassField%2FPlaces%2FPlaces.lean#l90-finplaceisplaceover_placeover) · [Lean 源码](/?file=src%2FLib%2FClassField%2FPlaces%2FLocalDefs.lean&view=source#L96)
