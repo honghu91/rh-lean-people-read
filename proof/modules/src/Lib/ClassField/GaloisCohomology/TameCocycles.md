@@ -20,7 +20,7 @@
 
 ### L55 length_localCocycles_le
 
-令 $Z$ 为局部余循环模，$Z_0$ 为在温和生成元上取零的子模。取值映射给 $Z/Z_0\hookrightarrow B^n$。对 $Z_0$ 中的限制余循环，选来自全局的代表 $c$。L44 给出 $c$ 在 $A$ 的惯性群上为零。取任一算术 Frobenius $\phi$，因为 $\gamma$ 和 $\phi^{-1}\gamma\phi$ 都在惯性群中，分别按 $\gamma\phi$ 与 $\phi(\phi^{-1}\gamma\phi)$ 展开，其值分别为 $\rho(\gamma)c(\phi)$ 与 $c(\phi)$。所以 $c(\phi)$ 属于 $\ker(\rho(\gamma)-1)$。该求值仅用限制余循环。若它为零，则余循环的零点集合是开子群，因而也是闭子群。这个子群包含惯性与 Frobenius，故由 `decompGroup_le` 包含整个分解群。因此 $Z_0$ 由该求值单射到 $\ker(\rho(\gamma)-1)$。对子模与商的长度相加，再用两处单射，得所求不等式。 [Lean 源码](/?file=src%2FLib%2FClassField%2FGaloisCohomology%2FTameCocycles.lean&view=source&end=62#L55)
+令 $Z$ 为局部余循环模，$Z_0$ 为在温和生成元上取零的子模。取值映射给 $Z/Z_0\hookrightarrow B^n$。对 $Z_0$ 中的限制余循环，选来自全局的代表 $c$。L44 给出 $c$ 在 $A$ 的惯性群上为零。取任一算术 Frobenius $\phi$。因为 $\gamma$ 和 $\phi^{-1}\gamma\phi$ 都在惯性群中，分别按 $\gamma\phi$ 与 $\phi(\phi^{-1}\gamma\phi)$ 展开，取值分别为 $\rho(\gamma)c(\phi)$ 与 $c(\phi)$。所以 $c(\phi)$ 属于 $\ker(\rho(\gamma)-1)$。这个取值只依赖限制余循环。若取值为零，则余循环的零点集合是一个开子群，因而也是闭子群。它包含惯性与 Frobenius，故包含整个分解群。因此在 Frobenius 取值将 $Z_0$ 单射到 $\ker(\rho(\gamma)-1)$。对子模与商的长度相加，再用两处单射，得所求不等式。 [惯性和 Frobenius 检测分解群](/proof/notes?file=src%2FLib%2FClassField%2FPlaces%2FDecompositionLocal.lean#l193-isplaceoverdecompgroup_le) · [Lean 源码](/?file=src%2FLib%2FClassField%2FGaloisCohomology%2FTameCocycles.lean&view=source&end=62#L55)
 
 ### L69 exists_conj_side_detects
 

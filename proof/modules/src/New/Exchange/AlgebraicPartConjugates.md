@@ -4,7 +4,7 @@
 
 ### L13 LValueData.map_trivialLift
 
-设有限层数据 $S$ 没有扭转位点，$\sigma\in\operatorname{Aut}(\mathbb C/K)$。设 $X$ 为原秩一提升数据，目标秩为 $2m$。记 $e$ 为 $\sigma$ 对无穷位的置换，$Y$ 的 jet 次数按 $e^{-1}$ 重排，有限角色取 $\sigma$ 对 $X$ 的角色值逐点作用后的值。令 $D_{\mathrm{jet}}=\sum_\tau\mathrm{jetDeg}_X(\tau)$。要证有共同的 $t,\ell,u$，使
+固定没有扭转位点的层数据 $S$、目标维数 $2m$ 和自同构 $\sigma\in\operatorname{Aut}(\mathbb C/K)$。设 $X$ 为层数据为 $S$ 的秩一提升数据，$e$ 为 $\sigma$ 对无穷位的置换。令 $Y$ 的 jet 次数按 $e^{-1}$ 重排，有限角色取 $\sigma$ 逐点作用于 $X$ 的有限角色所得的值。令 $D_{\mathrm{jet}}=\sum_\tau\mathrm{jetDeg}_X(\tau)$。要证有与 $X$ 无关的 $t,\ell,u$，使任意群点和坐标都满足
 
 $$
 \sigma\!\left(\mathrm{per}^{D_{\mathrm{jet}}}\Xi_X(h)_i\right)
@@ -21,7 +21,7 @@ $$
 
 ### L52 Data.Pair.log_norm_map_norm_sq_trivialLift
 
-固定目标秩 $2z\ge4$ 和自同构 $\sigma$，采用平凡扭转。对一对角色数据 $p$，令 $\lambda_\tau=p.c(\tau)-p.z$。由 L13，提升坐标的 $\sigma$ 共轭可写成共轭角色的提升乘一个共同系数和随群点变化的乘子。为变换平方范数，内积的线性一侧用 $\sigma$，共轭线性一侧用 $\mathrm{conj}\circ\sigma\circ\mathrm{conj}$。两侧位点重排相同，随群点变化的角色与 Weil 乘子互相抵消。由内积变换引理，故只剩两个共同系数的乘积与共轭角色提升的普通范数。
+固定目标秩 $2z\ge4$ 和自同构 $\sigma$，采用平凡扭转。对一对角色数据 $p$，令 $\lambda_\tau=p.c(\tau)-p.z$。由 L13，提升坐标的 $\sigma$ 共轭等于共轭角色的提升乘一个共同系数和随群点变化的乘子。在平方范数的内积中，线性一侧用 $\sigma$，共轭线性一侧用 $\mathrm{conj}\circ\sigma\circ\mathrm{conj}$。两侧位点重排相同，依赖群点的 Weil 乘子在内积中相消。共同系数含有模为一的角色值，故按模取值后只保留两个固定半线性常数和 jet 尺度，并乘以共轭角色提升的普通平方范数。
 
 两个 jet 尺度各有模 $\Omega^{-1/2}$。原提升另乘 $\bar\pi_G$ 的 jet 次数幂，在两侧合成模 $g^{\sum_\tau\lambda_\tau}$。故这部分的对数为 $-\sum_\tau\lambda_\tau\log(\Omega/g)$。共轭角色的 Rallis 范数式包含 hook 常数 $\prod_\tau\lambda_\tau!$。固定的层阶、真空归一化和两个半线性常数合入与 $p$ 无关的常数 $c$，于是
 
@@ -31,4 +31,4 @@ $$
 -\lambda_\tau\log(\Omega/g)\right).
 $$
 
-余项 $r=\log\dim(\mathrm{Weyl})+\log|L^S(z,\nu^{-1})|$。由 $z\ge2$ 和 Euler 系数的模界，后项的绝对值至多 $4f$，而维数至少为 $1$，所以 $r\ge-4f$。若各 $\lambda_\tau=0$，Weyl 表示维数为 $1$，遂也有 $r\le4f$。[共轭平方范数的配对恒等式](/proof/notes?file=src%2FLib%2FAdelic%2FCuspForms%2FLevelForms.lean#l150-levelplacesmap_inner_self_eq) · [Rallis 范数式](/proof/notes?file=src%2FNew%2FExchange%2FCharacterLiftNorm.lean#l191-lvaluedatainner_triviallift_self_eq_l) · [Lean 源码 · 合并尺度、阶乘与余项](/?file=src%2FNew%2FExchange%2FAlgebraicPartConjugates.lean&view=source&end=81#L49)
+余项 $r=\log\dim(\mathrm{Weyl})+\log|L^S(z,\nu^{-1})|$。由 $z\ge2$ 和 Euler 系数的模界，$L$ 值非零且其模的对数绝对值至多 $4f$。又维数至少为 $1$，所以 $r\ge-4f$。若各 $\lambda_\tau=0$，权表示的基由单个常向量张成，维数为 $1$，遂也有 $r\le4f$。 [共轭平方范数的配对恒等式](/proof/notes?file=src%2FLib%2FAdelic%2FCuspForms%2FLevelForms.lean#l150-levelplacesmap_inner_self_eq) · [Rallis 范数式](/proof/notes?file=src%2FNew%2FExchange%2FCharacterLiftNorm.lean#l191-lvaluedatainner_triviallift_self_eq_l) · [Euler 乘积的非零性与对数界](/proof/notes?file=src%2FLib%2FClassField%2FHeckeL%2FEulerProduct.lean#l225-abs_log_norm_eulerprod_le) · [Lean 源码 · 合并尺度、阶乘与余项](/?file=src%2FNew%2FExchange%2FAlgebraicPartConjugates.lean&view=source&end=81#L49)

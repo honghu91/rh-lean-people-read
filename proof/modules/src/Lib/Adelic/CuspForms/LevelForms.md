@@ -86,7 +86,7 @@ $$
 
 ### L122 LevelPlaces.LevelForm.eq_zero_of_innerAt_self
 
-若 $\mathrm{innerAt}_\sigma(\phi,\phi)=0$，施 $\sigma$ 后，L108 成为非负实数的有限加权和，且每个权重正。若某代表处 $\phi(g)\ne0$，则 $\sigma\phi(g)\ne0$，由 Gram 正定性该处贡献严格正，矛盾。所以每个代表处值为零。左有理协变性与右层特征把零值传到整个双陪集，故 $\phi=0$。 [Lean 源码](/?file=src%2FLib%2FAdelic%2FCuspForms%2FLevelForms.lean&view=source&end=125#L122)
+若 $\mathrm{innerAt}_\sigma(\phi,\phi)=0$，施 $\sigma$ 后，L108 成为非负实数的有限加权和，且每个权重正。若某代表处 $\phi(g)\ne0$，则 $\sigma\phi(g)\ne0$，由 Gram 正定性该处贡献严格正，故整个和严格正，矛盾。所以每个代表处值为零。左有理协变性与右层特征把零值传到整个双陪集，故 $\phi=0$。 [Gram 矩阵的正定性](/proof/notes?file=src%2FLib%2FGLn%2FSchurModule%2FGram.lean#l177-weylgram_posdef) · [含正项的非负类和严格为正](/proof/notes?file=src%2FLib%2FAdelic%2FHecke%2FClassMean.lean#l138-classsum_pos) · [Lean 源码](/?file=src%2FLib%2FAdelic%2FCuspForms%2FLevelForms.lean&view=source&end=125#L122)
 
 ### L127 LevelPlaces.类型类实例 L127
 
@@ -138,7 +138,7 @@ $$
 
 ### L192 LevelPlaces.LevelForm.norm_inner_le_one
 
-L177 表明每个双陪集代表处的 Gram 配对值都属于 $O_j$。将 L108 在 $\sigma=\mathrm{id}$ 时的类和乘以 $A$，则每项系数变成整数 $A/\#\mathrm{classAut}(g)$，因为题设给出可除性。赋值环对整数乘法及有限求和封闭，所以 $A\langle\phi,\phi'\rangle\in O_j$，等价于其 $j$ 像范数至多 $1$。  [整倍数消去类和分母](/proof/notes?file=src%2FLib%2FGLn%2FDual%2FClassSum.lean#l108-smul_classsum_mem) [Lean 源码](/?file=src%2FLib%2FAdelic%2FCuspForms%2FLevelForms.lean&view=source&end=195#L192)
+设 $\phi$ 在 $j\circ\mathrm{conj}$ 下整、$\phi'$ 在 $j$ 下整。L177 表明每个双陪集代表处的 Gram 配对值都属于 $O_j$。将 L108 在 $\sigma=\mathrm{id}$ 时的类和乘以 $A$，则每项系数变成整数 $A/\#\mathrm{classAut}(g)$，因为题设给出可除性。赋值环对整数乘法及有限求和封闭，所以 $A\langle\phi,\phi'\rangle\in O_j$，等价于其 $j$ 像范数至多 $1$。 [整倍数消去类和分母](/proof/notes?file=src%2FLib%2FGLn%2FDual%2FClassSum.lean#l108-smul_classsum_mem) · [Lean 源码](/?file=src%2FLib%2FAdelic%2FCuspForms%2FLevelForms.lean&view=source&end=195#L192)
 
 ### L201 LevelPlaces.LevelForm.pairingMatrix
 
@@ -154,7 +154,7 @@ L177 表明每个双陪集代表处的 Gram 配对值都属于 $O_j$。将 L108 
 
 ### L219 LevelPlaces.LevelForm.norm_map_det_gram_le
 
-令 $\sigma'=\mathrm{conj}\circ\sigma\circ\mathrm{conj}$。对两份 $y$ 作 L201 矩阵，第一份逐项用 $\sigma'$，第二份用 $\sigma$。由 L211，这个两块矩阵半正定。其右上块 $A$ 是原 Gram 矩阵逐项施 $\sigma$ 后的矩阵，因为 $\sigma(\bar v)=\overline{\sigma'v}$，而权重和 $G_\kappa$ 的系数被 $\sigma$ 固定。因此 $\det A=\sigma(\det\operatorname{Gram}(y))$。两个对角块行列式的绝对值分别是 $\mathrm{covolumeSq}$ 在 $\sigma'$ 和 $\sigma$ 的值。对半正定块矩阵使用行列式 Cauchy–Schwarz，得
+假设 $y$ 在每个复域自同构下的共体积平方至多为 $e^V$。固定 $\sigma$，令 $\sigma'=\mathrm{conj}\circ\sigma\circ\mathrm{conj}$。对两份 $y$ 作 L201 矩阵，第一份逐项用 $\sigma'$，第二份用 $\sigma$。由 L211，这个两块矩阵半正定。其右上块 $A$ 是原 Gram 矩阵逐项施 $\sigma$ 后的矩阵，因为 $\sigma(\bar v)=\overline{\sigma'v}$，而权重和 $G_\kappa$ 的系数被 $\sigma$ 固定。因此 $\det A=\sigma(\det\operatorname{Gram}(y))$。两个对角块行列式的绝对值分别是 $\mathrm{covolumeSq}$ 在 $\sigma'$ 和 $\sigma$ 的值。对半正定块矩阵使用行列式 Cauchy–Schwarz，得
 $$
 |\det A|^2\le \mathrm{covolumeSq}(y,\sigma')\,
                           \mathrm{covolumeSq}(y,\sigma)\le e^{2V}.
@@ -163,7 +163,7 @@ $$
 
 ### L229 LevelPlaces.LevelForm.covolumeSq_le
 
-L211 给出 $z$ 的同一 $\sigma$ 所得矩阵半正定，其第 $a$ 个对角项为 $\mathrm{normSqAt}_\sigma(z_a)\ge0$。Hadamard 不等式把行列式绝对值界为对角项之积。每项至多 $e^\beta$，故全积至多 $e^{k\beta}$。  [Hadamard 行列式不等式](/proof/notes?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FExpSurjective.lean#l125-hadamard_det_inequality) [Lean 源码](/?file=src%2FLib%2FAdelic%2FCuspForms%2FLevelForms.lean&view=source&end=233#L229)
+假设族 $z$ 的 $k$ 个形式在 $\sigma$ 下的范数平方均至多 $e^\beta$。L211 给出配对矩阵半正定，其第 $a$ 个对角项为 $\mathrm{normSqAt}_\sigma(z_a)\ge0$。Hadamard 不等式把行列式绝对值界为对角项之积，故共体积平方至多 $e^{k\beta}$。 [Hadamard 行列式不等式](/proof/notes?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FExpSurjective.lean#l125-hadamard_det_inequality) · [Lean 源码](/?file=src%2FLib%2FAdelic%2FCuspForms%2FLevelForms.lean&view=source&end=233#L229)
 
 ### L237 LevelPlaces.LevelForm.covolumeSq_elim_le
 

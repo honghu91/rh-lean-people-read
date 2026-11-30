@@ -110,7 +110,7 @@
 
 ### L118 length_obeying_relationsOn_le
 
-固定坐标 $i$。令 $\mathcal F$ 为有限支撑矩阵函数模，定义 $\phi:\mathcal F\to\operatorname{Hom}_O(Z,O)$，把 $f$ 送到 $z\mapsto(\operatorname{relEval}(f,z))_i$。每个满足关系的 $c$ 定义 $B$ 值线性泛函 $f\mapsto(\operatorname{relEval}(f,c))_i$。若 $f\in\ker\phi$，则将 $f$ 的各矩阵左乘矩阵单位 $E_{ii}$ 后得到 $Z$ 的一个关系，因为它在 $Z$ 上只有可能非零的第 $i$ 坐标也为零。对 $c$ 用该关系，得到泛函杀掉 $\ker\phi$，所以它通过 $\mathcal F/\ker\phi$。在有限支撑函数 $\delta_g E_{ij}$ 上求值，恰恢复 $c(g)_j$。故满足关系的模包含于从 $\operatorname{Hom}_O(\mathcal F/\ker\phi,B)$ 如此求值所得的像中。
+设 $Z$ 有限生成，固定坐标 $i$。令 $\mathcal F$ 为有限支撑矩阵函数模，定义 $\phi:\mathcal F\to\operatorname{Hom}_O(Z,O)$，把 $f$ 送到 $z\mapsto(\operatorname{relEval}(f,z))_i$。每个满足关系的 $c$ 定义 $B$ 值线性泛函 $f\mapsto(\operatorname{relEval}(f,c))_i$。若 $f\in\ker\phi$，则将 $f$ 的各矩阵左乘矩阵单位 $E_{ii}$ 后得到 $Z$ 的一个关系，因为在 $Z$ 上的求值只有第 $i$ 坐标可能非零，而该坐标也为零。对 $c$ 用该关系，得到泛函消去 $\ker\phi$，所以泛函通过 $\mathcal F/\ker\phi$。在有限支撑函数 $\delta_g E_{ij}$ 上求值恰恢复 $c(g)_j$。故满足关系的模包含于从 $\operatorname{Hom}_O(\mathcal F/\ker\phi,B)$ 如此求值所得的像中。
 
 $\mathcal F/\ker\phi$ 同构于 $\operatorname{im}\phi$。后者为有限自由模，其秩不超过 $\operatorname{Hom}_O(Z,O)$ 的秩，即 $\operatorname{rank}_O Z$。这里用到离散赋值环上有限无挠模自由，且 $Z$ 作为自由值函数模的子模无挠。选基以后，$\operatorname{Hom}_O(\mathcal F/\ker\phi,B)$ 是相应个数的 $B$ 的积。其长度为 $\operatorname{rank}_O(\operatorname{im}\phi)\operatorname{length}_O B$。用 L111 比较上面的像并取秩上界。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FAlgebra%2FFittingDuality.lean&view=source&end=125#L118)
 
@@ -132,7 +132,7 @@ $\operatorname{addVal}_O$ 将乘法送到加法。对有限乘积应用 map_prod
 
 ### L160 exists_matrix_addVal_det_le_length
 
-乘 $a$ 把 $O^n$ 单射到 $L$，且 $L\subseteq O^n$，故 $L$ 是秩 $n$ 的自由模。取一组基作矩阵 $M$ 的行。把各 $a e_i$ 写成这组基的组合，得到系数矩阵 $N$，满足 $NM=aI$。取行列式知两矩阵的行列式均非零。到分式域利用 $M$ 的逆得到 $MN=aI$，这个等式也在 $O$ 中成立。令 $S$ 为 $N$ 在 $(O/(a))^n$ 上按列向量作用的像。行向量 $v$ 与 $S$ 配对恒零，等价于 $vN$ 的各坐标被 $a$ 整除。若 $v=uM$，则 $vN=au$。反之若 $vN=au$，则 $(v-uM)N=0$，由 $\det N\ne0$ 得 $v=uM$。因此 $S$ 的零化子正好是 $L$。
+因 $a\ne0$，乘 $a$ 把 $O^n$ 单射到 $L$，且 $L\subseteq O^n$，故 $L$ 是秩 $n$ 的自由模。取一组基作矩阵 $M$ 的行。把各 $ae_i$ 写成这组基的组合，得到系数矩阵 $N$，满足 $NM=aI$。由行列式可知两矩阵的行列式均非零。到分式域利用 $M$ 的逆得到 $MN=aI$，这个等式也在 $O$ 中成立。令 $S$ 为 $N$ 在 $(O/(a))^n$ 上按列向量作用的像。行向量 $v$ 与 $S$ 配对恒零，等价于 $vN$ 的各坐标被 $a$ 整除。若 $v=uM$，则 $vN=au$。反之若 $vN=au$，则 $(v-uM)N=0$，由 $\det N\ne0$ 得 $v=uM$。因此 $S$ 的零化子正好是 $L$。
 
 在 $(O/(a))^n$ 上，长度等于 $N$ 的核长度加上像 $S$ 的长度。总长度是 $n\operatorname{addVal}_O(a)$，而 L136 给出核长度不超过 $\operatorname{addVal}_O(\det N)$。由 $MN=aI$，总长度又等于 $\operatorname{addVal}_O(\det M)+\operatorname{addVal}_O(\det N)$。消去有限的 $\operatorname{addVal}_O(\det N)$，得到所述不等式。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FAlgebra%2FFittingDuality.lean&view=source&end=176#L160)
 
@@ -156,7 +156,7 @@ $\operatorname{addVal}_O$ 将乘法送到加法。对有限乘积应用 map_prod
 
 ### L226 fittingIdeal.mul_mem_of_smul_mem
 
-写每行为 $n_i+a_iv$，其中 $n_i\in N$。按行多线性展开行列式。若一项选了至少两个 $a_iv$ 行，先提出各标量，再由重复行知其为零。若恰选一个这样的行，将外部的 $r$ 乘进该行，因 $rv\in N$ 而得到所有行都在 $N$ 的方阵。若一行也未选，原行列式已在 $\operatorname{Fitt}(N)$，乘 $r$ 后仍在其中。对各项和生成理想线性延伸。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FAlgebra%2FFittingDuality.lean&view=source&end=233#L226)
+写每行为 $n_i+a_iv$，其中 $n_i\in N$。按行多线性展开行列式。若一项选了至少两个 $a_iv$ 行，先提出各标量，再由重复行知其为零。若恰选一个这样的行，将外部的 $r$ 乘进该行，因 $rv\in N$ 而得到所有行都在 $N$ 的方阵。若一行也未选，该项只含 $n_i$ 行，故它的行列式在 $\operatorname{Fitt}(N)$ 中，乘 $r$ 后仍在其中。对各项求和，并将结论延伸到生成的理想。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FAlgebra%2FFittingDuality.lean&view=source&end=233#L226)
 
 ### L237 fittingIdeal.triangle
 

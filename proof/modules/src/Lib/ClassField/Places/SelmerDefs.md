@@ -10,7 +10,7 @@
 
 ### L29 cmConj
 
-对 $\mathbb Q$ 的实无限处，应用 `exists_isComplexConj` 取得绝对 Galois 群中一个复共轭，用选择的元素定义 $c$。 [Lean 源码](/?file=src%2FLib%2FClassField%2FPlaces%2FSelmerDefs.lean&view=source#L29)
+对 $\mathbb Q$ 的实无限处，应用 `exists_isComplexConj` 取得绝对 Galois 群中一个复共轭，用选择的元素定义 $c$。 [复共轭的存在性](/proof/notes?file=src%2FLib%2FClassField%2FLocalDuality%2FRealPlaceSymbols.lean#l265-exists_iscomplexconj) · [Lean 源码](/?file=src%2FLib%2FClassField%2FPlaces%2FSelmerDefs.lean&view=source#L29)
 
 ### L33 isComplexConj_cmConj
 
@@ -50,7 +50,7 @@ L29 的存在性引理同时给出见证的性质，即某个嵌入 $j:\Omega\to
 
 ### L76 selmerModule
 
-要求满足三族线性关系。余循环关系给 $c(gh)=c(g)+\rho(g)c(h)$。惯性上的单点评价关系给 $c|_{\mathrm{Ine}(S^\complement)}=0$。最后施加 $L$ 中的关系，再与局部常值子模相交。具体成员判据由 `mem_selmerModule_iff` 给出。 [Lean 源码](/?file=src%2FLib%2FClassField%2FPlaces%2FSelmerDefs.lean&view=source#L76)
+对取值于 $B^n$ 的局部常值函数，要求满足三族线性关系。余循环关系给 $c(gh)=c(g)+\rho(g)c(h)$，惯性上的单点评价关系给 $c|_{\mathrm{Ine}(S^\complement)}=0$，并且还须满足 $L$ 中的关系。具体成员判据由 `mem_selmerModule_iff` 给出。 [Selmer 模的成员判据](/proof/notes?file=src%2FLib%2FClassField%2FGreenbergWiles%2FSelmerMembership.lean#l17-mem_selmermodule_iff) · [Lean 源码](/?file=src%2FLib%2FClassField%2FPlaces%2FSelmerDefs.lean&view=source#L76)
 
 ### L83 cycInv
 

@@ -14,13 +14,13 @@
 
 ### L60 IsFamily
 
-值族由连续特征 $\nu_i$ 和函数 $\operatorname{val}(I,\chi)$ 组成。固定辅助集 $I$ 后，它是有限个 $\chi(g_j)$ 的整线性组合，且 $\operatorname{val}(\varnothing,1)\ne0$。添加新的辅助素数 $P$ 时，若各 $1-\nu_i(\phi_P)\chi(\phi_P)^{\pm1}$ 的赋值至多 $c$，则值族的赋值增加至多 $8c$。 [Lean 源码](/?file=src%2FNew%2FSelmer%2FCorepresentable.lean&view=source&end=68#L57)
+值族由连续特征 $\nu_i$ 和函数 $\operatorname{val}(I,\chi)$ 组成。固定辅助集 $I$ 后，它是有限个 $\chi(g_j)$ 的线性组合，各系数的范数至多 $1$，且 $\operatorname{val}(\varnothing,1)\ne0$。若 $\chi$ 满足容许 $\ell$ 上方分歧、辅助模数为 $I$ 的反圆分条件，添加新的辅助素数 $P$ 时，只要各 $1-\nu_i(\phi_P)\chi(\phi_P)^{\pm1}$ 的赋值至多 $c$，值族的赋值就增加至多 $8c$。 [Lean 源码](/?file=src%2FNew%2FSelmer%2FCorepresentable.lean&view=source&end=68#L57)
 
 ### L77 exists_isAnticyclotomicAt
 
 设目标 $z$ 在允许旧位点的惯性正规闭包内，要求找到新素数上的 Frobenius 落在 $z$ 的邻域 $W$，并构造只在新位点及其共轭分歧的反圆分特征。记模数 $q=\ell'^N$。先取有限集 $T$，包含原排除集、共轭和 $\ell'$ 上位点，避开旧分歧集合中其余位点，并使每个有限 idèle 都可写成主 idèle 乘一个在 $T$ 外为单位的 idèle。取有限多个生成 $T$-单位群的单位，选其 $q$ 次根。 [Lean 源码 · 选择 $T$ 和单位生成元](/?file=src%2FNew%2FSelmer%2FCorepresentable.lean&view=source&end=84#L74) · [主 idèle 与单位的分解](/proof/notes?file=src%2FLib%2FClassField%2FPlaces%2FAdeleNorm.lean#l61-exists_sup_idelesunitoff_eq_top)
 
-这些单位在允许的旧分歧位点都是局部单位，且这些位点避开 $\ell'$，所以惯性固定它们的所选根，也固定 $\mu_q$。其正规闭包仍落在相应的开正规固定群内。用 Chebotarev 取新素范数位点 $P$ 和 Frobenius $\sigma$，避开 $T$ 及旧位点和共轭，落在这个固定群及所需邻域内。于是 $q\mid \mathrm NP-1$。 [Lean 源码 · Frobenius 的选取](/?file=src%2FNew%2FSelmer%2FCorepresentable.lean&view=source&end=95#L85)
+这些单位在允许的旧分歧位点都是局部单位，且这些位点避开 $\ell'$，所以惯性固定它们的所选根，也固定 $\mu_q$。取同时固定这些数据的开子群的正规核，目标 $z$ 仍属其中。用 Chebotarev 在该固定条件与所需邻域条件的交中，选取新素范数位点 $P$ 及其 Frobenius $\sigma$，避开 $T$ 及旧位点和共轭。由于 $\sigma$ 固定 $\mu_q$，有 $q\mid \mathrm NP-1$。 [Chebotarev 的存在性形式](/proof/notes?file=src%2FLib%2FClassField%2FChebotarev%2FFrobeniusFilter.lean#l22-chebotarev) · [Lean 源码 · Frobenius 的选取](/?file=src%2FNew%2FSelmer%2FCorepresentable.lean&view=source&end=95#L85)
 
 在 $P$ 处，先去掉局部元素的均匀化元幂，再取剩余域单位的离散对数，模 $q$ 后得到局部特征 $f$。所用剩余域生成元由温和惯性生成元的局部 Artin 原像给出。若全局 $T$-单位 $u$ 的 $q$ 次根被 $\sigma$ 固定，则其剩余类满足 $\bar u^{(\mathrm NP-1)/q}=1$，因此 $f(u)=1$。所以 $f$ 在 $T$-单位上平凡，能通过主 idèle 的商延拓为 idèle 特征 $\theta$。 [Lean 源码 · 从剩余域特征下降](/?file=src%2FNew%2FSelmer%2FCorepresentable.lean&view=source&end=121#L96)
 
@@ -46,7 +46,7 @@
 
 ### L166 IsAuxTwist
 
-要求 $Q$ 是辅助集，$\psi$ 来自以 $Q$ 为模数、在 $\ell$ 上平凡的 $U(1)$ 特征。还须能为每个 $Q$ 位点选温和惯性生成元 $\sigma_q$，使 $\sum_q v_\ell(\psi(\sigma_q)-1)\le c$。 [Lean 源码](/?file=src%2FNew%2FSelmer%2FCorepresentable.lean&view=source&end=167#L164)
+要求 $Q$ 是辅助集，$\psi$ 满足容许 $\ell$ 上方分歧、辅助模数为 $Q$ 的反圆分条件。还须为每个 $Q$ 位点选温和惯性生成元 $\sigma_q$，使 $\sum_q v_\ell(\psi(\sigma_q)-1)\le c$。 [来自 $U(1)$ 的反圆分条件](/proof/notes?file=src%2FLib%2FClassField%2FPlaces%2FSelmerDefs.lean#l56-isfromu1) · [Lean 源码](/?file=src%2FNew%2FSelmer%2FCorepresentable.lean&view=source&end=167#L164)
 
 ### L169 four_dvd_cycChar_sub_one
 
@@ -58,7 +58,7 @@
 
 ### L190 IsNewPlaces.mem_selmerModule_of_tame_eq_zero
 
-对每个须从允许分歧集合中移去的位点，它是某个 $w_j$ 或其共轭。因为位点不在 $\ell$ 上，其惯性作用的圆分特征为 $1$，故题设保证原表示在惯性上平凡。模 $\ell^e$ 的连续余循环在温和生成元上为零，就在整个惯性群上为零。使用两份生成元覆盖原位点和共轭，逐个移去即可。 [Lean 源码](/?file=src%2FNew%2FSelmer%2FCorepresentable.lean&view=source&end=199#L187)
+对每个须从允许分歧集合中移去的位点，它是某个 $w_j$ 或其共轭。因为位点不在 $\ell$ 上，其惯性作用的圆分特征为 $1$，故题设保证表示在该惯性群上平凡，余循环的限制是加性同态。模 $\ell^e$ 的系数消去野惯性的像，温和惯性的 $\ell$ 部分由所选元素生成。该元素的余循环值为零，故整个惯性群上的值为零。通过余循环恒等式把消失性传到相应共轭的惯性群。两份生成元分别处理原位点与其复共轭。 [在辅助位点用温和惯性检测余循环](/proof/notes?file=src%2FLib%2FClassField%2FGaloisCohomology%2FTameCocycles.lean#l69-exists_conj_side_detects) · [Lean 源码](/?file=src%2FNew%2FSelmer%2FCorepresentable.lean&view=source&end=199#L187)
 
 ### L206 unionWithConj
 
@@ -78,11 +78,11 @@ $\operatorname{unionWithConj}(S,J)=S\cup J\cup\bar J$。 [Lean 源码](/?file=sr
 
 ### L227 IsBalanced
 
-平衡条件要求模 $\ell^M$ 的表示局部常值、在 $S$ 外非分歧，矩阵张成整个矩阵代数，剩余域足够大，且余边界满足指定关系。另有 $\ell$ 外的标量惯性元 $\gamma$，它及其共轭逆元同为标量 $s$，$s\pm1$ 都是单位。对可比较的另一对标量 $\alpha,\alpha'$，在所有 $a\mid\ell^M$ 上，局部余循环的最小长度之和，加上秩乘 $v(\alpha-\chi(g^c)\alpha')$，至多 $(|S|+f)\operatorname{length}((O/a)^n)+\beta$。$f$ 是无穷位点数。 [Lean 源码](/?file=src%2FNew%2FSelmer%2FCorepresentable.lean&view=source&end=238#L222)
+平衡条件要求表示模 $\ell^M$ 局部常值、原表示在 $S$ 外无分歧，且矩阵张成整个矩阵代数。若矩阵阶数为 $n$，剩余域须有多于 $4n+2$ 个元素，并要求对任意 $a$，系数模 $a$ 的余边界满足指定关系。另有 $S$ 内且不在 $\ell$ 上的标量惯性元 $\gamma$，它及其共轭逆元都按标量 $s$ 作用，$s\pm1$ 都是单位。要求存在 $g$，使其及其共轭逆元分别按标量 $\alpha,\alpha'$ 作用，且对每个 $a\mid\ell^M$，各位点在上方位点选择中所得的局部余循环长度的下确界之和，加上秩乘 $v(\alpha-\chi(g^c)\alpha')$，至多 $(|S|+f)\operatorname{length}((O/a)^n)+\beta$。$f$ 是无穷位点数，$\chi$ 是圆分特征。 [Lean 源码](/?file=src%2FNew%2FSelmer%2FCorepresentable.lean&view=source&end=238#L222)
 
 ### L243 IsPencil
 
-辅助集 $J$ 的每个位点有反圆分特征和一个斜率向量，另指定辅助位点 $P_0\in J$。$P_0$ 的 Frobenius 在目标邻域。对其他位点 $v$，只有 $P_0$ 的特征在 $\phi_v$ 上取加法值 $1$，其余特征平凡。一个斜率分量若非零，就要求 $\phi_v$ 及其共轭逆元都落在相应的表示条件内。 [Lean 源码](/?file=src%2FNew%2FSelmer%2FCorepresentable.lean&view=source&end=250#L240)
+辅助集 $J$ 的每个位点都有容许 $\ell$ 上方分歧的反圆分数据和一个斜率向量。指定辅助位点 $P_0\in J$，使其 Frobenius 在目标邻域。对其他位点 $v$，只有 $P_0$ 的特征在 $\phi_v$ 上取加法值 $1$，其余特征取加法值 $0$。若任一位点的某个斜率分量非零，则该位点的 Frobenius 及其共轭逆元都落在相应的表示条件内。 [Lean 源码](/?file=src%2FNew%2FSelmer%2FCorepresentable.lean&view=source&end=250#L240)
 
 ### L254 tieRelations
 
@@ -94,8 +94,8 @@ $\operatorname{unionWithConj}(S,J)=S\cup J\cup\bar J$。 [Lean 源码](/?file=sr
 
 ### L267 exists_corepresenting_coords
 
-设 $m\ne0$，在单位元邻域 $W$ 内，矩阵作用在所考虑的模 $B^n$ 上平凡，且 $mB=0$。选开子群 $U\subseteq W$。每个 Selmer 余循环限制到 $U$ 都是加性映射。把每个坐标通过任一加性投影送到 $\mathbb Z/m$，便得到 $U$ 上的连续余循环，只允许在有限个指定素位点上分歧。这样的有限系数余循环只有有限个，因此可选共同的开子群 $V\subseteq U$，使它们在 $V$ 上都为零。利用到 $\mathbb Z/m$ 的投影分离受 $m$ 消去的群，原余循环也在 $V$ 上为零。 [Lean 源码 · 统一的开子群](/?file=src%2FNew%2FSelmer%2FCorepresentable.lean&view=source&end=274#L264)
+设 $m\ne0$，在单位元邻域 $W$ 内，矩阵作用在所考虑的模 $B^n$ 上平凡，且 $mB=0$。选开子群 $U\subseteq W$。每个 Selmer 余循环限制到 $U$ 都是加性同态。将每个坐标与任意到 $\mathbb Z/m$ 的加性同态复合，得到 $U$ 上的有限系数连续余循环，只可能在有限个指定素位点的上方有分歧。有限系数无分歧余循环的有限性给出同一个开子群 $V\subseteq U$，使这些复合在 $V$ 上都为零。Lean 用陪集上的有限函数模应用该有限性定理。因为到 $\mathbb Z/m$ 的加性同态可以分离被 $m$ 消去的群中的元素，原余循环也在这个开子群上为零。 [有限系数余循环的有限性](/proof/notes?file=src%2FLib%2FClassField%2FGreenbergWiles%2FSelmerBasic.lean#l58-selmerz1finite_unramified_cocycles) · [Lean 源码 · 统一的开子群](/?file=src%2FNew%2FSelmer%2FCorepresentable.lean&view=source&end=274#L264)
 
-由余循环公式，取值只依赖 $G/V$ 的陪集，所以可以用有限坐标 $\iota=(G/V)\times n$。把所有余循环、惯性和附加关系投到这些坐标，再加上 $m\Lambda^\iota$，生成关系模 $R$。任一 Selmer 余循环给满足 $R$ 的坐标。反之，从满足 $R$ 的坐标定义陪集上的函数，它局部常值并满足原来的三类关系，因此为 Selmer 余循环。两个构造互逆，且在每个允许的 $B$ 上用同一组坐标和同一个 $R$。 [Lean 源码 · 有限坐标和互逆性](/?file=src%2FNew%2FSelmer%2FCorepresentable.lean&view=source&end=286#L275)
+由余循环公式 $c(gv)=c(g)+\rho(g)c(v)=c(g)$，取值只依赖左陪集，所以可以用有限坐标 $\iota=(G/V)\times n$。在每个陪集中选一个代表，将所有余循环、惯性和附加关系写成这些坐标的线性关系，再加入 $m\Lambda^\iota$，生成关系模 $R$。任一 Selmer 余循环给满足 $R$ 的坐标。反之，从满足 $R$ 的坐标定义陪集上的函数。各陪集开放，故函数局部常值，而且满足原来的三类关系。这两个构造互逆，且每个允许的 $B$ 使用同一组坐标和同一个 $R$。 [Lean 源码 · 有限坐标和互逆性](/?file=src%2FNew%2FSelmer%2FCorepresentable.lean&view=source&end=286#L275)
 
 [Lean 源码](/?file=src%2FNew%2FSelmer%2FCorepresentable.lean&view=source&end=286#L267)

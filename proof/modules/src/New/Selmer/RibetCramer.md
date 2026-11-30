@@ -6,11 +6,11 @@
 
 ### L27 amitsur_charpoly_mem_matrix
 
-设 $\rho(w)$ 的特征多项式系数对所有 $w$ 都在基环的像中。先只取块矩阵的第 $q$ 个块行，其余块行置零。将此矩阵写成嵌入矩阵与该块行的乘积，交换两个矩形因子的次序后得到方阵 $\rho(P_{qq})$。行矩阵的特征多项式因此是 $\rho(P_{qq})$ 的特征多项式乘相应幂次的 $X$，其系数都在基环的像中。任意块矩阵由这些单块行矩阵加成。对它们生成的线性空间应用 Amitsur 的系数判据，得到一般块矩阵的特征多项式系数也属于基环的像。 [Lean 源码](/?file=src%2FNew%2FSelmer%2FRibetCramer.lean&view=source&end=35#L22)
+设 $\rho(w)$ 的特征多项式系数对所有 $w$ 都在基环的像中。只保留块矩阵 $P$ 的第 $q$ 个块行，将其他行置零。把该块行矩阵写为嵌入矩阵与所保留块行的乘积，交换这两个矩形因子的次序得到方阵 $\rho(P_{qq})$。两个乘积的特征多项式只相差一个 $X$ 的幂，故单块行矩阵的特征多项式系数都在基环的像中。任意块矩阵可写为这些单块行矩阵的和。对它们的张成空间用 Amitsur 的系数判据，即得一般块矩阵的结论。 [Amitsur 的线性张成系数判据](/proof/notes?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FPartialDerivComm.lean#l38-amitsur_charpoly_mem_of_span) · [Lean 源码](/?file=src%2FNew%2FSelmer%2FRibetCramer.lean&view=source&end=35#L22)
 
 ### L40 exists_ribet_element_cramer
 
-设群代数上的表示族为 $u_x$，特征多项式的系数族属于 $S$。把它们合成取值于函数环的矩阵表示 $\rho$。群元素张成群代数，故 Amitsur 判据把系数条件推广到每个群代数元素。令 $\beta(x)=\det u_x(V(w))$，第一次伴随矩阵引理给群代数中的 $\eta$，满足 $\rho(V(w))\rho(\eta)=\beta I$，且 $\beta\in S$。 [Lean 源码 · 群代数上的系数与第一次伴随](/?file=src%2FNew%2FSelmer%2FRibetCramer.lean&view=source&end=57#L37)
+设群代数上的表示族为 $u_x$，群元素的特征多项式系数族属于子代数 $S$。把表示合成取值于函数环的矩阵表示 $\rho$，并沿系数同态把原群代数元素映入 $S$ 上的群代数。群元素张成群代数，故 Amitsur 判据把系数条件推广到每个群代数元素。令 $\beta(x)=\det u_x(V(w))$。由系数条件构造伴随元 $\eta$，得 $\rho(V(w))\rho(\eta)=\beta I$ 且 $\beta\in S$。 [用特征多项式系数构造伴随元](/proof/notes?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FPartialDerivComm.lean#l23-exists_adjugate_of_charpoly_mem) · [Lean 源码 · 群代数上的系数与第一次伴随](/?file=src%2FNew%2FSelmer%2FRibetCramer.lean&view=source&end=57#L37)
 
 按假设，对每行 $M_p$ 写 $V(M_p)=r_p+m_p V(w)$，其中 $m_p\in\mathfrak a$，而 $r_p$ 属于所有右乘群元素的迹均落入 $\mathcal J$ 所生成的左模。对块矩阵 $M$ 用第二次伴随矩阵引理，得到 $W$ 及块行列式 $D\in S$，使表示下的 $WM$ 为 $D I$。记 $b=wW$ 为行向量。由于 $V$ 对群代数系数左线性，第二次伴随等式给出
 
@@ -19,7 +19,7 @@ $$
 A=D\,1-\sum_p b_p m_p.
 $$
 
-置 $f(x)=\operatorname{tr}u_x(Ah)$。迹是特征多项式的一个系数取负号，故 $f\in S$。若 $u_x(mh)=0$ 对所有 $m\in\mathfrak a$ 成立，则 $f(x)=D(x)\operatorname{tr}u_x(h)$。 [Lean 源码 · 第二次伴随和乘子的取值](/?file=src%2FNew%2FSelmer%2FRibetCramer.lean&view=source&end=65#L58)
+置 $f(x)=\operatorname{tr}(\rho(Ah)(x))$，在标量延拓的表示中取第 $x$ 个值。迹是特征多项式的一个系数的相反数，故 $f\in S$。若 $u_x(mh)=0$ 对所有 $m\in\mathfrak a$ 成立，则乘子中的其余项在该点消失，给出 $f(x)=D(x)\operatorname{tr}u_x(h)$。 [Lean 源码 · 第二次伴随和乘子的取值](/?file=src%2FNew%2FSelmer%2FRibetCramer.lean&view=source&end=65#L58)
 
 由第一次伴随和迹的循环不变性，
 

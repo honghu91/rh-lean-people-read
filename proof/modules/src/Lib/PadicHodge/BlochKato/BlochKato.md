@@ -6,7 +6,7 @@
 
 ### L37 crysCocycles.finrank_eq
 
-取 $T$ 的有限基 $\epsilon$。由 exists_hodge_basis 得跳跃 $k_i$ 及 Hodge 坐标变换 $N$，它将表示坐标中的半线性作用变为逐项 Galois 作用。记 $D(y)(g)=gy-y$ 为 $B_{\mathrm{cris}}$ 上按该表示作用取的余边界。令 $u$ 为进入 $B_{\mathrm{dR}}$ 再施 $N$ 的映射，$P=N((B_{\mathrm{dR}}^+)^d)=\prod_i\operatorname{Fil}^{-k_i}B_{\mathrm{dR}}$，$w:K^d\hookrightarrow B_{\mathrm{dR}}^d$，其中 $K=\mathrm{localFieldOf}\,\Gamma$。考虑两个子模
+设 $T$ 在 $\mathbb Z_p$ 上有限自由且潜在晶体，$J$ 为跳跃多重集。取 $T$ 的一组 $\mathbb Z_p$ 基 $\epsilon$。由 exists_hodge_basis 取跳跃 $k_i$ 及 Hodge 坐标变换 $N$，它将表示坐标中的半线性作用变为逐项 Galois 作用。记 $D(y)(g)=gy-y$ 为 $B_{\mathrm{cris}}$ 上按该表示作用取的余边界。令 $u$ 为进入 $B_{\mathrm{dR}}$ 再施 $N$ 的映射，$P=N((B_{\mathrm{dR}}^+)^d)=\prod_i\operatorname{Fil}^{-k_i}B_{\mathrm{dR}}$，$w:K^d\hookrightarrow B_{\mathrm{dR}}^d$，其中 $K=\mathrm{localFieldOf}\,\Gamma$。考虑两个子模
 \[
  A=\{y:D(y)\text{ 的所有值来自 }T\},\qquad
  B=\{y:\varphi(y)-y\in\ker D,\ u(y)\bmod P\in\operatorname{im}(\bar w)\}.
@@ -19,7 +19,7 @@
 \[
  \operatorname{rk}B=\operatorname{rk}\ker D+[K:\mathbb Q_p]\,\#\{i:k_i<0\}+d.
 \]
-$\ker D$ 经 $u$ 单射到 $w(K^d)$，这是对 $g\,u(y)-u(y)=0$ 用同一个不变元引理，取零子模得到的，因此该秩有限，可以从两边消去。由 finrank_fixedFieldOf 有 $[K:\mathbb Q_p]=[\mathrm{Gp}(p):\mathrm{im}(\mathcal J)]$，跳跃的计数与 $J$ 相同。所得秩有限，再对 $Z_f(T)$ 在 $\Gamma\to T$ 中的单射使用其 $p$ 进分离性与 free_finite_of_rank_le，得到有限生成及所述有限秩。 [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FBlochKato%2FBlochKato.lean&view=source&end=90#L37)
+$\ker D$ 经 $u$ 单射到 $w(K^d)$，这是对 $g\,u(y)-u(y)=0$ 用同一个不变元引理，取零子模得到的，因此该秩有限，可以从两边消去。由 finrank_fixedFieldOf 有 $[K:\mathbb Q_p]=[\mathrm{Gp}(p):\mathrm{im}(\mathcal J)]$，负跳跃的计数与 $J$ 中相应计数相同。所得秩有限，再对 $Z_f(T)$ 在 $\Gamma\to T$ 中的单射使用其 $p$ 进分离性与 free_finite_of_rank_le，得到有限生成及所述有限秩。 [Hodge 基的选取](/proof/notes?file=src%2FLib%2FPadicHodge%2FBlochKato%2FCocycleContinuity.lean#l19-ispotcrysexists_hodge_basis) · [晶体周期环基本正合列的满射性](/proof/notes?file=src%2FLib%2FPadicHodge%2FPeriodRings%2FBdR.lean#l209-bcrisfundamental_sequence_surjective) · [固定域的次数](/proof/notes?file=src%2FLib%2FClassField%2FPlaces%2FProfiniteGalois.lean#l124-finrank_fixedfieldof) · [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FBlochKato%2FBlochKato.lean&view=source&end=90#L37)
 
 ### L95 crysCocycles.fg
 
@@ -33,4 +33,4 @@ $\ker D$ 经 $u$ 单射到 $w(K^d)$，这是对 $g\,u(y)-u(y)=0$ 用同一个不
 
 若 $a>0$，圆分幂表示潜在晶体且所有跳跃为 $a$，由 exists_coboundary_eq_smul 得 $tc(g)=\rho(g)x-x$，其中 $t\ne0$。取 $g=s$，由 $\rho(s)=1$ 和 $T$ 无挠得 $c(s)=0$。
 
-若 $a=0$，群作用平凡。取任意 $\mathbb Z_p$ 线性泛函 $\ell:T\to\mathbb Z_p$。标量余循环仍晶体，存在 $y\in B_{\mathrm{cris}}$ 使 $\ell(c(g))=g(y)-y$。故 $\varphi(y)-y$ 不变。由 exists_witt_ratio，乘某个 $p^n$ 后它由 Witt 向量 $w$ 表示，由 Ainf.exists_frobEnd_sub_xi_pow_mul_eq 解出 $x\in A_{\inf}$ 使 $\varphi(x)-x=w$。另一方面 $g(y)-y$ 在 $B_{\mathrm{dR}}^+$ 内，BdR.exists_sub_mem_of_smul_sub_mem 给出 $y$ 在 $B_{\mathrm{dR}}$ 中为代数数与 $B_{\mathrm{dR}}^+$ 元素之和，因而在 $B_{\mathrm{dR}}^+$ 内。于是 $p^ny-x$ 由 exists_padic_eq_of_frobEnd_fixed 来自 $\mathbb Q_p$。对它作用 $s$ 并作差，得 $s(x)-x=p^n\ell(c(s))$，借周期环间的单射在 $A_{\inf}$ 中成立。由于 $s$ 的像在惯性群，toWittResidue_smul_of_isFrob 使该差的剩余 Witt 向量为零。$\mathbb Z_p$ 在该 Witt 环中单射，故 $\ell(c(s))=0$。所有 $\ell$ 分离有限自由模 $T$ 的点，因此 $c(s)=0$。 [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FBlochKato%2FBlochKato.lean&view=source&end=136#L117)
+若 $a=0$，群作用平凡。取任意 $\mathbb Z_p$ 线性泛函 $\ell:T\to\mathbb Z_p$。标量余循环仍晶体，存在 $y\in B_{\mathrm{cris}}$ 使 $\ell(c(g))=g(y)-y$。故 $\varphi(y)-y$ 不变。由 exists_witt_ratio，乘某个 $p^n$ 后它由 Witt 向量 $w$ 表示，由 Ainf.exists_frobEnd_sub_xi_pow_mul_eq 解出 $x\in A_{\inf}$ 使 $\varphi(x)-x=w$。另一方面 $g(y)-y$ 在 $B_{\mathrm{dR}}^+$ 内。BdR.exists_sub_mem_of_smul_sub_mem 给出 $y$ 在 $B_{\mathrm{dR}}$ 中为代数数与 $B_{\mathrm{dR}}^+$ 元素之和，所以 $y$ 本身在 $B_{\mathrm{dR}}^+$ 内。于是 $p^ny-x$ 由 exists_padic_eq_of_frobEnd_fixed 来自 $\mathbb Q_p$。对它作用 $s$ 并作差，得 $s(x)-x=p^n\ell(c(s))$，借周期环间的单射可在 $A_{\inf}$ 中取此等式。由于 $s$ 的像在惯性群，toWittResidue_smul_of_isFrob 使该差的剩余 Witt 向量为零。$\mathbb Z_p$ 在该 Witt 环中单射，故 $\ell(c(s))=0$。所有 $\ell$ 分离有限自由模 $T$ 的点，因此 $c(s)=0$。 [Witt 向量表示](/proof/notes?file=src%2FLib%2FPadicHodge%2FWachKisin%2FKummerChart.lean#l87-bcrisexists_witt_ratio) · [求解 Witt 向量上的 Frobenius 差分方程](/proof/notes?file=src%2FLib%2FPadicHodge%2FPeriodRings%2FThetaKernel.lean#l209-ainfexists_frobend_sub_xi_pow_mul_eq) · [Frobenius 不变的晶体周期](/proof/notes?file=src%2FLib%2FPadicHodge%2FPeriodRings%2FFundamentalKernel.lean#l29-bcrisexists_padic_eq_of_frobend_fixed) · [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FBlochKato%2FBlochKato.lean&view=source&end=136#L117)

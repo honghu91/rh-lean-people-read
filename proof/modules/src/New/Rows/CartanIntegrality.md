@@ -6,9 +6,9 @@
 
 ### L29 DividedSplitting.norm_schur_inv_cols_le_weylGauge
 
-设 $\varpi$ 是基本模数 $M_0$ 的有限生成元，$M$ 是该理想中的非零整数，$L$ 的数据保证 $\varpi\gamma_L^{-1}$ 整。令 $T$ 为 $\gamma_L^{-1}$ 的 $f$ 列。按假设选 $K$，使 $\varpi$ 乘 $\varpi T K$ 的约化在 $S$ 外的列模 $M_0^2$ 为零。选取紧群提升 $k$。在 $S$ 外，由该消去条件知 $Tk$ 已整；在 $S$ 内，乘 $M$ 后也整，因为 $M/\varpi$ 整。令 $D_S$ 为 $S$ 内对角元是 $M$、其他为 $1$ 的对角矩阵，则 $B=TkD_S$ 处处整。[Lean 源码 · 约化消掉一层模数和列清分母](/?file=src%2FNew%2FRows%2FCartanIntegrality.lean&view=source&end=46#L24)
+设 $\varpi$ 是基本模数 $M_0$ 的有限生成元，$M$ 是该理想中的非零整数，$L$ 的数据保证 $\varpi\gamma_L^{-1}$ 整。令 $T$ 为 $\gamma_L^{-1}$ 的 $f$ 列。按消列假设选模 $M_0^2$ 的可逆矩阵 $K$，再选其紧群提升 $k$。条件给出 $\varpi^2 Tk$ 在 $S$ 外的列落入 $(\varpi^2)$。消去生成元平方，得 $Tk$ 在这些列已整。在 $S$ 内乘 $M$ 后也整，因为 $M/\varpi$ 整。令 $D_S$ 为 $S$ 内对角元是 $M$、其余为 $1$ 的对角矩阵，则 $B=TkD_S$ 处处整。 [Lean 源码 · 约化消掉一层模数和列清分母](/?file=src%2FNew%2FRows%2FCartanIntegrality.lean&view=source&end=46#L24)
 
-由 $g^{-1}\operatorname{inc}(f)=\operatorname{inc}(f)h^{-1}$，所求逆矩阵的 $f$ 列是 $Th^{-1}=BD_S^{-1}k^{-1}h^{-1}$。权的列高条件使 Schur 矩阵可按此乘积复合。整矩阵 $B$ 的 Schur 矩阵保持单位格，$k^{-1}h^{-1}$ 给 $hk$ 处的 Weyl 规范，与 $h$ 处相同。$D_S^{-1}$ 对角作用的每个权指数是相应填表中 $S$ 内字母的总出现次数。每个字母在每列中至多一次，故该指数至多 $|S|\sum_{i<|l|}\kappa_\tau(i)$。再对所有无穷位求和，得到所求因子 $|M|_p^{-\nu}$，其中 $\nu=\sum_\tau |S|\sum_{i<|l|}\kappa_\tau(i)$。[Lean 源码 · Schur 矩阵复合及表权估计](/?file=src%2FNew%2FRows%2FCartanIntegrality.lean&view=source&end=51#L37)
+由 $g^{-1}\operatorname{inc}(f)=\operatorname{inc}(f)h^{-1}$，所求逆矩阵的 $f$ 列为 $Th^{-1}=BD_S^{-1}k^{-1}h^{-1}$。权的列高条件允许按这个乘积分解 Schur 作用。整矩阵 $B$ 的 Schur 矩阵保持单位格。$k^{-1}h^{-1}$ 给出 $hk$ 处的 Weyl gauge，它与 $h$ 处相同。$D_S^{-1}$ 的每个对角权指数是相应填表中 $S$ 内字母的总出现次数。每个字母在每列中至多一次，故该指数至多 $|S|\sum_{i<|l|}\kappa_\tau(i)$。对无穷位求和，得到因子 $|M|_p^{-\nu}$，其中 $\nu=\sum_\tau |S|\sum_{i<|l|}\kappa_\tau(i)$。 [列高条件下 Schur 矩阵的乘积公式](/proof/notes?file=src%2FLib%2FGLn%2FDual%2FClassSum.lean#l42-hascolumnsbelowschur_mul_schur) · [填表权重的总出现次数上界](/proof/notes?file=src%2FLib%2FGLn%2FSchurModule%2FHook.lean#l31-sum_tableauweight_le) · [Lean 源码 · Schur 矩阵复合及表权估计](/?file=src%2FNew%2FRows%2FCartanIntegrality.lean&view=source&end=51#L37)
 
 [Lean 源码](/?file=src%2FNew%2FRows%2FCartanIntegrality.lean&view=source&end=51#L29)
 

@@ -6,7 +6,7 @@
 
 ### L28 finrank_crysCocycles_eq_add_neg_jumps
 
-设 $j(\Gamma)$ 是嵌入 $e:E\hookrightarrow\overline{\mathbb Q}_\ell$ 所决定的完备化的 Galois 群。令 $I=[G_\ell:j(\Gamma)]$，$d_O=[O:\mathbb Z_\ell]$，$J_\sigma$ 为通过复嵌入 $\sigma$ 读出的跳跃重集。Bloch–Kato 的秩公式在限制标量后给出
+设 $j(\Gamma)$ 是嵌入 $e:E\hookrightarrow\overline{\mathbb Q}_\ell$ 所决定的完备化的 Galois 群，且 $L$ 潜在晶体。令 $I=[G_\ell:j(\Gamma)]$，$d_O=[O:\mathbb Z_\ell]$，$J_\sigma$ 是与复嵌入 $\sigma$ 对应的跳跃重集。限制标量后，Bloch–Kato 的秩公式给出
 
 $$
 d_O\operatorname{rank}_O Z_f^1(L)
@@ -28,7 +28,7 @@ $$
 
 ### L47 normLength_defect_le
 
-设 $L$ 潜在晶体，且 $\ell^k Z_f^1(L)\subseteq S$。缺陷模 $Z_f^1(L)/(Z_f^1(L)\cap S)$ 是 $Z_f^1(L)/\ell^kZ_f^1(L)$ 的商。晶体余循环有限生成、无挠，在离散赋值环 $O$ 上自由。归一化规定 $O/\ell O$ 的长度为 $1$，所以后一商的归一化长度是 $k\operatorname{rank}_O Z_f^1(L)$。 [Lean 源码 · 从消去幂得到商长度](/?file=src%2FNew%2FSelmer%2FCrystallineRank.lean&view=source&end=53#L44) · [归一化长度的定义](/proof/notes?file=src%2FLib%2FGeneral%2FNumberTheory%2FValuation.lean#l54-coeffringnormlength)
+设 $L$ 潜在晶体，且 $\ell^k Z_f^1(L)\subseteq S$。缺陷模 $Z_f^1(L)/(Z_f^1(L)\cap S)$ 是 $Z_f^1(L)/\ell^kZ_f^1(L)$ 的商。晶体余循环模有限生成、无挠，故在离散赋值环 $O$ 上自由。归一化规定 $O/\ell O$ 的长度为 $1$，所以后一商的归一化长度是 $k\operatorname{rank}_O Z_f^1(L)$。 [晶体余循环模的有限生成性](/proof/notes?file=src%2FLib%2FPadicHodge%2FBlochKato%2FBlochKato.lean#l95-cryscocyclesfg) · [Lean 源码 · 从消去幂得到商长度](/?file=src%2FNew%2FSelmer%2FCrystallineRank.lean&view=source&end=53#L44) · [归一化长度的定义](/proof/notes?file=src%2FLib%2FGeneral%2FNumberTheory%2FValuation.lean#l54-coeffringnormlength)
 
 设 $I=[G_\ell:j(\Gamma)]\ge1$。限制标量后，负跳跃数至多格的总秩。Bloch–Kato 公式因此给 $\operatorname{rank}_O Z_f^1(L)\le(1+I)\operatorname{rank}_O L\le2I\operatorname{rank}_O L$。若 $2k\operatorname{rank}_O L\le y$，便有归一化缺陷长度至多 $Iy$。 [Lean 源码 · 秩的上界](/?file=src%2FNew%2FSelmer%2FCrystallineRank.lean&view=source&end=56#L54)
 

@@ -4,7 +4,7 @@
 
 ### L19 LevelPlaces.LevelForm.innerAt_heckePolyOnForms
 
-对复域自同构 $\sigma$，用 $\langle\, ,\,\rangle_\sigma$ 表示相应的类和配对。球形双陪集算子在不变配对中的伴随位于共轭位点，所以 $T_{w,i}$ 的伴随是 $T_{\overline w,i}$。Hecke 多项式算子是这些算子的和，系数为 $(-X)^i q^{\binom i2}$。移到配对另一边时，系数相应地取 $\sigma^{-1}\overline{\sigma(\,\cdot\,)}$，而 $q$ 是整数。故
+对复域自同构 $\sigma$，用 $\langle\, ,\,\rangle_\sigma$ 表示相应的类和配对。假设 $w$ 分裂，且 $w$ 与共轭位点 $\overline w$ 均在所用层之外。球形双陪集算子在平移不变配对中的伴随位于共轭位点，所以 $T_{w,i}$ 的伴随是 $T_{\overline w,i}$。Hecke 多项式算子是这些算子的和，系数为 $(-X)^i q^{\binom i2}$。移到配对另一边时，系数相应地取 $\sigma^{-1}\overline{\sigma(\,\cdot\,)}$，而 $q$ 是整数。故
 
 $$
 \langle H_w(X)x,y\rangle_\sigma
@@ -27,7 +27,7 @@ $$
 
 ### L50 DenominatorLe
 
-设 $\dim_{\mathbb C} Z=d$，$r$ 为来源秩。对任意两列各含 $d$ 个形式的族，要求左族 $y_a$ 在 $\ell$ 的所有嵌入处整，右族 $y'_b$ 在指定嵌入 $\iota$ 处整并通过对 $e_0$ 和 $Z^\perp$ 的测试。子空间分母至多 $\beta$ 的条件是
+设 $\dim_{\mathbb C} Z=d$，$r$ 是来源空间的秩。取任意两个各含 $d$ 个形式的族，左族 $y_a$ 在 $\ell$ 的所有嵌入下整，右族 $y'_b$ 在指定嵌入 $\iota$ 下整，且通过关于 $e_0$ 与 $Z^\perp$ 的正交测试。子空间的分母参数至多为 $\beta$，指每对这样的族都满足
 
 $$
 \left|\iota\left(\det(\langle y_a,\operatorname{pr}_Z y'_b\rangle)_{a,b}\right)\right|_\ell
@@ -42,7 +42,7 @@ $$
 
 ### L66 AuxPair.innerAt_formAction
 
-有限群元 $g$ 在形式上的作用由阿代尔平移和行列式角色标量组成。平移保持光滑形式的类和配对。该标量是单位根，故在每个 $\sigma$ 下仍有绝对值 $1$。两项合用得 $\langle gx,gy\rangle_\sigma=\langle x,y\rangle_\sigma$。 [Lean 源码 · 平移不变与单位根抵消](/?file=src%2FNew%2FSelmer%2FFitTwists.lean&view=source&end=70#L63)
+有限群元 $g$ 的作用由阿代尔平移和行列式特征标决定的标量组成。平移保持光滑形式的配对。该标量是单位根，故在每个 $\sigma$ 下仍有绝对值 $1$。合用两点得到 $\langle gx,gy\rangle_\sigma=\langle x,y\rangle_\sigma$。 [光滑配对的平移不变性](/proof/notes?file=src%2FLib%2FAdelic%2FCuspForms%2FSmoothFormPairing.lean#l58-smoothpairing_formtranslation) · [Lean 源码 · 平移不变与单位根抵消](/?file=src%2FNew%2FSelmer%2FFitTwists.lean&view=source&end=70#L63)
 
 ### L72 AuxPair.range_groupAlgAction_mem_invtSubmodule
 
@@ -50,11 +50,11 @@ $$
 
 ### L78 AuxPair.heckePolyOnForms_comm
 
-把 $H_w(X)H_u(Y)$ 展开成基本球形 Hecke 算子复合的双重和。对应的基本算子逐项交换，且两侧标量相乘交换。调换求和次序即得到 $H_u(Y)H_w(X)$，再限制到原来的形式空间。 [Lean 源码 · 基本算子的交换性与双重和](/?file=src%2FNew%2FSelmer%2FFitTwists.lean&view=source&end=82#L76)
+把 $H_w(X)H_u(Y)$ 展开成基本球形 Hecke 算子复合的双重和。因为两个位点都在所用层之外，参与的形式在相应位点球形，基本算子在这些形式上两两交换。标量相乘也交换，所以调换求和次序得到 $H_u(Y)H_w(X)$。这些算子都保持原来的形式空间，故限制后仍交换。 [基本分裂 Hecke 算子的交换性](/proof/notes?file=src%2FLib%2FWeil%2FUnramified%2FSphericalHecke.lean#l93-heckesplit_comm) · [Lean 源码 · 基本算子的交换性与双重和](/?file=src%2FNew%2FSelmer%2FFitTwists.lean&view=source&end=82#L76)
 
 ### L86 AuxPair.innerAt_groupAlgAction
 
-中心投影 $e_0$ 是有限群代数里由特征标给出的幂等元的和。对每个 $\sigma$，逆群元的系数经 $\sigma$ 后等于原系数的共轭。再用群作用对 $\langle\, ,\,\rangle_\sigma$ 的不变性，把每个群元作用移到配对对侧即可得 $\langle e_0x,y\rangle_\sigma=\langle x,e_0y\rangle_\sigma$。 [Lean 源码 · 酉作用下中心投影自伴](/?file=src%2FNew%2FSelmer%2FFitTwists.lean&view=source&end=88#L84)
+中心投影 $e_0$ 是有限群代数里由特征标给出的幂等元的和。对每个 $\sigma$，逆群元对应的系数在施 $\sigma$ 后等于原群元对应系数的共轭。再用群作用对 $\langle\, ,\,\rangle_\sigma$ 的不变性，把每个群元作用移到配对对侧，即得 $\langle e_0x,y\rangle_\sigma=\langle x,e_0y\rangle_\sigma$。 [中心投影对不变配对的自伴性](/proof/notes?file=src%2FLib%2FGeneral%2FGroups%2FCentralConvolution.lean#l14-iscentralprojself_adjoint) · [Lean 源码 · 酉作用下中心投影自伴](/?file=src%2FNew%2FSelmer%2FFitTwists.lean&view=source&end=88#L84)
 
 ### L96 AuxPair.normSqAt_starProjection_le
 
@@ -66,9 +66,9 @@ $$
 =\operatorname{Re}\sigma(\langle z,H^{\dagger_\sigma}Hz\rangle_\sigma)=0.
 $$
 
-反向同理，故伴随与 $H$ 的核相同。由于 $e$ 也自伴，$K=\ker e+\operatorname{im}H$ 与 $\operatorname{im}e\cap\ker H$ 正交，这对每个 $\sigma$ 都成立。在通常内积下还得到 $K^\perp=\operatorname{im}e\cap\ker H$。 [Lean 源码 · 伴随与核的比较](/?file=src%2FNew%2FSelmer%2FFitTwists.lean&view=source&end=108#L96)
+反向同理，故伴随与 $H$ 的核相同。由于 $e$ 也自伴，$K=\ker e+\operatorname{im}H$ 与 $\operatorname{im}e\cap\ker H$ 正交，这对每个 $\sigma$ 都成立。在通常内积下，$\ker e$ 的正交补是 $\operatorname{im}e$，$\operatorname{im}H$ 的正交补是 $H$ 的伴随的核，因此 $K^\perp=\operatorname{im}e\cap\ker H$。 [Lean 源码 · 伴随与核的比较](/?file=src%2FNew%2FSelmer%2FFitTwists.lean&view=source&end=108#L96)
 
-测试条件给 $y\perp K^\perp\cap(Z')^\perp$，因此 $y=z+x$，其中 $z\in Z'$、$x\in K$。$K$ 对 $Z'$ 在每个 $\sigma$ 下都正交，所以 $z$ 是通常内积的正交投影，且对任意 $\sigma$ 有 $\|y\|_\sigma^2=\|z\|_\sigma^2+\|x\|_\sigma^2$。第二项非负，得所求界。 [Lean 源码 · 分解与各共轭范数的正交相加](/?file=src%2FNew%2FSelmer%2FFitTwists.lean&view=source&end=112#L99)
+测试条件给 $y\perp K^\perp\cap(Z')^\perp$。层空间有限维，可以取双重正交补，得 $y=z+x$，其中 $z\in Z'$、$x\in K$。$K$ 对 $Z'$ 在每个 $\sigma$ 下都正交，所以 $z$ 是通常内积的正交投影，且对任意 $\sigma$ 有 $\|y\|_\sigma^2=\|z\|_\sigma^2+\|x\|_\sigma^2$。第二项非负，得所求界。 [层形式空间的有限维性](/proof/notes?file=src%2FLib%2FAdelic%2FCuspForms%2FLevelForms.lean#l134-levelplaces%E7%B1%BB%E5%9E%8B%E7%B1%BB%E5%AE%9E%E4%BE%8B-l134) · [Lean 源码 · 分解与各共轭范数的正交相加](/?file=src%2FNew%2FSelmer%2FFitTwists.lean&view=source&end=112#L99)
 
 [Lean 源码](/?file=src%2FNew%2FSelmer%2FFitTwists.lean&view=source&end=112#L96)
 
@@ -126,11 +126,11 @@ Hecke 算子的共同实现只含在选定位点平凡的平移。选定有限�
 
 ### L187 Data.finite_eigenPart
 
-不同系统的同时本征空间构成独立族。这是逐算子的不同本征值空间独立在取交后的结论。与 $N$ 取交后仍独立。有限维空间中独立的非零子空间至多有总维数那么多个，故实际在 $N$ 中出现的系统有限。 [Lean 源码 · 独立子空间的有限性](/?file=src%2FNew%2FSelmer%2FFitTwists.lean&view=source&end=188#L185)
+不同系统的同时本征空间组成独立族。确切地说，给定有限个不同系统和其中一个目标系统 $q$，若取各系统中的向量相加为零，L162 的算子从这个和中取出 $q$ 部分的向量。因此每个向量都为零。与 $N$ 分别取交后仍独立。有限维空间中独立的非零子空间至多有总维数那么多个，故在 $N$ 中出现的系统只有有限个。 [Lean 源码 · 独立子空间的有限性](/?file=src%2FNew%2FSelmer%2FFitTwists.lean&view=source&end=188#L185)
 
 ### L192 Data.iSup_eigenPart
 
-在有限维主层形式空间上，各层外球形算子交换，且伴随仍在同族内，因为共轭位点也层外分裂。因此可同时分解成共用本征向量，使用酉表示下的球形谱分解。每个这样的向量给一个本征值系统 $p$；将其他指标的值补零，便得到属于 $\operatorname{eigenPart}(p)$ 的向量。这些向量张成原空间，故所有 $p$ 部分之和为全空间。 [Lean 源码 · 球形谱分解与补全系统](/?file=src%2FNew%2FSelmer%2FFitTwists.lean&view=source&end=197#L190)
+在有限维主层形式空间上，各个层外分裂位点的球形算子交换，且伴随仍在同族内，因为共轭位点也层外分裂。由酉表示下的球形谱分解，存在一组张成原空间的共同本征向量。每个这样的向量给一个本征值系统 $p$。把其余指标的值补零，便得到属于 $\operatorname{eigenPart}(p)$ 的向量，因为其余指标对应零算子。故所有这些本征空间的和为全空间。 [酉表示下的球形谱分解](/proof/notes?file=src%2FLib%2FWeil%2FUnramified%2FSphericalHecke.lean#l106-isunitaryle_span_hecke_eigenvectors) · [Lean 源码 · 球形谱分解与补全系统](/?file=src%2FNew%2FSelmer%2FFitTwists.lean&view=source&end=197#L190)
 
 ## Theta 降阶与好扭转
 
@@ -168,4 +168,4 @@ Hecke 算子的共同实现只含在选定位点平凡的平移。选定有限�
 
 ### L256 Data.IsFitFamily
 
-扭转族对每个 $\ell$ 进嵌入 $\iota$ 选一个可取所需各次幂的扭转，层范数与其素数 $\ell$ 互素。对每一步 $j$，同一组局部数 $\gamma_\ell$ 在任意有限素数集上合计至多 $B_0$，并同时给良提升像与所有秩一提升直线的 $\operatorname{DenominatorLe}$ 参数。最后对每个分歧对及允许的 $s$，以这些扭转取出的 $L$ 值逆比族高度至多 $D.x^{999}$。 [Lean 源码 · 好扭转族的三个条件](/?file=src%2FNew%2FSelmer%2FFitTwists.lean&view=source&end=263#L252) · [构造好扭转族的证明](/proof/notes?file=src%2FNew%2FSelmer%2FFitTwistsExist.lean#l24-exists_isfitfamily)
+对每个 $\ell$ 进嵌入 $\iota$ 选一个可取所需各次幂的扭转 $\vartheta_\iota$，其层范数与 $\ell$ 互素。对每个提升步 $j$，可选一组局部分母参数 $\gamma_\ell$，在任意有限素数集上合计至多 $B_0$。对每个 $\iota$，用该素数的参数在扭转 $\vartheta_\iota^j$ 下同时控制良提升的像和第 $j$ 步所有秩一提升直线的 $\operatorname{DenominatorLe}$。良提升用良标签幂等元 $e_0$，秩一线用各处标签 $X-1$ 的幂等元。最后，对每个分歧对和每个符号 $s$，相应的扭转 $L$ 值逆比族的高度至多 $D.x^{999}$。 [Lean 源码 · 合适扭转族的三个条件](/?file=src%2FNew%2FSelmer%2FFitTwists.lean&view=source&end=263#L252) · [构造合适扭转族的证明](/proof/notes?file=src%2FNew%2FSelmer%2FFitTwistsExist.lean#l24-exists_isfitfamily)
