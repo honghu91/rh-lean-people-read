@@ -26,7 +26,7 @@
 
 ### L50 AutChar.baseChange
 
-给定自守特征标 $\mu$，定义 $\operatorname{BC}(\mu)(x)=\mu(x/\bar x)$。它是连续的单位圆值同态。若 $x$ 是 $y\in E^\times$ 的主 idèle，由对角嵌入与共轭、取逆交换，可知 $x/\bar x$ 是 $y/\bar y$ 的对角像。后者范数为 $1$，故 $\mu(x/\bar x)=1$。这验证了 Hecke 特征标条件。该定义逐点与特征标乘法相容，所以 $\operatorname{BC}$ 本身是同态。 [Lean 源码 · 通过共轭比值定义基变换并检查主 idèle](/?file=src%2FLib%2FClassField%2FHeckeCharacter%2FCharacterDefs.lean&view=source&end=52#L48)
+给定自守特征标 $\mu$，定义 $\operatorname{BC}(\mu)(x)=\mu(x/\bar x)$。由连续的共轭比值同态，这也是连续的单位圆值同态。若 $x$ 是 $y\in E^\times$ 的主伊代尔，由对角嵌入与共轭、取逆交换，可知 $x/\bar x$ 是 $y/\bar y$ 的对角像。后者范数为 $1$，故 $\mu(x/\bar x)=1$，满足 Hecke 特征标条件。该构造逐点与特征标乘法相容，所以 $\operatorname{BC}$ 本身是同态。 [连续的共轭比值同态](/proof/notes?file=src%2FLib%2FClassField%2FHeckeCharacter%2FCharacterDefs.lean#l43-divstar) · [Lean 源码 · 通过共轭比值定义基变换并检查主 idèle](/?file=src%2FLib%2FClassField%2FHeckeCharacter%2FCharacterDefs.lean&view=source&end=52#L48)
 
 ## 特征标的取值与权
 

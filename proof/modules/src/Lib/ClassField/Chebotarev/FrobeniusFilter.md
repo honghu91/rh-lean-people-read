@@ -2,7 +2,7 @@
 
 ### L22 chebotarev
 
-取 $g\in W$，选开正规子群 $U$ 使陪集 $gU$ 包含于 $W$。取 $H=\langle g\rangle U$、$L=\Omega^H$。由第二同构定理，$H/U$ 是 $\langle g\rangle$ 的循环商。因此存在连续特征 $\chi:H\to\mathbb Q/\mathbb Z$，核为 $U$。由 Artin 映射的满射性，取有限伊代尔 $a$ 使 $\operatorname{Art}_L(a)$ 是 $g$ 的阿贝尔化像。
+设 $W$ 是绝对 Galois 群的非空开集，$S$ 是有限处的有限集。取 $g\in W$，利用 profinite 拓扑选开正规子群 $U$ 使 $gU\subseteq W$。记 $H=\langle g\rangle U$、$L=\Omega^H$。由第二同构定理，有限群 $H/U$ 是 $\langle g\rangle$ 的循环商，故存在连续特征 $\chi:H\to\mathbb Q/\mathbb Z$，核为 $U$。由 Artin 映射满射，取有限伊代尔 $a$，使 $\operatorname{Art}_L(a)$ 是 $g$ 在 $H$ 阿贝尔化中的像。
 
 有限伊代尔上的 $\chi\circ\operatorname{Art}_L$ 有开核，包含全正主伊代尔和来自 $\Omega^U/L$ 的范数。对其应用 `second_inequality`，以 $a^{-1}$ 为指定的陪集代表，可得无穷多个范数为素数的 $L$ 处 $w$，使均匀元伊代尔 $\varpi_w a$ 落入这个核。有限扩张下只有有限多个 $w$ 位于给定有限集 $S$ 上方，而在除有限多处以外，$\Omega^U/K$ 的惯性群都落在 $U$。故可同时选 $w$ 使底处 $v$ 不在 $S$，且 $v$ 上各惯性群包含于 $U$。
 

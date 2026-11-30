@@ -30,7 +30,7 @@ L37 取的拓扑按定义就是离散拓扑，所需等式由自反性成立。 
 
 ### L58 cupProduct
 
-对 $x\in Z^1(M)$ 与 $y\in Z^1(N)$ 令 $C(g,h)=b(x(g),g\,y(h))$，其中 $g$ 的作用取在相应模上。连续性来自两余循环与模作用的连续性，以及离散模之间的配对。用配对的等变性，$g C(h,k)=b(gx(h),ghy(k))$。在二余循环等式中将 $x(gh)=x(g)+g x(h)$ 与 $y(hk)=y(h)+h y(k)$ 展开，等变性与双加法使四项逐项相消。于是 $C$ 可取上同调类。两个输入各自的加法分别保留，故得到双加法的杯积。 [Lean 源码](/?file=src%2FLib%2FClassField%2FGaloisCohomology%2FCupProduct.lean&view=source&end=60#L58)
+对 $x\in Z^1(M)$ 与 $y\in Z^1(N)$ 令 $C(g,h)=b(x(g),g\,y(h))$，其中 $g$ 作用在相应模上。连续性来自两余循环、模作用和离散模间配对的连续性。由等变性，$g C(h,k)=b(gx(h),ghy(k))$。在二余循环等式中展开 $x(gh)=x(g)+g x(h)$ 和 $y(hk)=y(h)+h y(k)$，各项按配对的双加法成对相消。取 $C$ 在 $H^2(W)$ 中的类。代表元对两个输入分别可加，故取类后仍为双加法映射。 [Lean 源码](/?file=src%2FLib%2FClassField%2FGaloisCohomology%2FCupProduct.lean&view=source&end=60#L58)
 
 ### L66 cupProduct_flip
 
@@ -42,7 +42,7 @@ L37 取的拓扑按定义就是离散拓扑，所需等式由自反性成立。 
 
 ### L82 DiscreteModule.evalCup
 
-将 L58 用于求值配对 $(f,m)\mapsto f(m)$。由 L76，$(g f)(g m)=g(f(m))$，所以它等变，得到所定义的求值杯积。 [Lean 源码](/?file=src%2FLib%2FClassField%2FGaloisCohomology%2FCupProduct.lean&view=source#L82)
+将 L58 用于求值配对 $(f,m)\mapsto f(m)$。由 L76，$(g f)(g m)=g(f(m))$，故配对等变，给出所定义的求值杯积。 [等变配对的杯积构造](/proof/notes?file=src%2FLib%2FClassField%2FGaloisCohomology%2FCupProduct.lean#l58-cupproduct) · [Lean 源码](/?file=src%2FLib%2FClassField%2FGaloisCohomology%2FCupProduct.lean&view=source#L82)
 
 ### L88 DiscreteModule.Hom.cartierDualMap
 

@@ -6,7 +6,7 @@
 
 ### L25 inertia_fixes_root_of_unit
 
-由 $w^n=u$、$A(u)=1$ 和 $n\ne0$，有 $A(w)=1$。又 $s(u)=u$，所以 $s(w)/w$ 为 $n$ 次单位根。由 L18 它约化为 $1$。由于 $A(n)=1$，`eq_of_val_sub_lt_one` 给出这个 $n$ 次单位根就是 $1$，故 $s(w)=w$。 [Lean 源码](/?file=src%2FLib%2FClassField%2FPlaces%2FTameInertia.lean&view=source&end=27#L25)
+由 $w^n=u$、$A(u)=1$ 和 $n\ne0$，有 $A(w)=1$。又 $s(u)=u$，所以 $s(w)/w$ 为 $n$ 次单位根。由 L18 它约化为 $1$。由于 $A(n)=1$，`eq_of_val_sub_lt_one` 给出这个 $n$ 次单位根就是 $1$，故 $s(w)=w$。 [约化为一的驯单位根](/proof/notes?file=src%2FLib%2FClassField%2FPlaces%2FCyclotomicCharacter.lean#l40-eq_of_val_sub_lt_one) · [Lean 源码](/?file=src%2FLib%2FClassField%2FPlaces%2FTameInertia.lean&view=source&end=27#L25)
 
 ### L32 ne_zero_of_tame_root
 
@@ -22,7 +22,7 @@
 
 ### L49 IsLocalGalois.exists_valuation_pow_inertia_index
 
-取 $y$ 在惯性群 $I$ 下的各不相同的共轭之积 $c$。它非零且固定于 $I$。由 `exists_val_eq_pow_index`，$A(c)=A(y)^{[I:\mathrm{Stab}(y)]}$。由 `IsLocalGalois.exists_ordRat_eq_intCast`，$c$ 的规范化次数为某个整数 $d$。于是 $A(c)=A(\pi)^d$，得所求。 [Lean 源码](/?file=src%2FLib%2FClassField%2FPlaces%2FTameInertia.lean&view=source&end=54#L49)
+取 $y$ 在惯性群 $I$ 下的不同共轭之积 $c$。它非零且固定于 $I$。由 `exists_val_eq_pow_index`，$A(c)=A(y)^{[I:\mathrm{Stab}(y)]}$。由 `IsLocalGalois.exists_ordRat_eq_intCast`，$c$ 的规范化次数是某个整数 $d$。于是 $A(c)=A(\pi)^d$，得所求。 [轨道积的赋值](/proof/notes?file=src%2FLib%2FClassField%2FPlaces%2FLocalFrobenius.lean#l34-exists_val_eq_pow_index) · [惯性不动元的次数为整数](/proof/notes?file=src%2FLib%2FClassField%2FPlaces%2FLocalExtension.lean#l53-islocalgaloisexists_ordrat_eq_intcast) · [Lean 源码](/?file=src%2FLib%2FClassField%2FPlaces%2FTameInertia.lean&view=source&end=54#L49)
 
 ### L58 exists_inertia_smul_eq_of_orbit_subset
 
@@ -34,14 +34,14 @@
 
 ### L79 IsLocalGalois.tame_inertia
 
-设 $I$ 为惯性群，$K=\ker f$。$I/K$ 有限，因为 $K$ 开，且每个元素的阶整除 $n$。因此由有限群的阶与素因子引理，$[I:K]\mid n^M$ 对某个 $M$。取 $z$ 使 $z^{n^M}=y$，记 $d_0=n^{M+1}$，则 $z^{d_0}=\pi$ 且 $A(d_0)=1$。
+设 $I$ 是惯性群，$f$ 是定义在 $I$ 上的乘法同态，且对所有 $g\in I$ 有 $f(g)^n=1$。设 $A(n)=1$、$y^n=\pi$，并记开核 $K=\ker f$。紧群的开子群指数有限，所以 $I/K$ 有限，而且每个元素的阶整除 $n$。由 Cauchy 定理，商群阶的每个素因子都整除 $n$，故 $[I:K]\mid n^M$ 对某个 $M$。取 $z$ 使 $z^{n^M}=y$，记 $d_0=n^{M+1}$，则 $z^{d_0}=\pi$ 且 $A(d_0)=1$。
 
 先证固定 $z$ 的惯性元素 $r$ 属于 $K$。取任意被 $K$ 固定的 $x$。若 $u=r(x)-x\ne0$，由于 $K$ 正规，$u$ 也被 $K$ 固定。因此其惯性轨道大小 $j$ 整除 $[I:K]$，也整除 $d_0$。由 L49，$A(u)^j=A(\pi)^d$ 对某个整数 $d$。令 $b=d_0/j$，由 $A(\pi)=A(z)^{d_0}$ 可得 $A(u)=A(z)^{bd}$。置 $w=u/z^{bd}$，则 $A(w)=1$ 且 $r$ 固定分母。对 $i=0,\ldots,n-1$，L18 说明 $r^i(w)/w-1$ 赋值小于 $1$。它们的和也赋值小于 $1$。但由望远镜求和及 $r^n\in K$，有
 
-+$$
-+\sum_{i=0}^{n-1}\big(r^i(w)/w-1\big)
-+=\frac{r^n(x)-x}{u}-n=-n.
-+$$
+$$
+\sum_{i=0}^{n-1}\big(r^i(w)/w-1\big)
+=\frac{r^n(x)-x}{u}-n=-n.
+$$
 
 这与 $A(n)=1$ 矛盾。于是 $r$ 固定 $K$ 的固定域，由闭子群的 Galois 对应有 $r\in K$。
 

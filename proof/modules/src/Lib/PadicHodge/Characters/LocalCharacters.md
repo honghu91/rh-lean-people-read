@@ -6,7 +6,7 @@
 
 ### L29 isFiniteTypeAt_char
 
-从惯性像的有限集合中去掉 $1$，仍为闭集。把补集沿连续的 $\mu$ 拉回，得单位元邻域，其中惯性元素的像均为 $1$。这给出 $\ell$ 在 $A$ 为单位时的有限型条件。对每个允许的 $\ell$ 进嵌入，将 $\mu$ 限制到分解群，并用 `PadicPlaceEmbedding.isWeilPair_zero_iff` 把近单位元的惯性条件改写为指数零的 Weil 条件。由 `isPotCrys_of_unramified_char`，标量表示潜在晶，其跳跃与平凡表示相同，且 $X-\mu(s)$ 对每个允许的 Weil 对消去线性 Frobenius。平凡秩一表示只有一个零权跳跃，由 `hasJumps_of_cyclotomicGp_zpow` 取指数零。远离 $\ell$ 时，矩阵已是标量 $\mu(s)$，直接代入也被该一次多项式消去。 [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FCharacters%2FLocalCharacters.lean&view=source&end=37#L29)
+从惯性像的有限集合中去掉 $1$，所得仍为闭集。把它的补集沿连续的 $\mu$ 拉回，得单位元的邻域，其中惯性元素的像均为 $1$。这就给出 $\ell$ 在 $A$ 为单位时的有限型条件。在每个允许的 $\ell$ 进嵌入处，把 $\mu$ 限制到分解群，用 `PadicPlaceEmbedding.isWeilPair_zero_iff` 把近单位元的惯性条件写成指数零的 Weil 条件。应用 `isPotCrys_of_unramified_char` 得潜在晶性和消去式 $X-\mu(s)$。跳跃与平凡表示相同，故由 `hasJumps_of_cyclotomicGp_zpow` 取指数零得唯一跳跃为零。远离 $\ell$ 时，代入标量 $\mu(s)$ 也给同一消去式。 [有限惯性特征的潜在晶性](/proof/notes?file=src%2FLib%2FPadicHodge%2FCharacters%2FUnramifiedPeriods.lean#l154-ispotcrys_of_unramified_char) · [圆分特征幂的跳跃](/proof/notes?file=src%2FLib%2FPadicHodge%2FCrystalline%2FJumps.lean#l132-hasjumps_of_cyclotomicgp_zpow) · [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FCharacters%2FLocalCharacters.lean&view=source&end=37#L29)
 
 ### L44 AvatarCompatAt
 
@@ -14,11 +14,11 @@
 
 ### L51 AlgHeckeChar.avatar_frob
 
-由 `exists_localArtin_eq` 取赋值为 $\exp(-1)$ 的 $z$，其局部 Artin 像是给定几何 Frobenius 的类。因为 $w$ 不在 $\ell$ 上方，`AlgHeckeChar.avatar_localArtin` 将 avatar 值化为 $\iota_\ell(\theta(\operatorname{locIdele}_w z))$。非分歧条件说明局部单位上的值平凡，因此它等于在同赋值的选定素元处的值。这正是所述 Hecke 系数的像。 [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FCharacters%2FLocalCharacters.lean&view=source&end=54#L51)
+由 `exists_localArtin_eq` 取赋值为 $\exp(-1)$ 的 $z$，其局部 Artin 像是给定几何 Frobenius 的类。因为 $w$ 不在 $\ell$ 上方，`AlgHeckeChar.avatar_localArtin` 将 avatar 值化为 $\iota_\ell(\theta(\operatorname{locIdele}_w z))$。非分歧条件说明局部单位上的值平凡。$z$ 与选定素元同赋值，所以两者之比为局部单位，特征值相同，得到所述 Hecke 系数的像。 [指定次数的局部 Artin 原像](/proof/notes?file=src%2FLib%2FClassField%2FLocal%2FArtinMapAtPlace.lean#l146-isplaceoverexists_localartin_eq) · [局部 Artin 上的 avatar 取值](/proof/notes?file=src%2FLib%2FClassField%2FGlobal%2FAvatars.lean#l263-algheckecharavatar_localartin) · [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FCharacters%2FLocalCharacters.lean&view=source&end=54#L51)
 
 ### L56 AlgHeckeChar.eventually_avatar_frob
 
-`eventually_unramified` 给出除有限多个素位外 $\theta$ 非分歧。$\ell$ 所在的素位也只有有限多个。用 `eventually_mostFrobenii` 将这两个条件合为 Frobenius 滤子上的最终条件，再逐个应用 L51。 [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FCharacters%2FLocalCharacters.lean&view=source&end=58#L56)
+`eventually_unramified` 给出除有限多个素位外 $\theta$ 非分歧。$\ell$ 上方也只有有限多个素位。用 `eventually_mostFrobenii` 将这两个条件合为 Frobenius 滤子上的最终条件，再逐个应用 L51。 [有限例外处之外的 Frobenius 断言](/proof/notes?file=src%2FLib%2FClassField%2FChebotarev%2FFrobeniusFilter.lean#l67-eventually_mostfrobenii) · [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FCharacters%2FLocalCharacters.lean&view=source&end=58#L56)
 
 ### L63 avatarCompatAt_of_type_eq_zero
 
@@ -28,4 +28,4 @@
 
 ### L74 AvatarCompatAt.sphericalClause_of_unramified
 
-固定一个 $A$ 并使用 `AvatarCompatAt` 的有限型与跳跃条件。对惯性取 $m=0$，所得局部元为单位。因 $\theta$ 在 $w$ 非分歧，该单位的特征值为 $1$。这样 $X-1$ 消去每个惯性元素，`isGoodAt_iff` 便给出好约化。对几何 Frobenius 取 $m=1$，所得局部元与选定素元同赋值，特征值相同，故定义中的消去多项式就是所给 $X-\iota_\ell(\operatorname{heckeCoeff}(\theta,w))$。结合原跳跃条件即为球面条件。 [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FCharacters%2FLocalCharacters.lean&view=source&end=80#L74)
+固定一个 $A$，用 `AvatarCompatAt` 的有限型和跳跃条件。对惯性取 $m=0$，得到的局部元为单位。因为 $\theta$ 在 $w$ 非分歧，该单位的特征值为 $1$。所以 $X-1$ 消去每个惯性元素，由 `isGoodAt_iff` 得到好约化。对几何 Frobenius 取 $m=1$，所得局部元与选定素元同赋值，所以角色值相同。消去式就是 $X-\iota_\ell(\operatorname{heckeCoeff}(\theta,w))$。再结合跳跃条件得到所需球面条件。 [由惯性上的消去式判断好约化](/proof/notes?file=src%2FLib%2FPadicHodge%2FCrystalline%2FGoodCriterion.lean#l51-isgoodat_iff) · [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FCharacters%2FLocalCharacters.lean&view=source&end=80#L74)
