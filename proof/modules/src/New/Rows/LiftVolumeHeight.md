@@ -32,9 +32,9 @@ $$
 
 ### L47 Data.norm_det_compressedGramOp_padic_le
 
-**命题。** 固定一个 $p$ 进嵌入 $\iota$。假定 $g^*|_L$ 单射，$gg^*(L)$ 中的向量满足测试条件。比较映射 $g$ 将在共轭嵌入处整的共轭表送到整形式，并且 $L$ 满足分母条件 $\operatorname{DenominatorLe}(\beta)$。则 $|\iota(\det T)|_p\le e^{\dim L\cdot r\beta}$，其中 $r$ 是行秩参数。
+**命题。** 固定一个 $p$ 进嵌入 $\iota$。假定 $g^*|_L$ 单射，$gg^*(L)$ 中的向量满足测试条件。要求对 $p$ 上的每个嵌入，只要一张表的共轭在共轭嵌入处为整，比较映射 $g$ 在原表上的值就在该嵌入处为整。若 $L$ 还满足分母条件 $\operatorname{DenominatorLe}(\beta)$，则 $|\iota(\det T)|_p\le e^{\dim L\cdot r\beta}$，其中 $r$ 是行秩参数。
 
-**表的坐标检测。** 对每个有限双陪集代表，先选有限位点的整格坐标变换 $\delta$。用整数 Fock 配对矩阵的列、$\delta^{-1}$ 和复共轭构造一族表 $f_a$。Weyl Gram 矩阵乘 Fock 配对矩阵的恒等式说明，$\langle f_a,\zeta\rangle$ 等于 $\kappa$ 乘以 $\zeta$ 在相应坐标下的一个取值并作共轭。因而这些内积检测所有坐标，且 $f_a$ 的相应共轭表在素数 $p$ 上的各嵌入处都是整的。 [Lean 源码 · 选局部坐标并计算这些内积](/?file=src%2FNew%2FRows%2FLiftVolumeHeight.lean&view=source&end=59#L51) · [Lean 源码 · 整数配对矩阵的整性](/?file=src%2FNew%2FRows%2FLiftVolumeHeight.lean&view=source&end=69#L66)
+**表的坐标检测。** 对每个有限双陪集代表，先选有限位点的整格坐标变换 $\delta$。用整数 Fock 配对矩阵的列、$\delta^{-1}$ 和复共轭构造一族表 $f_a$。利用 Weyl Gram 矩阵乘 Fock 配对矩阵的恒等式，先取 $\zeta$ 的共轭，换到上述局部坐标，再对相应坐标值取共轭并乘以 $\kappa$，就得到 $\langle f_a,\zeta\rangle$。因而这些内积检测所有坐标，且 $f_a$ 的相应共轭表在素数 $p$ 上的各嵌入处都是整的。 [Lean 源码 · 选局部坐标并计算这些内积](/?file=src%2FNew%2FRows%2FLiftVolumeHeight.lean&view=source&end=59#L51) · [Lean 源码 · 整数配对矩阵的整性](/?file=src%2FNew%2FRows%2FLiftVolumeHeight.lean&view=source&end=69#L66)
 
 **用 Auerbach 基同时控制坐标与分母。** 对 $z\in L$ 令 $\ell_a(z)=\langle f_a,g^*z\rangle$。因为所有坐标都被检测到且 $g^*|_L$ 单射，这些泛函共同的核为零。用 Auerbach 引理取 $L$ 的基 $z_i$ 与下标 $a_i$，使 $\ell_{a_i}$ 组成坐标泛函，并且 $|\iota(\ell_a(z_i))|_p\le1$ 对所有 $a,i$ 成立。由坐标检测，后一条件使 $\kappa g^*z_i$ 的共轭表在相应共轭嵌入处为整。于是 $g f_{a_i}$ 在 $p$ 上的各个嵌入处为整，$gg^*(\kappa z_i)$ 在 $\iota$ 处为整且满足测试条件。 [Auerbach 基的证明](/proof/notes?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FCommonEigenvectors.lean#l19-exists_auerbach) · [Lean 源码 · 分离性、选基及测试条件](/?file=src%2FNew%2FRows%2FLiftVolumeHeight.lean&view=source&end=70#L60)
 
@@ -98,6 +98,6 @@ $$
 
 [Lean 源码 · 取比较形式、证明压缩算子非退化并形成比例](/?file=src%2FNew%2FRows%2FLiftVolumeHeight.lean&view=source&end=125#L105) · [引用引理 · 良形式空间维数一致](/proof/notes?file=src%2FNew%2FTrace%2FGoodFormTransfer.lean#l116-datafinrank_rows_eq_finrank_goodforms)
 
-以 $d_1$ 为共同辅助数。复端取 $\beta=2rB_0$，给贡献 $2D_0rB_0$。有限位点由分母控制取局部贡献 $D_0r\beta_p$，且 $\sum_p\beta_p\le B_0$。所以行列式比的高度上界是 $3D_0rB_0$。比较形式的标量平方比是这一步的 Hecke 值比；该比的倒数已有高度上界 $10m x^{999}+k(6B_0-\mathscr U)$。加上行列式项，共得 $D_0[3rB_0+10m x^{999}+k(6B_0-\mathscr U)]$。数据的尺度界给出 $3rB_0+10m x^{999}+6kB_0\le kB_0\log b$，即所需结论。 [Lean 源码 · 合并局部、复端、Hecke 比和尺度界](/?file=src%2FNew%2FRows%2FLiftVolumeHeight.lean&view=source&end=127#L118) · [引用引理 · 比较标量](/proof/notes?file=src%2FNew%2FRows%2FComparisonForms.lean#l200-exists_comparison_forms) · [Hecke 值比的高度证明](/proof/notes?file=src%2FNew%2FRows%2FHeckeValueHeight.lean#l223-dataheightle_inv_heckevalueprod_div)
+以非零的 $d_1$ 为共同辅助数。复端对平凡扭转取 $\beta=2rB_0$，给贡献 $2D_0rB_0$。在有限位点，适配扭转的层范数与嵌入所标记的素数互素，故比较映射满足整性条件。由分母控制取局部贡献 $D_0r\beta_p$，且每个有限素数集 $S$ 都满足 $\sum_{p\in S}\beta_p\le B_0$。所以行列式比的高度上界是 $3D_0rB_0$。比较形式的标量平方比是这一步的 Hecke 值比，该比的倒数已有高度上界 $10m x^{999}+k(6B_0-\mathscr U)$。加上行列式项，共得 $D_0[3rB_0+10m x^{999}+k(6B_0-\mathscr U)]$。数据的尺度界给出 $3rB_0+10m x^{999}+6kB_0\le kB_0\log b$，即所需结论。 [Lean 源码 · 合并局部、复端、Hecke 比和尺度界](/?file=src%2FNew%2FRows%2FLiftVolumeHeight.lean&view=source&end=127#L118) · [引用引理 · 比较标量](/proof/notes?file=src%2FNew%2FRows%2FComparisonForms.lean#l200-exists_comparison_forms) · [Hecke 值比的高度证明](/proof/notes?file=src%2FNew%2FRows%2FHeckeValueHeight.lean#l223-dataheightle_inv_heckevalueprod_div)
 
 [Lean 源码](/?file=src%2FNew%2FRows%2FLiftVolumeHeight.lean&view=source&end=127#L103)

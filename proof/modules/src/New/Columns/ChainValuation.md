@@ -17,18 +17,18 @@ $\theta_{\alpha,\alpha}[\Psi,\prod_\tau\det(Z_\tau)^{c_\tau}](1,h)$。 [Lean 源
 
 ### L44 detPeriod_eq_stdClassSum_sum
 
-令 $\chi$ 为模 $\mathfrak m$ 的 tame 特征标。函数 $X\mapsto\chi(\det X)$ 在非可逆剩余矩阵上为零，因此等于可逆矩阵上的有限和
+设 $\alpha$ 的无穷权为 $-c_\tau$，其驯部分 $\psi$ 在 $\mathfrak m$ 的支集外平凡。令 $\chi$ 为模 $\mathfrak m$ 诱导的驯特征标，并以零延拓到非单位。函数 $X\mapsto\chi(\det X)$ 在非可逆剩余矩阵上为零，因此等于可逆矩阵上的有限和
 
 $$
 \chi(\det X)=\sum_{y\in\mathrm{GL}_n(\mathcal O_E/\mathfrak m)}
 \chi(\det y)\mathbf1_{X=y}.
 $$
 
-设 $\widetilde y$ 是模 $\mathfrak m$ 的提升。核的右平移公式把单位矩阵的指标变成 $\mathbf1_{y^{-1}X=1}=\mathbf1_{X=y}$，并乘行列式特征标在 $\widetilde y$ 的值，即 $\chi(\det y)$。因此对展开后的每一项，等价于对单位矩阵核将 $g$ 换成 $g\widetilde y$。按 $y$ 相加，再取类和即得。 [引用引理 · 核的右平移](/proof/notes?file=src%2FLib%2FWeil%2FDualPair%2FTwoLineTerms.lean#l78-modkernel_mul_kf_right) · [Lean 源码 · 将特征标写成指标和](/?file=src%2FNew%2FColumns%2FChainValuation.lean&view=source&end=49#L41)
+设 $\widetilde y$ 是 $y$ 在标准最大紧层中的提升。核的右平移公式把单位矩阵的指标变成 $\mathbf1_{y^{-1}X=1}=\mathbf1_{X=y}$，并乘行列式特征标在 $\widetilde y$ 的值，即 $\chi(\det y)$。因此对展开后的每一项，等价于对单位矩阵核将 $g$ 换成 $g\widetilde y$。按 $y$ 相加，再取类和即得。 [引用引理 · 核的右平移](/proof/notes?file=src%2FLib%2FWeil%2FDualPair%2FTwoLineTerms.lean#l78-modkernel_mul_kf_right) · [Lean 源码 · 将特征标写成指标和](/?file=src%2FNew%2FColumns%2FChainValuation.lean&view=source&end=49#L41)
 
 ### L55 detPeriod_insert
 
-设模数 $\mathfrak m'$ 在 $\mathfrak m$ 的位点上只多出 $v$，原 tame 特征标在 $v$ 平凡。令 $X=\alpha.\mathrm{frobValue}(n,v)^{-1}$。要证新周期是旧周期乘 $\prod_{\ell=0}^{n-1}(1-q_v^\ell X)$。
+设 $\alpha$ 的无穷权为 $-c_\tau$，驯部分在 $\mathfrak m$ 的支集外平凡。设模数 $\mathfrak m'$ 在 $\mathfrak m$ 的位点上只多出 $v$，原 tame 特征标在 $v$ 平凡。令 $X=\alpha.\mathrm{frobValue}(n,v)^{-1}$。要证新周期是旧周期乘 $\prod_{\ell=0}^{n-1}(1-q_v^\ell X)$。
 
 由于模数的支集与其共轭不交，$v$ 是允许应用分裂位点 Hecke 公式的新位点。原 datum 在 $v$ 是真空，且 $\alpha$ 在那里不分歧。对它作参数为 $X$ 的 Hecke 和。局部核变换公式在剩余矩阵 $A$ 上乘 $\operatorname{trivialHecke}(q_v,n-\operatorname{rk}A,1)$，因为 $X\cdot\mathrm{frobValue}=1$。满秩时这是空积 $1$，非满秩时积中含因子 $1-1$，所以恰为可逆矩阵的指标。这正是加入 $v$ 后的局部 datum。 [引用引理 · 局部 Hecke 和](/proof/notes?file=src%2FLib%2FWeil%2FUnramified%2FHeckeTransfer.lean#l61-sum_heckepolycoeff_smul_pairweil) · [Lean 源码 · 将局部系数化为可逆指标](/?file=src%2FNew%2FColumns%2FChainValuation.lean&view=source&end=74#L55)
 
@@ -40,7 +40,7 @@ $$
 
 ### L91 IsShort
 
-形式 $\phi$ 为 $B$ 短，指对每个有理素数 $p$ 及每个所选 $p$ 进嵌入，它在每个有限点 $g$ 的取值在相应 Weyl 格中，即 gauge 至多为 $1$；而对每个复自同构 $\sigma$，$\sigma(\phi(g))$ 的 Weyl 平方范数在所有 $g$ 上都至多为 $B$。 [Lean 源码 · 同时记录有限整性和复端范数](/?file=src%2FNew%2FColumns%2FChainValuation.lean&view=source&end=92#L89)
+形式 $\phi$ 为 $B$ 短，指对每个有理素数 $p$ 及每个 $p$ 进嵌入，它在每个有限点 $g$ 的取值在相应 Weyl 格中，即 gauge 至多为 $1$；而对每个复自同构 $\sigma$，$\sigma(\phi(g))$ 的 Weyl 平方范数在所有 $g$ 上都至多为 $B$。 [Lean 源码 · 同时记录有限整性和复端范数](/?file=src%2FNew%2FColumns%2FChainValuation.lean&view=source&end=92#L89)
 
 ### L94 IsShort.sub_translate
 
@@ -48,20 +48,20 @@ $$
 
 ### L105 span_isShort_eq_top
 
-设层 $K$ 的双陪集稳定子平凡，$n$ 非空，正整数 $N$ 在微分理想中。令 $R=6N(f\dim n)^2$，假定 $M\ge f\dim n+\mathrm{boxes}(\kappa,\dim n)$ 且 $B\ge R^{6M}$。要证全层空间由处处整、复端平方范数至多为 $B$ 的形式张成。
+设紧开层 $K$ 的双陪集稳定子平凡，指标集 $n$ 非空，正整数 $N$ 在不同理想中。令 $R=6N(f\dim n)^2$，假定 $M\ge f\dim n+\mathrm{boxes}(\kappa,\dim n)$ 且 $B\ge R^{6M}$。要证全层空间由处处整、复端平方范数至多为 $B$ 的形式张成。
 
-**选择支撑在一个双陪集上的生成元。** 自由层的坐标同构将形式按双陪集分解。在代表元 $g$ 对应的格中选择短基矩阵 $Y_g$，列向量属于该格，各复嵌入下的矩阵元绝对值至多为 $R$。对代表元构造线性变换
+**选择支撑在一个双陪集上的生成元。** 自由层的坐标同构将形式按双陪集分解。在代表元 $g$ 对应的格中选择短基矩阵 $Y_g$，列向量属于该格，各复嵌入下的矩阵元绝对值至多为 $R$。写 $\Phi_\tau^\vee(z)=\Phi_\tau(\bar z)$，并令 $e_\tau$ 为行列式权。对代表元构造线性变换
 
 $$
-A_g=\left(\prod_\tau\det\Phi_\tau(Y_{g^{e_\tau}})\right)
-\mathrm{WeylRep}_\kappa\bigl((\Phi_\tau(Y_g))_\tau\bigr).
+A_g=\left(\prod_\tau\det\Phi_\tau^\vee(Y_{g^{e_\tau}})\right)
+\mathrm{WeylRep}_\kappa\bigl((\Phi_\tau^\vee(Y_g))_\tau\bigr).
 $$
 
-所有基矩阵可逆，因此 $A_g$ 可逆。取根单位坐标的求值向量，经 $A_g$ 变换后用单双陪集形式延拓。求值向量张成权空间，所以这样产生的形式张成这个双陪集的全部分量。对所有双陪集取并即可张成全层空间。 [Lean 源码 · 短基、权表示及单双陪集的张成](/?file=src%2FNew%2FColumns%2FChainValuation.lean&view=source&end=120#L101) · [引用引理 · 格中的短基](/proof/notes?file=src%2FLib%2FAdelic%2FTransference%2FMassBasic.lean#l101-spaceexists_short_basis_stdspace)
+所有基矩阵可逆，因此 $A_g$ 可逆。取单位根坐标的求值向量，经 $A_g$ 变换后用单双陪集形式延拓。求值向量张成权空间，因为相应系数多项式若在单位根的笛卡儿积上恒为零，就只能是零多项式，所以这样产生的形式张成这个双陪集的全部分量。对所有双陪集取并即可张成全层空间。 [Lean 源码 · 短基、权表示及单双陪集的张成](/?file=src%2FNew%2FColumns%2FChainValuation.lean&view=source&end=120#L101) · [引用引理 · 格中的短基](/proof/notes?file=src%2FLib%2FAdelic%2FTransference%2FMassBasic.lean#l101-spaceexists_short_basis_stdspace)
 
-**有限位点。** 根单位在每个有限位点的绝对值为 $1$，所以整数系数的 Weyl 求值向量为整。$Y_g$ 的列在 $g$ 的格内，故在计算 $g$ 对应的 Weyl gauge 时，矩阵元和相关行列式均为整。Weyl 表示作用于整矩阵保持求值的整性，各乘积因子的局部范数至多为 $1$。因此生成元在各嵌入处处整。 [Lean 源码 · 使用格条件和整数求值](/?file=src%2FNew%2FColumns%2FChainValuation.lean&view=source&end=130#L121)
+**有限位点。** 单位根在每个有限位点的绝对值为 $1$，所以整数系数的 Weyl 求值向量为整。$Y_g$ 的列在 $g$ 的格内，故 $g^{-1}Y_g$ 的矩阵元在有限端为整。行列式部分则用 $g^{-e_\tau}Y_{g^{e_\tau}}$ 的行列式，它同样为整。Weyl 表示作用于整矩阵保持求值的整性，各乘积因子的局部范数至多为 $1$。因此生成元在各嵌入处处整。 [Lean 源码 · 使用格条件和整数求值](/?file=src%2FNew%2FColumns%2FChainValuation.lean&view=source&end=130#L121)
 
-**复端。** 在任一复自同构下，短基矩阵的矩阵元仍由 $R$ 控制。记 $n_0=\dim n\le R$，则算子范数至多为 $n_0R\le R^2$，行列式的平方绝对值至多为 $R^{4n_0}$。对全部无穷位相乘可放宽为 $R^{6fn_0}$。将根单位的求值向量写成相应数组的 Schur 作用于排列数组的求值向量，后者的 Weyl 平方范数为 $1$。短基作用在数组后，每个矩阵元至多为 $n_0R\le R^2$，矩阵元平方和至多为 $n_0^2 R^4\le R^6$。Schur 的 Weyl 范数界按次数相乘，故权表示部分的平方范数至多为 $R^{6\,\mathrm{boxes}(\kappa,n_0)}$。两部分相乘至多为 $R^{6M}\le B$，且延拓到双陪集上保持该界。 [引用引理 · 排列数组的求值范数](/proof/notes?file=src%2FLib%2FGLn%2FBranching%2FBranchingVector.lean#l62-polyrepweylnormsq_weyleval_permarray) · [引用引理 · 权表示的 Schur 范数界](/proof/notes?file=src%2FLib%2FAdelic%2FCuspForms%2FDeltaForms.lean#l46-weylnormsq_schur_le) · [Lean 源码 · 按次数吸收全部范数因子](/?file=src%2FNew%2FColumns%2FChainValuation.lean&view=source&end=147#L131)
+**复端。** 在任一复自同构下，短基矩阵的矩阵元仍由 $R$ 控制。记 $n_0=\dim n\le R$，则算子范数至多为 $n_0R\le R^2$，行列式的平方绝对值至多为 $R^{4n_0}$。对全部无穷位相乘可放宽为 $R^{6fn_0}$。将单位根的求值向量写成相应数组的 Schur 作用于排列数组的求值向量，后者的 Weyl 平方范数为 $1$。短基作用在数组后，每个矩阵元至多为 $n_0R\le R^2$，矩阵元平方和至多为 $n_0^2 R^4\le R^6$。Schur 的 Weyl 范数界按次数相乘，故权表示部分的平方范数至多为 $R^{6\,\mathrm{boxes}(\kappa,n_0)}$。两部分相乘至多为 $R^{6M}\le B$，且延拓到双陪集上保持该界。 [引用引理 · 排列数组的求值范数](/proof/notes?file=src%2FLib%2FGLn%2FBranching%2FBranchingVector.lean#l62-polyrepweylnormsq_weyleval_permarray) · [引用引理 · 权表示的 Schur 范数界](/proof/notes?file=src%2FLib%2FAdelic%2FCuspForms%2FDeltaForms.lean#l46-weylnormsq_schur_le) · [Lean 源码 · 按次数吸收全部范数因子](/?file=src%2FNew%2FColumns%2FChainValuation.lean&view=source&end=147#L131)
 
 [Lean 源码](/?file=src%2FNew%2FColumns%2FChainValuation.lean&view=source&end=147#L105)
 
@@ -117,9 +117,9 @@ $$
 
 ### L214 Data.finrank_ker_one_sub_centralGen_le
 
-记 $K_0$ 为列层，$K$ 为 $K_0$ 与标量平移的循环子群生成的层。它包含于选择层，因为该平移支撑在 $N$ 上。因平移为中心元，$K_0$ 在 $K$ 内正规，商有限且由该平移生成。若商阶为 $j$，则平移的 $j$ 次幂在 $K_0$ 中。由最后一行的模 $\pi$ 条件，其标量在 $w$ 的剩余类的 $j$ 次幂等于 $1$，故 $N-1\mid j$。 [Lean 源码 · 构造大层并比较相对指数](/?file=src%2FNew%2FColumns%2FChainValuation.lean&view=source&end=229#L214)
+记 $K_0$ 为列层，$K$ 为 $K_0$ 与标量平移的循环子群生成的层。它包含于选择层，因为该平移支撑在 $N$ 上。因为平移为中心元，$K_0$ 在 $K$ 内正规，商由该平移生成。又因 $K$ 包含开子群 $K_0$，它是选择层中的闭子群，故为紧群，商有限。若商阶为 $j$，则平移的 $j$ 次幂在 $K_0$ 中。由最后一行的模 $\pi$ 条件，其标量在 $w$ 的剩余类的 $j$ 次幂等于 $1$，故 $N-1\mid j$。 [Lean 源码 · 构造大层并比较相对指数](/?file=src%2FNew%2FColumns%2FChainValuation.lean&view=source&end=229#L214)
 
-$\ker(1-z_w)$ 中的形式同时被 $K_0$ 与平移固定，因此被 $K$ 固定。两层的双陪集稳定子平凡，故 $K$ 层和 $K_0$ 层的形式维数之比为 $1/j$。这是因为从 $K_0$ 层的双陪集到 $K$ 层的双陪集的每个纤维都有 $j$ 个元素，且每个类贡献同一个权表示的维数。于是 $\dim\ker(1-z_w)\le\dim\mathcal C/j\le\dim\mathcal C/(N-1)$。 [Lean 源码 · 固定空间包含与维数的类和公式](/?file=src%2FNew%2FColumns%2FChainValuation.lean&view=source&end=232#L223)
+$\ker(1-z_w)$ 中的形式同时被 $K_0$ 与平移固定，因此被 $K$ 固定。从 $K_0$ 层的双陪集到 $K$ 层的双陪集，每个纤维由 $K/K_0$ 参数化，因为大层的双陪集稳定子平凡。故每个纤维有 $j$ 个元素。两层的稳定子都平凡，每个双陪集都贡献同一个权表示的维数，因此大层的形式维数乘 $j$ 等于小层的形式维数。于是 $\dim\ker(1-z_w)\le\dim\mathcal C/j\le\dim\mathcal C/(N-1)$。 [Lean 源码 · 固定空间包含与维数的类和公式](/?file=src%2FNew%2FColumns%2FChainValuation.lean&view=source&end=232#L223)
 
 [Lean 源码](/?file=src%2FNew%2FColumns%2FChainValuation.lean&view=source&end=232#L214)
 
@@ -135,7 +135,7 @@ $$
 
 ### L251 Data.span_short_ramifiedColumns
 
-取整个列空间的截断 $B=e^{\mathcal B}/4^f$。列层的稳定子平凡，圆分导子在微分理想中。权的格子数由 `sum_height_mul_kappa_le` 控制，数据的尺度比较保证该 $B$ 足以应用整短列张成引理。故 $B$ 短的整列张成 $\mathcal C$。对其全体施加满射 $T_{\{w\mid\pi\}}:\mathcal C\to\mathcal C_{\rm ram}$。因此所得形式张成整个分歧列空间，且因位点数等于 $f$，它们均为 $4^f B=e^{\mathcal B}$ 短。 [Lean 源码 · 验证短列阈值并取分歧像](/?file=src%2FNew%2FColumns%2FChainValuation.lean&view=source&end=257#L248)
+取整个列空间的截断 $B=e^{\mathcal B}/4^f$。列层的稳定子平凡，圆分导子 $N_1d$ 在不同理想中。取 $M=f(k+a)$，权图的方格数由 `sum_height_mul_kappa_le` 控制在 $fa$ 以内，故 $fk+\mathrm{boxes}(\kappa,k)\le M$。尺度界给出 $R=6(N_1d)(fk)^2\le x^{50}$、$M\le2fa$，于是 $\log(4^fR^{6M})\le f\log4+600fa\log x\le\mathcal B$。因此该 $B$ 满足整短列张成引理的阈值。故 $B$ 短的整列张成 $\mathcal C$。对其全体施加满射 $T_{\{w\mid\pi\}}:\mathcal C\to\mathcal C_{\rm ram}$。因此所得形式张成整个分歧列空间，且因位点数等于 $f$，它们均为 $4^f B=e^{\mathcal B}$ 短。 [数学证明 · 圆分导子属于不同理想](/proof/notes?file=src%2FNew%2FData%2FDifferent.lean#l330-parameterscycloconductor_mem_different) · [Lean 源码 · 验证短列阈值并取分歧像](/?file=src%2FNew%2FColumns%2FChainValuation.lean&view=source&end=257#L248)
 
 ## 扭转 datum 与提升链
 
@@ -149,7 +149,7 @@ $$
 
 ### L275 Data.IsGoodDatum
 
-设扭转 $\vartheta$ 的附加位点集为 $Q$、层范数为 $q_\vartheta$。合适的系数族 $\Psi$ 有有限支集，平移在 $Nq_\vartheta$ 之外可用，系数在 $q_\vartheta$ 之外为整。若 $Q$ 为空，系数族的总大小受 $e^{x^{60}}$ 控制。带系数的 datum 张量相对于各阶段的层联合不变，因此可用类和展开全链。整条组合提升还等于在 $w\mid\pi$ 投影后，先按相邻两级配对平移、再按 $\Psi$ 求和所得的提升，这个等式用于 $N$ 处的估计。 [Lean 源码 · 可用系数、联合不变性与配对公式](/?file=src%2FNew%2FColumns%2FChainValuation.lean&view=source&end=279#L271)
+设扭转 $\vartheta$ 的附加位点集为 $Q$、层范数为 $q_\vartheta$。合适的系数族 $\Psi$ 有有限支集，平移在 $Nq_\vartheta$ 之外可用，系数在 $q_\vartheta$ 之外为整。若 $Q$ 为空，在任意复自同构下，系数绝对值之和至多为 $e^{x^{60}}$。带系数的 datum 张量相对于各阶段的层联合不变，因此可用类和展开全链。整条组合提升还等于在 $w\mid\pi$ 投影后，先按相邻两级配对平移、再按 $\Psi$ 求和所得的提升，这个等式用于 $N$ 处的估计。 [Lean 源码 · 可用系数、联合不变性与配对公式](/?file=src%2FNew%2FColumns%2FChainValuation.lean&view=source&end=279#L271)
 
 ### L281 Data.notMem_piPlaces_of_ne
 
@@ -175,7 +175,7 @@ $$
 
 ### L324 Data.IsGoodDatum.gaugeLe_chain
 
-对每一步 datum 施加 $t_j$。由与层作用的交换性，修改后的 datum 仍满足联合不变性。用普通类和展开引理，令第 $j$ 步的大小为 $d_j$ 对应的 Weyl gauge。初始界是 $1$，每一步按假设最多乘 $p^{r_j}$，所以每个元组、每个 datum 在末端的 gauge 至多为 $p^{\sum_{j<m}r_j}$。因 $p$ 与扭转层范数互素，合适 datum 的系数 $\Psi(x)$ 在该处为整，乘上它不会加大 gauge。最后用非阿基米德三角不等式控制两层有限和，仍保留同一个界。 [Lean 源码 · 修改后保持联合不变、逐步应用 gauge 界并取有限和](/?file=src%2FNew%2FColumns%2FChainValuation.lean&view=source&end=335#L321)
+对每一步 datum 施加 $t_j$。因 $t_j$ 与相邻两级的层作用交换，修改后的 datum 仍满足联合不变性。用普通类和展开引理，令第 $j$ 步的大小为 $d_j$ 对应的 Weyl gauge。若输入在平移 $d_0$ 下的 gauge 至多为 $1$，且第 $j$ 步从 $d_j$ 到 $d_{j+1}$ 的 gauge 因子至多为 $p^{r_j}$，则每个元组、每个 datum 在末端 $d_m$ 的 gauge 至多为 $p^{\sum_{j<m}r_j}$。因 $p$ 与扭转层范数互素，合适 datum 的系数 $\Psi(x)$ 在该处为整，乘上它不会加大 gauge。最后用非阿基米德三角不等式控制两层有限和，仍保留同一个界。 [Lean 源码 · 修改后保持联合不变、逐步应用 gauge 界并取有限和](/?file=src%2FNew%2FColumns%2FChainValuation.lean&view=source&end=335#L321)
 
 ### L337 Data.norm_star_piG_le_one
 

@@ -68,7 +68,7 @@
 
 ### L75 Data.card_classAut_dvd_chosenGroupOrder
 
-设 $K\subseteq K_f$，$\gamma$ 属于有限点 $g'K$ 的稳定子。则 $g'^{-1}\gamma g'\in K$，可在各选定位点降模，得到从稳定子到 $\prod_w\mathrm{GL}_h(\mathbb F_w)$ 的同态。若所有降模都为恒等，$g'^{-1}\gamma g'$ 属于选定主同余层，由上一条 $\gamma=1$。因此该同态单射，稳定子阶整除这个直积的阶。
+设秩 $h\le2n_m$，且 $K\subseteq K_f$。若 $\gamma$ 属于有限点 $g'K$ 的稳定子，则 $g'^{-1}\gamma g'\in K$，可在各选定位点降模，得到从稳定子到 $\prod_w\mathrm{GL}_h(\mathbb F_w)$ 的同态。若所有降模都为恒等，$g'^{-1}\gamma g'$ 属于选定主同余层，由上一条 $\gamma=1$。因此该同态单射，稳定子阶整除这个直积的阶。
 
 此外 $2n_m\le rt$，因为 $n_m\le e^{5.5X+12}$，而 $rt=5r^2\ge5e^{10X}$，尺度给出的 $X$ 足够大使 $2e^{5.5X+12}\le5e^{10X}$。因此 $h\le rt$，用矩阵群阶的整除式，得稳定子阶整除 $\mathrm{chosenGroupOrder}$。 [Lean 源码 · 共轭后降模、核平凡与群阶整除](/?file=src%2FNew%2FData%2FChosenPlaceLevels.lean&view=source&end=79#L72)
 

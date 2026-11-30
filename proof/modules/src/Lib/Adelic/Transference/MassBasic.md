@@ -2,7 +2,7 @@
 
 设 $E$ 为 CM 域，$f$ 是无穷位数，$V$ 的秩为 $n$，有理 Gram 矩阵为 $J$，阿代尔框架为 $X=(X_\infty,X_f)$。基格为 $L=\{\xi\in E^n:X_f^{-1}\xi\in\widehat{\mathcal O}_E^n\}$。将 $X_\infty^{-1}\xi$ 视为实维数 $2fn$ 的欧氏向量，记作 $\operatorname{arch}(\xi)$。以 $\lambda$ 表示用 $1$ 截断的第一极小值。 [第一极小值的刻画](/proof/notes?file=src%2FLib%2FAdelic%2FReduction%2FFirstMinimum.lean#l27-exists_smul_mem_baselattice "从这组定义或引理的第一条中文小节开始")
 
-定号空间的第一极小值等于 $1$，一般情形也有正的下界。 [数学证明 · 任意框架中第一极小值为正](/proof/notes?file=src%2FLib%2FAdelic%2FReduction%2FFirstMinimum.lean#l85-firstminimum_pos) · [数学证明 · 定号空间的第一极小值](/proof/notes?file=src%2FLib%2FAdelic%2FReduction%2FFirstMinimum.lean#l79-one_le_firstminimum)
+定号空间的截断第一极小值等于 $1$，一般情形下截断第一极小值也严格为正。 [数学证明 · 任意框架中第一极小值为正](/proof/notes?file=src%2FLib%2FAdelic%2FReduction%2FFirstMinimum.lean#l85-firstminimum_pos) · [数学证明 · 定号空间的第一极小值](/proof/notes?file=src%2FLib%2FAdelic%2FReduction%2FFirstMinimum.lean#l79-one_le_firstminimum)
 
 覆盖半径的传递定理先用共体积找短向量，再投影到其正交补。 [数学证明 · 欧氏格的覆盖半径界](/proof/notes?file=src%2FLib%2FAdelic%2FQuotientMeasure%2FUnimodular.lean#l135-weak_transference_covering_radius)
 
@@ -63,7 +63,7 @@ $$
 
 ### L132 Space.exists_isCompact_of_bounded_frame
 
-设 $H\subset\mathrm{GL}_n(E)$，已给紧集 $C$。若 $g$ 有 $r\in H$ 使 $M=Xg^{-1}X^{-1}r$ 落在 $C$，由于 $Xg^{-1}X^{-1}$ 保持 $J$，有 $M^*JM=r^*Jr$。后者是有理矩阵，而 $M$ 遍历紧集时 $M^*JM$ 落在一个紧集。对角有理矩阵在阿代尔中离散且闭，故只有有限个这样的 Gram 值。对每个实际出现的值 $T$，选择一个 $r_T\in H$ 使 $r_T^*Jr_T=T$。 [Lean 源码 · 用紧集与有理矩阵的离散性限制 Gram 值](/?file=src%2FLib%2FAdelic%2FTransference%2FMassBasic.lean&view=source&end=137#L129)
+设 $H\subset\mathrm{GL}_n(E)$ 为子群，已给紧集 $C$。若 $g$ 有 $r\in H$ 使 $M=Xg^{-1}X^{-1}r$ 落在 $C$，由于 $Xg^{-1}X^{-1}$ 保持 $J$，有 $M^*JM=r^*Jr$。后者是有理矩阵，而 $M$ 遍历紧集时 $M^*JM$ 落在一个紧集。嵌入阿代尔矩阵环的有理矩阵组成闭离散子集，故只有有限个这样的 Gram 值。对每个实际出现的值 $T$，选择一个 $r_T\in H$ 使 $r_T^*Jr_T=T$。 [Lean 源码 · 用紧集与有理矩阵的离散性限制 Gram 值](/?file=src%2FLib%2FAdelic%2FTransference%2FMassBasic.lean&view=source&end=137#L129)
 
 于是 $\gamma=r_T r^{-1}$ 在 $H$ 中并保持 $J$。其有理嵌入给出
 
@@ -108,7 +108,7 @@ $$
 
 ### L192 classSum_card_norm_one_eq_mass
 
-在秩 $j+1$ 的标准空间中取最后一个基向量 $e$，其 Hermitian 范数为 $1$。在有理酉群中，由 Witt 延拓，任一范数一的有理向量 $y$ 都属于 $e$ 的轨道。固定阿代尔点 $g$ 后，若 $g^{-1}y$ 整，它在有限端也是整的范数一向量。整格上的 Witt 延拓把 $e$ 送到 $g^{-1}y$，所以它属于整格稳定子 $K$ 的轨道。反之，若 $y$ 属于有理轨道且 $g^{-1}y\in K e$，便有范数一和整性条件。 [引用引理 · 整标准格上延拓正交框架](/proof/notes?file=src%2FLib%2FAdelic%2FWitt%2FSpaceOperations.lean#l61-witt_ohat_of_orthonormal) · [Lean 源码 · 将范数一与整性改写为两个轨道条件](/?file=src%2FLib%2FAdelic%2FTransference%2FMassBasic.lean&view=source&end=213#L202)
+假设本节的 CM 域包含本原 $5040$ 次单位根，满足稳定不分歧条件。在秩 $j+1$ 的标准空间中取最后一个基向量 $e$，其 Hermitian 范数为 $1$。由有理 Witt 延拓，任一范数一的有理向量 $y$ 都属于 $e$ 的有理酉群轨道。固定有限阿代尔点 $g$ 后，若 $g^{-1}y$ 整，它也是范数一向量。稳定不分歧条件下的整格 Witt 延拓将 $e$ 送到 $g^{-1}y$，所以该向量属于整格稳定子 $K$ 的轨道。反之，若 $y$ 属于有理轨道且 $g^{-1}y\in K e$，便有范数一和整性条件。 [引用引理 · 整标准格上延拓正交框架](/proof/notes?file=src%2FLib%2FAdelic%2FWitt%2FSpaceOperations.lean#l61-witt_ohat_of_orthonormal) · [Lean 源码 · 将范数一与整性改写为两个轨道条件](/?file=src%2FLib%2FAdelic%2FTransference%2FMassBasic.lean&view=source&end=213#L202)
 
 固定 $e$ 的酉矩阵在 $e^\perp$ 上是任意秩 $j$ 的酉矩阵。此嵌入下秩 $j+1$ 的有理群和整格稳定子的原像，分别是秩 $j$ 的有理群和整格稳定子。因此轨道计数的类和公式把秩 $j+1$ 的范数一向量加权总数变成秩 $j$ 的常数类和 $M_j$。 [引用引理 · 轨道计数的类和等于稳定子类和](/proof/notes?file=src%2FLib%2FGaloisRep%2FBaseChange%2FOrbitClassSum.lean#l123-classsum_card_orbit) · [Lean 源码 · 选择范数一基向量的稳定子](/?file=src%2FLib%2FAdelic%2FTransference%2FMassBasic.lean&view=source&end=201#L190)
 
