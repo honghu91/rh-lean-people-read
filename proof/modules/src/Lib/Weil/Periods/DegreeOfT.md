@@ -1,6 +1,6 @@
 # 标准映射的次数、稳定性与移位
 
-这里目标串基比源短一格，即 $s'=s-1$。标准映射 $T$ 保留串基编号，故降低一级。它的厄米伴随将目标串基送回源中编号加一的位置。下面计算两种复合，并说明 Bessel 子群怎样稳定 $T$ 的负次数部分。 [标准映射与移位的定义](/proof/notes?file=src%2FLib%2FWeil%2FPeriods%2FFiniteBesselGroup.lean#l23-gradingstringmap)
+目标串长为 $s'=s-1$，用自然数截断减法。标准映射 $T$ 在目标位置存在时保留串基编号，故降低一级。它的厄米伴随将目标串基送回源中编号加一的位置。下面计算两种复合，并说明 Bessel 子群怎样稳定 $T$ 的负次数部分。 [标准映射与移位的定义](/proof/notes?file=src%2FLib%2FWeil%2FPeriods%2FFiniteBesselGroup.lean#l23-gradingstringmap)
 
 ### L11 ideleLogVal
 
@@ -28,6 +28,6 @@ $$
 T^\sharp e'_b=\frac{\overline{t_{s-2-b}}\,d'_b}{d_{b+1}}\,e_{b+1}.
 $$
 
-因此 $T^\sharp T$ 的系数为 $t_b\overline{t_{s-2-b}}d'_b/d_{b+1}$。代入 $t_b$ 的奇偶公式。源串长为奇数时，源零级给 $-Nc$，其余未到末端的位置给 $c$，其中遇到分母 $-N$ 的项与分子中的 $-N$ 抵消。源串长为偶数时，源一级位置两个 $t$ 因子都是 $c$，这个位置的 $d'_b=-N$，故给 $-Nc^2$，其余位置给 $c$。最后一个源串基和正定块被杀掉，所以 $T^\sharp T=S_Y$。
+因此 $T^\sharp T$ 把每个可移位的串基向量送到下一个的系数为 $t_b\overline{t_{s-2-b}}d'_b/d_{b+1}$。代入 $t_b$ 的奇偶公式。源串长为奇数时，源零级给 $-Nc$，其余未到末端的位置给 $c$，其中遇到分母 $-N$ 的项与分子中的 $-N$ 抵消。源串长为偶数时，源一级位置两个 $t$ 因子都是 $c$，这个位置的 $d'_b=-N$，故给 $-Nc^2$，其余位置给 $c$。最后一个源串基和正定块被杀掉，所以 $T^\sharp T=S_Y$。
 
 同理，$TT^\sharp$ 的系数为 $t_{b+1}\overline{t_{s-2-b}}d'_b/d_{b+1}$，在目标串末端为零。目标串长为偶数时其一级系数为 $-Nc^2$，目标串长为奇数时其零级系数为 $-Nc$，其余非末端位置给 $c$。若目标结构采用相同的 $c$，这正是 $S_{Y'}$。当没有可移位的串基位置时，两边按定义在这些位置为零。 [Lean 源码 · 展开两种乘积并检查奇偶与中间位置](/?file=src%2FLib%2FWeil%2FPeriods%2FDegreeOfT.lean&view=source&end=43#L35) · [厄米伴随的反转条目公式](/proof/notes?file=src%2FLib%2FWeil%2FPeriods%2FFiniteBesselGroup.lean#l91-gradingformadjoint_apply)

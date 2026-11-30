@@ -14,7 +14,7 @@
 
 设 $\widetilde f$ 在所有有限分量为零的点上消失。记 $X$ 为 $V$ 的标架。考虑 $x=X^{-1}(u,q_f)$，其中 $u$ 为任意无穷向量，$q\in E^n$，$q_f$ 是其有限对角嵌入。取有理位移 $\gamma'=X^{-1}(-q)_{\mathbb A}$，则 $x+\gamma'$ 的有限分量为零，因此也可写成 $\operatorname{realVec}y$。有理准周期性给出 $\widetilde f(x)=\beta(\gamma',x)\widetilde f(x+\gamma')=0$。
 
-由数域在有限阿代尔中的稠密性，这些 $x$ 在全阿代尔空间稠密，因为 $X^{-1}$ 是同胚。$\widetilde f$ 连续，故处处为零。由 theta 求值的单射性得 $f=0$。 [Lean 源码 · 用有理位移消去有限坐标，再以稠密性延拓](/?file=src%2FLib%2FWeil%2FFock%2FEntireTheta.lean&view=source&end=26#L20)
+由数域在有限阿代尔中的稠密性，这些 $x$ 在全阿代尔空间稠密，因为 $X^{-1}$ 是同胚。$\widetilde f$ 连续，故处处为零。由 theta 求值的单射性得 $f=0$。 [数域嵌入有限阿代尔的稠密性](/proof/notes?file=src%2FLib%2FAdelic%2FAdeles%2FAdeleTopology.lean#l134-denserange_algebramap_finadele) · [Lean 源码 · 用有理位移消去有限坐标，再以稠密性延拓](/?file=src%2FLib%2FWeil%2FFock%2FEntireTheta.lean&view=source&end=26#L20)
 
 ### L28 Space.entireTheta_eq_integral
 
