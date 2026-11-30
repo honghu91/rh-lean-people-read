@@ -22,7 +22,7 @@
 
 ### L48 FP
 
-要求对所有 $S\to T$、具有相容作用的 $S$-平坦 $T$-模 $M$、所有 $S$-模值系数函子及次数，相应的 baseChangeMap 均双射。 [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FDescent%2FReductionModP.lean&view=source&end=50#L48)
+固定上同调的第一变量 $N$。平坦换基条件要求对所有交换环同态 $S\to T$、底层 $S$-模平坦且标量作用相容的 $T$-模 $M$、所有 $S$-模值系数函子 $\Phi$ 及所有次数 $n$，映射 $M\otimes_S H^n(N,\Phi)\to H^n(N,M\otimes_S\Phi)$ 均双射。 [上同调上的换基映射](/proof/notes?file=src%2FLib%2FPadicComparison%2FDescent%2FReductionModP.lean#l39-basechangemap) · [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FDescent%2FReductionModP.lean&view=source&end=50#L48)
 
 ### L56 coeffMap
 
@@ -46,7 +46,7 @@
 
 ### L78 IsCell
 
-把一个 cell 的数据规定为整环与赋值环结构、对 $(p)$ 的进完备性、绝对整闭性，以及 $p\ne0$ 的见证。由 not_isUnit_p，$p$ 也不是单位。 [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FDescent%2FReductionModP.lean&view=source&end=79#L78)
+一个 cell 是对 $(p)$ 进完备的绝对整闭赋值整环，并要求 $p\ne0$。由非平凡完备环中的非单位引理，$p$ 也是非单位。 [非平凡完备环中的非单位引理](/proof/notes?file=src%2FLib%2FPadicComparison%2FDescent%2FReductionModP.lean#l71-not_isunit_p) · [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FDescent%2FReductionModP.lean&view=source&end=79#L78)
 
 ### L83 PadicTest
 
@@ -94,7 +94,7 @@
 
 ### L130 PadicTest.tilt
 
-在对象上取倾斜环，在箭头上取逐项诱导的 tiltMap。原代数箭头与 $\mathcal O_C$ 的结构映射交换，由 tiltMap_comp，这也成立于倾斜后的结构映射。恒等及复合分别由 tiltMap_id 和 tiltMap_comp。 [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FDescent%2FReductionModP.lean&view=source&end=131#L130)
+对象取倾斜环，箭头取由模 $p$ 映射在 Frobenius 相容序列上逐项诱导的环映射。原箭头与 $\mathcal O_C$ 的结构映射交换，故倾斜后仍交换。倾斜映射保持恒等和复合，给出所需函子。 [倾斜映射保持复合](/proof/notes?file=src%2FLib%2FPadicHodge%2FPeriodRings%2FCpIntegers.lean#l27-tiltmap_comp) · [恒等映射的倾斜](/proof/notes?file=src%2FLib%2FPadicHodge%2FPeriodRings%2FCpIntegers.lean#l25-tiltmap_id) · [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FDescent%2FReductionModP.lean&view=source&end=131#L130)
 
 ### L139 algCompletion
 
@@ -134,7 +134,7 @@ Fontaine 映射 $\theta:A_{\inf}\to\mathcal O_C$ 是环同态。用它赋予 $\m
 
 ### L189 locConst_comap_surjective
 
-由 locallyConstant_mem_of_indicator，只需提升开闭集的任意常系数指示函数。设该开闭集由 $S'$ 中的幂等元 $y$ 给出。比较性用于 $y,1-y$，取 $S$ 中幂等元 $e$ 使 $y\mid f(e)(1-y)$、$1-y\mid(1-f(e))y$。第一式乘 $1-y$ 给 $f(e)(1-y)=0$，第二式乘 $y$ 给 $(1-f(e))y=0$，故 $f(e)=y$。用 $e$ 的开闭集取同系数的指示函数，其拉回就是目标函数。 [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FDescent%2FReductionModP.lean&view=source&end=192#L189)
+由开闭集指示函数的生成引理，只需提升每个开闭集的任意常值指示函数。设开闭集由 $S'$ 中的幂等元 $y$ 给出。对 $y,1-y$ 用比较性，取 $S$ 中幂等元 $e$ 使 $y\mid f(e)(1-y)$、$1-y\mid(1-f(e))y$。第一式乘 $1-y$ 给 $f(e)(1-y)=0$，第二式乘 $y$ 给 $(1-f(e))y=0$，故 $f(e)=y$。取 $e$ 的开闭集上具有相同常值的指示函数，其拉回就是目标函数。 [开闭集指示函数的生成引理](/proof/notes?file=src%2FLib%2FCohomology%2FEtale%2FTestRings.lean#l21-locallyconstant_mem_of_indicator) · [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FDescent%2FReductionModP.lean&view=source&end=192#L189)
 
 ### L196 locConstAlg
 
@@ -162,7 +162,7 @@ $\mathbb F_p$ 每个元素的 $p$ 次幂等于自身。因此在局部常值函�
 
 ### L213 IsReductionMod
 
-要求 $f$ 满射，且其零纤维等于乘 $m$ 的像。也就是每个 $a$ 满足 $f(a)=0$ 当且仅当存在 $b$ 使 $a=mb$。 [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FDescent%2FReductionModP.lean&view=source#L213)
+要求 $f$ 满射，且其零纤维恰好等于按 $m$ 作倍乘所得的像，即对每个 $a$，$f(a)=0$ 当且仅当存在 $b$ 使 $a=m\cdot b$。 [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FDescent%2FReductionModP.lean&view=source#L213)
 
 ### L218 witt_reduction_spec
 
@@ -170,11 +170,11 @@ $\mathbb F_p$ 每个元素的 $p$ 次幂等于自身。因此在局部常值函�
 
 ### L230 pFlat_ne_zero
 
-若首坐标 pFlat 为零，由 Witt.p_dvd_iff，$p\mid\xi$，与 not_p_dvd_xi 矛盾。 [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FDescent%2FReductionModP.lean&view=source#L230)
+若首坐标 pFlat 为零，则 Witt 向量的整除判据给出 $p\mid\xi$，与已证的非整除性矛盾。 [ξ 不被 p 整除](/proof/notes?file=src%2FLib%2FPadicHodge%2FPeriodRings%2FThetaKernel.lean#l164-not_p_dvd_xi) · [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FDescent%2FReductionModP.lean&view=source#L230)
 
 ### L232 not_isUnit_pFlat
 
-若 pFlat 为单位，Ainf.isUnit_iff_isUnit_constantCoeff 使 $\xi$ 成为单位。但 $\xi$ 是素元。 [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FDescent%2FReductionModP.lean&view=source&end=233#L232)
+若 pFlat 为单位，Witt 首坐标的单位判据将推出 $\xi$ 为单位，与 $\xi$ 是素元矛盾。 [Witt 首坐标的单位判据](/proof/notes?file=src%2FLib%2FPadicHodge%2FPeriodRings%2FThetaKernel.lean#l27-ainfisunit_iff_isunit_constantcoeff) · [ξ 的素性](/proof/notes?file=src%2FLib%2FPadicHodge%2FPeriodRings%2FThetaKernel.lean#l230-ainfprime_xi) · [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FDescent%2FReductionModP.lean&view=source&end=233#L232)
 
 ### L235 IsReductionMod.lTensor
 
@@ -198,4 +198,4 @@ $\mathbb F_p$ 每个元素的 $p$ 次幂等于自身。因此在局部常值函�
 
 ### L253 isSMulRegular_tensor_of_flat_mod
 
-取自由模 $P=S^{(L)}$ 满射到 $L$，记其核的包含为 $\iota:J\to P$。先对序列 $S\xrightarrow{m}S\to O\to0$ 与 $J\to P\to L\to0$ 用 lTensor_injective_of_exact_of_exact_of_rTensor_injective。因乘 $m$ 在 $L$ 上单射而 $P$ 自由，得到 $O\otimes_S\iota$ 单射。用 cancelBaseChange 把 $M'\otimes_S\iota$ 识别为 $M'\otimes_O(O\otimes_S\iota)$，由 $M'$ 的 $O$-平坦性也单射。再对自由表示序列和 $M\xrightarrow{m}M\xrightarrow{f}M'\to0$ 用同一引理，此时用 $M'$ 张量后的包含单射，以及 $P$ 张量后仍保持 $M$ 上的乘 $m$ 单射。得到 $L\otimes_S M$ 上的张量标量箭头单射。由 lTensor_smul_action，它就是所需的乘 $m$。 [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FDescent%2FReductionModP.lean&view=source&end=263#L253)
+设 $O$ 与 $M'$ 分别由 $S$ 与 $M$ 模 $m$ 约化所得，$M'$ 是平坦 $O$-模，且 $m$ 在 $L$ 和 $M$ 上都作用单射。取自由模 $P=S^{(L)}$ 满射到 $L$，核为 $J$。若 $j\in J\cap mP$，写 $j=mp$。由于 $m$ 在 $L$ 上的作用单射，$p$ 在 $L$ 中的像为零，故 $p\in J$。因此 $J\cap mP=mJ$，模 $m$ 后的包含 $J/mJ\to P/mP$ 单射。由 $O=S/mS$、$M'$ 在 $O$ 上平坦及张量换基，$J\otimes_S M'\to P\otimes_S M'$ 也单射。现在取被 $m$ 杀掉的 $u\in L\otimes_S M$，把它提升为 $v\in P\otimes_S M$。由张量右正合性，$mv$ 来自某个 $w\in J\otimes_S M$。在 $P\otimes_S M'$ 中它的像为零，由刚证单射性，$w$ 在 $J\otimes_S M'$ 中的像也为零。对 $M\to M'$ 使用张量右正合性，得 $w=mw_0$。故 $v$ 减去 $w_0$ 在 $P\otimes_S M$ 中的像后被 $m$ 杀掉。因 $P$ 自由且 $m$ 在 $M$ 上作用单射，这个差为零，故 $u=0$。 [张量保持模约化](/proof/notes?file=src%2FLib%2FPadicComparison%2FDescent%2FReductionModP.lean#l235-isreductionmodltensor) · [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FDescent%2FReductionModP.lean&view=source&end=263#L253)
