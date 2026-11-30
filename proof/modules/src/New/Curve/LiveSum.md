@@ -105,7 +105,7 @@ $$
 
 ### L96 hasSum_live_inv_pow
 
-令 $\chi=\chi_K(p)\ne1$。若 $p$ 惰性则 $\chi=-1$，选取奇数指数 $e\ge1$；若 $p=d$ 则 $\chi=0$，选取全部 $e\ge1$。所以对 $e\ge1$，用
+设 $d,p$ 是素数，令 $\chi=\chi_K(p)\ne1$。若 $p$ 惰性则 $\chi=-1$，选取奇数指数 $e\ge1$；若 $p=d$ 则 $\chi=0$，选取全部 $e\ge1$。所以对 $e\ge1$，用
 
 $$
 \frac{1-\chi^e}{1-\chi}

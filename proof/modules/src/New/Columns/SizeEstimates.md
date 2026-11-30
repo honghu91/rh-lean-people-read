@@ -51,7 +51,7 @@ $$
 
 ### L64 Data.card_stdClasses_le_exp_mul_log
 
-设 $K$ 是秩 $n\le 2n_m$ 的层，包含模正整数 $G$ 的主层。每个最大紧层 $K_0$ 的双陪集先取一个代表，再乘 $K_0$ 中模 $K$ 的陪集代表，就会覆盖所有 $K$ 层双陪集。因此类数至多是最大紧层类数乘 $[K_0:K]$。主层是约化映射的核，于是 $[K_0:K]\le[K_0:K(G)]$，后者至多为模 $G$ 的 $n$ 阶矩阵总数 $G^{2fn^2}$。 [Lean 源码 · 双陪集满射、相对指数及剩余矩阵计数](/?file=src%2FNew%2FColumns%2FSizeEstimates.lean&view=source&end=71#L62)
+设秩 $n\le 2n_m$，给定的层子群 $K$ 包含模正整数 $G$ 的主层。每个最大紧层 $K_0$ 的双陪集先取一个代表，再乘 $K_0$ 中模 $K_0\cap K$ 的陪集代表，就会覆盖所有 $K$ 层双陪集。因此类数至多是最大紧层类数乘 $[K_0:K_0\cap K]$。主层是约化映射的核，于是 $[K_0:K_0\cap K]\le[K_0:K(G)]$，后者至多为模 $G$ 的 $n$ 阶矩阵总数 $G^{2fn^2}$。 [Lean 源码 · 双陪集满射、相对指数及剩余矩阵计数](/?file=src%2FNew%2FColumns%2FSizeEstimates.lean&view=source&end=71#L62)
 
 记圆分导子为 $N_{\rm cyc}$。它在微分理想中，故短基类数估计给出最大紧层类数至多 $(1+2(6N_{\rm cyc}(fn)^2)^3)^{4fn^2}$。对两因子的乘积取对数，得到
 

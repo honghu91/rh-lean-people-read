@@ -23,7 +23,7 @@ $$
 6\log L_{X_1}\le\log L_B .
 $$
 
-$s\le32L_X$，$m$ 介于 $\sqrt{x}$ 和 $2\sqrt{x}$，$r$ 介于 $x^5$ 和 $3x^5$。$m=2^{e+1}$ 时同时取 $s=22(e+1)$，而 $r$ 是一个正指数的 $3$ 的幂。 [Lean 源码 · 对数尺度与两个整数秩](/?file=src%2FNew%2FData%2FAdmissibleData.lean&view=source&end=34#L22)
+$s\le32L_X$，$m$ 介于 $\sqrt{x}$ 和 $2\sqrt{x}$，$r$ 介于 $x^5$ 和 $3x^5$，这些区间都包含端点。存在自然数 $e$，使 $m=2^{e+1}$ 且 $s=22(e+1)$。此外，$r$ 是一个正指数的 $3$ 的幂。 [Lean 源码 · 对数尺度与两个整数秩](/?file=src%2FNew%2FData%2FAdmissibleData.lean&view=source&end=34#L22)
 
 对导子 $N_1$ 的每个同时整除 $N_0\,3^{\lfloor\log_3s\rfloor+5}$ 的因子，厚位点的位点类都是 $-1$。厚位点还满足一个三项条件。记 $\phi$ 为取模 $2^s$ 的位点类映射。若 $0<i<j\le324s$，三个厚位点 $\sigma,\tau,\rho$ 满足 $\phi(\tau/\sigma)^j=\phi(\rho/\sigma)^i$，则 $\phi(\tau/\sigma)=1$。 [Lean 源码 · 厚位点的剩余类和三项条件](/?file=src%2FNew%2FData%2FAdmissibleData.lean&view=source&end=37#L35)
 
