@@ -1,6 +1,6 @@
 # Iwasawa 坐标与商积分
 
-设 $G=N\,i(M)\,K$，其中 $N$ 闭，$K$ 紧，$i:M\to G$ 是连续群同态。用 $\mu,\nu,\lambda,\kappa$ 分别表示 $G,M,N,K$ 上的 Haar 测度。假设由 $i(m)$ 共轭将 $\lambda$ 的推前乘以 $w(m)>0$。这条推前关系也表明 $i(m)$ 归一化 $N$，因为 $\lambda$ 在闭子群 $N$ 上有全支撑。
+设 $G,M$ 是局部紧幺模 Polish 群，使用各自的 Borel 可测结构。设 $G=N\,i(M)\,K$，其中 $N$ 是闭子群，$K$ 是紧子群，$i:M\to G$ 是连续群同态。记 $\mu,\nu,\lambda,\kappa$ 为 $G,M,N,K$ 的 Haar 测度。假设由 $i(m)$ 共轭将 $\lambda$ 的推前乘以有限且严格正的 $w(m)>0$。因为 $\lambda$ 在闭子群 $N$ 上有全支撑，取推前等式两侧的支撑即知 $i(m)$ 归一化 $N$。
 
 ### L24 lintegral_iwasawa
 
@@ -18,7 +18,7 @@ J_f(y)=\int_{K\times M\times N}
  f(i(m)n y k^{-1})\,d(\kappa\times\nu\times\lambda).
 $$
 
-对 $y=n_y i(m_y)k_y$，用 Haar 平移吸收 $n_y,k_y$。在中间把 $i(m_y)$ 移过 $N$，共轭的推前乘子给出 $w(m_y)J_f(y)=J_f(1)$。这个关系对每个 $f$ 成立，即使积分为无穷。 [Lean 源码 · 按 Iwasawa 分解移去 $y$ 并读取共轭权重](/?file=src%2FLib%2FAdelic%2FQuotientMeasure%2FIwasawaIntegration.lean&view=source&end=32#L24)
+写 $y=n_y i(m_y)k_y$。在 $J_f(y)$ 中先分别对 $N,K$ 作右 Haar 平移，吸收 $n_y,k_y$。再在剩下的积分中用 $i(m_y)$ 共轭 $N$ 的变量。推前等式把原积分乘以 $w(m_y)$，而被积函数中 $i(m_y)$ 移到 $i(m)$ 右边。最后对 $M$ 作右 Haar 平移，吸收 $m_y$，得到 $w(m_y)J_f(y)=J_f(1)$。这是非负积分的等式，也允许无穷值。 [Lean 源码 · 按 Iwasawa 分解移去 $y$ 并读取共轭权重](/?file=src%2FLib%2FAdelic%2FQuotientMeasure%2FIwasawaIntegration.lean&view=source&end=32#L24)
 
 取非负可测 $\beta$，归一为 $\int_G\beta\,d\mu=1$。构造可测权 $g$ 使 $g(y)J_f(y)=\beta(y)J_f(1)$ 对所有 $y,f$ 成立。若所有 $J_f$ 都与 $y$ 无关，取 $g=\beta$。否则选一份 $f_0$ 和一点使两值相异。由共轭权重严格正且有限，$J_{f_0}(1)$ 和每个 $J_{f_0}(y)$ 都严格正且有限。因此令 $g(y)=\beta(y)J_{f_0}(1)/J_{f_0}(y)$。比值恰给所需的权重，又因 $J_{f_0}$ 可测，避免要求所选 Iwasawa 分量的可测性。 [Lean 源码 · 用一个积分比值构造可测乘子](/?file=src%2FLib%2FAdelic%2FQuotientMeasure%2FIwasawaIntegration.lean&view=source&end=36#L33)
 
@@ -35,7 +35,7 @@ $$
 
 ### L53 integral_orbitMeasure_iwasawa
 
-设 $\Gamma\subseteq G$ 离散，$S=\Gamma\cap N$ 在 $N$ 中余紧。另有可数索引族 $\delta_d\in M$，其中 $\delta$ 单射，$i(\delta_d)\in\Gamma$，每个 $\gamma\in\Gamma$ 可乘某个 $i(\delta_d)$ 后落入 $N$，且 $i(m)\in N$ 只在 $m=1$ 时成立。设测度 $\alpha$ 沿 $\delta_d$ 展开 $M$ 的 Haar 测度，即
+设离散子群 $\Gamma\subseteq G$ 满足 $S=\Gamma\cap N$ 在 $N$ 中余紧，且 $w$ 连续。取可数族 $\delta_d\in M$，其中 $\delta$ 单射且 $i(\delta_d)\in\Gamma$。假设每个 $\gamma\in\Gamma$ 右乘某个 $i(\delta_d)$ 后落入 $N$，且 $i(m)\in N$ 蕴涵 $m=1$。设 $\alpha$ 是沿该族 $\delta_d$ 展开 $M$ 上 Haar 测度的 s-有限测度，即
 
 $$
 \int_M u\,d\nu=\int_M\sum_d u(\delta_dm)\,d\alpha(m)

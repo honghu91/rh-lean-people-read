@@ -2,7 +2,7 @@
 
 ### L22 card_eq_pow_length
 
-记剩余域为 $k_R$。由 `length_ne_top_iff`，对有限模长的归纳描述进行归纳。零模有一个元素且模长为零。归纳步取 $N\subset X$，其中 $X/N$ 为简单模、$N$ 已满足公式。`isSimpleModule_iff_quot_maximal` 把 $X/N$ 写成 $R/\mathfrak m$，其中 $\mathfrak m$ 是极大理想，因 $R$ 局部而唯一。短正合列给出 $\operatorname{length}_R X=\operatorname{length}_R N+1$，而 `Submodule.card_eq_card_quotient_mul_card` 给出 $|X|=|k_R|\,|N|$。代入归纳假设即得。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FNumberTheory%2FStableLattice.lean&view=source&end=28#L22)
+设 $R$ 为 $\ell$ 进整数环，$X$ 为有限长 $R$ 模，$k_R$ 为剩余域。由 `length_ne_top_iff` 对有限模长的归纳描述进行归纳。零模有一个元素且模长为零。归纳步取 $N\subset X$，其中 $X/N$ 简单，$N$ 已满足公式。由 `isSimpleModule_iff_quot_maximal`，$X/N$ 同构于 $R/\mathfrak m$，其中 $\mathfrak m$ 是 $R$ 的唯一极大理想。短正合列给 $\operatorname{length}_R X=\operatorname{length}_R N+1$，而 `Submodule.card_eq_card_quotient_mul_card` 给 $|X|=|k_R|\,|N|$。代入归纳假设即得。 [这里所用的局部整数环条件](/proof/notes?file=src%2FLib%2FGeneral%2FAlgebra%2FFittingDuality.lean#l32-padicintegerring) · [Lean 源码](/?file=src%2FLib%2FGeneral%2FNumberTheory%2FStableLattice.lean&view=source&end=28#L22)
 
 ### L30 length_le_of_card_dvd_or_le
 
@@ -10,7 +10,7 @@
 
 ### L38 CoeffRing
 
-每个系数环取自一个有限 Galois 中间域 $\mathbb Q_\ell\subset K\subset\overline{\mathbb Q}_\ell$。在 $\overline{\mathbb Q}_\ell$ 内取赋值整数环与 $K$ 的交，所得恰为 $K$ 中范数至多 $1$ 的元素。赋值整数环含 $\mathbb Z_\ell$，因为 $\mathbb Q_\ell$ 到 $\overline{\mathbb Q}_\ell$ 的代数嵌入保范数 `norm_algebraMap'`。两者按此 $\mathbb Z_\ell$ 代数结构取交，再对 $K$ 取值域。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FNumberTheory%2FStableLattice.lean&view=source&end=40#L38)
+对有限 Galois 中间域 $\mathbb Q_\ell\subset K\subset\overline{\mathbb Q}_\ell$，取 $\overline{\mathbb Q}_\ell$ 的赋值整数环与 $K$ 的交，得到 $K$ 中范数至多 $1$ 的元素。赋值整数环含 $\mathbb Z_\ell$，因为 $\mathbb Q_\ell$ 到 $\overline{\mathbb Q}_\ell$ 的嵌入由 `norm_algebraMap'` 保范数。因此可在 $\mathbb Z_\ell$ 子代数中取交。让 $K$ 遍历这些中间域，所得的值域就是系数环的集合。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FNumberTheory%2FStableLattice.lean&view=source&end=40#L38)
 
 ### L44 类型类实例 L44
 
@@ -62,7 +62,7 @@ $O$ 是 $\mathbb Z_\ell$ 上的有限模，且 $\mathbb Z_\ell$ 紧致。用有�
 
 ### L88 eventually_exists_isLatticeIn
 
-写 $K=\overline{\mathbb Q}_\ell$，考虑紧族线性形式 $f_{i,g}(v)=(r(g)v)_i$，其中 $i$ 取有限个矩阵指标，$g\in G$。对每个 $v$，这族取值连续，因为 $r$ 连续。它们分离向量，因为取 $g=1$ 已有全部标准坐标。由 Auerbach 引理 `exists_auerbach`，取基 $z_j$，使其坐标泛函分别为族中的 $f_{i_k,g_k}$，且所有 $|f_{i,g}(z_j)|\le1$。令 $P$ 的行是这些坐标泛函，其逆的列就是 $z_j$。于是共轭表示 $s(g)=Pr(g)P^{-1}$ 的第 $(k,j)$ 项是 $f_{i_k,g_kg}(z_j)$，范数至多 $1$，且是 $g$ 的连续函数。
+设 $G$ 为紧拓扑群，$r$ 为连续表示。写 $K=\overline{\mathbb Q}_\ell$，取线性泛函的紧参数族 $f_{i,g}(v)=(r(g)v)_i$，其中 $i$ 取有限个行指标，$g\in G$。对每个 $v$，泛函值随参数连续。取 $g=1$ 就得到全部标准坐标，故它们分离向量。由 Auerbach 引理，取基 $z_j$，使其坐标泛函为族中的 $f_{i_k,g_k}$，且所有 $|f_{i,g}(z_j)|\le1$。令 $P$ 的行为这些坐标泛函，逆矩阵的列为 $z_j$。于是共轭表示 $s(g)=Pr(g)P^{-1}$ 的第 $(k,j)$ 项为 $f_{i_k,g_kg}(z_j)$，范数至多 $1$，且随 $g$ 连续。 [从紧泛函族选取 Auerbach 基](/proof/notes?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FCommonEigenvectors.lean#l19-exists_auerbach)
 
 对每个矩阵位置 $p$，从该项的紧值域取一可数稠密子集 $D_p$。固定 $\mathbb Q_\ell(D_p)$ 的 Galois 自同构连续，故也固定 $D_p$ 的闭包。应用 `fixedField_fixingSubgroup`，每个 $s(g)_p$ 属于 $\mathbb Q_\ell(D_p)$，再由 `exists_finset_of_mem_adjoin` 属于某个 $\mathbb Q_\ell(S_p)$，其中 $S_p\subseteq D_p$ 有限。由 `CoeffRing.exists_mem_of_mem_adjoin`，每一有限 $S$ 有一个共同容纳 $\mathbb Q_\ell(S)$ 中范数至多 $1$ 元素的系数环 $O_S$。对选择 $m=(S_p)_p$ 令
 $$

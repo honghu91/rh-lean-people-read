@@ -46,9 +46,9 @@ $$
 
 ### L112 explicit_matching
 
-设 $W,V'$ 的负号数均为 $|l|$，正定另一侧的秩为 $\operatorname{rk}V'+2d$，两侧秩之和等于 $\operatorname{rk}W$，且 $\operatorname{rk}W\ge2|l|+2$。给定驯角色 $\alpha$，其权为 $\gamma_\tau=|l|-|\iota(\tau)|$。令 $\nu=\alpha^{-1}\upsilon^{\operatorname{rk}V'+d}$。它的权为 $\operatorname{rk}W/2-\gamma_\tau$，故满足互补秩交换所需的权不等式。由无穷位匹配先选 $Q_0$，再用交换定理取得正定端的快速衰减向量 $v$ 及非零 $c_{\rm ex}$。其平方模为与 $\alpha$ 无关的常数乘 $\mathrm{lValueProd}(\nu,d)$。[无穷位匹配](/proof/notes?file=src%2FNew%2FRows%2FRealMatching.lean#l61-real_matching) · [Lean 源码 · 秩和权的检查及交换常数](/?file=src%2FNew%2FRows%2FCarrier.lean&view=source&end=126#L105)
+设 $W,V'$ 的负号数均为 $|l|$，正定另一侧的秩为 $\operatorname{rk}V'+2d$，两侧秩之和等于 $\operatorname{rk}W$，且 $\operatorname{rk}W\ge2|l|+2$。设驯角色 $\alpha$ 的权为 $\gamma_\tau=|l|-|\iota(\tau)|$。令 $\nu=\alpha^{-1}\upsilon^{\operatorname{rk}V'+d}$，其权为 $\operatorname{rk}W/2-\gamma_\tau$，满足互补秩交换的权不等式。由无穷位匹配先选 $Q_0$，再用交换定理取得正定端的快速衰减向量 $v$。该向量与 $\alpha$ 无关。对每个 $\alpha$，交换定理给出非零 $c_{\rm ex}$，其平方模是固定常数乘 $\mathrm{lValueProd}(\nu,d)$。 [互补秩的交换定理](/proof/notes?file=src%2FNew%2FExchange%2FExchangeTheorem.lean#l16-exchange_theorem) · [无穷位匹配](/proof/notes?file=src%2FNew%2FRows%2FRealMatching.lean#l61-real_matching) · [Lean 源码 · 秩和权的检查及交换常数](/?file=src%2FNew%2FRows%2FCarrier.lean&view=source&end=126#L105)
 
-将正定端的 theta 积分及其无穷位右平移作为连续泛函 $\ell_x$。将另一端的积分乘 $c_{\rm ex}$ 作为多项式泛函 $\ell'$。相配数据保证两套泛函满足交换关系，且另一侧的数据非零处有左逆，故积分在所用多项式向量上收敛。应用无穷位匹配，将 $v$ 换成任意 $\eta$ 的堆叠向量，比例为 $\kappa(v)$，另一侧变成匹配多项式。除以 $c_{\rm ex}$，得到所求 $c=\kappa(v)/c_{\rm ex}$，平方模为 $C/\mathrm{lValueProd}(\nu,d)$，其中 $C$ 只依赖固定数据。[Lean 源码 · 泛函的定义、收敛与匹配条件](/?file=src%2FNew%2FRows%2FCarrier.lean&view=source&end=137#L127)
+将正定端的 theta 积分及无穷位右平移作为连续泛函 $\ell_x$，将另一端的积分乘 $c_{\rm ex}$ 作为多项式泛函 $\ell'$。相配数据给出两套泛函的兼容性，另一侧的数据非零处有左逆，保证多项式向量的积分收敛。无穷位匹配用任意 $\eta$ 的堆叠向量替代 $v$，比例为 $\kappa(v)$，同时把另一侧改成匹配多项式。除以 $c_{\rm ex}$，得到 $c=\kappa(v)/c_{\rm ex}$，其平方模为 $C/\mathrm{lValueProd}(\nu,d)$。因 $v$ 固定，$C$ 与驯角色的选择无关，且允许 $C=0$。 [Lean 源码 · 泛函的定义、收敛与匹配条件](/?file=src%2FNew%2FRows%2FCarrier.lean&view=source&end=137#L127)
 
 最后，正定端的堆叠向量在该侧无穷位群下固定。相配数据在有限端的行列式角色与 Weil 平移因子相消，因而积分可写成最大紧层的类和。再以核的角色扭转恒等式把平凡角色改为任意 $\beta$，使另一侧的角色变成 $\alpha/\beta,\alpha$。这给出定理的两端表达。[Lean 源码 · 正定类和及角色替换](/?file=src%2FNew%2FRows%2FCarrier.lean&view=source&end=146#L138)
 

@@ -44,7 +44,7 @@ $$
 
 在 $\nu(t)=0$ 处，题设要求原被积函数为零。 [Lean 源码 · 用覆盖重数和陪集测度验证有限截断权的积分](/?file=src%2FNew%2FSeesaw%2FIntegralAsCosetSum.lean&view=source&end=107#L97)
 
-选整个 Bessel 作用的截断函数 $\beta$，沿 $S$ 对其有限坐标求积分，得到无穷权 $\alpha$。这个无穷权只依赖给定的 $A$ 和 $Y$。上一步的等式使 $\alpha(g_\infty)\psi(g_f)$ 在原被积函数 $F$ 的支撑上可作分阶段积分的截断权。在商空间上先沿 Bessel 轨道积分，再沿余下的有限陪集和无穷参数积分。假设在 $t_f\in T$ 时，内层 Bessel 积分为
+为整个 Bessel 群的作用选截断函数 $\beta$。沿 $S$ 积分得到无穷权 $\alpha$，只依赖 $A$ 和 $Y$。原被积函数 $F$ 的支撑上有限权的轨道积分为一，因此 $\alpha(g_\infty)\psi(g_f)$ 给出可按阶段积分的截断权。先沿 Bessel 轨道积分，再对其余无穷参数和有限陪集积分。假设在 $t_f\in T$ 时，内层 Bessel 积分是
 
 $$
 [\mathrm K_f:J]\,a(t_\infty)b(t_f).
@@ -56,6 +56,6 @@ $$
 \int F=\kappa\sum_{t\in T}\frac{b(t)}{\nu(t)} .
 $$
 
-这也说明 $\kappa$ 与 $J,T,b$ 无关。 [Lean 源码 · 选择无穷权并按商空间分阶段积分](/?file=src%2FNew%2FSeesaw%2FIntegralAsCosetSum.lean&view=source&end=96#L61) · [Lean 源码 · 用归一化及覆盖恒等式完成乘积分解](/?file=src%2FNew%2FSeesaw%2FIntegralAsCosetSum.lean&view=source&end=107#L94)
+因此 $\kappa$ 与 $J,T,b$ 无关。 [适当作用的截断函数](/proof/notes?file=src%2FLib%2FAdelic%2FQuotientMeasure%2FUnimodular.lean#l43-hascutoff_of_proper) · [商空间积分按阶段分解](/proof/notes?file=src%2FLib%2FAdelic%2FQuotientMeasure%2FCocompactIntegrable.lean#l41-integral_quotmeasure_stages) · [Lean 源码 · 选择无穷权并按商空间分阶段积分](/?file=src%2FNew%2FSeesaw%2FIntegralAsCosetSum.lean&view=source&end=96#L61) · [Lean 源码 · 用归一化及覆盖恒等式完成乘积分解](/?file=src%2FNew%2FSeesaw%2FIntegralAsCosetSum.lean&view=source&end=107#L94)
 
 [Lean 源码](/?file=src%2FNew%2FSeesaw%2FIntegralAsCosetSum.lean&view=source&end=107#L67)

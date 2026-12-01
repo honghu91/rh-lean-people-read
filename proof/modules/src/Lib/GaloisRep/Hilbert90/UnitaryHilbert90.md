@@ -4,11 +4,11 @@
 
 ### L28 exists_twisted_root
 
-设 $m=m^*=\tau(m)$，$Q$ 是 $Y$ 的特征多项式且系数被 $\tau$ 固定。给定 $k\in\{0,1\}$，假设 $I+mY$ 可逆，且 $Y^*(I+mY)^k=(-1)^kY$。目标是在任一满足 $Q(B)=0$ 的代数中，用同一组多项式得到所需的校正。
+设 $m=m^*=\tau(m)$，$Q$ 是 $Y$ 的特征多项式，且其系数变换在 $\tau$ 下给回 $Q$。给定 $k\in\{0,1\}$，假设 $I+mY$ 可逆，且 $Y^*(I+mY)^k=(-1)^kY$。我们要构造一组多项式，可以在任一带相容对合的 $O$ 代数中对满足 $Q(B)=0$ 的元素求值，给出所需校正。
 
-首先在 $A=O[X]/(Q)$ 中记 $b=[X]$、$u=1+mb$。由 $I+mY$ 可逆及特征多项式求值的可逆性判据，$1+mX$ 与 $Q$ 互素，故 $u$ 可逆。令 $\theta$ 对系数施加 $\tau$ 并固定 $b$。再令 $\sigma$ 对系数施加对合，并把 $b$ 送到 $(-1)^k b u^{-k}$。为验证后者对商环有定义，取代表 $u^{-1}$ 的多项式 $w$。由矩阵假设，$Y^*$ 等于 $\bigl(X(-w)^k\bigr)(Y)$。其特征多项式是对 $Q$ 的系数施加对合所得。特征多项式的复合整除公式因此说明，这个新多项式在 $(-1)^k b u^{-k}$ 处为零。$k=0$ 时 $\sigma$ 固定 $b$，$k=1$ 时 $\sigma(b)=-b/u$ 及 $\sigma(u)=u^{-1}$。两种情形都给出 $\sigma^2=1$。又因 $\tau$ 与系数对合交换且 $\tau$ 固定 $m$，$\theta$ 与 $\sigma$ 交换。 [Lean 源码 · 在特征多项式商环上构造两个相容的自同态](/?file=src%2FLib%2FGaloisRep%2FHilbert90%2FUnitaryHilbert90.lean&view=source&end=49#L35)
+在 $A=O[X]/(Q)$ 中记 $b=[X]$、$u=1+mb$。由 $I+mY$ 可逆及特征多项式求值的可逆性判据，$1+mX$ 与 $Q$ 互素，故 $u$ 可逆。令 $\theta$ 对系数施加 $\tau$ 并固定 $b$。令 $\sigma$ 对系数施加对合，并把 $b$ 送到 $(-1)^k b u^{-k}$。取代表 $u^{-1}$ 的多项式 $w$。由矩阵假设，$Y^*$ 等于 $\bigl(X(-w)^k\bigr)(Y)$，而其特征多项式由对 $Q$ 的系数施加对合得到。特征多项式的复合整除公式使这个新多项式在 $(-1)^k b u^{-k}$ 处为零，故 $\sigma$ 在商环上有定义。$k=0$ 时 $\sigma$ 固定 $b$。$k=1$ 时 $\sigma(b)=-b/u$ 且 $\sigma(u)=u^{-1}$。两种情形都给出 $\sigma^2=1$。因 $\tau$ 与系数对合交换且 $\tau$ 固定 $m$，$\theta$ 与 $\sigma$ 交换。 [多项式求值的可逆性判据](/proof/notes?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FValuedMatrix.lean#l37-isunit_aeval_iff_iscoprime) · [特征多项式的复合整除](/proof/notes?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FValuedMatrix.lean#l31-charpoly_dvd_charpoly_aeval_comp) · [Lean 源码 · 在特征多项式商环上构造两个相容的自同态](/?file=src%2FLib%2FGaloisRep%2FHilbert90%2FUnitaryHilbert90.lean&view=source&end=49#L35)
 
-令 $S=A^\theta$，并记 $n_k=mb^{1-k}\in S$。由 $Q$ 首一，$A$ 作为加法群是 $O$ 的有限次幂，因而满足 profinite 条件。层 $0$ 的温和性沿系数映射传到 $A$，使固定子环 $S$ 同样满足该条件。$\sigma$ 保持 $S$ 和 $n_k$，而 $c-c^*$ 在 $S$ 中仍可逆，因此 $\sigma$ 在模数 $n_k$ 的层上温和。按 $k$ 的取值构造 $T\in S^\times$。
+令 $S=A^\theta$，记 $n_k=mb^{1-k}\in S$。$Q$ 首一，所以 $A$ 的加法群同构于 $O$ 的有限次幂，因而满足 profinite 条件。$\theta$ 的迭代周期与层 $0$ 的迹一元素从 $\tau$ 沿系数映射传到 $A$。由迹一元素可构造到固定子环的加性投影，故 $S$ 也满足 profinite 条件。$\sigma$ 保持 $S$ 和 $n_k$，而 $c-c^*$ 在 $S$ 中仍为单位。因此 $\sigma$ 满足模数 $n_k$ 的二次温和条件。按 $k$ 的取值构造 $T\in S^\times$。 [固定子环的 profinite 性质](/proof/notes?file=src%2FLib%2FGaloisRep%2FHilbert90%2FTameDescent.lean#l68-isprofiniteringeqlocus) · [可逆差给出二次温和性](/proof/notes?file=src%2FLib%2FGaloisRep%2FHilbert90%2FTameDescent.lean#l39-istameatlevelof_skew)
 
 - 若 $k=0$，则 $u=1+n_0$ 被 $\sigma$ 固定，且 $u^{-1}\equiv1\bmod n_0$。用该层的单位范数满射，取得 $T\equiv1\bmod n_0$，使 $T\sigma(T)=u^{-1}$。
 - 若 $k=1$，则 $u\sigma(u)=1$，且 $u\equiv1\bmod n_1$。用单位 Hilbert 90，取得 $T\equiv1\bmod n_1$，使 $u\sigma(T)=T$。

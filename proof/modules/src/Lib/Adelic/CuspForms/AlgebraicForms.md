@@ -14,7 +14,7 @@
 
 ### L28 Space.integral_eq_classIntegral_of_isLevel
 
-设 $F$ 自守，写 $\bar F(g_f)=\int_{G_\infty}F(x,g_f)\,dx$。取一个有限开子群固定 $F$，与给定的 $K\le K_f$ 相交，得同时固定 $\bar F$ 的开层 $J\le K$。对 $J$ 应用定号商的类和分解，得到
+设 $F$ 自守，且 $K\le K_f$ 为给定开层。令 $\bar F(g_f)=\int_{G_\infty}F(x,g_f)\,dx$。将固定 $F$ 的一个有限开子群与 $K$ 相交，得到也固定 $\bar F$ 的开层 $J\le K$。对 $J$ 应用定号商的类和分解，得
 
 $$
 \int_{[G]}F=\frac{\operatorname{classSum}_{\Gamma_f,J}(\bar F)}{[K_f:J]}.

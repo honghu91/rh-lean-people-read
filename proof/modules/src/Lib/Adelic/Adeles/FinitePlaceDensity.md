@@ -10,7 +10,7 @@
 
 ### L24 integralOff
 
-定义 $B_S=\{x\in\mathbb A_{E,f}:x_w\in\mathcal O_w\text{ 对每个 }w\notin S\}$。它是各外部位的整数环沿坐标映射拉回后取交得到的子环。 [Lean 源码 · 用坐标逆像定义集合外整性](/?file=src%2FLib%2FAdelic%2FAdeles%2FFinitePlaceDensity.lean&view=source&end=24#L23)
+定义 $B_S=\{x\in\mathbb A_{E,f}:\forall w\notin S,\ x_w\in\mathcal O_w\}$。它是各外部位的整数环沿坐标映射拉回后取交得到的子环。 [Lean 源码 · 用坐标逆像定义集合外整性](/?file=src%2FLib%2FAdelic%2FAdeles%2FFinitePlaceDensity.lean&view=source&end=24#L23)
 
 ### L27 ratToPlaces
 
@@ -66,7 +66,7 @@ $x-j_S(\operatorname{ev}_S x)$ 在 $S$ 内为零，在外部保留原来的 $x_w
 
 ### L73 denomIndex_ne_zero
 
-分母指数是 $[\mathcal O_S:\mathcal O_S\cap a^{-1}\mathcal O_S]$。乘以 $a$ 连续，所以内层交是紧群 $\mathcal O_S$ 的开子群。紧群的开子群具有有限且正的指数，故此指数非零。 [Lean 源码 · 紧群与开子群的相对指数有限非零](/?file=src%2FLib%2FAdelic%2FAdeles%2FFinitePlaceDensity.lean&view=source&end=74#L73)
+分母指数是 $[\mathcal O_S:\mathcal O_S\cap a^{-1}\mathcal O_S]$，其中 $a^{-1}\mathcal O_S$ 表示乘以 $a$ 的映射下的原像，适用于任意 $a$。该乘法映射连续，所以交集是紧群 $\mathcal O_S$ 的开子群。紧群的开子群具有有限且正的指数，故此指数非零。 [Lean 源码 · 紧群与开子群的相对指数有限非零](/?file=src%2FLib%2FAdelic%2FAdeles%2FFinitePlaceDensity.lean&view=source&end=74#L73)
 
 ### L76 locallyIntegrable_sqrt_inv_norm
 
@@ -199,7 +199,7 @@ $$
 
 ### L234 IntegralPlace.quadricMeasure_cone_le
 
-设 $\ell=|\iota|\ge\mu+1$。这里的曲面由另外一个双曲平面加上 $\ell$ 个双曲平面构成。在后 $\ell$ 个平面写坐标 $(x,y)$，其二次式为 $h_0(x,y)=\bar y\cdot x+\bar x\cdot y$。在额外平面中使用平直坐标。给定水平 $\Gamma=\delta^{-1}b$，首个坐标的公式依赖 $\Gamma-h_0(x,y)$，而 $b$ 是斜元。曲面测度是在这些坐标中取自然乘积测度。 [平直曲面坐标及其分解积分公式](/proof/notes?file=src%2FLib%2FGeneral%2FMeasure%2FPlace.lean#l118-placeflatchart "从这组定义或引理的第一条中文小节开始") · [Lean 源码 · 零水平与待证的整区域体积界](/?file=src%2FLib%2FAdelic%2FAdeles%2FFinitePlaceDensity.lean&view=source&end=241#L232)
+设 $\ell=|\iota|\ge\mu+1$。环境空间的形式是一个双曲平面与另外 $\ell$ 个双曲平面的正交直和。在后面这些平面写坐标 $(x,y)$，其形式值为 $h_0(x,y)=\bar y\cdot x+\bar x\cdot y$。在额外的平面中用平直坐标。给定水平 $\Gamma=\delta^{-1}b$，其中 $b$ 是斜元，首个坐标的公式依赖 $\Gamma-h_0(x,y)$。曲面测度是该参数化中自由坐标的乘积测度。 [平直曲面坐标及其分解积分公式](/proof/notes?file=src%2FLib%2FGeneral%2FMeasure%2FPlace.lean#l118-placeflatchart "从这组定义或引理的第一条中文小节开始") · [Lean 源码 · 零水平与待证的整区域体积界](/?file=src%2FLib%2FAdelic%2FAdeles%2FFinitePlaceDensity.lean&view=source&end=241#L232)
 
 **在水平之间平移。** 几乎每个 $y$ 的选定坐标为单位。取含量单位 $t=r\cdot y$，其中 $r$ 为整行，记 $C(y)=\operatorname{md}(t)^{-1}$。对斜元 $b$ 施加条件 $(t\bar t)^{-1}b\in R$，记此集合为 $Q_y$。L170 给出 $\nu_{\rm skew}(Q_y)=\operatorname{md}(t)$，所以 $C(y)\nu_{\rm skew}(Q_y)=1$。
 
@@ -211,10 +211,10 @@ $$
 
 因为 $\bar r\cdot\bar y=\bar t$ 且 $\tau+\bar\tau=1$，这个平移使 $h_0$ 增加 $\delta^{-1}b$。把目标水平同时从零改为 $\delta^{-1}b$，额外平面坐标公式中的差 $\Gamma-h_0$ 保持。固定 $y,b$ 后这是自由坐标的平移，保持其测度。若原向量乘 $\beta$ 后整，则 $\beta t\in R$，所以 $\beta\bar t^{-1}b=(\beta t)(t\bar t)^{-1}b\in R$。配合 $\tau,\delta^{-1},\bar r$ 都整，平移后的向量乘 $\beta$ 仍整。 [Lean 源码 · 用斜体积乘含量等于一，再作保持整性的纤维平移](/?file=src%2FLib%2FAdelic%2FAdeles%2FFinitePlaceDensity.lean&view=source&end=256#L242)
 
-**用全空间的含量矩控制。** 用 $C(y)\nu_{\rm skew}(Q_y)=1$ 表示零水平上的积分，再对 $b$ 使用上述平移，把它控制为各水平上带权 $C(y)$ 的整区域积分。扩大斜元的积分范围，随后用曲面分解公式，得到全空间上 $\int_{\beta v\ {\rm 整}} C(y)\,dv$。这里总坐标数为 $2\ell+2$，选出的 $y$ 有 $\ell$ 个坐标。对 L216 取 $s=1$、$k=\ell-1\ge\mu$，得到
+**用全空间的含量矩控制。** 用 $C(y)\nu_{\rm skew}(Q_y)=1$ 表示零水平上的积分，再对 $b$ 使用上述平移，将它控制为各水平上带权 $C(y)$ 的整区域积分。扩大斜元范围并使用曲面分解公式，得到全空间上的上界 $\int_{\beta v\in R^{2\ell+2}} C(y)\,dv$。总坐标数为 $2\ell+2$，所选块 $y$ 有 $\ell$ 个坐标。对 L216 取 $s=1$、$k=\ell-1\ge\mu$，得到
 
 $$
-\operatorname{vol}_{\rm quadric,0}\{\beta v\ {\rm 整}\}
+\operatorname{vol}_{\rm quadric,0}\{\beta v\in R^{2\ell+2}\}
 \le \zeta_R(\mu)\operatorname{md}(\beta)^{-(2\ell+1)} .
 $$
 
@@ -238,7 +238,7 @@ $$
 \bigl(h(v,v)-\varsigma-\bar\varsigma\bigr).
 $$
 
-用 $e=z+v$ 和 $\tau+\bar\tau=1$ 得 $\varsigma+\bar\varsigma=h(v,e)+h(e,v)-\Gamma=h(v,v)$，所以该差为零。若 $\beta$ 是非单位，Lean 的全定义逆取零，原公式给出恒等变换，也保持形式。 [Lean 源码 · 展开秩二变换并核对保持形式的等式](/?file=src%2FLib%2FAdelic%2FAdeles%2FFinitePlaceDensity.lean&view=source&end=276#L260)
+用 $e=z+v$ 和 $\tau+\bar\tau=1$ 得 $\varsigma+\bar\varsigma=h(v,e)+h(e,v)-\Gamma=h(v,v)$，所以剩余项为零。若 $\beta$ 是非单位，Lean 的全定义逆取零，原公式给出恒等变换。两种情况下矩阵都保持形式。因为 Gram 矩阵可逆，保持形式的等式给出左逆，而交换系数环上有左逆的方阵可逆。 [Lean 源码 · 展开秩二变换并核对保持形式的等式](/?file=src%2FLib%2FAdelic%2FAdeles%2FFinitePlaceDensity.lean&view=source&end=276#L260)
 
 若 $e$ 在末层空间 $V_o$ 内，$v=e-z$ 与早于末层的标准列正交，且 $h(u,\cdot)$ 在那些列上为零，因此变换固定那些列，属于 $U(V_o)$。若再有 $\Gamma=0$ 且 $\beta$ 可逆，代入 $x=e$ 后括号中的系数为零，且 $\beta^{-1}h(u,e)=1$，故 $ge=e-v=z$。于是 $g^{-1}z=e$，得到指定的轨道点。 [Lean 源码 · 从早期列的固定条件和末列的显式像读出结论](/?file=src%2FLib%2FAdelic%2FAdeles%2FFinitePlaceDensity.lean&view=source&end=277#L269)
 
@@ -270,7 +270,7 @@ $$
 
 ### L309 enorm_integral_codifferent
 
-设 $M m=1$，$\beta=\bar\beta$，$C_M$ 为自伴阿代尔中满足 $\psi_f(M z r)=1$ 对所有整 $r$ 成立的加法子群，且其体积有限。固定自伴的 $y=x^*x-\beta$。先证明 $\psi_f(zy/2)$ 在 $C_M$ 上恒为一，等价于 $my\in\widehat{\mathcal O}_E$。 [数学说明 · $C_M$ 的定义](/proof/notes?file=src%2FLib%2FSiegelWeil%2FMass%2FTorusMajorant.lean#l19-codifferent) · [Lean 源码 · 有限测度和自伴参数的前提](/?file=src%2FLib%2FAdelic%2FAdeles%2FFinitePlaceDensity.lean&view=source&end=313#L307)
+设 $M m=1$，$\beta=\bar\beta$。因 $m$ 是有理整数 $M$ 的逆，故也被共轭固定。记 $C_M$ 为自伴阿代尔中满足 $\psi_f(M z r)=1$ 对所有整 $r$ 成立的加法子群，并设其体积有限。固定自伴的 $y=x^*x-\beta$。先证 $\psi_f(zy/2)$ 在 $C_M$ 上恒为一，等价于 $my\in\widehat{\mathcal O}_E$。 [数学说明 · $C_M$ 的定义](/proof/notes?file=src%2FLib%2FSiegelWeil%2FMass%2FTorusMajorant.lean#l19-codifferent) · [Lean 源码 · 有限测度和自伴参数的前提](/?file=src%2FLib%2FAdelic%2FAdeles%2FFinitePlaceDensity.lean&view=source&end=313#L307)
 
 取 Weil 数据中的 $\lambda=\jmath\alpha\bar\alpha$，则 $\bar\lambda=-\lambda$，而 $\psi_0(a)=\psi_f(\lambda a)$ 使整有限阿代尔环自对偶。若 $my$ 整，取整的迹一元 $\tau$。因 $\tau+\bar\tau=1$ 且 $zy$ 自伴，迹平均公式给出 $\psi_f(zy/2)=\psi_f(\tau zy)=\psi_f(Mz\,\tau my)=1$。反向，若这支字符在 $C_M$ 上恒为一，则对任意整 $r$，$z=m\lambda(r-\bar r)$ 自伴，且由 $\psi_0$ 的自对偶性属于 $C_M$。再用迹平均公式，
 

@@ -18,7 +18,7 @@
 
 ### L52 Lift.KummerChart.JumpLattice.frame_theorem
 
-记 $a=\mathrm{jumpBound}(L)$、$S=k.S$、$E=k.E$，取格的一组 $\mathbf Z_p$-基。由 exists_isPeriodMatrix，在跳跃的上下界均取 $a$，选周期矩阵 $M$ 以及相应的 $U,v$，再由 exists_frame 取 $Q,Q',Z,Y,B$。使用的关系包括 $QQ'=\tau^{2a}I$、$UZ=E^{2a}Q$、$YZ=E^{2a}I$ 和 $\varphi(Q)=v^aQB$。记按原基取坐标的线性组合为 $s$。因 $\tau$ 在 $W(C^\flat)$ 中为单位，取 $n_i$ 满足 $\tau^a n_i=s(Q_{\cdot i})$。记 $\nu_m(t)=\sum_i t_i\varphi^m(n_i)$，则
+记 $a=\mathrm{jumpBound}(L)$、$S=k.S$、$E=k.E$，取格的一组 $\mathbf Z_p$ 基。由 exists_isPeriodMatrix，以 $[-a,a]$ 为跳跃范围，选晶体周期矩阵 $M$ 与相应的 $U,v$，再由 exists_frame 取 $Q,Q',Z,Y,B$。使用的关系包括 $QQ'=\tau^{2a}I$、$UZ=E^{2a}Q$、$YZ=E^{2a}I$ 和 $\varphi(Q)=v^aQB$。记按原基取线性组合的映射为 $s$。因 $\tau$ 在 $W(C^\flat)$ 中为单位，取 $n_i$ 满足 $\tau^a n_i=s(Q_{\cdot i})$。记 $\nu_m(t)=\sum_i t_i\varphi^m(n_i)$，则 [晶体表示给出周期矩阵](/proof/notes?file=src%2FLib%2FPadicHodge%2FWachKisin%2FCrystallinePeriodMatrix.lean#l34-liftchartischartofexists_isperiodmatrix) · [周期矩阵的有限高标架](/proof/notes?file=src%2FLib%2FPadicHodge%2FWachKisin%2FPeriodMatrixFrame.lean#l53-liftchartisperiodmatrixexists_frame)
 $$
 \varphi^m(\tau^a)\nu_m(t)=s(\varphi^m(Q)t).
 $$
@@ -30,11 +30,11 @@ $$
 
 对任一 $B^+$-子模 $W$，若所有晶体形式在 $\nu_m(t)$ 上的值均落在 $W$，则 $\varphi^m(E)^{2a}t_i$ 的像也落在 $W$。为此用 L18 将 $\psi_m(M^{-1})$ 的各行延拓为形式。对应的 $b_m$ 是单位矩阵各行，所以这些形式等变，且基上的值来自晶体周期环。用 $\varphi^m(Y)$ 的第 $i$ 行对各形式值乘 $\varphi^m(E)^a$ 后作线性组合，代入 $YZ=E^{2a}I$ 得到结论。另由 $QQ'=\tau^{2a}I$，若 $x=s(\alpha)$ 在原格内，则 $\tau^a x=\nu_0(Q'\alpha)$。
 
-先证关系保留。给定 $\sum_i c_i v_i=0$，将替换系数后的和乘以适当的非零公分母，使之落入原格，再乘 $\tau^a$ 写成 $\nu_0(t)$。由 sum_map_mem_of_valueField，原关系经任一晶体形式求值后可将 $c_i$ 换为 $f(c_i)$，结果仍为零，因为各 $v_i$ 的形式值在值域中。对 $W=0$ 使用系数检验得各 $t_i=0$，由环境无挠性消去公分母与 $\tau^a$。
+先证关系保留。设 $f:A_{\inf}\to S$ 为 $S$ 线性映射，各 $v_i$ 属于分式张成空间中的值域点，且 $\sum_i c_i v_i=0$。取适当的非零公分母，将系数换成 $f(c_i)$ 后的和乘上该公分母，使之落入原格，再乘 $\tau^a$ 写成 $\nu_0(t)$。任取晶体形式，各 $v_i$ 的求值都在值域中，由 sum_map_mem_of_valueField，原关系求值后将 $c_i$ 换为 $f(c_i)$ 仍得零。取 $W=0$ 用系数检验，得各 $t_i=0$，由环境无挠性消去公分母与 $\tau^a$。 [值域上的系数替换引理](/proof/notes?file=src%2FLib%2FPadicHodge%2FWachKisin%2FDeRhamValues.lean#l82-liftkummerchartsum_map_mem_of_valuefield)
 
 再证张成。对 $x\in L.\mathrm{kisinAinf}$，某个 $\tau^N x$ 在原格，故 $\tau^{a+N}x=\nu_0(t)$。若右边表示的是一个正次 $\tau$ 倍数，则施 $\varphi^{m+1}$ 并用 $E\mid\varphi^{m+1}(\tau)$，各晶体形式的值在 $\mathrm{hodgeFil}(1)$。系数检验给 $E\mid\varphi^{m+1}(E)^{2a}\varphi^{m+1}(t_i)$，异次的 $E$ 因子可消去。用 tau_dvd_of_theta_frobEnd 得 $\tau\mid t_i$，故可在组合中消去一个 $\tau$。重复得到 $x=\nu_0(t')$。因此 $n_i$ 在 $A_{\inf}$ 上张成。施 $\varphi^l$ 得相应的 $A_{\inf}$ 系数表示。对值域点，将此表示写成含 $-x$ 的零关系，应用已证的关系保留性质及 $k.\mathrm{coord}_0(1)=1$，便可把系数换成 $S$ 中的系数。于是 $\varphi^l(n_i)$ 在 $S$ 上张成该值域点模。取 $l=0$ 并用 span_span_of_tower 得 $L.\mathrm{kisinAinf}=A_{\inf}L.\mathrm{kisinModule}$。
 
-若 $3k.e\le p^l$ 且 $k.e A\le p^l\delta$，用 radius_lemma 分解 $\varphi^l(Z)=\varphi^l(E)^a DV$，其中 $D$ 被 $\Gamma'$ 固定。该引理将 $p^{4\delta}$ 倍的系数向量置于满足 $Vy=r+E^Aw$ 的系数向量的 $S$-张成中，$r$ 为自然数向量。将这些系数代入 $\nu_l$ 和求值公式，$r$ 的贡献由 $b_l(\mu)$ 与 $D$ 的不变性固定，余项因含 $E^A$ 且其余因子在零层而落入 $\mathrm{hodgeFil}(A)$。滤层在 $g$ 下稳定，故这些向量满足所需的差值条件，它们张成 $p^{4\delta}x$。
+若 $3k.e\le p^l$ 且 $k.e A\le p^l\delta$，用 radius_lemma 分解 $\varphi^l(Z)=\varphi^l(E)^a DV$，其中 $D$ 被 $\Gamma'$ 固定。该引理将 $p^{4\delta}$ 倍的系数向量置于满足 $Vy=r+E^Aw$ 的系数向量的 $S$ 张成中，$r$ 为自然数向量。将这些系数代入 $\nu_l$ 和求值公式，$r$ 的贡献由 $b_l(\mu)$ 与 $D$ 的不变性固定，余项因含 $E^A$ 且其余因子在零层而落入 $\mathrm{hodgeFil}(A)$。滤层在 $g$ 下稳定，故这些向量满足所需的差值条件，它们张成 $p^{4\delta}x$。 [半径引理与统一分母](/proof/notes?file=src%2FLib%2FPadicHodge%2FComparison%2FCrystallineLimit.lean#l60-liftchartradius_lemma)
 
 对晶体形式及 $y=\nu_0(c)$、$c_i\in S$，$b_0(\mu)$ 的各坐标来自 $B_{\mathrm{cris}}$ 的不变元。由 exists_mem_bicommutant_of_fixed 取其在双交换子中的代表 $b$。双交换子含 $Z$ 的各条目和 $S$ 的像，故 $bZc$ 在其中，并由求值公式映到 $E^a\mu(y)$。若所有 $E^{2a}\mu(x)$ 属于 $B^+\cdot d$，对 $x=\nu_0(t)$ 将系数检验用于 $\nu_0(E^{2a}t)$，得各 $E^{2a}(E^{2a}t_i)$ 的像被 $d$ 的像整除。用 $B^+\to B_{\mathrm{dR}}$ 单射及题设对 $d$ 的消因子条件（先去外层，再去内层的 $E^{2a}$），得 $d\mid t_i$，故 $x\in dL.\mathrm{kisinAinf}$。
 

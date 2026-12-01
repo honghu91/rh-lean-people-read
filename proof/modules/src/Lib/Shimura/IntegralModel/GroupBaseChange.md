@@ -6,11 +6,11 @@
 
 ### L26 HasPadding
 
-取一个由 $\mathrm{Fin}(r-3)$ 编号的整数族 $a$。要求其整数线性组合张成 $\mathcal O_E$，并要求 $\bar c c+3+\sum_j\overline{a_j}a_j=r$。 [Lean 源码](/?file=src%2FLib%2FShimura%2FIntegralModel%2FGroupBaseChange.lean&view=source&end=27#L26)
+给定代数整数 $c$，要有以 $\mathrm{Fin}(r-3)$ 编号的代数整数族 $a$。其整数线性组合须张成 $\mathcal O_E$，且 $\bar c c+3+\sum_j\overline{a_j}a_j=r$。 [Lean 源码](/?file=src%2FLib%2FShimura%2FIntegralModel%2FGroupBaseChange.lean&view=source&end=27#L26)
 
 ### L32 PEL
 
-给出 $\beta,\mathfrak N\in\mathcal O_E$、$\xi\in E$、秩、$r$、次数上界 $i$，以及阿代尔挠模的两个加法子群 $T$ 和 $\Lambda$。要求 $\bar\beta=1-\beta$，$r\ge3$，$\mathfrak N\ne0$ 且秩的指标集非空。$T$ 满足以 $\mathrm{thetaRanks}(T,r)$ 为界的 `IsCutDegree` 条件，若 $j\le i$ 且 $r^j y\in T$，则 $\mathfrak N y=0$。还要求 $\#T$ 为奇数。
+给出 $\beta,\mathfrak N\in\mathcal O_E$、$\xi\in E$、秩、$r$、截断次数指标 $i$，以及阿代尔挠模的两个加法子群 $T$ 和 $\Lambda$。要求 $\bar\beta=1-\beta$，$r\ge3$，$\mathfrak N\ne0$ 且秩的指标集非空。$T$ 满足以 $\mathrm{thetaRanks}(T,r)$ 为计数界的 `IsCutDegree` 条件。若 $j\le i$ 且 $r^j y\in T$，则 $\mathfrak N y=0$。还要求 $\#T$ 为奇数。 [有限次数条件](/proof/notes?file=src%2FLib%2FShimura%2FThetaModuli%2FCutOutIdeals.lean#l20-iscutdegree) · [theta 秩的定义](/proof/notes?file=src%2FLib%2FShimura%2FThetaModuli%2FCutOutIdeals.lean#l25-thetaranks)
 
 用 $\psi_f(\xi\sum_j\overline{z_j}y_j)$ 检验对偶。$y$ 的挠类属于 $T$ 当且仅当它与任意挠类为零的 $z$ 配对为 $1$。它属于 $\Lambda$ 当且仅当它与任意挠类属于 $\Lambda$ 的 $z$ 配对为 $1$。$\Lambda$ 包含所有被 $r$ 杀掉的类。要求 $1,\beta$ 都有 L26 的补齐。对每个指定的复嵌入 $\Phi_v$，$\Phi_v(\xi)$ 的实部为零、虚部为正。若 $v\ne v_0$，则 $\Phi_v(\beta)=\Phi_{v_0}(\bar\beta)$，并且 $\Phi_{v_0}(\bar\beta)\ne\Phi_{v_0}(\beta)$。 [Lean 源码](/?file=src%2FLib%2FShimura%2FIntegralModel%2FGroupBaseChange.lean&view=source&end=49#L32)
 
@@ -36,11 +36,11 @@
 
 ### L81 PEL.HasClassLaws
 
-要求 Picard 类 $c$ 满足平行四边形律。对任意测试概形及其两点 $x,y$，另外要求配对满足 $\langle\beta x,y\rangle_c=\langle x,(1-\beta)y\rangle_c$，且在 $y$ 的取值为 $\langle\beta y,y\rangle_c+c(0)$。 [Lean 源码](/?file=src%2FLib%2FShimura%2FIntegralModel%2FGroupBaseChange.lean&view=source&end=83#L81)
+要求 Picard 类 $c$ 满足平行四边形律。对任意测试概形及其两点 $x,y$，配对须满足 $\langle\beta x,y\rangle_c=\langle x,(1-\beta)y\rangle_c$，而在 $y$ 的拉回为 $\langle\beta y,y\rangle_c+c(0)$。 [Picard 类的平行四边形律](/proof/notes?file=src%2FLib%2FShimura%2FAbelianScheme%2FKernelRing.lean#l113-picparallelogramlaw) · [Lean 源码](/?file=src%2FLib%2FShimura%2FIntegralModel%2FGroupBaseChange.lean&view=source&end=83#L81)
 
 ### L87 IsGroupBaseChange.pointEquiv
 
-将 $A'$ 的 $T$-点与 $p$ 复合得到 $A$ 的 $T$-点，这一步由基变换的线性条件是 $O$-线性的。将 $A$ 的 $T$-点与 $T$ 到 $S'$ 的结构映射配对，用拉回的泛性质唯一提升到 $A'$。投影和拉回态射的外延性验证两映射互逆。 [Lean 源码](/?file=src%2FLib%2FShimura%2FIntegralModel%2FGroupBaseChange.lean&view=source&end=88#L87)
+设 $T$ 是 $S'$ 上的测试概形。将 $A'$ 的 $T$-点后接 $p$，得到 $A$ 在复合结构映射下的 $T$-点。基变换条件使这一步为 $O$-线性的。反过来，将 $A$ 的 $T$-点与 $T$ 到 $S'$ 的结构映射配对，用拉回泛性质唯一提升到 $A'$。投影等式和唯一性说明两映射互逆。 [群基变换的定义](/proof/notes?file=src%2FLib%2FShimura%2FAbelianScheme%2FKernelRing.lean#l41-isgroupbasechange) · [Lean 源码](/?file=src%2FLib%2FShimura%2FIntegralModel%2FGroupBaseChange.lean&view=source&end=88#L87)
 
 ### L92 IsGroupBaseChange.pullSection
 
@@ -60,7 +60,7 @@
 
 ### L108 IsGroupBaseChange.nsmul_id_comp
 
-将 L105 用于自然数 $m$ 在 $O$ 中的像。标量作用经这个自然数嵌入等于对加法对象的 $m$ 次加法。 [Lean 源码](/?file=src%2FLib%2FShimura%2FIntegralModel%2FGroupBaseChange.lean&view=source&end=109#L108)
+将 L105 用于自然数 $m$ 在 $O$ 中的像。沿自然数的标准强制转换作标量作用，等于对加法对象施行 $m$ 次加法。 [Lean 源码](/?file=src%2FLib%2FShimura%2FIntegralModel%2FGroupBaseChange.lean&view=source&end=109#L108)
 
 ### L111 IsGroupBaseChange.translation_comp
 
@@ -68,4 +68,4 @@
 
 ### L118 IsGroupBaseChange.exists_hom_baseChange
 
-在 L87 对 $B'$ 的线性等价中，取 $F$ 在 $A'$ 上的分量、$p$ 和 $\chi$ 的复合的逆像，记为 $\psi:A'\to B'$。对任意 $T$-点 $u$ 先复合 $\psi$，由 $F$ 的自然性和拉回泛性质，在 $B$ 中的像是先经 $F_T$、再经 $h$ 对应的点、最后经 $\chi$。右式在点上保加法和 $O$-标量，因为预合成、两个点对应和 $\chi$ 都保持这些运算。对通用点应用该等式并用点对应的单射性，得到 $\psi$ 为线性态射。把 $T$ 取为底空间、$u$ 取为由 L92 拉回的 $z$，利用 $F$ 与终对象的结构态射相容及 L95，两截面在 $B$ 中的像相同，故它们相等。 [Lean 源码](/?file=src%2FLib%2FShimura%2FIntegralModel%2FGroupBaseChange.lean&view=source&end=124#L118)
+设 $A'$ 与 $B'$ 分别是 $A$ 沿 $b$、$B$ 沿 $c$ 的基变换，而 $F$ 将 $c$ 所给的结构自然地映到 $b$ 所给的结构。用 $B'$ 的点等价，把 $F$ 在 $A'$ 上的分量后接 $p$ 和 $\chi$ 的复合唯一提升为 $\psi:A'\to B'$。对任意测试概形 $T$ 与点 $u$，$u$ 后接 $\psi$ 在 $B$ 中的像为 $F_T$ 后接 $h$ 所给的对应点，再后接 $\chi$，由自然性与提升的定义。右式由预合成、点对应和 $\chi$ 的线性性保持加法及 $O$-标量，故点对应的单射性使 $\psi$ 成为线性态射。取 $T$ 为底空间、$u$ 为 L92 拉回的 $z$，利用 $F$ 与结构态射相容及 L95，两截面在 $B$ 的像相同，故两截面相等。 [Lean 源码](/?file=src%2FLib%2FShimura%2FIntegralModel%2FGroupBaseChange.lean&view=source&end=124#L118)

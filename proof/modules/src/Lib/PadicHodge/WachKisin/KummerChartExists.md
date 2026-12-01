@@ -82,7 +82,7 @@ $|\mathbb F_{p^f}|=p^f$，单位群恰有 $p^f-1$ 元且循环。由 of_card_le 
 
 ### L131 Lift.exists_smul_teichmuller_eq
 
-对 $y=u,v$ 和每个 $n$，其第 $n$ 个去倾斜根 $y_n$ 的 $p^ne$ 次幂都为 $\pi$，因为 $y_n^{p^n}=y^\sharp$。这个幂的指数非零，所以由 IsAIC.exists_root_map_eq，该根在 $\overline{\mathbb Q}_p$ 中已有原像。令 $X_n\subseteq C$ 为把 $u_n$ 送到 $v_n$ 的元素集合。$X_n$ 闭，由根上的传递性非空。两个根列的相邻项相差一次 $p$ 次幂，故 $X_{n+1}\subseteq X_n$。这些闭集在紧群 $G_p$ 中，因而有公共元素 $g$。将根列各项模 $p$，由 Perfection.ext 得 $gu=v$，再取 Teichmüller 提升。 [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FWachKisin%2FKummerChartExists.lean&view=source&end=145#L131)
+对 $y=u,v$ 及每个 $n$，第 $n$ 个去倾斜根 $y_n$ 满足 $y_n^{p^n}=y^\sharp$，所以其 $p^ne$ 次幂是 $\pi$。指数非零，故这些根均来自 $\overline{\mathbb Q}_p$。在给定闭子群 $C$ 内，令 $X_n$ 由把 $u_n$ 送到 $v_n$ 的元素组成。作用连续使 $X_n$ 闭，根上的传递性使其非空。相邻根由取 $p$ 次幂联系，故 $X_{n+1}\subseteq X_n$。$G_p$ 紧，所以这些闭集有公共元素 $g$。将根列逐项模 $p$ 化，由 Perfection.ext 得 $gu=v$，再取 Teichmüller 提升。 [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FWachKisin%2FKummerChartExists.lean&view=source&end=145#L131)
 
 ### L149 Lift.KummerChart
 
@@ -110,10 +110,10 @@ $|\mathbb F_{p^f}|=p^f$，单位群恰有 $p^f-1$ 元且循环。由 of_card_le 
 
 由 apply_eq_pow_of_isFrob，$\phi$ 的任意幂乘惯性元作用于 $q=p^f-1$ 次根时，是取 $p^{fn}$ 次幂，其中 $n$ 是该幂的指数。因 $p^{fn}\equiv1\bmod q$，这些元素均固定这些根。固定条件闭，故所有 $H$ 都固定它们。由 fixes_roots_iff_fixesLambda，$H$ 固定 Witt 常数。于是 Witt 常数通过 wittToQpBar 落在 $K$ 的整数环里，因为其 $\mathbb C_p$ 像是整数。
 
-令 $\kappa:\mathcal O_K\hookrightarrow\mathcal O_C$。由 exists_chart_of_pow_mul_eq_neg，取 $W(\mathbb F_{p^f})[[X]]\to A_{\inf}$ 的求值映射，使 $\theta$ 下 $X$ 对应 $\kappa(\pi)$，并且任一在 $\theta$ 下给出 $\kappa(v)$ 的单位级数都给出所需图。由 $\pi^e v=-p$，$\mathcal O_C$ 对 $\pi$ 进拓扑是分离的，因为被所有 $\pi$ 幂整除蕴含被所有 $p$ 幂整除。在 $\mathcal O_K$ 模 $\pi$ 的剩余域中，由 exists_flatFq_root，每个剩余类等于某个 Teichmüller 常数的像。因此任意整数可写为一个这样的常数加 $\pi$ 乘另一个整数。应用 mem_range_of_approx，源的 $X$ 进完备性与目标的 $\pi$ 进分离性，得到每个 $\mathcal O_K$ 元素 $x$ 都有级数提升 $V(x)$。
+令 $\kappa:\mathcal O_K\hookrightarrow\mathcal O_C$。图的求值引理给出 $W(\mathbb F_{p^f})[[X]]\to A_{\inf}$，使 $\theta$ 下 $X$ 对应 $\kappa(\pi)$，且任一映为 $\kappa(v)$ 的单位级数均可构成所需图。由 $\pi^e v=-p$，在 $\mathcal O_C$ 中被所有 $\pi$ 幂整除便被所有 $p$ 幂整除，故 $\pi$ 进拓扑分离。在 $\mathcal O_K$ 模 $\pi$ 的剩余域中，每个剩余类由某个 Teichmüller 常数表示。因此任意整数可写为该常数加 $\pi$ 乘另一个整数。对源的 $X$ 进完备性和目标的 $\pi$ 进分离性应用逐次逼近引理，给每个 $x\in\mathcal O_K$ 取一个级数提升 $V(x)$。 [由均匀化元与单位构造图](/proof/notes?file=src%2FLib%2FPadicHodge%2FWachKisin%2FHodgeFrame.lean#l125-liftexists_chart_of_pow_mul_eq_neg) · [完备环上的逐次逼近](/proof/notes?file=src%2FLib%2FGeneral%2FAlgebra%2FSuccessiveApprox.lean#l26-mem_range_of_approx)
 
 取 $A=V(v)-V(1)+1$，它提升 $v$，且 $v=1$ 时它为 $1$。$A V(v^{-1})$ 经 $\theta$ 求值为 $1$，故它与 $1$ 的差映为零，不能是单位。由局部环的 isUnit_of_mem_nonunits_one_sub_self，该乘积是单位，进而 $A$ 是单位。由求值映射的性质得到图，$\theta(z)=\kappa(\pi)$ 且 $E=z^e A+p$。
 
-$H$ 固定图的常数和 $\theta(z)$。反向，任意固定这两者的 $\sigma$ 由 Chart.smul_theta_of_fixesThetaZ 固定 $\theta(S)$。每个 $K$ 元素或其逆是整数，因而是某级数的 $\theta$ 值。$\sigma$ 于是固定全 $K$，故属于闭子群 $H$。取 $\Gamma'=\Gamma$，其指数为 $1$，单位元附近的条件自动成立。由局部惯性在均匀化元各次根上的传递性（exists_inertia_smul_eq_of_pow_eq），可对图的倾斜坐标 $\varpi$ 和 $\epsilon^l\varpi$ 用 exists_smul_teichmuller_eq，因为二者的去倾斜像同为 $\pi$。所得 $H$ 元素有 $\Gamma$ 原像，给出 $j(g)z=[\epsilon]^l z$。
+$H$ 固定图的常数及 $\theta(z)$。反过来，固定这两者的 $\sigma$ 由 Chart.smul_theta_of_fixesThetaZ 固定 $\theta(S)$。每个非零 $K$ 元素或其逆属于整数环，因此可写成某级数的 $\theta$ 值。$\sigma$ 因而固定 $K$，属于闭子群 $H$。取 $\Gamma'=\Gamma$，其指数为 $1$，含近单位元的条件立即成立。局部惯性在均匀化元的任意次数根上传递，因此可对图的倾斜坐标 $\varpi$ 和 $\epsilon^l\varpi$ 应用 Teichmüller 共轭引理，两者的去倾斜像均为 $\pi$。所得 $H$ 元素可从 $\Gamma$ 提升，给出 $j(g)z=[\epsilon]^l z$。 [惯性在均匀化元的根上传递](/proof/notes?file=src%2FLib%2FClassField%2FPlaces%2FTameInertia.lean#l66-islocalgaloisexists_inertia_smul_eq_of_pow_eq)
 
 最后若 $H$ 含绝对惯性，局部域的分歧指数是 $1$，上面的归一化使 $A=1$，所以 $E=z+p$ 且 differentExp 为零。最初取得的 $\phi$ 即所需 $p^f$-Frobenius。 [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FWachKisin%2FKummerChartExists.lean&view=source&end=211#L173)

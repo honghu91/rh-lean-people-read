@@ -51,7 +51,7 @@ $$
 \sum_{X\in L\setminus\{0\}}\|X\|^{-2f(k+1)}\le 5^{2f(k+1)}.
 $$
 
-把向量组的和扩大到所有非零格点的 $s$ 元组，然后分成 $s$ 个单向量和，得到 $(200fs\,\mathrm{rd}_E)^{fs(k+1)}$ 的上界。若存在余维 $s$ 的子空间则 $s\le k$，换成 $k$ 即得所述界。若 $s>k$，原和为零。 [引用引理 · 分离格点的倒幂和](/proof/notes?file=src%2FLib%2FAdelic%2FQuotientMeasure%2FPacking.lean#l141-tsum_inv_pow_le_of_separated) · [Lean 源码 · 把多元权的和界为单元和的乘积](/?file=src%2FNew%2FFilling%2FNearTerms.lean&view=source&end=83#L69)
+把向量组的和扩大到所有非零格点的 $s$ 元组。各项非负，按 $s$ 个坐标分别求和，再合并上面两个估计，得到上界 $(200fs\,\mathrm{rd}_E)^{fs(k+1)}$。若 $s\le k$，把底数中的 $s$ 换成 $k$，即得引理所述的 $(200fk\,\mathrm{rd}_E)^{fs(k+1)}$。当 $s=0$，按空积取一。若 $s>k$，没有所求的子空间，原和为零。 [引用引理 · 分离格点的倒幂和](/proof/notes?file=src%2FLib%2FAdelic%2FQuotientMeasure%2FPacking.lean#l141-tsum_inv_pow_le_of_separated) · [Lean 源码 · 把多元权的和界为单元和的乘积](/?file=src%2FNew%2FFilling%2FNearTerms.lean&view=source&end=83#L69)
 
 [Lean 源码](/?file=src%2FNew%2FFilling%2FNearTerms.lean&view=source&end=83#L65)
 

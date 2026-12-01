@@ -78,7 +78,7 @@ $$
 
 ### L90 Fischer.fockLaplacian_eq_zero_of_isKHighest
 
-设 $P$ 是权重 $\nu$ 的紧最高向量，写 $Q_{ab}=\mathcal L_{ab}P$。对同号 $x,z$，由升降交换关系得
+设 $P$ 为紧群最高权向量，权重 $\nu$，记 $Q_{ab}=\mathcal L_{ab}P$。对同号的 $x,z$，将行算子与 Laplace 算子展开，用升降算子的交换关系计算，得 [升降算子的交换关系](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FTheta%2FOscillatorDefs.lean#l15-canonical_commutation)
 
 $$
 [E_{xz},\mathcal L_{ab}]

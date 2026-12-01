@@ -66,11 +66,11 @@ $$
 
 ### L202 card_mul_card_le_of_orthogonal
 
-记 $O$ 为底域整数环，$M^\vee=\operatorname{Hom}(M,\Omega^\times)$。用 `DiscreteModule.devissage_induction`，在给定的固定和幂零条件下，先证平凡且被 $\ell$ 杀掉的模，再证结论沿短正合列传递。相关余循环群都由 `finite_Z1_local` 有限。
+记 $O$ 为底域整数环，$M^\vee=\operatorname{Hom}(M,\Omega^\times)$，取素数 $\ell$ 并设 $|O/\ell O|=\ell^d$。假定有限模 $M$ 被 $\ell^r$ 消去且被子群 $Q$ 逐点固定，每个群元素 $g$ 的某个幂 $g^{\ell^i}$ 在 $Q$ 中。用 `DiscreteModule.devissage_induction`，先证平凡且被 $\ell$ 消去的模，再证结论沿短正合列传递。相关余循环群由 `finite_Z1_local` 有限。
 
 平凡情形，取 $M$ 的 $\mathbb F_\ell$ 基。对偶余循环在各基向量上的值是被 $\ell$ 杀掉的 $\Omega^\times$ 值余循环，且这些坐标确定原余循环。由 `card_kummer_cocycles` 和 $|O/\ell O|=\ell^d$，每个坐标有 $\ell^{2+d}$ 种，故 $|Z^1(\Gamma,M^\vee)|\le |M|^{2+d}$。另一方面，若 $y\in Z^1(\Gamma,M)$ 被全部对偶余循环消去，则对每个线性泛函 $j:M\to\mathbb F_\ell$，$j\circ y$ 是加法特征。对任意 $x\in k^\times$ 取 $\ell$ 次根 $a$，将其 Kummer 余循环 $g(a)/a$ 通过 $j$ 拉回为对偶余循环。其杯积由 `kummer_cup_eq_neg_cyclicClass` 等于 $-(j\circ y,x)$，其中用 $\mathbb F_\ell\hookrightarrow\mathbb Q/\mathbb Z$ 把特征写入循环类。此积为零，L173 使 $j\circ y=0$。泛函分离 $M$ 的点，故 $y=0$。由 `card_pairingAnnihilator_mul_card` 及 $\operatorname{Br}(k)\simeq\mathbb Q/\mathbb Z$，$W$ 的消去子与 $W$ 的基数乘积等于对偶余循环群的基数，因为 $W$ 中与全部对偶余循环正交的部分为零。用 $X$ 包含于该消去子即得上界。
 
-对短正合列 $0\to M_1\xrightarrow{\iota}M\xrightarrow{\pi}M_2\to0$，对偶列在 $M^\vee$ 处正合且 $\pi^\vee$ 单射：杀掉 $M_1$ 的同态恰由商 $M_2$ 因子化。原列和对偶列都在一余循环的中间项保持正合，因为逐点唯一的原像继承连续性和余循环关系。由杯积的自然性，$(X\text{ 在 }\pi^\vee\text{ 下的逆像},\,\pi W)$ 在 $M_2$ 上正交，$(\iota^\vee X,\, W\text{ 在 }\iota\text{ 下的逆像})$ 在 $M_1$ 上正交。有限群的核像计数表明 $|X||W|$ 是这两对基数乘积的积。用归纳上界及 $|M|=|M_1||M_2|$，得 $|X||W|\le |M|^{2+d}$。 [Lean 源码](/?file=src%2FLib%2FClassField%2FLocalDuality%2FRealPlaceSymbols.lean&view=source&end=229#L202)
+对短正合列 $0\to M_1\xrightarrow{\iota}M\xrightarrow{\pi}M_2\to0$，对偶列在 $M^\vee$ 处正合且 $\pi^\vee$ 单射：杀掉 $M_1$ 的同态恰由商 $M_2$ 因子化。原列和对偶列都在一余循环的中间项保持正合，因为逐点唯一的原像继承连续性和余循环关系。由杯积的自然性，$((\pi^\vee)^{-1}X,\,\pi W)$ 在 $M_2$ 上正交，$(\iota^\vee X,\,\iota^{-1}W)$ 在 $M_1$ 上正交。有限群的核像计数表明 $|X||W|$ 是这两对基数乘积的积。用归纳上界及 $|M|=|M_1||M_2|$，得 $|X||W|\le |M|^{2+d}$。 [Lean 源码](/?file=src%2FLib%2FClassField%2FLocalDuality%2FRealPlaceSymbols.lean&view=source&end=229#L202)
 
 ### L237 DiscreteModule.local_duality_card_dvd
 

@@ -14,7 +14,7 @@ $U$ 是有限维代数中的单位，所以其幂满足某个常数项非零的�
 
 若 $\ell$ 在 $A$ 处为单位，且 $r'$ 在一更小惯性邻域上平凡，则在交织等式左乘 $P'$，得 $r$ 在相应邻域上平凡。同理，对 $s\in S$，由 $Q(r'(s))P=P Q(r(\phi s))$，可将 $r'$ 的零化多项式传给 $r$。[Lean 源码 · 惯性与多项式取消](/?file=src%2FLib%2FPadicHodge%2FCharacters%2FUnramifiedPeriods.lean&view=source&end=61#L40)
 
-在 $\ell$ 上方，先把诱导位点的嵌入沿 $c$ 与 $\phi$ 重写。局部周期模上的对应线性映射仍有左逆，且在共同的局部开群上交织。潜在晶性用可容许表示对单射的传递判据从 $r'$ 传给 $r$。对相容的 Weil 对，$P$ 也交织线性 Frobenius，故用其在周期模上的单射性传递零化式。若另有 $PP'=I$，$P$ 是基变换同构，Hodge–Tate 跳跃沿该同构和相应的系数嵌入保持。[Lean 源码 · 局部周期、跳跃和 Frobenius](/?file=src%2FLib%2FPadicHodge%2FCharacters%2FUnramifiedPeriods.lean&view=source&end=76#L62)
+在 $\ell$ 上方，将诱导位点的嵌入沿 $c$ 与 $\phi$ 重写。局部周期模上的线性映射仍有左逆，且在共同的局部开群上交织。可容许性沿单射的传递把潜在晶性从 $r'$ 传给 $r$。对相容的 Weil 对，$P$ 也交织线性 Frobenius，故周期模上的单射性传递零化式。若另有 $PP'=I$，$P$ 给出基变换同构，Hodge–Tate 跳跃沿该同构及对应的系数嵌入保持。 [沿单射传递可容许性](/proof/notes?file=src%2FLib%2FPadicHodge%2FCrystalline%2FRegularityFrobenius.lean#l107-isadmissibleof_jointly_injective) · [沿单射传递零化式](/proof/notes?file=src%2FLib%2FPadicHodge%2FCrystalline%2FRegularityFrobenius.lean#l175-iskilledbyof_jointly_injective) · [Lean 源码 · 局部周期、跳跃和 Frobenius](/?file=src%2FLib%2FPadicHodge%2FCharacters%2FUnramifiedPeriods.lean&view=source&end=76#L62)
 
 [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FCharacters%2FUnramifiedPeriods.lean&view=source&end=76#L43)
 
@@ -34,11 +34,11 @@ $U$ 是有限维代数中的单位，所以其幂满足某个常数项非零的�
 
 设 $T$ 为有限自由的 $\mathbb Z_p$ 代数，且 $(1-a)^e$ 被 $p$ 整除。令 $\alpha=1\otimes a$，$\varphi$ 为周期环上的 Frobenius。目标先构造单位 $y$ 使 $\alpha\varphi(y)=y$。
 
-记 $L(x)=\alpha\varphi(x)-x$。已知 $\varphi-1$ 在 $A_{\inf}$ 上满射，张量 $T$ 后仍满射。对任意余项 $v$，可先解 $(\varphi-1)x=v$，则 $v=L(x)+(1-\alpha)\varphi(x)$。因为 $L$ 与乘 $1-\alpha$ 交换，重复这一步 $e$ 次后得到 $v=L(n)+(1-\alpha)^e w$。后项被 $p$ 整除，故 $L$ 模 $p$ 满射。环的 $p$ 进完备性和 $L$ 保持 $p$ 的标量乘法，允许逐次提升解，从而 $L$ 满射。
+令 $L(x)=\alpha\varphi(x)-x$。$\varphi-1$ 在 $A_{\inf}$ 上满射，张量 $T$ 后仍满射。给定余项 $v$，先解 $(\varphi-1)x=v$，则 $v=L(x)+(1-\alpha)\varphi(x)$。因为 $L$ 与乘 $1-\alpha$ 交换，重复 $e$ 次得 $v=L(n)+(1-\alpha)^e w$。后项被 $p$ 整除，故 $L$ 模 $p$ 满射。环的 $p$ 进完备性以及 $L$ 与乘 $p$ 交换，使解可逐次提升，故 $L$ 满射。 [Frobenius 减恒等的满射性](/proof/notes?file=src%2FLib%2FPadicHodge%2FPeriodRings%2FThetaKernel.lean#l209-ainfexists_frobend_sub_xi_pow_mul_eq)
 
 取 $L(x)=1$，令 $y=1+(1-\alpha)x$。则 $L(1)=\alpha-1$、$L((1-\alpha)x)=1-\alpha$，故 $L(y)=0$。$1-\alpha$ 模 $p$ 幂零且环 $p$ 进完备，故属于 Jacobson 根基。因此 $y$ 是单位。[Lean 源码 · 逐次求解与单位解](/?file=src%2FLib%2FPadicHodge%2FCharacters%2FUnramifiedPeriods.lean&view=source&end=134#L116)
 
-对 $m\in\mathrm{FrobGal}$，因其与 $\varphi$ 交换且固定 $\alpha$，$m(y)$ 也满足相同方程。故 $m(y)/y$ 由 $\varphi$ 固定。$A_{\inf}$ 的 Frobenius 不动部分为 $\mathbb Z_p$，且张量自由模 $T$ 保持这一核，所以这个比值来自 $T$。
+对 $m\in\mathrm{FrobGal}$，其作用与 $\varphi$ 交换且固定 $\alpha$，故 $m(y)$ 也满足同一方程。因此 $m(y)/y$ 由 $\varphi$ 固定。$A_{\inf}$ 中 Frobenius 的不动部分为 $\mathbb Z_p$。张量自由模 $T$ 保持这一核，故比值来自 $T$。 [Frobenius 在周期环上的不动点](/proof/notes?file=src%2FLib%2FPadicHodge%2FPeriodRings%2FThetaKernel.lean#l103-exists_algebramap_eq_of_frobenius_eq)
 
 若 $(s,k)$ 为 Weil 对，$(k,s)$ 的合成作用在 Witt 剩余环上为恒等。因此上述属于 $T$ 的比值在剩余环中等于 $1$。该系数嵌入在张量后仍单射，且 $y$ 的剩余像仍可逆，故比值本身为 $1$。于是 $\varphi^k s(y)=y$。结合 $\alpha\varphi(y)=y$ 的迭代式，得到 $s(y)=\alpha^k y$。[Lean 源码 · Frobenius 不动点和 Weil 对](/?file=src%2FLib%2FPadicHodge%2FCharacters%2FUnramifiedPeriods.lean&view=source&end=147#L135)
 

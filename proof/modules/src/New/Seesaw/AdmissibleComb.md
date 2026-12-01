@@ -8,7 +8,7 @@
 
 ### L20 IsAdmissibleComb.of_sum
 
-若在有限集 $S$ 上已经给出系数 $c_x$，满足 $d c_x$ 的整性和 $\sum_{x\in S}|\sigma(c_x)|\le B$ 的条件，则令 $r_x=c_x$ 对 $x\in S$，其余取零。零系数整且不贡献大小，故该系数族给出所需的可容许组合。 [Lean 源码 · 将有限集上的系数以零扩张](/?file=src%2FNew%2FSeesaw%2FAdmissibleComb.lean&view=source&end=22#L20)
+设有限集 $S$ 上的系数为 $c_x$，每个 $d c_x$ 在模数外整，且在启用大小条件时满足 $\sum_{x\in S}|\sigma(c_x)|\le B$。令 $r_x=c_x$ 对 $x\in S$ 成立，其余取零。零系数整且不贡献大小，因此该系数族给出可容许组合。 [Lean 源码 · 将有限集上的系数以零扩张](/?file=src%2FNew%2FSeesaw%2FAdmissibleComb.lean&view=source&end=22#L20)
 
 ### L24 IsAdmissibleComb.single
 

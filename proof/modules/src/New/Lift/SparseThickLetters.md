@@ -10,7 +10,7 @@
 
 设 $q=\sum_k a_kX^k$，且 $q(\beta_{s,0})=0$，其中 $\beta_{s,0}$ 是潜在晶体周期上的线性惯性算子。要证 $\sum_k a_k s^k x\in zM$，$x$ 在 Kisin 模中。正规性保证各 $s^k$ 保持 $M$。对一个晶体形式 $\mu$，定义共轭形式 $\mu_k$，使 $\mu(s^k x)=s^k\mu_k(x)$。在近单位元固定的晶体周期上，因 $s$ 的 Weil 次数为零，$\mu_k$ 的周期延拓正对应于先作用 $\beta_{s,0}^k$ 再取 $\mu$。由 $q(\beta_{s,0})=0$ 和潜在晶体可容许性提供的周期张成，$\sum_k a_k\mu_k=0$，先在整格生成元上，再在分式张成空间上成立。 [Lean 源码 · 线性惯性在形式上的关系](/?file=src%2FNew%2FLift%2FSparseThickLetters.lean&view=source&end=58#L40)
 
-于是要估计的形式值等于 $\sum_k a_k(s^k-1)\mu_k(x)$。各 $s^k$ 固定 Witt 系数，并把 $z$ 乘一个单位，双交换环中的差分均带 $z$ 因子。框架定理先清除每个形式值的 $E$ 分母，再用整除判据得到整个向量可在 $M$ 内除以 $z$。此处利用 $z\mid E^h r$ 蕴含 $z\mid r$。 [Lean 源码 · 应用框架的整除判据](/?file=src%2FNew%2FLift%2FSparseThickLetters.lean&view=source&end=61#L43)
+因此所求形式值等于 $\sum_k a_k(s^k-1)\mu_k(x)$。各 $s^k$ 固定 Witt 系数，并把 $z$ 乘一个单位，故图卡双交换子环中的差分在正周期环中可被 $z$ 整除。框架定理允许先用 $E$ 的幂清除形式值的分母，再由各形式值的整除推出整个向量在 $M$ 内可被 $z$ 整除。用到的标量整除判据是 $z\mid E^h r$ 蕴含 $z\mid r$，前者在正周期环中检验，后者在 $A_{\inf}$ 中成立。 [图卡双交换子环的 Galois 差分被 z 整除](/proof/notes?file=src%2FLib%2FPadicHodge%2FWachKisin%2FChartScalars.lean#l221-liftchartz_dvd_sub) · [周期格的框架定理](/proof/notes?file=src%2FLib%2FPadicHodge%2FWachKisin%2FFrameTheorem.lean#l52-liftkummerchartjumplatticeframe_theorem) · [Lean 源码 · 应用框架的整除判据](/?file=src%2FNew%2FLift%2FSparseThickLetters.lean&view=source&end=61#L43)
 
 ### L67 Lift.TameChart.aeval_linearFrob_extLattice_eq_zero
 
@@ -58,9 +58,9 @@ $\bar\xi$ 阶为 $e$，所以各 $1\le j<e$ 给出不同的根候选。$\bar Q$ 
 
 ### L253 Lift.KummerChart.PairingSide.SidePairing.scaledCupBounds_sparse_thick
 
-大跳跃字母取 $\beta_i=b$，其他取 $G$，后者满足 $G+V\le\eta$。假定没有三个大跳跃字母在 Frobenius 轨道上依次相隔 $1$ 至 $J$ 步。取切点为向前 $J$ 步都没有大跳跃的字母。如果从 $i$ 向后第 $J+1$ 个字母不是切点，则它前方呈现了一个向后距离在 $1,\ldots,J$ 的大跳跃字母。若这个大跳跃字母也不是切点，再往前看会见到另一个大跳跃。此时往后第 $J+1$ 个字母必为切点，否则会形成被排除的三连。因此总能在向后 $2J+1$ 步内找到切点。 [Lean 源码 · 切点的存在](/?file=src%2FNew%2FLift%2FSparseThickLetters.lean&view=source&end=264#L248)
+大跳跃字母取 $\beta_i=b$，其他取 $G$，且 $G+V\le\eta$。记 $i_{-a}$ 为从 $i$ 沿 Frobenius 逆向走 $a$ 步的字母。假定不存在沿正向出现的三次大跳跃，其相邻两次均相距 $1$ 至 $J$ 步。切点定义为正向接下来的 $J$ 步都没有大跳跃的字母。若 $i_{-(J+1)}$ 不是切点，就有大跳跃字母 $i_{-a}$，其中 $1\le a\le J$。若 $i_{-a}$ 也不是切点，则它正向一至 $J$ 步内还有一次大跳跃。此时 $i_{-(a+J+1)}$ 必是切点。否则它之后的 $J$ 步内会有一次大跳跃，位于 $i_{-a}$ 之前一至 $J$ 步，从而构成所排除的三连。故在逆向 $2J+1$ 步内总能找到一个切点。 [Lean 源码 · 切点的存在](/?file=src%2FNew%2FLift%2FSparseThickLetters.lean&view=source&end=264#L248)
 
-在当前字母与最近切点之间，正向后距离 $a>0$ 的大跳跃字母既不能靠切点太近，又能迫使其后退 $J+1$ 步处是切点。因此若它出现，就在距离 $l_i-J-1$ 处。区间中至多有它和当前字母两个大跳跃。若它们符号一致，适用普通区间。若相反，则以非当前位置为特殊层，间隔恰为 $J+1$，且在它往后的区间均为小跳跃。取 $s_i=0$、$n=2W$、中间跳跃界 $2W$、$s_0=\lfloor3b/5\rfloor$。由 $b\ge11(p^J+1)W$，有 $s_0+2W\sum_{a=0}^{J}p^a<b$，满足长间隔分支。余下的成本条件来自 $4(J+1+d+\lfloor\log_p(2b)\rfloor)W\le X$，代入切点界可用指数 $10^4X(J+1)$。 [Lean 源码 · 两种区间和常数](/?file=src%2FNew%2FLift%2FSparseThickLetters.lean&view=source&end=270#L261)
+令 $l_i$ 是最近切点的逆向距离。若距离 $0<a<l_i$ 处有大跳跃，则依切点定义有 $l_i-a\ge J+1$。该大跳跃字母处还不是切点，上一段的论证给出 $i_{-(a+J+1)}$ 是切点，故 $l_i\le a+J+1$。合起来恰为 $a=l_i-J-1$。因此区间中至多有它和当前字母两个大跳跃。两者符号一致时用普通区间。若符号相反，假设保证图卡无分歧且 $p\ge7$。以非当前位置为特殊层，特殊层到切点的间隔为 $J+1$，中间均为小跳跃。取 $s_i=0$、$n=2W$、中间跳跃界 $2W$、$s_0=\lfloor3b/5\rfloor$。由 $b\ge11(p^J+1)W$，有 $s_0+2W\sum_{a=0}^{J}p^a<b$，满足长间隔分支。余下的成本条件来自 $4(J+1+d+\lfloor\log_p(2b)\rfloor)W\le X$，代入切点界可用指数 $10^4X(J+1)$。 [Lean 源码 · 两种区间和常数](/?file=src%2FNew%2FLift%2FSparseThickLetters.lean&view=source&end=270#L261)
 
 [Lean 源码](/?file=src%2FNew%2FLift%2FSparseThickLetters.lean&view=source&end=270#L253)
 

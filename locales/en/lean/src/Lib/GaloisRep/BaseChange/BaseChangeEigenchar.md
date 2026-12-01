@@ -1,0 +1,342 @@
+# Mathematical notes on `BaseChangeEigenchar.lean`
+
+Source file `src/Lib/GaloisRep/BaseChange/BaseChangeEigenchar.lean`
+
+Declarations identified: 7.
+Declarations shown in the original Lean: 5.
+
+See the Lean context at the end for file-level parameters and notation.
+
+> Known result: cyclic base change of prime degree for definite unitary groups (weak lift, local
+> matching). Only existence is proved, for a lift from U(n) over E to U(n) over E' (not GL_n), with
+> E'/E tame and E containing enough roots of unity. Hecke polynomials match where the place splits
+> completely and an auxiliary character is trivial, tame types are kept, and class sums are compared
+> directly, without stabilisation. Source: J.-P. Labesse, Changement de base CM et séries discrètes,
+> in On the stabilization of the trace formula, 2011, Cor. 5.3, and Cohomologie, stabilisation et
+> changement de base, Astérisque 257, 1999; J. Arthur and L. Clozel, Simple algebras, base change, and
+> the advanced theory of the trace formula, Ann. Math. Studies 120, 1989; local matching after P.
+> Scholze, The Langlands-Kottwitz approach for some simple Shimura varieties, 2013, Prop. 2.1 (norms
+> inverted inside O[γ]) and J.-P. Labesse, Fonctions élémentaires et lemme fondamental pour le
+> changement de base stable, Duke Math. J. 61, 1990.
+> 
+> This file: Twisted trace over E' is proportional to trace over E for matching functions. Existence
+> of weak prime-degree base change for definite unitary groups with matched local data. Base change
+> keeps a pro-p Iwahori eigencharacter, composed with the norm.
+
+## `twisted_trace_identity`
+
+> Twisted trace identity for a step E'/E: if norm-one elements of integral K are σ-coboundaries
+> and L ≤ K is open, σ-stable, there are c ≠ 0 and a σ-intertwiner t on base-changed forms with
+> tr(T't) = c tr T for operators of matching pairs (f, φ).
+
+**Lemma**
+
+For any parameter of type $\mathord{\text{Gal}}\left(\frac{E'}{E}\right)$ $\sigma$, parameter $\kappa$, parameter $K$, $L$, parameter of type $\mathord{\text{L.IsOpen}}$ $\mathord{\text{oL}}$, assuming $n$ is a finite type and $\sigma$ does not equal $1$ (denoted by $\mathord{\text{hσ}}$) and an instance of $\mathord{\text{IsStep}}\left(\left(E := E\right), E', \mu\right)$ is available and $K$ is less than or equal to $\mathord{\text{Kf}}\left(\mathord{\text{\_}}, n\right)$ (denoted by $\mathord{\text{hK}}$) and $L$ is less than or equal to $K$ (denoted by $\mathord{\text{hL}}$) and $\mathord{\text{L.comap}}\left(\mathord{\text{galoisGf}}\left(\sigma\right)\right)$ equals $L$ (denoted by $\mathord{\text{σL}}$) and For any parameter $s$, if $s$ belongs to $K$ and $\mathord{\text{twistedNorm}}\left(\mathord{\text{galoisGf}}\left(\sigma\right), \mathord{\text{finrank}}\left(E, E'\right), s\right)$ equals $1$, then There exists parameter $t$ such that $t$ belongs to $K$ and $\mathord{\text{galoisGf}}\left(\sigma, t\right)$ equals $s^{-1} \cdot t$ (denoted by $\mathord{\text{coh}}$), There exists parameter $c$ such that $c$ does not equal $0$ and (There exists parameter of type $\mathord{\text{End}}\left(\mathbb{C}, \mathord{\text{\_}}\right)$ $t$ such that (For any parameter $g$, $\psi$, $t\left(\mathord{\text{formTranslation}}\left(\mathord{\text{\_}}, \mathord{\text{\_}}, g, \psi\right)\right)$ equals $\mathord{\text{formTranslation}}\left(\mathord{\text{\_}}, \mathord{\text{\_}}, \mathord{\text{galoisGf}}\left(\sigma, g\right), t\left(\psi\right)\right)$) and (There exists parameter $h$ such that For any parameter $f$, $\varphi$, if $\mathord{\text{IsMatchingPair}}\left(\mathord{\text{adeleMap\_star}}\left(\sigma\right), \mathord{\text{finrank}}\left(E, E'\right), 1, \mathord{\text{normKer}}\left(\mathord{\text{\_}}, \mu\right), \mathord{\text{baseChangeGf}}, K, f, \varphi\right)$ holds, then For any parameter $T$, $T'$, if $\mathord{\text{IsOperatorOf}}\left(\mathord{\text{stdSpace}}\left(E, n\right).\mathord{\text{formTranslation}}\left(\kappa\right), \mathord{\text{L.comap}}\left(\mathord{\text{baseChangeGf}}\right), T, f\right)$ holds and $\mathord{\text{IsOperatorOf}}\left(\mathord{\text{stdSpace}}\,\ldots.\mathord{\text{formTranslation}}\left(\mathord{\text{κ.baseChange}}\right), L, T', \varphi\right)$ holds, then $\left(T' \cdot \mathord{\text{t.restrict}}\left(h\right)\right).\mathord{\text{trace}}\left(\mathbb{C}, \mathord{\text{\_}}\right)$ equals $c \cdot \mathord{\text{T.trace}}\left(\mathbb{C}, \mathord{\text{\_}}\right)$)).
+
+$$
+\begin{gathered}
+\forall\, \left[\mathord{\text{Fintype}}\left(n\right)\right],\; \sigma : \mathord{\text{Gal}}\left(\frac{E'}{E}\right),\; \mathord{\text{hσ}} : \sigma \ne 1,\; \left[\mathord{\text{IsStep}}\left(\left(E := E\right), E', \mu\right)\right],\; \kappa,\; K, L,\; \mathord{\text{hK}} : K \le \mathord{\text{Kf}}\left(\mathord{\text{\_}}, n\right),\; \mathord{\text{hL}} : L \le K,\; \mathord{\text{oL}} : \mathord{\text{L.IsOpen}},\; \mathord{\text{σL}} : \mathord{\text{L.comap}}\left(\mathord{\text{galoisGf}}\left(\sigma\right)\right) = L,\; \mathord{\text{coh}} : \forall\, s,\quad s \in K \Longrightarrow \mathord{\text{twistedNorm}}\left(\mathord{\text{galoisGf}}\left(\sigma\right), \mathord{\text{finrank}}\left(E, E'\right), s\right) = 1 \Longrightarrow \left(\exists\, t,\quad t \in K \land \mathord{\text{galoisGf}}\left(\sigma, t\right) = s^{-1} \cdot t\right), \\
+\exists\, c,\quad c \ne 0 \land \left(\exists\, t : \mathord{\text{End}}\left(\mathbb{C}, \mathord{\text{\_}}\right),\quad \left(\forall\, g, \psi,\quad t\left(\mathord{\text{formTranslation}}\left(\mathord{\text{\_}}, \mathord{\text{\_}}, g, \psi\right)\right) = \mathord{\text{formTranslation}}\left(\mathord{\text{\_}}, \mathord{\text{\_}}, \mathord{\text{galoisGf}}\left(\sigma, g\right), t\left(\psi\right)\right)\right) \land \left(\exists\, h,\quad \forall\, f, \varphi,\quad \mathord{\text{IsMatchingPair}}\left(\mathord{\text{adeleMap\_star}}\left(\sigma\right), \mathord{\text{finrank}}\left(E, E'\right), 1, \mathord{\text{normKer}}\left(\mathord{\text{\_}}, \mu\right), \mathord{\text{baseChangeGf}}, K, f, \varphi\right) \Longrightarrow \left(\forall\, T, T',\quad \mathord{\text{IsOperatorOf}}\left(\mathord{\text{stdSpace}}\left(E, n\right).\mathord{\text{formTranslation}}\left(\kappa\right), \mathord{\text{L.comap}}\left(\mathord{\text{baseChangeGf}}\right), T, f\right) \Longrightarrow \mathord{\text{IsOperatorOf}}\left(\mathord{\text{stdSpace}}\,\ldots.\mathord{\text{formTranslation}}\left(\mathord{\text{κ.baseChange}}\right), L, T', \varphi\right) \Longrightarrow \left(T' \cdot \mathord{\text{t.restrict}}\left(h\right)\right).\mathord{\text{trace}}\left(\mathbb{C}, \mathord{\text{\_}}\right) = c \cdot \mathord{\text{T.trace}}\left(\mathbb{C}, \mathord{\text{\_}}\right)\right)\right)\right)
+\end{gathered}
+$$
+
+**Lean declaration (line 33)**
+
+```lean
+lemma twisted_trace_identity [Fintype n] {σ : Gal(E'/E)} (hσ : σ ≠ 1) [IsStep (E := E) E' μ] κ {K L}
+    (hK : K ≤ Kf _ n) (hL : L ≤ K) (oL : L.IsOpen) (σL : L.comap (galoisGf σ) = L) (coh : ∀ s ∈ K,
+  twistedNorm (galoisGf σ) (finrank E E') s = 1 → ∃ t ∈ K, galoisGf σ t = s⁻¹ * t) : ∃ c ≠ 0, ∃ t :
+  End ℂ _, (∀ g ψ, t (formTranslation _ _ g ψ) = formTranslation _ _ (galoisGf σ g) (t ψ)) ∧ ∃ h,
+  ∀ f φ, IsMatchingPair (adeleMap_star σ) (finrank E E') 1 (normKer _ μ) baseChangeGf K f φ →
+  ∀ T T', IsOperatorOf ((stdSpace E n).formTranslation κ) (L.comap baseChangeGf) T f → IsOperatorOf
+  ((stdSpace ..).formTranslation κ.baseChange) L T' φ → (T' * t.restrict h).trace ℂ _ =
+  c * T.trace ℂ _
+```
+
+## `IsWeakBaseChange`
+
+> Weak base change: Z is finite and, for u above w ∉ Z ∪ Z̄, sphericity passes from f to f' at
+> `IsStepUnramifiedAt` places, and Hecke polynomials at split `IsMatched` places.
+
+**Definition of the proposition**
+
+For any parameter $\mu$, parameter $M$, $M'$, parameter $Z$, parameter of type $\mathord{\text{Gf}}\left(E, n\right) \to M \to \mathbb{C}$ $f$, parameter of type $\mathord{\text{Gf}}\left(E', n\right) \to M' \to \mathbb{C}$ $f'$, assuming $n$ is a finite type, $\mathord{\text{Set.Finite}}\left(Z\right)$ holds and (For any parameter $w$, if $w$ does not belong to $\mathord{\text{Z.conjClosure}}$, then For any parameter $u$, if $\mathord{\text{.below}}\left(E, u\right)$ equals $w$, then (if $\mathord{\text{IsStepUnramifiedAt}}\left(E', \mu, w\right)$ holds and $f$ belongs to $\mathord{\text{sphericalAt}}\left(\mathord{\text{rightRegular}}\left(\mathbb{C}\,\ldots\right), w\right)$, then $f'$ belongs to $\mathord{\text{sphericalAt}}\left(\mathord{\text{rightRegular}}\left(\mathbb{C}\,\ldots\right), u\right)$) and (if $\mathord{\text{IsMatched}}\left(E', \mu, w\right)$ holds, then For any parameter $\mathord{\text{hw}}$, $P$, if $\mathord{\text{HasHeckePolyAt}}\left(f, w, \mathord{\text{hw}}, P\right)$ holds, then There exists parameter $\mathord{\text{hu}}$ such that $\mathord{\text{HasHeckePolyAt}}\left(f', u, \mathord{\text{hu}}, P\right)$ holds)).
+
+$$
+\begin{gathered}
+\forall\, \left[\mathord{\text{Fintype}}\left(n\right)\right],\; \mu,\; M, M',\; Z,\; f : \mathord{\text{Gf}}\left(E, n\right) \to M \to \mathbb{C},\; f' : \mathord{\text{Gf}}\left(E', n\right) \to M' \to \mathbb{C}, \\
+\mathord{\text{Set.Finite}}\left(Z\right) \land \left(\forall\, w,\quad w \notin \mathord{\text{Z.conjClosure}} \Longrightarrow \left(\forall\, u,\quad \mathord{\text{.below}}\left(E, u\right) = w \Longrightarrow \left(\mathord{\text{IsStepUnramifiedAt}}\left(E', \mu, w\right) \Longrightarrow f \in \mathord{\text{sphericalAt}}\left(\mathord{\text{rightRegular}}\left(\mathbb{C}\,\ldots\right), w\right) \Longrightarrow f' \in \mathord{\text{sphericalAt}}\left(\mathord{\text{rightRegular}}\left(\mathbb{C}\,\ldots\right), u\right)\right) \land \left(\mathord{\text{IsMatched}}\left(E', \mu, w\right) \Longrightarrow \left(\forall\, \mathord{\text{hw}}, P,\quad \mathord{\text{HasHeckePolyAt}}\left(f, w, \mathord{\text{hw}}, P\right) \Longrightarrow \left(\exists\, \mathord{\text{hu}},\quad \mathord{\text{HasHeckePolyAt}}\left(f', u, \mathord{\text{hu}}, P\right)\right)\right)\right)\right)\right)
+\end{gathered}
+$$
+
+**Lean declaration (line 120)**
+
+```lean
+def IsWeakBaseChange [Fintype n] μ {M M'} Z (f : Gf E n → M → ℂ) (f' : Gf E' n → M' → ℂ) :=
+  Set.Finite Z ∧ ∀ w ∉ Z.conjClosure, ∀ u, .below E u = w → (IsStepUnramifiedAt E' μ w →
+  f ∈ sphericalAt (rightRegular ℂ ..) w → f' ∈ sphericalAt (rightRegular ℂ ..)
+  u) ∧ (IsMatched E' μ w → ∀ hw P, HasHeckePolyAt f w hw P → ∃ hu, HasHeckePolyAt f' u hu P)
+```
+
+## `IsLocalMatching`
+
+> Matching local data above a finite set Z: retracts G, G' of the adelic groups, compatible
+> levels L, L', and bi-invariant functions F_j, F'_j that form pairs for j ∈ P at a level
+> where σ-cocycles split.
+
+This declaration is shown in the original Lean. Unsupported term let.
+
+**Lean declaration (line 128)**
+
+```lean
+def IsLocalMatching μ Z {G G' J} [Group G] [Group G'] a a' L L' P (F : J → G → ℂ) (F' : J → G' →
+  ℂ) := ∃ σ ≠ (1 : Gal(E''/E₁)), ∃ r r', ((∀ j, IsBiInvariant L (F j) ∧ IsBiInvariant L' (F' j)) ∧
+  IsLocalRetraction a r Z ∧ IsLocalRetraction a' r' (placesAbove _ Z) ∧ Z.Finite ∧ ∀ k, r' (galoisGf
+  σ k) ∈ L' ↔ r' k ∈ L') ∧ let M := L'.comap r'; M.comap baseChangeGf = L.comap r ∧ M.IsOpen ∧
+    ∃ K ∈ Set.Icc M (localLevel n' (placesAbove _ Z)), CocyclesSplit (finrank E₁ E'') (idem
+    (placesAbove _ Z)) K (galoisGf σ) ∧ P ⊆ {j | IsMatchingPairAbove σ μ Z K (F j ∘ r) (F' j ∘ r')}
+```
+
+## `isLocalMatching_empty`
+
+> For a step (E'/E, μ), the constant functions 1 on trivial local groups are matching local
+> data (`IsLocalMatching`) above the empty set of places.
+
+This declaration is shown in the original Lean. Unsupported symbol ∅.
+
+**Lean declaration (line 139)**
+
+```lean
+lemma isLocalMatching_empty : IsLocalMatching (G := Unit) μ ∅ 1 (1 :
+  Unit →* Gf E' n') ⊤ ⊤ {()} 1 1 := hμ.exists_gal_ne_one.imp fun _ ↦
+  (⟨·, 1, 1, by simp [IsLocalRetraction, Gf.trivialOn, placesAbove, IsBiInvariant, Set.toFinite,
+  localLevel, CocyclesSplit, IsMatchingPair, IsNormRoot, IsRootQuotient, twistedNorm_map_eq_prod,
+  isOpen_iff_eventually, show idem ∅ = (0 : 𝔸f E') by aesop]; rfl⟩)
+```
+
+## `exists_isWeakBaseChange_of_matching`
+
+> Base change along a step: given matching local data with commuting operators A_j, A'_j, P stable
+> under the A_{o(i)}, and A_{j₀} of nonzero trace on stable spaces through f of generalised
+> eigenvalues θ, some weak base change eigenform in the image of A'_{j₀} has eigenvalues θ.
+> 
+> Known result: Cyclic base change of prime degree for definite unitary groups (weak lift, local
+> matching).
+
+This declaration is shown in the original Lean. Unsupported term let.
+
+**Lean declaration (line 151)**
+
+```lean
+lemma exists_isWeakBaseChange_of_matching [Fintype n] {μ} [hμ : IsStep (E := E) E' μ] [StablyUnram
+  E'] {κ} f {Z G G'} [Group G] [Group G'] {a : G →* _} {a' : G' →* _} {L L'} {ι J : Type} {P F F'}
+  (hM : IsLocalMatching μ Z a a' L L' P F F') (o : ι → J) (θ : ι → ℂ) j₀ (h₀ : j₀ ∈ P)
+  : let ρ := ((stdSpace ..).formTranslation κ).comp a; let ρ' :=
+      ((stdSpace E' n).formTranslation κ.baseChange).comp a'
+    let A j := heckeFun ρ L (F j); let A' j := heckeFun ρ' L' (F' j); let V := levelSpace ρ L
+        let V' := levelSpace ρ' L'; (∀ i j, (∀ x ∈ V, A i (A j x) = A j (A i x)) ∧ ∀ x ∈ V',
+          A' i (A' j x) = A' j (A' i x)) → (∀ i, ∀ j ∈ P, ∃ k ∈ P, (∀ x ∈ V, A (o i) (A j x) =
+          A k x) ∧ ∀ x ∈ V', A' (o i) (A' j x) = A' k x) → (∀ W : Subrepresentation ρ,
+          f ∈ W → let U := (V ⊓ ⨅ i, (A (o i)).maxGenEigenspace (θ i)) ⊓ W.1; Module.Finite ℂ U →
+            ∀ h, ((A j₀).restrict h).trace ℂ U ≠ 0) → ∃ g H, IsEigenform g.1 H ∧
+          IsWeakBaseChange μ Z f.1 g.1 ∧ g ∈ V' ∧ g ∈ V'.map (A' j₀) ∧ ∀ i, A' (o i) g = θ i • g :=
+  hM.elim fun σ ⟨hσ, r, r', ⟨hF, ha, ha', hZ, _⟩, hL, O, K, ⟨MK, KZ⟩, coh, Q⟩ c M pos ↦ by
+  choose m mK l n₄ un using exists_baseChange_level hσ f.2.1
+  let B w := w ∉ Z.conjClosure ∧ ∀ u ∈ placesAbove _ {w}, m u = Kw ..
+  let X := {w | B w ∧ w.IsSplit ∧ IsMatched E' μ w}
+  let N := localLevel n (placesAbove _ Z)ᶜ m
+  let 𝓛 := L'.comap r' ⊓ N
+  have kK : K ⊓ N ≤ _ := fun g h ↦ mem_Kf_iff.2 fun u ↦ by_cases (KZ h.1 u) (mK u <| h.2 u ·)
+  obtain ⟨LK, oM⟩ := inf_le_inf_right N MK, ha'.2.2 ▸ L'.ker_le_comap r'
+  let X' := {u // u.IsSplit ∧ u ∉ placesAbove _ Z ∧ maxCompactAt n u ≤ 𝓛}
+  have kv {w S} (h : B w) (s : S ⊆ placesAbove E' {w} := by simp [placesAbove]) :
+    Kf .. ⊓ Gf.supportedOn n S ≤ 𝓛 := fun g k ↦ .imp (oM ·) mem_localLevel.2 (by
+    clear * - h k s; simp_all; grind [mem_Kf_iff, placesAbove, star_star, one_mem, below_star])
+  let j u (e : _ ∈ X) : X' := ⟨u, ne_of_apply_ne _ ((below_star u).trans_ne e.2.1), e.1.1, kv e.1⟩
+  choose Y y oX eZ _ eL using exists_remaining_places (S := Z) (T := X) (by grind) (·.2.1.2)
+  choose n₀ _ n₂ _ using l _ N (by rw [eZ])
+  have oL : 𝓛.IsOpen := O.inter n₀
+  obtain ⟨oZ, _, _, T, -, hT⟩ := (Gf.supportedOn_le_trivialOn (S :=
+    placesAbove _ Z) (by simp)).trans (eL ▸ trivialOn_le_localLevel), (stdSpace
+    ..).finite_formTranslation_levelSpace κ (K := 𝓛.comap _) (continuous_baseChangeGf.1 _ oL),
+    (stdSpace ..).finite_formTranslation_levelSpace κ.baseChange oL, exists_inf_trivialOn_le oL
+  choose e₁ w st cm R r₀ r₁ r₂ r₃ using exists_commuting_hecke_family a r (𝓛.comap _) (fun _ h ↦
+    baseChangeGf_mem_Kf.1 (kK (LK h))) (hF · |>.1) (·.2.2.1) (fun x : X ↦
+    ⟨x.2.1.1, fun _ h ↦ kv x.2.1 .rfl (h.imp baseChangeGf_mem_Kf.2 baseChangeGf_mem_supportedOn)⟩)
+    ha congr($hL ⊓ $((congrArg _ eL).trans (Subgroup.comap_inf ..))) (oZ <|
+    baseChangeGf_mem_supportedOn <| ha.1 ·) (c · · |>.1)
+  choose e₂ _ _ cm' R' u₀ u₁ u₂ u₃ using exists_commuting_hecke_family _ _ 𝓛 (LK.trans kK)
+    (hF · |>.2) (X := X') (·.2.1) (by simp [X']) ha' (eL ▸ rfl) (oZ <| ha'.1 ·) (c · · |>.2)
+  choose z z₀ t₀ htw tw tr using
+    twisted_trace_identity hσ κ kK LK oL (by ext; simp [*]) fun s h e ↦ by
+    obtain ⟨⟨t, a, c, H⟩, r, b, d, I⟩ := coh s h.1 e, n₂ s h.2 e
+    simp [eZ, ↓← idem_compl, ↓idem_smul_eq_iff_mem_trivialOn, mul_assoc, inv_mul_eq_one] at c d H I
+    use t * r, mul_mem ⟨a, trivialOn_le_localLevel (by simpa)⟩ ⟨MK (oM (by simpa)), b⟩
+    ext1 w
+    by_cases w ∈ placesAbove _ Z <;> simp [*, atPlace_galoisGf σ _ rfl, show w.comap σ ∈ placesAbove
+      E' Z ↔ w ∈ placesAbove _ Z by simp [placesAbove]]
+  choose D s₁ s₂ U hU s₃ using exists_hecke_stable_matching (n := n) (S := X) hσ fun _ ↦ .right
+  choose Θ f' v t₁ t₂ t₅ t₃ t₄ using exists_eigenvector_of_trace_identity st rfl (.map o fun y : Σ'
+    y : X × _, Σ' c, f ∈ End.eigenspace (heckeSplit _ y.1.2.2.1 y.2) c ↦ y.1) (.map o fun y ↦
+    (j _ (hU _ ▸ y.1.1.2), y.1.2)) (.inl j₀) _ (Sum.elim θ _) cm cm'
+    (by rw [e₁, iInf_sum, inf_inf_inf_comm]; exact (pos ⟨_ ⊓ _, fun k x h ↦
+    ⟨(w k).1 _ h.1, (Submodule.mem_iInf _).2 (End.mapsTo_maxGenEigenspace_of_comm ((w k).2 _) _ <|
+    (Submodule.mem_iInf _).1 h.2 ·)⟩⟩ ⟨fun g ↦ by simpa [Subtype.ext_iff] using! _root_.funext (n₄
+    fun u _ ↦ by_cases (by simp +contextual [placesAbove, or_imp, atPlace_baseChangeGf,
+    Gf.mem_trivialOn.1 g.2.1, Gf.atPlace_star_eq_one_iff.1]) (g.2.2.2 u)), (Submodule.mem_iInf
+    _).2 (End.eigenspace_le_maxGenEigenspace ·.2.2)⟩ (Submodule.finiteDimensional_of_le
+    (e₁.trans_ge fun _ ↦ .imp (·.1) (·.1))))) z₀ {t | ∃ᵉ (k ∈ P) (x ∈ D), R k t.1 x.1 ∧
+    R' k t.2 x.2} ⟨_, h₀, _, s₁, r₀ _, u₀ _⟩ (by rintro _ ⟨k, p, x, i, e, d⟩; exact ⟨tr _ _
+    (by convert (Q p).mul ((s₂ x i).mul (l Y _ rfl).2.2.2 ..) .. <;> simp [*, star_idem,
+    idem_mul_self, Set.preimage, mul_sub, sub_mul]; rfl) _ _ (r₁ _ e) (u₁ _ d),
+    Sum.forall.2 ⟨(M · k p |>.imp fun _ ⟨a, b, c⟩ ↦ ⟨a, x, i, r₂ _ e b, u₂ _ d c⟩), fun y ↦
+    ⟨k, p, _, s₃ _ x i .., r₃ _ e _ fun _ h ↦ oX (baseChangeGf_mem_supportedOn (Gf.supportedOn_mono
+    (by simp) h)), u₃ _ d _ (oX.trans' (by simp [Gf.supportedOn_mono, placesAbove, j, *]))⟩⟩⟩)
+  have eig (x : X') := (hasHeckePolyAt_iff x.2.1).2 ⟨levelSpace_anti x.2.2.2 f'.2, _, rfl,
+    (congr($(t₄ <| .inr ⟨x, ·⟩)))⟩
+  choose! H hH using (Exists.intro _ <| eig ⟨·, ·⟩)
+  use f', H, ⟨by simpa, .mp (tendsto_place_comap_cofinite _ hZ.cj.compl_mem_cofinite)
+    ((T.eventually_all.2 (by simp [↓eventually_and])).mono fun u b a p ↦ ⟨_,
+    hH u ⟨isSplit_of_q_prime p, a, (inf_le_inf_left _ (Gf.supportedOn_le_trivialOn b)).trans hT⟩⟩)⟩,
+    ⟨hZ, ?_⟩, (e₂.le f'.2).1, ⟨_, (e₂.le
+    v.2).1, t₅ ▸ rfl⟩, fun i ↦ congr($(t₄ _).1).trans congr($t₂ (.inl i) • _)
+  rintro _ a u rfl; use fun b
+    c ↦ by simpa [Subtype.ext_iff, -Gf.mem_supportedOn] using! levelSpace_anti (kv ⟨a,
+    un _ b (by simpa [LE.le, funext_iff] using c)⟩) f'.2
+  simp_rw [hasHeckePolyAt_iff (f := f)]; rintro b hw _ ⟨c, t, rfl, ht⟩
+  let x : X := ⟨_, ⟨a, un _ (fun u e ↦ ⟨⟨_, notMem_inertia_of_comap_ne ((b.2 u e).2 σ hσ)⟩,
+    fun _ _ ↦ (e ▸ b).1 _⟩) (by simpa [Subtype.ext_iff, funext_iff, LE.le] using! c)⟩, hw, b⟩
+  let P u := ∀ e i, Θ (.inr (j u e, i)) = t i
+  have h u (a : P u) : P (u.comap σ) := fun e i ↦ .trans (t₁ _ _ (let := σ.toAlgHom.toAlgebra
+    by ext ψ : 2; exact (map_heckeSplit _ _ t₀ fun _ _ ↦
+      htw ..).trans (heckeSplit_comp_baseChangeGf _ _ (fun y ↦ ⟨adeleMap ↑σ⁻¹ (singleAdele u y)
+      _, by erw [← adeleMap_apply, adeleMap_adeleMap, σ.toRingEquiv.comp_symm]; simp⟩)
+      (levelSpace_anti (kv e.1) (tw _ ψ.2)) fun k h ↦ by simp [Gf.eq_of_supportedOn h (one_mem _)
+      fun v ⟨a, b⟩ ↦ b.elim (v.ext (Ideal.comap_injective_of_surjective _ (MulAction.surjective σ)
+      congr($a.1)))]))) (a (below_comap σ u ▸ e) i)
+  exact ⟨_, (b.2 u rfl).1 ▸ _root_.funext ((((bijective_pow_gal hσ).2.exists.1
+    (FinPlace.exists_gal_comap_eq (hU x))).rec fun i ↦ (· ▸ i.1.rec (fun _ i ↦ congr($t₂
+    (.inr ⟨(x, i), _, End.mem_eigenspace_iff.2 (ht _)⟩))) fun _ ↦ h _) : P u) x.2) ▸ eig _⟩
+```
+
+## `isLocalMatching_proIwahori`
+
+> For a step (E'/E, μ), u split, the only place above a split w, and μ_w trivial: the
+> indicators of the pro-p Iwahori double cosets of N(t) at w and t at u are matching local
+> data (`IsLocalMatching`), paired for t strictly dominant.
+
+This declaration is shown in the original Lean. Unsupported symbol {.
+
+**Lean declaration (line 246)**
+
+```lean
+lemma isLocalMatching_proIwahori (h : ∀ u', .below E u' = u.below E ↔ u' = u) (hD : ∀ x,
+  μ (locIdele (u.below E) x) = 1) : IsLocalMatching (n' := n') μ {u.below E} (embedAtSplit hw)
+  (embedAtSplit hu) proIwahori proIwahori {t : dominantTorus | StrictMono (v <| t.1
+  · |>.1)} (fun t ↦ (iwahoriDoubleCoset (localNorm E u ∘ t)).indicator 1) fun t ↦
+  (iwahoriDoubleCoset t.1).indicator 1 := by
+  let ε := Fintype.equivFin n'
+  obtain ⟨Q, τ, hτ⟩ := isLocalRetraction_atSplit n' h hu hw, hμ.exists_gal_ne_one
+  obtain ⟨hs, C, -, T⟩ := (h _).1 (below_comap τ u), exists_isTameAtLevel_intAdeleMap hτ
+  obtain ⟨⟨c, _, hc⟩, hv, l⟩ := (T 0 (by simp) (by simp)).2.1,
+    v_locMap_eq_of_surjective _ hs τ.surjective,
+    (@Function.Semiconj.iterate_right (𝔸f E') _ (· u) _ _ (adeleMap_apply _ hs) · |>.eq)
+  have hσ x := by simpa using
+    (l ..).symm.trans congr($adeleMap_pow_finrank_eq_one (singleAdele u x) u)
+  set ρ := (reindexGL ε).toMonoidHom.comp (Gf.atPlace u); have tw δ : ρ _ = (ρ δ).map (locMap _
+    hs) := congr(reindexGL ε $(atPlace_galoisGf ..)); have tn := (map_twistedNorm _
+    tw · · |>.symm); have cp g : (ρ g).1.charpoly = _ := (charpoly_reindex ..).trans
+    (charpoly_map ..); refine have R := (by simp_all [IsLocalRetraction, ρ, ε, IsBiInvariant,
+      isBiInvariant_doubleCoset, isOpen_proIwahori, map_mem_proIwahori_iff_of_isometry]); ⟨τ, hτ,
+      (reindexGL ε).toMonoidHom.comp (Gf.atPlace _), ρ, R, SetLike.ext fun _ ↦
+      .symm (map_mem_proIwahori_iff_of_isEquiv (isEquiv_comap_locMap _ _)).symm,
+      isOpen_proIwahori.preimage (.comp (.units_map _ (by simp; fun_prop)) (by fun_prop)), _,
+      ⟨le_rfl, fun _ h ↦ by simpa [Q, mem_intGL, reindex_equiv ε.symm, ρ] using h.1⟩, fun δ s e ↦
+      (exists_coboundary_proIwahori hv (RingHom.ext hσ) (mem_Ô.1 c.2 _)
+      (by simpa [l] using congr(evalAt u ($hc + 1))) s (by simp_all)).imp' (embedAtSplit hu)
+      (by clear * - R tw; simp_all [← idem_compl, ↓idem_smul_eq_iff_mem_trivialOn,
+      IsLocalRetraction, ← R.2.2.1.2.2, mul_assoc]),
+      fun t ht ↦ ⟨by simp_all, fun | _, ⟨g, c, rfl⟩, _ => ((map_surjective (evalAt u) (⟨singleAdele
+      u ·, by simp⟩)).exists.1 (proIwahori_doubleCoset_match hv (RingHom.ext hσ) hμ.out.pos
+      (by fun_prop) (fun x e ↦ (adeleMap_galois_descent hτ (x := singleAdele u x)
+      (by ext1 o; obtain rfl | _ := em (o = u) <;> simp [*, ← (h _).ne, adeleMap_apply])).imp' (· _)
+      (by simp_all [← adeleMap_apply])) (isEquiv_comap_locMap _ rfl) (fun x b ↦ let n' : Ô E' :=
+        ⟨singleAdele u _, by simpa +contextual [mem_Ô, ← and_forall_ne u] using b.le⟩
+      have hm : ∀ o, reduceAt o n' = 0 := by simp +contextual [b, n', ← and_forall_ne u]
+      have t := T n' (Subtype.ext (mem_range_finAdeleIncl_iff.1 ⟨singleAdele _ (x - 1), by
+        simp +contextual [DFunLike.ext_iff, ← and_forall_ne u, n', h, adeleMap_apply]⟩ τ))
+        (by tauto)
+      (t.exists_norm (.inr isProfiniteRing_intAdeles) (x := 1 + n') (by simp [v.map_one_add_of_lt,
+        ← reduceAt_eq_zero, hm]) (by simp [t.1]) (by simp)).elim fun z ⟨d, _, hb⟩ ↦ ⟨z.map
+        ((evalAt u).domRestrict _).1, by simpa [hm, -map_sub] using map_dvd (reduceAt u) d, by
+        simpa [l, n'] using congr(evalAt u $hb)⟩) ht
+      (by simp_all [StrictMono, ← toNormedField.norm_lt_iff]) ?_ _ ⟨ρ g, c.imp (fun ⟨_, a, b⟩ ↦ ⟨_,
+      Set.mem_of_indicator_ne_zero a, b ▸ rfl⟩) (.imp' ρ (by simp_all)), cp g⟩)).elim fun y ⟨Z, B⟩ ↦
+      ⟨1 + idem {u} • (y - 1), (hμ.isNormRoot_of_one_side rfl (by simpa) (by simpa) (by simp_all)
+      (by simp [h, twistedNorm_map_eq_prod,
+      Polynomial.map_prod] at Z ⊢; convert Z; ext; simp [l])).imp_right fun H γ a b c ↦ (B _ (ρ a)
+      (b ▸ cp _) (.trans (congrArg (reindexAlgEquiv (LocField u) _ ε) (by simp [H _ a c]))
+      (aeval_algHom_apply (reindexAlgEquiv (LocField u) _ ε) ..).symm)).imp
+      (fun B g i k ↦ by exact if_congr (B _ (i ▸ rfl) (by simp [*])) rfl rfl) (by simp_all)⟩⟩⟩
+  ext1; simp; intro; erw [← adeleMap_apply, finAdeleIncl_adeleNorm, map_prod (evalAt _), prod_range,
+    ← (bijective_pow_gal hτ).prod_comp]; simp [← adeleMap_gal_pow, l]
+```
+
+## `exists_baseChange_isIwahoriEigen`
+
+> Base change along a step E'/E with compatible CM types, at a split w with μ_w = 1 and one
+> split place u above: if f has eigencharacter ξ at w, some eigenform f' over E' matches f off
+> w (`IsWeakBaseChange`) with eigencharacter ξ∘Nm at u.
+> 
+> Known result: Cyclic base change of prime degree for definite unitary groups (weak lift, local
+> matching).
+
+This declaration is shown in the original Lean. Unsupported symbol {.
+
+**Lean declaration (line 305)**
+
+```lean
+lemma exists_baseChange_isIwahoriEigen (h : ∀ u', .below E u' = u.below E ↔ u' = u)
+    (hD : ∀ x, μ (locIdele (u.below E) x) = 1) {m} [Fintype m] [StablyUnram E'] {κ f θ}
+    (H : IsIwahoriEigen (localFormRep (stdSpace E m) κ hw) (torusChar θ) f) : ∃ f' :
+  (stdSpace ..).forms κ.baseChange, ∃ P, IsEigenform f'.1 P ∧
+  IsWeakBaseChange μ {u.below E} f.1 f'.1 ∧ IsIwahoriEigen (localFormRep _ _ hu) (torusChar fun i ↦
+  (θ i).comp (localNorm E u)) f' := have ⟨_, s, _⟩ :=
+    exists_iwahoriHeckeHom_injective (localFormRep (stdSpace _ m) κ.baseChange hu) (v_uniformizer u)
+  by refine have dN n (t : Fin n → _) : localNorm E u ∘ t ∈ dominantTorus ↔ t ∈ dominantTorus :=
+      (by simp [dominantTorus, Monotone, ←
+      toNormedField.norm_le_iff]); have M a t := (by constructor <;> intros <;> simp only [*,
+        SetLike.coe_mem, hecke_dominant_eq_iwahoriDegree_smul, map_smul, compactMean_mem_levelSpace,
+        iwahori_operator_mul (ρ := localFormRep ..), smul_smul] <;> simp
+        <;> ring_nf); (exists_isWeakBaseChange_of_matching f (isLocalMatching_proIwahori hu h hD)
+        (·) (fun a ↦ iwahoriDegree a.1 * torusChar θ (localNorm E u ∘ a)) ⟨_, s.monotone⟩ s (by
+        simp +contextual [M, mul_comm, -hecke_dominant_eq_iwahoriDegree_smul]) (fun a t ht ↦ ⟨a *
+        t, by simpa using! a.2.mul_strictMono ht (by simp [zero_lt_iff]) (by simp), M a t⟩) fun _ y
+        _ ↦ trace_restrict_ne_zero (by simp [prod_ne_zero_iff]) (H.1 <| ·.le
+        ⟨⟨H.2.1, by simpa using fun a h ↦ ⟨1, by simp [*, H.2, mul_smul]⟩⟩, y⟩) fun _ h ↦
+        (Submodule.mem_iInf _).1 h.1.2 _).imp fun _ ⟨_, e, o, k, _, L⟩ ↦
+        ⟨_, e, o, ne_of_apply_ne _ e.1, k, by simpa [*, mul_smul, prod_eq_zero_iff, torusChar,
+        Pi.monoidHomMulEquiv, MonoidHom.comp_apply, coe_normAbsChar_locField] using L⟩
+```
+
+## Lean context
+
+```lean
+open Module Filter Matrix Polynomial Space U Matrix.Module
+
+variable {E E' n : Type} [Field E] [CMType E] [Field E'] [Algebra E E'] {μ : (𝔸f E)ˣ →* ℂˣ}
+  [CMOver E E'] {E₁ E'' : Type} {n'} [Field E₁] [CMType E₁] [Field E''] [Algebra E₁ E'']
+  [CMOver E₁ E''] [Fintype n']
+
+open Function in
+
+attribute [local implicit_reducible] stdSpace in
+
+attribute [local simp] Function.Injective _root_.Gf.atPlace RingHom.comp mul_assoc in
+
+variable [hμ : IsStep (E := E) E' μ] {u : FinPlace E'} {hw : (u.below E).IsSplit} (hu : u.IsSplit)
+
+open Finset Valued
+
+attribute [-simp] MonoidHom.coe_comp exists_const mem_levelSpace
+```

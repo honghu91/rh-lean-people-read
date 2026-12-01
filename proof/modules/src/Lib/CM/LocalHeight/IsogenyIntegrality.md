@@ -16,7 +16,7 @@
 
 若 $z+C'.t$ 在格外，将 $(X',Y')$ 的值用 $\sigma^{-1}$ 拉回。由 $a_1'=\sigma(a_1)$，它满足 $C$ 的曲线方程。用 exists_weierstrassP_eq_of_cubic 在 Weierstrass 坐标找出原像 $w$，置 $y=w-C.t$。两个 theta 值均非零，令 $\mu=\theta'(z)/\sigma(\theta(y))$。由 $\sigma_L^2=X\theta^2$、$G=Y\theta^3$，三个生成元各按对应的 $\mu,\mu^2,\mu^3$ 缩放。
 
-这同一 $y,\mu$ 可用于所有次数。由 sections_le_span_monomialSection，对给定次数的单项式张成作归纳，同时保留可微性。单项式取 $C'$ 中相同指数的截面，泰勒等式由 taylorAtZero_monomialSection，点值等式由三个生成元的缩放。零截面取零，加法取两提升之和，数乘则用 $\sigma$ 变换系数。泰勒级数与求值满足这些运算，得到所求截面。 [Lean 源码](/?file=src%2FLib%2FCM%2FLocalHeight%2FIsogenyIntegrality.lean&view=source&end=55#L39)
+同一组 $y,\mu$ 可用于所有次数。按同次数单项式截面的张成作归纳，同时保留可微性。单项式取 $C'$ 中相同指数的截面，Taylor 等式由 taylorAtZero_monomialSection 给出，点值等式由三个生成元的缩放给出。零截面取零，加法取两个提升之和，数乘用 $\sigma$ 变换系数。Taylor 级数和求值均与这些运算相容，给出所求截面。 [同次数单项式截面的张成](/proof/notes?file=src%2FLib%2FCM%2FSigma%2FPadicSeriesDefs.lean#l65-cmlatticesections_le_span_monomialsection) · [Lean 源码](/?file=src%2FLib%2FCM%2FLocalHeight%2FIsogenyIntegrality.lean&view=source&end=55#L39)
 
 ### L67 exists_val_coeff_le_val_eval
 
@@ -30,7 +30,7 @@
 \]
 逐个单项式用 monomialSection_eq 得到这两个多项式，再在线性组合下累加。若 $m$ 为偶数，再把这些单项式在 $C.t$ 处求值。只有纯 $\sigma_L^{m}$ 的项可贡献，因为 $\theta(C.t)=0$，且在次数为偶数时含一个 $G$ 的标准单项式仍有正次 theta 因子。因此 $f(C.t)=[X^{m/2}]P_0\cdot\sigma_L(C.t)^m$。
 
-令 $F(X)=4X^3+a_1^2X^2+4X$。把 exists_val_coeff_le_val_eval 用于 $P_0,P_1,F$。得到一个 $p$ 进整数 $x$，使三个多项式各自在 $x$ 的赋值都支配其所有系数。必有 $\|\iota_p(F(x))\|\ge1$。否则由二次与一次系数的界，$\|\iota_p(a_1^2)\|$ 与 $\|\iota_p(4)\|$ 都小于 $1$，非阿基米德三角不等式就给出 $\|\iota_p(a_1^4-64)\|<1$，与 norm_disc_eq_one 矛盾。取 $v$ 使 $v^2=F(x)$，于是 $\|\iota_p(v)\|\ge1$。
+令 $F(X)=4X^3+a_1^2X^2+4X$。用同时控制系数的求值引理，取一个 $p$ 进整数 $x$，使 $P_0,P_1,F$ 各自在 $x$ 的赋值支配其所有系数。必有 $\|\iota_p(F(x))\|\ge1$。否则，$F$ 的二次和一次系数的界使 $\|\iota_p(a_1^2)\|$ 与 $\|\iota_p(4)\|$ 都小于 $1$。非阿基米德三角不等式给出 $\|\iota_p(a_1^4-64)\|<1$，违背判别式的范数公式。取 $v$ 使 $v^2=F(x)$，于是 $\|\iota_p(v)\|\ge1$。 [同一点控制所有系数](/proof/notes?file=src%2FLib%2FCM%2FLocalHeight%2FIsogenyIntegrality.lean#l67-exists_val_coeff_le_val_eval) · [判别式的范数](/proof/notes?file=src%2FLib%2FCM%2FLocalHeight%2FIntegralParameter.lean#l106-cmlatticenorm_disc_eq_one)
 
 把 $x+\wp(t),v$ 代入 Weierstrass 三次方程，由 exists_weierstrassP_eq_of_cubic 取参数 $z$ 使 $\xi(z)=\xi(-z)=x$，且 $\varphi(-z)=\varphi(z)-v$。后一等式用 $\wp$ 偶、$\wp'$ 奇及 $2t$ 是周期。两个点都避开 theta 的零集。因 $\sigma_L^2=\xi\theta^2$ 且 $x$ 整，两点的朴素高度等于相应 theta 值的范数。题设在两点给出 $\|\iota_p(P_0(x)+\varphi(\pm z)P_1(x))\|\le1$。相减得 $vP_1(x)$ 整，再由 $\|\iota_p(v)\|\ge1$ 知 $P_1(x)$ 整。又由 naiveHeight_spec 的 $G$ 界和 $G=\varphi\theta^3$，$\varphi(z)$ 整，故 $P_0(x)$ 整。选点的系数控制于是使 $P_0,P_1$ 的全部系数整。
 
@@ -50,7 +50,7 @@
 
 ### L140 CMLattice.rescale_translate_eq_theta_pow_mul
 
-由 twistedTranslate_comp_mem，$z\mapsto(U_y\theta)(\bar\delta z)$ 是次数 $N$ 的截面。$\delta y$ 在格内且 $\delta\bar\delta=N$，故 $Ny$ 在格内，其中使用同源的格包含。面积公式和 $\delta\ne0$ 还给出 $N>0$。由 norm_translate_le_naiveHeight_pow 以及原 theta 函数受朴素高度控制，这个拉回截面的范数至多为高度的 $N$ 次幂。应用 exists_eq_theta_pow_mul_of_norm_le，再用线性换元在级数上等于 rescale，得到所需 $\theta^N u$。 [Lean 源码](/?file=src%2FLib%2FCM%2FLocalHeight%2FIsogenyIntegrality.lean&view=source&end=145#L140)
+由平移截面的次数公式，$z\mapsto(U_y\theta)(\bar\delta z)$ 是次数 $N$ 的截面。由 $\delta y$ 在格内、$\delta\bar\delta=N$ 以及同源的格包含知 $Ny$ 在格内。面积公式和 $\delta\ne0$ 给出 $N>0$。theta 函数受朴素高度控制，局部高度估计给出这个拉回截面的范数至多为朴素高度的 $N$ 次幂。应用整性分解后，用线性换元在级数上等于 rescale，得到所需 $\theta^N u$。 [平移截面的次数](/proof/notes?file=src%2FLib%2FCM%2FSigma%2FPadicSeriesDefs.lean#l79-cmlatticetwistedtranslate_comp_mem) · [同源拉回的局部高度估计](/proof/notes?file=src%2FLib%2FCM%2FLocalHeight%2FIntegralParameter.lean#l190-cmlatticenorm_translate_le_naiveheight_pow) · [截面的整性分解](/proof/notes?file=src%2FLib%2FCM%2FLocalHeight%2FIsogenyIntegrality.lean#l85-cmlatticeexists_eq_theta_pow_mul_of_norm_le) · [Lean 源码](/?file=src%2FLib%2FCM%2FLocalHeight%2FIsogenyIntegrality.lean&view=source&end=145#L140)
 
 ### L149 CMLattice.rescale_translatedWpDeriv_mem
 

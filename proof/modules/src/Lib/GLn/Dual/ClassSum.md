@@ -78,4 +78,4 @@ $M$ 等距，所以乘积的 Gram 范数平方等于 L56 右端张量的 Gram �
 
 ### L112 classSum_le_card_mul_sq
 
-设对所有 $g$ 有 $\sqrt{f(g)}\le M$，则 $f(g)\le M^2$。每个稳定子阶数至少为 $1$，其倒数 $a_g^{-1}$ 非负且至多为 $1$。于是 $a_g^{-1}f(g)\le a_g^{-1}M^2\le M^2$。对各双陪集代表求和，所得至多为双陪集数乘 $M^2$。[Lean 源码 · 证明](/?file=src%2FLib%2FGLn%2FDual%2FClassSum.lean&view=source&end=113#L112)
+设对所有 $g$ 有 $\sqrt{f(g)}\le M$。若 $f(g)\le0$，则由平方非负有 $f(g)\le M^2$。若 $f(g)>0$，平方根不等式给出 $M\ge0$，可将两边平方，仍得 $f(g)\le M^2$。每个稳定子阶数至少为 $1$，其倒数 $a_g^{-1}$ 非负且至多为 $1$。于是 $a_g^{-1}f(g)\le a_g^{-1}M^2\le M^2$。对各双陪集代表求和，所得至多为双陪集数乘 $M^2$。 [Lean 源码 · 证明](/?file=src%2FLib%2FGLn%2FDual%2FClassSum.lean&view=source&end=113#L112)

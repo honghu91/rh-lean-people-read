@@ -26,11 +26,11 @@ $\mathrm{piMatrixUnit}(i,a,b)$ 仅在因子 $i$ 的 $(a,b)$ 处有值 $1$，其�
 
 ### L48 IsTraceNondeg.of_span_piMat
 
-设 $x$ 属于 $r(G)$ 的线性张成，且 $\operatorname{tr}(x r(g))=0$ 对每个 $g$。由于 $f'$ 的像包含所有 $r(g)$，取 $a$ 使 $x=f'(a)$。直积矩阵环半单，由 IsSemisimpleRing.ideal_eq_span_idempotent，左理想 $(\prod_i M_{d_i}(k))a$ 由某个幂等元 $c$ 生成。于是 $c$ 是 $a$ 的左倍数，$a$ 是 $c$ 的左倍数。由 $\operatorname{tr}(AB)=\operatorname{tr}(BA)$ 以及 $s(G)$ 张成整个直积，可对张成归纳，把给定的迹等式延到所有 $\operatorname{tr}(x f'(z))=0$。以 $c$ 的倍数表达和迹的循环性得 $\operatorname{tr}(f'(c))=0$。由 trace_of_idempotent，$f'(c)=0$，故其左倍数 $x$ 也为零。 [Lean 源码](/?file=src%2FLib%2FGaloisRep%2FPseudocharacter%2FSemisimpleReps.lean&view=source&end=53#L48)
+设 $s(G)$ 张成直积矩阵代数，且 $f'(s(g))=r(g)$。若 $x$ 在 $r(G)$ 的线性张成中并满足 $\operatorname{tr}(x r(g))=0$ 对所有 $g$ 成立，利用 $f'$ 的像包含这些矩阵，写 $x=f'(a)$。半单性给出幂等元 $c$，使 $a,c$ 生成相同的左理想，因此可写 $c=ba$ 和 $a=dc$。由张成性把迹等式延到所有 $\operatorname{tr}(x f'(z))=0$。取 $z=b$，迹的循环性给 $\operatorname{tr}(f'(c))=\operatorname{tr}(x f'(b))=0$。因为 $f'(c)$ 幂等，它必为零，再用 $a=dc$ 得 $x=0$。 [幂等矩阵的迹与秩](/proof/notes?file=src%2FLib%2FGaloisRep%2FPseudocharacter%2FSemisimpleReps.lean#l38-trace_of_idempotent) · [Lean 源码](/?file=src%2FLib%2FGaloisRep%2FPseudocharacter%2FSemisimpleReps.lean&view=source&end=53#L48)
 
 ### L55 exists_rep_of_trace
 
-令 $m_i\in\mathbb N$ 满足 $\tau(E^i_{00})=m_i$。应用 $\tau(ab)=\tau(ba)$ 于 $E^i_{a0},E^i_{0b}$，得 $\tau(E^i_{ab})$ 在 $a=b$ 时为 $m_i$，否则为零。矩阵元是基，故 $\tau$ 在整个直积上是 $\sum_i m_i\operatorname{tr}_i$。用每个第 $i$ 块的 $m_i$ 份拷贝组成分块对角代数同态。总维数 $\sum_i m_i d_i$ 由 $\tau(1)=|n|$ 及特征零等于 $|n|$，故可重编号为 $n$。与 $s$ 复合后，群元素及其逆映为互逆矩阵，得到所求表示。分块矩阵的迹即 $\tau$，并由 IsTraceNondeg.of_span_piMat 及 $s(G)$ 的张成性得到迹配对条件。 [Lean 源码](/?file=src%2FLib%2FGaloisRep%2FPseudocharacter%2FSemisimpleReps.lean&view=source&end=64#L55)
+设 $s(G)$ 张成直积矩阵代数。给定循环线性形式 $\tau$，并假定 $\tau(1)=|n|$、每个 $\tau(E^i_{00})$ 都是自然数的像。令 $m_i\in\mathbb N$ 满足 $\tau(E^i_{00})=m_i$。把 $\tau(ab)=\tau(ba)$ 用于 $E^i_{a0},E^i_{0b}$，得 $\tau(E^i_{ab})$ 在 $a=b$ 时为 $m_i$，否则为零。矩阵单位构成基，故 $\tau=\sum_i m_i\operatorname{tr}_i$。用每个第 $i$ 块的 $m_i$ 份拷贝组成分块对角代数同态。由单位元的迹和特征零，总维数 $\sum_i m_i d_i$ 等于 $|n|$，故可重编号为 $n$。与 $s$ 复合后，群元素及其逆映成互逆矩阵，得到所求表示。其迹即 $\tau$ 在 $s(G)$ 上的值，并由上一引理得到迹非退化性。 [张成矩阵代数给迹非退化](/proof/notes?file=src%2FLib%2FGaloisRep%2FPseudocharacter%2FSemisimpleReps.lean#l48-istracenondegof_span_pimat) · [Lean 源码](/?file=src%2FLib%2FGaloisRep%2FPseudocharacter%2FSemisimpleReps.lean&view=source&end=64#L55)
 
 ### L68 intertwiner
 
@@ -68,13 +68,13 @@ HasSemiprimeSpan 要求对每个属于 $\rho(G)$ 的 $k$ 线性张成的 $x$，�
 
 ### L134 IsTraceNondeg.comp
 
-对矩阵表示 $r$，IsTraceNondeg.hasSemiprimeSpan 给出半素张成。因 $f(H)$ 正规，exists_wedderburn 将 $r\circ f$ 表为从矩阵代数直积来的 $F\circ s$，其中 $s(H)$ 张成直积。应用 IsTraceNondeg.of_span_piMat。 [Lean 源码](/?file=src%2FLib%2FGaloisRep%2FPseudocharacter%2FSemisimpleReps.lean&view=source&end=137#L134)
+在代数闭的特征零域上，设矩阵表示 $r$ 的迹配对非退化，且 $f(H)$ 正规。由迹非退化得到半素张成。用 Wedderburn 分解将 $r\circ f$ 写成 $F\circ s$，其中 $s(H)$ 张成有限矩阵代数的直积。对这个分解应用矩阵代数的迹非退化引理即可。 [正规限制的矩阵代数分解](/proof/notes?file=src%2FLib%2FGaloisRep%2FPseudocharacter%2FSemisimpleReps.lean#l105-exists_wedderburn) · [矩阵代数的迹非退化](/proof/notes?file=src%2FLib%2FGaloisRep%2FPseudocharacter%2FSemisimpleReps.lean#l48-istracenondegof_span_pimat) · [Lean 源码](/?file=src%2FLib%2FGaloisRep%2FPseudocharacter%2FSemisimpleReps.lean&view=source&end=137#L134)
 
 ### L144 IsTraceNondeg.exists_conj_of_trace_eq
 
-在 $M_n(k)\times B$ 中考虑成对的群像 $(r(g),\rho(g))$。它的张成投影到两个像的张成，而两者都满足 HasSemiprimeSpan，第一者由 IsTraceNondeg.hasSemiprimeSpan。因此成对的张成也满足该条件。用 exists_wedderburn（取群映射为恒等）得到共同的矩阵代数直积和张成它的群同态 $s$，并得到两个矩阵代数映射 $f_1,f_2$，分别在 $s(g)$ 给出 $r(g)$ 和 $\phi(\rho(g))$。
+设 $k$ 代数闭且特征零，$B$ 有限维，$r$ 迹非退化，$\rho$ 有半素张成，且 $r(g)$ 与 $\phi(\rho(g))$ 的迹处处相同。考察 $M_n(k)\times B$ 中的配对群像 $(r(g),\rho(g))$。它的张成投影到两个像的张成，两分量均满足半素条件，故配对张成也满足。用群上的恒等映射应用 Wedderburn 分解，得到共同矩阵代数直积、张成它的群像 $s$，及两个矩阵代数映射 $f_1,f_2$，分别在 $s(g)$ 给出 $r(g)$ 和 $\phi(\rho(g))$。
 
-两种迹在 $s(g)$ 相同，故线性延拓到整个直积。对于每个 $E^i_{00}$，两个像都幂等，trace_of_idempotent 及特征零给出秩相等。由 exists_piMat_retract，存在 $P,Q$ 使 $QP=1$ 且对所有直积元素 $z$ 有 $f_1(z)P=Pf_2(z)$。因 $P,Q$ 同为有限方阵，$QP=1$ 也给出 $PQ=1$，故 $P$ 是可逆矩阵。取 $z=s(g)$ 即得结论。 [Lean 源码](/?file=src%2FLib%2FGaloisRep%2FPseudocharacter%2FSemisimpleReps.lean&view=source&end=153#L144)
+两种迹在 $s(g)$ 上相同，故在线性张成的整个直积上相同。对每个 $E^i_{00}$，两个像都是幂等元，故迹相等在特征零下给出秩相等。交织矩阵引理给出 $P,Q$，满足 $QP=1$ 且对所有直积元素 $z$ 有 $f_1(z)P=Pf_2(z)$。因为 $P,Q$ 同为有限方阵，亦有 $PQ=1$，所以 $P$ 可逆。取 $z=s(g)$ 即得两个表示的共轭关系。 [由秩比较构造交织映射](/proof/notes?file=src%2FLib%2FGaloisRep%2FPseudocharacter%2FSemisimpleReps.lean#l85-exists_pimat_retract) · [Lean 源码](/?file=src%2FLib%2FGaloisRep%2FPseudocharacter%2FSemisimpleReps.lean&view=source&end=153#L144)
 
 ### L159 IsTraceNondeg.continuous_of_trace
 

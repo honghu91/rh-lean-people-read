@@ -12,7 +12,7 @@
 
 ### L31 Level.IsNear.of_floorGroup_mul
 
-由 $j\le i$，$Q_i\subseteq Q_j$，故第 $i$ 层近蕴含第 $j$ 层近。又 $x\in H_j\subseteq Q_j$，可用上一条将第 $j$ 层近从 $xg$ 送回 $g$。 [Lean 源码 · 层包含及左移不变性](/?file=src%2FNew%2FRealPlace%2FFlatCharts.lean&view=source&end=33#L31)
+若 $xg$ 在第 $i$ 层近且 $j\le i$，那么 $Q_i\subseteq Q_j$，故 $xg$ 也在第 $j$ 层近。若 $x\in H_j\subseteq Q_j$，由近点条件在 $Q_j$ 下的左不变性可知 $g$ 在第 $j$ 层近。 [Lean 源码 · 层包含及左移不变性](/?file=src%2FNew%2FRealPlace%2FFlatCharts.lean&view=source&end=33#L31)
 
 ### L35 Level.measurableSet_isNear
 
@@ -20,7 +20,7 @@
 
 ### L41 Level.upperMeasure_isNear_le
 
-设每个双曲层的近点质量至多 $V$。若 $l=\varrho+1$，上段测度就是 $\mu_H$，顶层盒子条件给质量至多 $1$。再往上取单位点质量，也至多 $1$。 [Lean 源码 · 顶层及空卷积的起点](/?file=src%2FNew%2FRealPlace%2FFlatCharts.lean&view=source&end=45#L39)
+设每个双曲层的近点质量界为 $V$。固定基点 $c$，要估计上段测度下使 $gc$ 在第 $\varrho+2$ 层近的群元 $g$ 的质量。若 $l=\varrho+1$，上段测度是 $\mu_H$，其相应集合质量至多 $1$。在更高层，上段是单位点测度，质量也至多 $1$。 [Lean 源码 · 顶层及空卷积的起点](/?file=src%2FNew%2FRealPlace%2FFlatCharts.lean&view=source&end=45#L39)
 
 对较低的 $l$，将上段写成较高上段与 $\theta_l$ 的卷积。较高因子几乎处处在 $H_{l+1}$。若它乘到 $\sigma c$ 后使之在顶层近，前面的近点结论表明 $\sigma c$ 已在第 $l+1$ 层近。故外层只需在这组 $\sigma$ 上积分，质量至多 $V$。内层由归纳至多 $V^{n-l-1}$，相乘给 $V^{n-l}$，其中 $n=\varrho+1$。 [Lean 源码 · 由支撑限制外层，再乘逐层质量界](/?file=src%2FNew%2FRealPlace%2FFlatCharts.lean&view=source&end=51#L46)
 
@@ -72,11 +72,11 @@
 
 ### L95 Gauge.mem_vecsOfSize_of_floorBasis_mulVec
 
-设 $F_bx$ 大小为 $j$。先用 $F_b^*J$ 作用。基伴随和 Gram 矩阵大小都是 $1$，两次逐项计算使结果大小至多 $j+4$。另一方面 $F_b^*JF_b$ 是标准分块 Gram 矩阵，在双曲块交换配对坐标，在正交归一块为恒等。因而其作用只重排这些坐标，得到 $x$ 的同一大小界。 [Lean 源码 · 用层基的 Gram 恒等式恢复坐标](/?file=src%2FNew%2FRealPlace%2FFlatCharts.lean&view=source&end=99#L95)
+设 $F_bx$ 有大小 $j$。作用 $F_b^*J$。基矩阵伴随与 Gram 矩阵各有大小 $1$，两次相乘各增加至多 $2$，故结果有大小 $j+4$。在标准分块 Gram 矩阵 $F_b^*JF_b$ 中，双曲块交换配对坐标，正交归一块为恒等。因此结果只是 $x$ 的坐标重排，给出 $x$ 的同一大小界。 [Lean 源码 · 用层基的 Gram 恒等式恢复坐标](/?file=src%2FNew%2FRealPlace%2FFlatCharts.lean&view=source&end=99#L95)
 
 ### L103 Gauge.HasFibreBound
 
-在第 $b$ 层基下，用保测度的坐标图 $k((p,w),z)$ 表示测度 $q$。$p$ 是固定坐标，$w$ 是正交归一坐标，两者用相应的体积测度，$z$ 用纤维测度 $\zeta$。在图的输出中必须能逐项读回 $p,w$，且推回原空间后的测度正是 $q$。对固定 $p,w$，落入大小 $j+4$ 向量集的纤维质量须至多 $\mu(p)$，其中 $\mu$ 可测，并满足 $\int\mu(p)\,dp\le M$。 [Lean 源码 · 坐标图、推前和纤维上界](/?file=src%2FNew%2FRealPlace%2FFlatCharts.lean&view=source&end=106#L101)
+在第 $b$ 层基下，用保测的坐标图 $k((p,w),z)$ 描述测度 $q$。固定坐标 $p$ 和正交归一坐标 $w$ 采用各自的体积测度，$z$ 采用可写成可数个有限测度之和的纤维测度 $\zeta$。从坐标图输出的指定项可读回 $p,w$，向原空间推前所得测度为 $q$。对固定 $p,w$，大小 $j+4$ 的截集在纤维上的测度至多为 $\mu(p)$，其中 $\mu$ 可测且 $\int\mu(p)\,dp\le M$。 [Lean 源码 · 坐标图、推前和纤维上界](/?file=src%2FNew%2FRealPlace%2FFlatCharts.lean&view=source&end=106#L101)
 
 ### L108 Gauge.setLIntegral_le_of_hasFibreBound
 
@@ -86,7 +86,7 @@
 
 用平坦坐标表示该层二次曲面。固定第一对双曲坐标中自由的 $t$、其余双曲坐标的一半和正交归一坐标 $w$。纤维变量是双曲坐标的另一半和斜共轭变量。若一个纤维非空，选一个基点，其他纤维点都减去此点。这个平移保持纤维 Haar 测度。 [Lean 源码 · 平坦坐标与纤维的平移](/?file=src%2FNew%2FRealPlace%2FFlatCharts.lean&view=source&end=131#L120)
 
-在平坦坐标公式里，固定的 $w$ 的二次项及曲面的公共值在相减时抵消，双曲部分在纤维变量上呈线性。因此平移后的纤维可视为纯双曲零曲面在同一固定坐标上的纤维，且各项大小从 $j+4$ 至多升到 $j+5$。以这份零曲面纤维质量为 $\mu(p)$，它与 $w$ 无关。按积测度对 $p$ 积分，恰得到题设的零曲面截集质量上界 $M$。 [Lean 源码 · 差落到零曲面的大小截集](/?file=src%2FNew%2FRealPlace%2FFlatCharts.lean&view=source&end=131#L125)
+平坦坐标的公式中，固定的 $w$ 的二次项及曲面的共同值在相减时抵消，其余双曲项在纤维变量上是线性的。保留原来的固定双曲坐标，把平移后的变量放进纯双曲零曲面，所得变化坐标是原来的坐标差。它们由大小 $j+4$ 升至多一层，成为大小 $j+5$。固定坐标本身也满足此界。以这份零曲面纤维的质量作 $\mu(p)$，它与 $w$ 无关。用积测度对 $p$ 积分，就是假设在零曲面大小截集上的质量，至多 $M$。 [Lean 源码 · 差落到零曲面的大小截集](/?file=src%2FNew%2FRealPlace%2FFlatCharts.lean&view=source&end=131#L125)
 
 ### L135 Gauge.hasFibreBound_floorQuadric
 
@@ -98,9 +98,9 @@
 
 ### L153 Gauge.lintegral_heisenbergMeasure_le
 
-把 $\eta_a$ 写成层向量 $v$ 与斜共轭坐标 $\beta$ 的积测度在 $\nu(v,\beta)$ 下的推前。若 $\Phi(\nu(v,\beta))\ne0$，则逆元在 Heisenberg 坐标中的第一项为 $-v$，第二项为 $\operatorname{skewPart}(\tau h(v,v))-\beta$。对逆元使用上面的坐标大小引理，得 $u^{-1}v$ 有大小 $j$，且把逆元的第二坐标减去 $\tau h(v,v)$ 再除以 $u$，也有大小 $j$。 [逆元坐标](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FBruhat%2FBigCell.lean#l211-heisenbergelem_inv) · [Lean 源码 · 由支撑条件读出大小](/?file=src%2FNew%2FRealPlace%2FFlatCharts.lean&view=source&end=165#L150)
+设 $\Phi(\nu(v,\beta))\ne0$ 时，存在较早层幺幂元 $\nu'$，使 $(\nu'\nu(v,\beta)^{-1}-I)e_a^*/u$ 有大小 $j$，并且 $\Phi(\nu(v,\beta))\le C\Psi(v/u)$，其中 $\Psi$ 非负可测。将 $\eta_a$ 写成 $v,\beta$ 的积测度在 $\nu(v,\beta)$ 下的推前。逆元的两项坐标为 $-v$ 和 $\operatorname{skewPart}(\tau h(v,v))-\beta$。对逆元使用前述列大小界，得 $u^{-1}v$ 有大小 $j$，而逆元的第二坐标减去 $\tau h(v,v)$ 再除以 $u$，也有大小 $j$。 [从 Heisenberg 列读取坐标大小](/proof/notes?file=src%2FNew%2FRealPlace%2FFlatCharts.lean#l21-sizemem_vecsofsize_of_heisenbergelem) · [逆元坐标](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FBruhat%2FBigCell.lean#l211-heisenbergelem_inv) · [Lean 源码 · 由支撑条件读出大小](/?file=src%2FNew%2FRealPlace%2FFlatCharts.lean&view=source&end=165#L150)
 
-固定 $v$，允许的两个斜共轭坐标之差除以 $u$ 后落在 $B_{j+1}$，因为逆元的二次项相消。以大小为 $1$ 的 $\tau\delta^{-1}$ 乘其中一个差，再与另一个差相加，所得在 $B_{j+3}$。斜共轭测度的差集引理于是给纤维质量上界
+固定 $v$，设 $S$ 为允许的斜共轭坐标集合。对 $\beta_1,\beta_2\in S$，逆元中的共同二次项抵消，故 $(\beta_1-\beta_2)/u\in B_{j+1}$。斜分解将 $S\times S$ 的两个差，其中一个乘大小为 $1$ 的 $\tau\delta^{-1}$，再与另一个组合。除以 $u$ 后所得元素在 $B_{j+3}$，于是斜共轭测度的差集引理给纤维质量上界
 
 $$
 \operatorname{md}(u)^{1/2}\operatorname{vol}(B_{j+3})^{1/2}
@@ -121,7 +121,7 @@ $$
 
 ### L188 Gauge.conj_mul_inv_close_to_one
 
-设 $h$ 为盒中的元素，$g_0$ 为层单位元。由 $(y-I)/g_0$ 有大小 $1$，先得 $y=I+g_0((y-I)/g_0)$ 有大小 $3$。故 $hy$ 的大小至多 $5$，其逆的大小至多 $9$。另一方面 $(x-y)/g_0$ 是两个大小 $1$ 的矩阵之差，大小至多 $2$，左乘 $h$ 后至多 $4$。恒等式
+设 $h$ 在盒中，$g_0$ 是层单位元，且位置 $x,y$ 均满足 $(x-I)/g_0,(y-I)/g_0$ 有大小 $1$。由 $y=I+g_0((y-I)/g_0)$ 得 $y$ 有大小 $3$，所以 $hy$ 至多有大小 $5$，其逆至多有大小 $9$。另一方面 $(x-y)/g_0$ 是两个大小 $1$ 的矩阵之差，大小至多 $2$，左乘 $h$ 后至多 $4$。由恒等式
 
 $$
 \frac{hx(hy)^{-1}-I}{g_0}
@@ -140,7 +140,7 @@ $$
 
 ### L215 Gauge.hasMatSize_sub_one_of_floorValues
 
-设 $A=ux$、$B=vxy$、$s=vu^{-1}$，尺度单位元为 $g_0$。$A,B$ 均落在盒中，$D=(B-A)/g_0$ 有大小 $2$，而 $s$ 属下方幺幂群。由于 $s^{-1}B=Ay$，
+设 $j\le\varrho$，$p,q$ 为某个起始尺度上的长度 $j$ 的头，$w_p^{-1}x$ 与 $w_q^{-1}xy$ 都在第 $j$ 层近。若 $j>0$，假设起始尺度大小 $10n$ 的标量除以 $g_0$ 后，在目标尺度有大小 $1$。对每个 $a\ge j$，假设 $\mathfrak g_a(x,xy)$ 含单位 $c$，使 $c^{-1}$ 在目标尺度有大小 $1$。取 $u,v\in\mathcal U$，使 $A=ux$ 与 $B=vxy$ 在盒内，且 $D=(B-A)/g_0$ 在目标尺度有大小 $2$。令 $s=vu^{-1}$，它属于全幺幂群。由 $s^{-1}B=Ay$，
 
 $$
 \frac{y-I}{g_0}=A^{-1}\left(D-\frac{I-s^{-1}}{g_0}B\right).

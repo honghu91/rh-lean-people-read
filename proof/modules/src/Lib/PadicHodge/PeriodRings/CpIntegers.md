@@ -26,11 +26,11 @@ $f$ 保持整数 $p$，所以诱导 $R/p\to R'/p$。该同态与取 $p$ 次幂�
 
 ### L43 fontaineTheta_map_tiltMap
 
-把等式两边看作从倾斜的 Witt 环到 $R'$ 的环同态。Witt 向量上的映射保持 Teichmüller 提升，Fontaine 的 $\theta$ 在提升上等于 untilt。由 untilt_tiltMap，两同态在每个提升上相等，再由 witt_hom_ext 得整体等式。 [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FPeriodRings%2FCpIntegers.lean&view=source&end=45#L43)
+把两边视为从倾斜的 Witt 环到 $R'$ 的环同态。Witt 向量的映射保持 Teichmüller 代表元，而 Fontaine 映射 $\theta$ 在这样的代表元上取其 untilt。因 untilt 与倾斜态射相容，两同态在每个代表元上相等，再由 Witt 同态的外延性得到等式。 [untilt 与倾斜态射相容](/proof/notes?file=src%2FLib%2FPadicHodge%2FPeriodRings%2FCpIntegers.lean#l40-untilt_tiltmap) · [Witt 环同态的外延性](/proof/notes?file=src%2FLib%2FPadicHodge%2FPeriodRings%2FCpIntegers.lean#l33-witt_hom_ext) · [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FPeriodRings%2FCpIntegers.lean&view=source&end=45#L43)
 
 ### L49 untilt_dvd_iff
 
-借助 quotientMulEquiv，把 $x,y$ 视作 $R$ 中满足 $x_{n+1}^p=x_n$ 和 $y_{n+1}^p=y_n$ 的序列，untilt 取第零项（teichmuller₀_mapMonoidHom_idealQuotientMk）。若 $x_0\mid y_0$，则 $x_n^{p^n}\mid y_n^{p^n}$，由 $p^n\ne0$ 与整闭性（IsIntegrallyClosed.pow_dvd_pow_iff）得 $y_n=x_n e_n$。若所有 $x_n$ 非零，利用相邻两项的关系消去 $x_n$，得到 $e_{n+1}^p=e_n$，所以 $(e_n)$ 给出所需倾斜商。若有一个 $x_n$ 为零，幂兼容性和整环性使所有 $x_n$ 为零，因而 $y_n$ 也全为零，商可取 $1$。反向直接来自 untilt 保持乘法。 [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FPeriodRings%2FCpIntegers.lean&view=source&end=56#L49)
+设 $R$ 是 $p$-进完备的整闭整环，且 $p$ 非单位。乘法完美化的同构把倾斜元素 $x,y$ 识别为 $R$ 中满足 $x_{n+1}^p=x_n$、$y_{n+1}^p=y_n$ 的序列，untilt 即取第零项。若 $x_0\mid y_0$，则 $x_n^{p^n}\mid y_n^{p^n}$。若所有 $x_n$ 非零，则 $(y_n/x_n)^{p^n}$ 属于 $R$，故 $y_n/x_n$ 在 $R$ 上整，由整闭性得 $y_n=x_n e_n$，其中 $e_n\in R$。相邻两项的幂关系允许消去 $x_n$，得 $e_{n+1}^p=e_n$，所以 $(e_n)$ 给出所需倾斜商。若某个 $x_n$ 为零，由幂相容性和整环性可知所有 $x_n$ 为零，继而所有 $y_n$ 为零，商可取 $1$。反向由 untilt 保持乘法得到。 [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FPeriodRings%2FCpIntegers.lean&view=source&end=56#L49)
 
 ### L58 untilt_surjective_of_isAIC
 
@@ -38,7 +38,7 @@ $f$ 保持整数 $p$，所以诱导 $R/p\to R'/p$。该同态与取 $p$ 次幂�
 
 ### L62 fontaineTheta_surjective_of_isAIC
 
-对 $r\in R$ 先由 untilt_surjective_of_isAIC 取 $x$ 使 $x^\sharp=r$。它的 Teichmüller 提升 $[x]$ 经 Fontaine 映射恰得 $x^\sharp$（WittVector.fontaineTheta_teichmuller）。 [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FPeriodRings%2FCpIntegers.lean&view=source&end=63#L62)
+对任意 $r\in R$，由 untilt 满射取 $x$ 使 $x^\sharp=r$。其 Teichmüller 代表元 $[x]$ 经 Fontaine 映射得到 $x^\sharp$，故 Fontaine 映射满射。 [绝对整闭环上的 untilt 满射](/proof/notes?file=src%2FLib%2FPadicHodge%2FPeriodRings%2FCpIntegers.lean#l58-untilt_surjective_of_isaic) · [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FPeriodRings%2FCpIntegers.lean&view=source&end=63#L62)
 
 ### L68 类型类实例 L68
 
@@ -90,7 +90,7 @@ $f$ 保持整数 $p$，所以诱导 $R/p\to R'/p$。该同态与取 $p$ 次幂�
 
 ### L101 类型类实例 L101
 
-固定 $g$ 的作用在 $\mathbb C_p$ 上为 $1$-Lipschitz。对稠密子集 $\overline{\mathbb Q}_p$ 中每个 $x$，轨道映射 $g\mapsto gx$ 局部常值，复合连续的完备化嵌入后仍连续。用 continuous_prod_of_dense_continuous_lipschitzWith' 将稠密子集上的参数连续性与一致的 Lipschitz 界结合，得到联合连续性。 [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FPeriodRings%2FCpIntegers.lean&view=source&end=103#L101)
+每个 $g$ 在 $\mathbb C_p$ 上的作用都是 $1$-Lipschitz。在稠密子集 $\overline{\mathbb Q}_p$ 上，每个元素的 Galois 轨道映射局部常值，嵌入完备化后仍连续。固定 $(g_0,x_0)$，选代数元 $y$ 逼近 $x_0$。对邻近的 $(g,x)$，等距性和三角不等式给出 $d(gx,g_0x_0)\le d(x,y)+d(gy,g_0y)+d(y,x_0)$。先令逼近误差足够小，再取 $x$ 充分靠近 $x_0$ 且 $g$ 充分靠近 $g_0$，即可令三项之和任意小。这给出联合连续性。 [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FPeriodRings%2FCpIntegers.lean&view=source&end=103#L101)
 
 ### L105 completionAction
 

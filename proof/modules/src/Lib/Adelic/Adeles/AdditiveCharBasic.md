@@ -4,7 +4,7 @@
 
 ### L15 isOfFinOrder_ψf
 
-给定有限阿代尔 $x$，清分母取得 $N\ne0$ 使 $Nx$ 整。整有限阿代尔在 $\psi_f$ 的核内，所以 $\psi_f(x)^N=\psi_f(Nx)=1$。 [Lean 源码 · 用非零整数倍整性推出有限乘法阶](/?file=src%2FLib%2FAdelic%2FAdeles%2FAdditiveCharBasic.lean&view=source&end=16#L15)
+给定有限阿代尔 $x$，清分母取得正整数 $N\ne0$ 使 $Nx$ 整。整有限阿代尔在 $\psi_f$ 的核内，由特征标的加法到乘法性质，$\psi_f(x)^N=\psi_f(Nx)=1$。 [有限阿代尔清分母](/proof/notes?file=src%2FLib%2FAdelic%2FAdeles%2FAdeleTopology.lean#l99-exists_forall_mul_mem_%C3%B4) · [Lean 源码 · 用非零整数倍整性推出有限乘法阶](/?file=src%2FLib%2FAdelic%2FAdeles%2FAdditiveCharBasic.lean&view=source&end=16#L15)
 
 ### L18 continuous_ψf
 
@@ -16,7 +16,7 @@
 
 ### L25 forall_ψf_mul_eq_one
 
-任意有限阿代尔可写成 $x=a+x_0$，其中 $a\in E$，$x_0$ 整。对整 $u$，$ux_0$ 仍整，所以 $\psi_f(ux)=\psi_f(ua)$。由整有限阿代尔中全局整数的稠密性和字符连续性，要求该值对所有整 $u$ 为一，只需检查 $u\in\mathcal O_E$。此时字符由迹给出，故条件成为
+任意有限阿代尔都可写成 $x=a+x_0$，其中 $a\in E$、$x_0$ 整。对整 $u$，$ux_0$ 仍整，所以 $\psi_f(ux)=\psi_f(ua)$。由于全局整数在整有限阿代尔中稠密且字符连续，要求该值对所有整 $u$ 为一，等价于对 $u\in\mathcal O_E$ 为一。此时字符取迹的圆周指数，故条件成为 [用数域元素代表模整有限阿代尔的类](/proof/notes?file=src%2FLib%2FAdelic%2FAdeles%2FAdeleTopology.lean#l138-exists_sub_mem_%C3%B4)
 
 $$
 \operatorname{Tr}_{E/\mathbb Q}(a\mathcal O_E)\subseteq\mathbb Z.
@@ -26,7 +26,7 @@ $$
 
 ### L32 eq_zero_of_forall_mul_integral
 
-设 $xa$ 对每个有限阿代尔 $x$ 都整。每个零邻域都含某个 $N\widehat{\mathcal O}_E$，其中 $N\ne0$。代入 $x=N^{-1}$，得到 $a\in N\widehat{\mathcal O}_E$，所以 $a$ 属于每个零邻域。Hausdorff 性于是给出 $a=0$。 [Lean 源码 · 对每个零邻域选整数倍整环并代入其逆](/?file=src%2FLib%2FAdelic%2FAdeles%2FAdditiveCharBasic.lean&view=source&end=34#L32)
+设 $xa$ 对每个有限阿代尔 $x$ 都整。零的每个邻域都含形如 $N\widehat{\mathcal O}_E$ 的集合，其中 $N\ne0$。取 $x=N^{-1}$，得 $a\in N\widehat{\mathcal O}_E$。所以 $a$ 在每个零邻域中，由 Hausdorff 性得 $a=0$。 [有限阿代尔的零邻域基](/proof/notes?file=src%2FLib%2FAdelic%2FAdeles%2FAdeleTopology.lean#l95-mem_nhds_zero_finadele_iff) · [Lean 源码 · 对每个零邻域选整数倍整环并代入其逆](/?file=src%2FLib%2FAdelic%2FAdeles%2FAdditiveCharBasic.lean&view=source&end=34#L32)
 
 ### L38 eq_of_ψf
 

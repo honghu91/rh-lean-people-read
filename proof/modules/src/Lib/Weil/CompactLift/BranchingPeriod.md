@@ -102,7 +102,7 @@ $$
 
 ### L133 thetaKernel
 
-在两侧标准正定空间上，用 L39 的有限表示作用于有限 datum $\Phi$。矩阵核取为 $J_c(\Phi)=J(T_c\Phi)$。要证明 L47 的有理等变性，由 L124 先证 $c=1$ 的恒等式，再乘同一个 $c^L$ 即可。
+在两侧标准正定空间上，以 L39 的有限表示作用于有限数据 $\Phi$，并取矩阵核 $J_c(\Phi)=J(T_c\Phi)$。假设两侧自守字符在无穷位的权分别为对应的目标、源指数。要验证 L47 的有理等变性，由 L124 先证明 $c=1$ 时的恒等式，再乘同一个 $c^L$。
 
 取任意系数行 $A^{\mathsf T}$ 与源列 $\xi$。由 L91，$A^{\mathsf T}J_1(\Phi)\xi$ 等于将阿基米德 Fock 向量 $P_{A,\xi}$ 与有限数据合成后取 $\theta$。对两个有理点施加 Weil 作用，整体的 $\theta$ 不变。其有限部分把 $\Phi$ 变成 $\Phi'=\omega(\gamma_f,\delta_f)\Phi$，其无穷部分由 L110 把两系数变成 $A^{\mathsf T}\rho_m(\delta^{-1})$ 与 $\rho_n(\gamma)\xi$。故
 
@@ -111,7 +111,7 @@ A^{\mathsf T}J_1(\Phi)\xi
 =A^{\mathsf T}\rho_m(\delta^{-1})J_1(\Phi')\rho_n(\gamma)\xi.
 $$
 
-因为 $A$ 和 $\xi$ 任意，这就是所需的矩阵等变关系。有限 datum 的两侧稳定层存在，两个开层的乘积包含在数据右稳定子内，故该稳定子开。 [Lean 源码 · 用有限与无穷位分解、Theta 有理不变性及开层构造核](/?file=src%2FLib%2FWeil%2FCompactLift%2FBranchingPeriod.lean&view=source&end=141#L130)
+因为 $A$ 和 $\xi$ 任意，这就是所需的矩阵等变关系。有限数据在源、目标两侧各有一个开层，使两层的乘积固定该数据，所以数据的右稳定子开。 [双对 Weil 作用固定有限数据的两侧层](/proof/notes?file=src%2FLib%2FWeil%2FDualPair%2FDatumLevel.lean#l12-exists_level_pairweil) · [Lean 源码 · 用有限与无穷位分解、Theta 有理不变性及开层构造核](/?file=src%2FLib%2FWeil%2FCompactLift%2FBranchingPeriod.lean&view=source&end=141#L130)
 
 ## 分支周期的紧群平均
 

@@ -1,0 +1,7 @@
+# Procyclic images of compact groups in p-adic units
+
+### L11 exists_procyclic_generator
+
+First construct a continuous homomorphism $\mu$ whose kernel lies in $\ker\kappa$ and whose image modulo $\ell^{k+2}$ is cyclic for every level. For an odd prime $\ell$, take $\mu=\kappa$ and use cyclicity of the unit groups modulo powers of an odd prime. If $\ell=2$, take $\mu=\kappa^2$. In the units modulo $2^{k+2}$, the order of $5$ and the size of the unit group show that $5$ generates a subgroup of index $2$. All squares lie in this subgroup. If $\kappa(g)^2=1$, then $\kappa(g)=1$ or $-1$. The value $-1$ is excluded by the assumption that the values are $1\bmod 4$, so $\ker\mu\subseteq\ker\kappa$.
+
+For each $k$, choose $\gamma_k$ whose image $\mu(\gamma_k)$ generates the finite image after reduction. Compactness gives a cluster point $\gamma$ along the tail filter of the sequence. Let $S$ be an open subgroup containing $\ker\kappa$ and $\gamma$. Every sufficiently far tail contains some $\gamma_k\in S$ by the cluster point property. For any $g$, choose integer powers $\gamma_k^{e_k}$ whose images under $\mu$ agree with $\mu(g)$ modulo $\ell^{k+2}$. Then $\mu(\gamma_k^{e_k})\to\mu(g)$, and terms in $\mu(S)$ occur arbitrarily far along the sequence. The open subgroup $S$ is closed and therefore compact. Its continuous image $\mu(S)$ is closed in the Hausdorff unit group, giving $\mu(g)\in\mu(S)$. Since $\ker\mu\subseteq S$, it follows that $g\in S$. [Lean source](/?file=src%2FLib%2FGeneral%2FNumberTheory%2FProcyclicImage.lean&view=source&end=29#L11)

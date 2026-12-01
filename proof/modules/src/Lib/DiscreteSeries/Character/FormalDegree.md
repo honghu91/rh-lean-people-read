@@ -131,7 +131,7 @@ $E_1$ 中多出的置换都不保持符号。对其中每一个 $w$，存在某�
 
 再取指数 $b$。它的坐标严格按 $l$ 排列。若 $\kappa_i-\kappa_j>MN$，原有差足以超过 $M\delta$ 的可能变化。若差至多 $MN$，大间隙使两点同号，且之间无异号参数，故两点的 $\delta$ 相同。于是若 $w\ne1$，重排增益给 $b\circ w$ 的层严格大于 $\langle o,b\rangle$。在首项的卷积中只能用 $w=1$、$\beta=k\delta$，因此 $P_b=(E_\varepsilon)_b=1$。由 $P=cE_\varepsilon$ 得 $c=1$，再取模得 $\deg_\lambda=c_{\Lambda_0}^{-1}$，由 Weyl 维数公式即为 $\prod_{\lambda_j<\lambda_i}(\lambda_i-\lambda_j)/\prod_{r<N}r!$。 [Weyl 维数公式](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FCharacter%2FSectorBound.lean#l115-weyl_dimension_formula) · [Lean 源码 · 以首项系数确定形式维数](/?file=src%2FLib%2FDiscreteSeries%2FCharacter%2FFormalDegree.lean&view=source&end=322#L294)
 
-最后设 $x$ 的各坐标互异，记 $\Theta(x)=\deg_\lambda\int_G\psi_\lambda(g^{-1}xg)\,dg$。由 $P=E_\varepsilon$ 消去 $D^M$，得到 $sV_{\rm all}(x)\Theta(x)=\operatorname{alternant}_\varepsilon(\kappa)(x)$。将 $x$ 换为 $x\circ\tau$ 后对所有置换求和。$V_{\rm all}$ 重排时乘 $\operatorname{sgn}(\tau)$，而右边展开交错式后，每个全置换因与每个保持符号的置换相配而恰出现 $|W_K|$ 次。结果为
+最后设 $x$ 的各坐标互异，记 $\Theta(x)=\deg_\lambda\int_G\psi_\lambda(g^{-1}xg)\,dg$。由 $P=E_\varepsilon$ 消去 $D^M$，得到 $sV_{\rm all}(x)\Theta(x)=\operatorname{alternant}_\varepsilon(\kappa)(x)$。将 $x$ 换为 $x\circ\tau$，乘以置换的符号后对所有置换求和。$V_{\rm all}$ 重排时乘 $\operatorname{sgn}(\tau)$。展开右边的交错式，每个全置换可与每个保持符号的置换相配，恰出现 $|W_K|$ 次。于是
 
 $$
 sV_{\rm all}(x)\sum_\tau\Theta(x\circ\tau)

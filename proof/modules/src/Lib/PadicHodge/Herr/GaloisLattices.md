@@ -14,7 +14,7 @@
 
 ### L41 Lift.InClass
 
-第一个条件要求沿 $\operatorname{nearOne}(\Gamma)\sqcup F$ 固定的周期张成。沿这个上确界最终成立等价于沿两滤子都最终成立。第二个条件要求每个嵌入 $g$ 处重数非零的权 $u$ 落在 $U(g)$。第三个条件要求若 $K(s,Q)$ 且 $(j(s),0)$ 是 Weil 对，则 $Q$ 消去该对的线性 Frobenius。 [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FHerr%2FGaloisLattices.lean&view=source&end=42#L41)
+第一个条件要求沿 $\operatorname{nearOne}(\Gamma)\sqcup F$ 固定的周期张成。沿这个上确界最终成立等价于沿两滤子都最终成立。第二个条件要求每个嵌入 $g$ 处重数非零的权 $u$ 落在 $U(g)$。第三个条件要求，若 $K(s,Q)$ 且 $(j(s),0)$ 是 Weil 对，则表示潜在晶体，且在线性 Frobenius 处计算 $Q$ 得到零算子。 [周期张成条件的定义](/proof/notes?file=src%2FLib%2FPadicHodge%2FCrystalline%2FDefs.lean#l46-isadmissible) · [线性 Frobenius 的消去条件](/proof/notes?file=src%2FLib%2FPadicHodge%2FCrystalline%2FDefs.lean#l113-iskilledby) · [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FHerr%2FGaloisLattices.lean&view=source&end=42#L41)
 
 ### L44 Lift.InClass.isPotCrys
 

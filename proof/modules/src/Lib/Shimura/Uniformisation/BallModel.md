@@ -18,7 +18,7 @@
 
 ### L50 exists_analyticFamily_positiveBall
 
-正域由一个连续函数的严格不等式定义，因此开。用其非空性，对每个参数 $b$ 选正域中的 $r(b)$，并使 $r(b)=b$ 在正域上成立。以下写 $b'=r(b)$、$x=e^{-1}(1,b')$、$u=\bar x$、$a=x^{\mathsf T}Hu>0$，令 $P_b$ 为 ballPeriod 在 $(1,b')$ 的值，$J_b$ 为 $u$ 的反射。
+假设正域连通，给定标架的形式在特殊位为 $H$，且 $H$ 在 $(e\\bar y)_1=0$ 的超平面上负定。正域由一个连续函数的严格不等式定义，因此开。用其非空性，对每个参数 $b$ 选正域中的 $r(b)$，并使 $r(b)=b$ 在正域上成立。写 $b'=r(b)$、$x=e^{-1}(1,b')$、$u=\\bar x$、$a=x^{\\mathsf T}Hu>0$，令 $P_b$ 为 ballPeriod 在 $(1,b')$ 的值，$J_b$ 为 $u$ 的反射。
 
 设 $s(w)=(e\overline{w_{v_0}})_1$、$h_b(w)=x^{\mathsf T}Hw_{v_0}$、$H_v=\Phi_v(\beta)$。构造 $B_b(P_bw,p)$ 的候选公式。在 $v_0$ 取
 $$
@@ -34,7 +34,7 @@ $$
 
 在特殊位，$h_b(J_bw)=h_b(w)$，而第二坐标使用的投影 $e_2-b'e_1$ 消去 $x$。因此在该位作用 $iJ_b$、其余位作用 $i$，经 $Q_b$ 后成为乘 $i$。这给出 IsPeriodMap。用 $Q_b$ 的逆定义上式的 $B_b$。将 $p=Q_by$ 代入，特殊位除去正系数后的表达变为 $s(w)h_b(y)+s(y)h_b(w)-\overline{y_{v_0}}^{\mathsf T}Hw_{v_0}$。前两项关于 $w,y$ 对称，余项及其他位的公式由 Hermitian 性给出实部对称，且反对称差除以 $2\pi i$ 就是 polarisationForm。前面的对角正性由 isPosRiemann_of_re_pos 给出 Riemann 正性。反射的秩一公式满足 IsReflection。周期的坐标式还给出整数作用在特殊位首坐标乘 $\Phi_{v_0}(c)$、次坐标乘其共轭，在其他位乘 $\Phi_v(c)$。代入上面的 $B_b$ 公式，得到 $c$ 的伴随为 $\bar c$，并得到标配作用的等价。
 
-在正域内 $Q_b w$ 局部等于关于 $(1,b)$ 的复线性周期公式，故全纯。若沿方向 $d$ 的周期导数在 $Q_b$ 坐标下是复线性的，取仅特殊位等于 $u$ 的 $w$。此时 $J_bu=u$，且 $s(w)=1$。在第二坐标，沿 $d$ 的导数对 $w$ 为 $-d$，对 $iw$ 为 $id$。复线性要求后者等于 $-id$，故 $d=0$。最后 $\beta$ 固定，且最初定义的 $B_b(Q_b w,p)$ 与 $b$ 无关。以上各性质给出所求解析族，并由 $r(b)=b$ 得到正域上的反射和周期公式。 [Lean 源码](/?file=src%2FLib%2FShimura%2FUniformisation%2FBallModel.lean&view=source&end=94#L50)
+在正域内 $Q_b w$ 局部等于关于 $(1,b)$ 的复线性周期公式，故全纯。若沿方向 $d$ 的周期导数在 $Q_b$ 坐标下是复线性的，取仅特殊位等于 $u$ 的 $w$。此时 $J_bu=u$，且 $s(w)=1$。沿 $d$ 的导数第二坐标对 $w$ 为 $-d$，对 $iw$ 为 $id$。复线性要求后者等于 $-id$，故 $d=0$。最后 $\beta$ 固定，且最初定义的 $B_b(Q_b w,p)$ 与 $b$ 无关。由此得到所求解析族，再由 $r(b)=b$ 得正域上的反射和周期公式。 [由对角正性推出 Riemann 正性](/proof/notes?file=src%2FLib%2FShimura%2FUniformisation%2FLieExponential.lean#l128-isposriemann_of_re_pos) · [Lean 源码](/?file=src%2FLib%2FShimura%2FUniformisation%2FBallModel.lean&view=source&end=94#L50)
 
 ### L99 exists_ball_chart
 
@@ -56,11 +56,11 @@ $$
 
 从 $o$ 取出标架形式 $\beta$，写 $H=\Phi_{v_0}(\beta)$。L41 给出其反射是某条 $H$ 正直线 $\mathbb C u_0$ 上的反射。用 L99 选 $e$，于是 $e(\bar u_0)=(1,0)$。在 $(e\bar y)_1=0$ 的超平面上，原反射作用为 $-1$。$HJ_0$ 正定因此推出 $H$ 在该超平面严格负。正域含 $0$，由星形凸而连通。L50 给出族 $f$，周期公式和选取的坐标使 $f.\mathrm{ballPoint}(o.P,0)=o$。对于任一同标架的点，conj_eq_smul 在相似因子 $1$ 处表明它的 $\beta$ 相同。L41 仍将其反射写成某条 $H$ 正直线的反射。该直线的共轭向量首坐标非零，否则落入负定超平面。将首坐标归一化为 $1$ 得 $b$ 在正域，标记向量经 $Q_b$ 便给出所需参数。
 
-现取题设的级别同构 $z$，设 $Z_v=\Phi_v(z)$，$\mu$ 为指定特征根。由级别条件和 GU 相似性，similitude_and_root_norm 给出 $z^*\beta z=c\beta$，并给出每个 $r$ 在各 CM 分量的 $r\bar r=c$。由原点反射恰为指定的特征反射及特征多项式可分，$Z_{v_0}u_0=\mu u_0$。Hermitian 相似关系使 $\bar Z_{v_0}$ 在 $e$ 坐标中保留首坐标直线和其坐标补空间。L112 将其写成 $\bar\mu\oplus N$，且 $N$ 的特征根是 $Z_{v_0}$ 的其他根的共轭。取球坐标的线性作用为 $\bar\mu^{-1}N$，标记的线性作用为 $G(\alpha_i)$，其中
+现取题设在原点的级别同构 $z$，设 $Z_v=\Phi_v(z)$，$\mu$ 为指定特征根。由级别条件和 GU 相似性，similitude_and_root_norm 给出 $z^*\beta z=c\beta$，且各 CM 分量的每个特征根 $r$ 满足 $r\bar r=c$。由原点反射是指定的特征反射及特征多项式可分，$Z_{v_0}u_0=\mu u_0$。Hermitian 相似关系使 $\bar Z_{v_0}$ 在 $e$ 坐标中保留首坐标直线和其坐标补空间。L112 将它写成 $\bar\mu\oplus N$，其中 $N$ 的特征根是 $Z_{v_0}$ 的其他根的共轭。取球坐标的作用为 $\bar\mu^{-1}N$，标记的作用为 $G(\alpha_i)$，其中
 $$
 G(a)=(\Phi_{v_0}(a)\mu)\oplus(\overline{\Phi_{v_0}(a)}N)
 \oplus\bigoplus_{v\ne v_0}\Phi_v(a)Z_v.
 $$
 它们组成所求 $K$。因正域开且含 $0$，邻近 $0$ 时 $b$ 与 $b'=(Kq)_1$ 都在正域。把 $Z_{v_0}^*HZ_{v_0}=cH$ 和 $c=\mu\bar\mu$ 代入周期公式，逐分量得 $Q_{b'}(azw)=G(a)Q_b(w)$，这里 $azw$ 表示各分量的有理作用。取 $a=1$，由 IsPeriodMap.ratConj_eq 得到反射的共轭关系。取 $a=\alpha_i$ 得标记的齐次部分经过 $K$ 转换，剩下的差是原点的标架格条件。级别条件也沿用原点的条件，于是同一个 $z$ 给出邻域内的级别同构。
 
-展开 localTerm，Lagrange 因子除以它在零点的值，逐根化为 $1-t\bar r/\bar\mu$，因为 $\mu t-r=-r(1-t\bar r/\bar\mu)$。这是球坐标块的行列式。对每个标记，IsLieRoot 在特殊位选 $\mu$、在共轭特殊位选除 $\bar\mu$ 外的根、在其他位选 CM 型相应的根。因此含 $t$ 的因子相乘为 $\det(1-tG(\alpha_i))$，其余因子等于各自在 $t=0$ 的值。用 det_prodMap 和 det_one_sub_smul_eq_prod_roots 合并所有块，得到所求 localTerm 等式。 [Lean 源码](/?file=src%2FLib%2FShimura%2FUniformisation%2FBallModel.lean&view=source&end=199#L139)
+展开 localTerm，Lagrange 因子除以它在零点的值，逐根化为 $1-t\bar r/\bar\mu$，因为 $\mu t-r=-r(1-t\bar r/\bar\mu)$。这是球坐标块的行列式。对每个标记，IsLieRoot 在特殊位选 $\mu$，在共轭特殊位选除 $\bar\mu$ 外的根，在其他位选 CM 型相应的根。因此含 $t$ 的因子相乘为 $\det(1-tG(\alpha_i))$，其余因子取各自在 $t=0$ 的值。用 det_prodMap 和 det_one_sub_smul_eq_prod_roots 合并所有块，得到所求 localTerm 等式。 [级别同构的相似因子与特征根模长](/proof/notes?file=src%2FLib%2FShimura%2FIntegralModel%2FNeatLevel.lean#l275-issignedframeforsimilitude_and_root_norm) · [从周期映射等式得到反射共轭](/proof/notes?file=src%2FLib%2FShimura%2FUniformisation%2FRiemannFormAdelic.lean#l37-isperiodmapratconj_eq) · [Lean 源码](/?file=src%2FLib%2FShimura%2FUniformisation%2FBallModel.lean&view=source&end=199#L139)

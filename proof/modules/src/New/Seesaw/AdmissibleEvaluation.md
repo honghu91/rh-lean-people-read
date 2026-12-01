@@ -42,7 +42,7 @@ $$
 
 ### L67 IsAdmissibleEval
 
-这个条件要求存在一个共同标量 $C$。对每个与 $N$ 互素的 $n$，将带权平移后的真空送入 $L$，可写成 $C$ 倍配对平移和的有限组合。每对平移的坐标乘 $\bar\beta$ 后都在 $n$ 外为整，系数的清分母整数为模 $(\beta)$ 的相应矩阵坐标数。启用复端大小条件时，任意复自同构下系数绝对值之和至多为 $1$。 [Lean 源码 · 统一标量、双平移及可容许系数的量词](/?file=src%2FNew%2FSeesaw%2FAdmissibleEvaluation.lean&view=source&end=72#L64)
+这个条件要求存在一个共同标量 $C$。对每个与 $N$ 互素的 $n$，将带权平移后的真空送入 $L$，可写成 $C$ 倍配对平移和的有限组合。每对平移的坐标乘 $\bar\beta$ 后都在 $n$ 外为整，清分母参数取相应矩阵空间模 $(\beta)$ 的自然数基数。启用复端大小条件时，任意复数域自同构下系数绝对值之和至多为 $1$。 [Lean 源码 · 统一标量、双平移及可容许系数的量词](/?file=src%2FNew%2FSeesaw%2FAdmissibleEvaluation.lean&view=source&end=72#L64)
 
 ### L81 exists_isAdmissibleEval_std
 

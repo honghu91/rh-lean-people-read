@@ -38,7 +38,7 @@ $F(c)^{-1}L$ 包含 $L$，相对指数为对应有限商的正基数。有限商
 
 ### L63 IsHermitianAction.exists_sum_normShift_eq_smul
 
-记 $U_x$ 为归一化平移，$K_d=F(d)^{-1}L/L$。构造线性算子 $Q(t)=\sum_{z\in K_d}U_{F(d)z}(t\circ F(c)\circ F(d)^{-1})$，用商代表元计算。每项为整函数；对格平移的不变性由 normShift_sum_eq_char_smul 的平凡特征情形及 normShift_map_eq_map_star 得到，所以 $Q$ 保持规范 theta 空间。与对偶格的平移交换时，先用 normShift_comm 移动平移，再用伴随交换公式。相位在相关格点处为 $1$，且 $F(d)a-a\in L$，故最后的平移等于 $U_a$ 在该空间上的作用。于是 Schur 引理给出 $Q(t)=\mu t$。
+记 $U_x$ 为归一化平移，$K_d=F(d)^{-1}L/L$。构造线性算子 $Q(t)=\sum_{z\in K_d}U_{F(d)z}(t\circ F(c)\circ F(d)^{-1})$，以商代表元计算。各项全纯。利用伴随换元等式，再用有限平移特征和的平凡特征情形，得 $Q$ 保持规范 theta 空间。要与对偶格上的 $U_a$ 交换，先移过平移，再用伴随换元等式。相关 Riemann 相位为 $1$，而 $F(d)a-a\in L$，故最后的平移在规范 theta 空间上等于 $U_a$。theta 空间的 Schur 引理给出 $Q(t)=\mu t$。 [有限平移特征和](/proof/notes?file=src%2FLib%2FShimura%2FGoodReduction%2FHermitianAction.lean#l104-ishermitianactionnormshift_sum_eq_char_smul) · [theta 空间的 Schur 引理](/proof/notes?file=src%2FLib%2FShimura%2FComplexTheta%2FThetaDimension.lean#l212-isappellhumbertschur_lemma)
 
 在 $F(d)x$ 处评估，乘 theta 共轭核并按 poincareSeries_spec 取商上的平均。被积函数由周期性可沿 $F(d)$ 换元。将有限和移到积分外，每一项的平均由 quotMean_translate 换回零平移的平均。展开归一化平移及 poincareSeries_add，得到 $\mu=|K_d|\operatorname{mean}_L(x\mapsto P(F(d)x,F(c)x))$。 [Lean 源码](/?file=src%2FLib%2FShimura%2FGoodReduction%2FPeakContraction.lean&view=source&end=85#L63)
 
@@ -64,7 +64,7 @@ $F(c)^{-1}L$ 包含 $L$，相对指数为对应有限商的正基数。有限商
 
 两个大小之积的上确界至多各自上确界之积，只需反向。给定两个扭点 $x,y$，写 $w=y-x$。用 G 选择 $c$，其逆线性算子足够小，使 $B- (F(c)^{-1})^*(2B)$ Riemann 正，并使 $F(c)$ 核上的每个方向在各度数都具有常数 $1$。拉回正性给出 $F(c)^*B-2B$ 正，其正整数倍也正。
 
-先对任意度数 $A$ 选大的 $m$，使 $mB-A$ 正。在 $mB$ 上同时考虑有限多个方向 $kw$。L179 对每个方向给出大常数，因模格的 $w$ 有有限阶，取这些常数的共同上界便得同一个常数。L142 把这些界沿 $c$ 下降至双倍度数，初始界每次损失同一因子 $v(|K_c|)^{-2}$，而变换方向仍在这有限循环中。用 HasShiftBound.of_doubling 在该有限方向族上把常数收紧至该因子。借正性由 $mB$ 传给 $A$，于是对固定 $w$ 的所有度数已有共同有限界。对所有度数再用一次 HasShiftBound.of_doubling。任何对全体度数成立的界 $D$ 自动适用于双倍度数，收缩中的因子可以取 $1$，因此方向 $w$ 在所有度数上都有常数 $1$。应用 mul_le_iSup_of_hasShiftBound 于这两个大小，取目标平移为零，得 $\phi(x)\psi(y)\le\sup_z\phi(z)\psi(z)$。对 $x,y$ 依次取上确界，完成乘性证明。 [Lean 源码](/?file=src%2FLib%2FShimura%2FGoodReduction%2FPeakContraction.lean&view=source&end=217#L202)
+固定非零整数 $n$ 使 $nw\in L$。对任意度数 $A$ 选充分大的 $m$，使 $mB-A$ 为 Riemann 正。在 $mB$ 上同时考虑所有模 $L$ 被 $n$ 消去的方向。它们只有有限个模格类，位移界只依赖模格类，故 L179 给出同一个有限常数。$F(c)$ 保持 $L$，所以也保持这个方向族。L142 以同一损失因子 $v(|K_c|)^{-2}$ 将此族在 $mB$ 上的任何共同界传到双倍度数。由倍增引理，这一损失因子本身已可作共同界。借 $mB-A$ 的正性传到 $A$，便得到固定方向 $w$ 在所有度数上的一个共同界。再用倍增引理，这次指标遍历所有度数，因双倍度数也包括其中，损失因子为 $1$。所以 $w$ 在所有度数都具有常数 $1$。用乘积上确界引理，取目标位移为零，得 $\phi(x)\psi(y)\le\sup_z\phi(z)\psi(z)$。对 $x,y$ 依次取上确界。 [固定阶数的模格扭点类有限](/proof/notes?file=src%2FLib%2FShimura%2FGoodReduction%2FThetaOrthogonality.lean#l92-finite_range_nsmul_torsion) · [位移界的倍增引理](/proof/notes?file=src%2FLib%2FShimura%2FGoodReduction%2FThetaOrthogonality.lean#l118-latticeformhasshiftboundof_doubling) · [从位移界推得乘积上确界](/proof/notes?file=src%2FLib%2FShimura%2FGoodReduction%2FThetaOrthogonality.lean#l153-mul_le_isup_of_hasshiftbound) · [Lean 源码](/?file=src%2FLib%2FShimura%2FGoodReduction%2FPeakContraction.lean&view=source&end=217#L202)
 
 ### L227 hasMultiplicativeNorm_of_expanding
 

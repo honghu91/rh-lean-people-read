@@ -18,11 +18,11 @@
 
 ### L28 continuous_conjGal
 
-取等变嵌入 $c:\Omega\to\Omega$，L25 给出所需的等变式。应用 `continuous_of_equivariant_emb` 得共轭自映射连续。 [Lean 源码](/?file=src%2FLib%2FClassField%2FPlaces%2FConjugation.lean&view=source&end=29#L28)
+取环嵌入 $c:\Omega\to\Omega$，L25 给出它与共轭自映射所需的等变式。由等变嵌入的连续性判据，共轭自映射连续。 [等变嵌入给出 Galois 映射的连续性](/proof/notes?file=src%2FLib%2FClassField%2FPlaces%2FProfiniteGalois.lean#l55-continuous_of_equivariant_emb) · [Lean 源码](/?file=src%2FLib%2FClassField%2FPlaces%2FConjugation.lean&view=source&end=29#L28)
 
 ### L31 cycChar_conjGal
 
-将 L25 用在各个 $\ell$ 幂阶单位根上。环嵌入 $c$ 保留幂和单位根的阶，故共轭前后作用的指数在每一层相同。由 `cycChar_eq_of_equivariant` 得 $\ell$ 进圆分特征相等。 [Lean 源码](/?file=src%2FLib%2FClassField%2FPlaces%2FConjugation.lean&view=source&end=32#L31)
+在各个 $\ell$ 幂阶单位根上用 L25。环嵌入 $c$ 保持幂与单位根的阶，故共轭前后作用的指数在每层相同，$\ell$ 进圆分特征相等。 [等变嵌入保持圆分特征](/proof/notes?file=src%2FLib%2FClassField%2FPlaces%2FCyclotomicCharacter.lean#l120-cycchar_eq_of_equivariant) · [Lean 源码](/?file=src%2FLib%2FClassField%2FPlaces%2FConjugation.lean&view=source&end=32#L31)
 
 ### L36 artinMap_star
 
@@ -50,7 +50,7 @@ $g$ 保持 $A$，因而 $cgc^{-1}$ 保持 $\bar A$。用 L25 将 $\bar A$ 上的
 
 ### L66 cycChar_eq_one_of_mem_inertiaAbove
 
-给定的成员关系给某个 $\ell$ 外有限处 $v$ 及其上方的 $A$，使 $g$ 属于其惯性群。由 `IsPlaceOver.valuation_natCast_eq_one_iff`，$\ell$ 在 $A$ 的赋值为 $1$。用 `cycChar_of_mem_inertiaGroup`，惯性在所有 $\ell$ 幂阶单位根上平凡，故 $\ell$ 进圆分特征为 $1$。 [Lean 源码](/?file=src%2FLib%2FClassField%2FPlaces%2FConjugation.lean&view=source&end=68#L66)
+成员关系给出某个不在 $\ell$ 上方的有限处 $v$ 及其上方的 $A$，使 $g$ 属于该处惯性群。因此 $\ell$ 在 $A$ 的乘法赋值为 $1$。惯性在全部 $\ell$ 幂阶单位根上作用平凡，故 $\ell$ 进圆分特征为 $1$。 [惯性在相关单位根上作用平凡](/proof/notes?file=src%2FLib%2FClassField%2FPlaces%2FCyclotomicCharacter.lean#l113-cycchar_of_mem_inertiagroup) · [Lean 源码](/?file=src%2FLib%2FClassField%2FPlaces%2FConjugation.lean&view=source&end=68#L66)
 
 ### L75 IsFromU1.apply_idOrConjInv
 

@@ -6,7 +6,7 @@
 
 对左边第 $i$ 项，令 $r^{(i)}$ 由把 $r_i$ 换成 $Xr_i$ 得到。用 Lagrange 插值处理每个次数小于 $a$ 的列幂。新行是原来各行的线性组合，系数为相应 Lagrange 基函数在 $Xr_i$ 的取值。按第 $i$ 行的多线性展开，取其他行的项有重复行而为零，故新 Vandermonde 行列式等于旧行列式乘第 $i$ 个插值系数。由前述积公式，乘过行列式的第 $i$ 项就是 $\det A(r^{(i)})$。
 
-现在按排列展开这些行列式。对固定排列，第 $i$ 行被替换使该项多一个 $X^{l_j}$，其中 $j$ 是排列在第 $i$ 行使用的列。遍历 $i$ 时，每个 $j$ 恰出现一次。因此行列式之和是 $\det A(r)\sum_j X^{l_j}$，等于乘过 Vandermonde 行列式的右边。在整环 $K[X]$ 中消去非零因子即得结论。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FCombinatorics%2FAverage.lean&view=source&end=27#L16)
+按排列展开这些行列式。固定一个排列时，换第 $i$ 行会将该项乘以 $X^{l_j}$，其中 $j$ 为排列在该行所用的列。遍历 $i$，各 $j$ 恰出现一次。所以行列式之和为 $\det A(r)\sum_j X^{l_j}$，这正是乘过 Vandermonde 行列式的右边。在整环 $K[X]$ 中消去非零的 Vandermonde 因子，得到所求等式。 [Schur 值乘 Vandermonde 行列式](/proof/notes?file=src%2FLib%2FGeneral%2FAnalysis%2FOstrowskiTaussky.lean#l36-rootcoeffeval_genericschur_mul_det) · [Lean 源码](/?file=src%2FLib%2FGeneral%2FCombinatorics%2FAverage.lean&view=source&end=27#L16)
 
 ### L34 algebraicIndependent_emb
 

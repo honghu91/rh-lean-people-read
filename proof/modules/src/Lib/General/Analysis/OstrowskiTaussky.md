@@ -27,7 +27,7 @@ $$
 
 ### L36 rootCoeffEval_genericSchur_mul_det
 
-在根 $r_i$ 上专门化通用首一多项式。设 $C$ 为各余式的系数矩阵，$V_{ik}=r_i^k$ 为 Vandermonde 矩阵。因为除数在每个 $r_i$ 为零，$T^{l_j}$ 与其余式在 $r_i$ 的值相等，所以 $(VC)_{ij}=r_i^{l_j}$。取行列式得到
+在整环中，取根 $r_i$ 的多重集，将通用首一多项式专门化为对应的根因子乘积。首一除法的余式与系数代入相容。设 $C$ 为代入后的余式系数矩阵，$V_{ik}=r_i^k$ 为 Vandermonde 矩阵。首一除数在每个 $r_i$ 处为零，所以 $T^{l_j}$ 与余式在 $r_i$ 处的值相等，因而 $(VC)_{ij}=r_i^{l_j}$。取行列式得到
 
 $$
 \det V\cdot \operatorname{rootCoeffEval}(s)(\operatorname{genericSchur}(l))
@@ -68,7 +68,7 @@ $$
 A:X\to L^1(\mu;Z),\qquad A x=[F(\cdot)x].
 $$
 
-若 $x_j\to x$ 且 $Ax_j\to h$ 在 $L^1$ 中成立，取一个几乎处处收敛到 $h$ 的子列。对几乎每个 $y$，由 $F(y)$ 连续，$F(y)x_j$ 沿该子列也趋于 $F(y)x$。极限唯一，故 $h=Ax$。所以 $A$ 的图闭，由闭图定理，$A$ 连续。它再与 $L^1$ 上的有界积分映射复合，给出 $x\mapsto\int F(y)x\,d\mu(y)$ 的有界线性算子。L63 的选定逆于是取到这个算子。 [Lean 源码 · 通过 $L^1$ 中的闭图证明按向量积分构成有界算子](/?file=src%2FLib%2FGeneral%2FAnalysis%2FOstrowskiTaussky.lean&view=source&end=79#L72)
+若 $x_j\to x$、$Ax_j\to h$ 在 $L^1$ 中成立，则后者有一个几乎处处收敛到 $h$ 的子列。对几乎每个 $y$，由 $F(y)$ 连续，$F(y)x_j$ 沿该子列也趋于 $F(y)x$。极限唯一，故 $h=Ax$。于是 $A$ 的图闭，由闭图定理得 $A$ 连续。再与 $L^1$ 上的有界积分映射复合，得到有界线性算子 $x\mapsto\int F(y)x\,d\mu(y)$。该算子正是强积分，因此它在每个 $x$ 上取值为上述积分。 [强积分的定义](/proof/notes?file=src%2FLib%2FGeneral%2FAnalysis%2FOstrowskiTaussky.lean#l63-strongintegral) · [Lean 源码 · 通过 $L^1$ 中的闭图证明按向量积分构成有界算子](/?file=src%2FLib%2FGeneral%2FAnalysis%2FOstrowskiTaussky.lean&view=source&end=79#L72)
 
 ### L84 l2_opNorm_single
 
@@ -84,7 +84,7 @@ $$
 
 ### L97 ostrowski_taussky
 
-设 $H\succeq0$，且 $\Theta+\Theta^*-H\succeq0$。若 $\det H=0$，目标不等式直接成立。若 $\det H\ne0$，则 $H$ 正定。令 $T=2H^{-1}\Theta$。对任一特征值 $\lambda$ 及非零特征向量 $v$，有 $2\Theta v=\lambda Hv$。左乘 $v^*$ 后取实部，
+设 $H,\Theta$ 为 $N$ 阶复矩阵，$H\succeq0$ 且 $\Theta+\Theta^*-H\succeq0$。若 $\det H=0$，目标不等式直接成立。若 $\det H\ne0$，则 $H$ 正定。令 $T=2H^{-1}\Theta$。对任一特征值 $\lambda$ 及非零特征向量 $v$，有 $2\Theta v=\lambda Hv$。左乘 $v^*$ 后取实部，得到
 
 $$
 2\Re(v^*\Theta v)=(\Re\lambda)v^*Hv.

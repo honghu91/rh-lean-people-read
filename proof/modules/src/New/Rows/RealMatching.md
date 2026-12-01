@@ -20,7 +20,7 @@ $f$ 的第二块与符号为 $-1$ 的指标集一一对应，所以负号数是 
 
 ### L38 matchedPoly
 
-令 $d_\tau=|\iota(\tau)|$。在 $\tau$ 位取负负变量块的行列式，指数为 $d_\tau+|n|-2|l|$。再取每个 $\eta_{\tau k}$ 与正正变量块 $Y_\tau$ 相乘的行列式。所有这些因子的积是匹配多项式。[Lean 源码 · 两类行列式的乘积](/?file=src%2FNew%2FRows%2FRealMatching.lean&view=source&end=39#L36)
+记 $d_\tau=|\iota(\tau)|$。在 $\tau$ 位取负负变量块的行列式的 $d_\tau+|n|-2|l|$ 次幂，指数中的减法在自然数中进行。再取每个 $\eta_{\tau k}$ 与正正变量块 $Y_\tau$ 相乘后的行列式。所有这些因子的乘积就是匹配多项式。 [Lean 源码 · 两类行列式的乘积](/?file=src%2FNew%2FRows%2FRealMatching.lean&view=source&end=39#L36)
 
 ### L43 posFockVector
 

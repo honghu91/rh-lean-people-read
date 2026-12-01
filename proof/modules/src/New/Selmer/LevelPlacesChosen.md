@@ -6,7 +6,7 @@
 
 ### L20 Data.algebraMap_mem_cycloField
 
-L17 的映射因子经过导子为 $\mathrm{cycloConductor}$ 的圆分子域，所以任意 $x\in E$ 的像都在该子域内。[Lean 源码 · 证明](/?file=src%2FNew%2FSelmer%2FLevelPlacesChosen.lean&view=source&end=21#L20)
+固定嵌入经过导子为 $\mathrm{cycloConductor}$ 的圆分子域，所以任意 $x\in E$ 的像都在该子域内。 [CM 域的固定嵌入](/proof/notes?file=src%2FNew%2FSelmer%2FLevelPlacesChosen.lean#l17-cm-%E5%9F%9F%E7%9A%84%E5%9B%BA%E5%AE%9A%E5%B5%8C%E5%85%A5) · [Lean 源码 · 证明](/?file=src%2FNew%2FSelmer%2FLevelPlacesChosen.lean&view=source&end=21#L20)
 
 ### L25 AbsGal
 
@@ -47,7 +47,7 @@ $$
 
 ### L51 cycInv_eq_of_isFrob
 
-在剩余特征与 $\ell$ 不同的位点，按源码的 Frobenius 约定，圆分特征标在该 Frobenius 上取剩余域阶的倒数。将 Frobenius 的圆分公式沿本地嵌入映到系数域后取逆，便得到 $\mathrm{cycInv}(\operatorname{Frob}_w)=q_w$。[Lean 源码 · 证明](/?file=src%2FNew%2FSelmer%2FLevelPlacesChosen.lean&view=source&end=53#L51)
+在剩余特征与 $\ell$ 不同的位点，几何 Frobenius 的圆分特征值是剩余域阶的倒数。将该公式沿系数嵌入送入所用系数域，再取逆，得到 $\mathrm{cycInv}(\operatorname{Frob}_w)=q_w$。 [Frobenius 的圆分特征值](/proof/notes?file=src%2FLib%2FClassField%2FPlaces%2FCyclotomicCharacter.lean#l110-isfrobcycchar_eq) · [Lean 源码 · 证明](/?file=src%2FNew%2FSelmer%2FLevelPlacesChosen.lean&view=source&end=53#L51)
 
 ### L59 Data.TameChar.invAvatar
 
@@ -55,11 +55,11 @@ $$
 
 ### L64 avatar_conjGal_mul
 
-假设 $a$ 带有给定权和驯分量，令 $\mu$ 为 $\mathrm{bc}(a)\upsilon^{-k}|\cdot|^{j-k/2}$ 的 $\ell$ 进化身。先在去掉 $\ell$、驯支撑及其共轭后的 Frobenius 元上验证。共轭 Galois 元对应共轭位点。将两个 Frobenius 化身值写成代数 Hecke 角色在各自均匀化元上的值，基础角色 $a$ 的两项用其共轭关系合并。再代入 $\upsilon$ 在共轭均匀化元上的乘积和绝对值扭转，得到 $\mu(g^c)\mu(g)=\mathrm{cyc}(g)^{2j-k}$。这里把剩余域阶与圆分值互换时用 L51。等式两边连续且 Frobenius 检验集稠密，故等式对全部 Galois 元成立。[Lean 源码 · Frobenius 计算与稠密延拓](/?file=src%2FNew%2FSelmer%2FLevelPlacesChosen.lean&view=source&end=73#L62)
+设 $a$ 带有给定权和温和分量，记 $\mu$ 为 $\mathrm{bc}(a)\upsilon^{-k}|\cdot|^{j-k/2}$ 的 $\ell$ 进化身。先在避开 $\ell$、温和支撑及其共轭的 Frobenius 元上计算。共轭 Galois 元对应共轭位点。将两个 Frobenius 化身值写成代数 Hecke 特征标在相应均匀化元上的值，再用 $a$ 的共轭关系合并基础角色。代入 $\upsilon$ 在共轭均匀化元上的乘积和绝对值扭转，最后用逆圆分值公式换掉剩余域阶，得到 $\mu(g^c)\mu(g)=\mathrm{cyc}(g)^{2j-k}$。两侧连续，而用于计算的 Frobenius 元稠密，故等式对全部 Galois 元成立。 [逆圆分特征标的 Frobenius 公式](/proof/notes?file=src%2FNew%2FSelmer%2FLevelPlacesChosen.lean#l51-cycinv_eq_of_isfrob) · [Lean 源码 · Frobenius 计算与稠密延拓](/?file=src%2FNew%2FSelmer%2FLevelPlacesChosen.lean&view=source&end=73#L62)
 
 ### L78 isLabelledAt_avatar
 
-设 $w$ 分裂，并且 $a$ 的驯分量在共轭位点平凡。对带驯指数 $a_0$ 的惯性元素 $s$，以局部单位 $u$ 表示其 Artin 像。一维角色的局部相容性将化身在 $s$ 上的作用写成底域驯字符的值 $\psi_w(\bar u)$，共轭位点及非分歧因子在单位上没有贡献。由驯指数与字符命名的关系，该值等于 $T(x_{\psi_w})^{a_0}$。因此标签 $X-x_{\psi_w}$ 所给的一维多项式零化相应惯性作用，得到 $\mathrm{IsLabelledAt}$。[驯指数的命名公式](/proof/notes?file=src%2FLib%2FGaloisRep%2FLocalGlobal%2FTameExponent.lean#l36-istameexponentpow_apply_charname) · [Lean 源码 · 局部相容性](/?file=src%2FNew%2FSelmer%2FLevelPlacesChosen.lean&view=source&end=84#L75)
+设 $w$ 分裂，$A$ 位于 $w$ 之上，$a$ 的温和分量在共轭位点为平凡特征标。记 $T$ 为剩余域的忠实乘法角色，$x_{\psi_w}$ 为温和角色 $\psi_w$ 对应的剩余域单位。对温和指数为 $a_0$ 的惯性元素 $s$，以局部单位 $u$ 给出其 Artin 像。一维化身的局部相容性把 $\mu(s)$ 写成 $\psi_w(\bar u)$ 在 $\ell$ 进系数域中的像，因为共轭位点的温和分量和其余非分歧因子在单位上均平凡。温和指数公式给出 $\psi_w(\bar u)=T(x_{\psi_w})^{a_0}$。因此剩余域标签 $X-x_{\psi_w}$ 在 $s$ 处对应消去多项式 $X-\iota_\ell(T(x_{\psi_w})^{a_0})$，这正是 $\mathrm{IsLabelledAt}$ 的条件。 [一维化身的局部相容性](/proof/notes?file=src%2FLib%2FGaloisRep%2FMain%2FAvatarCompatibility.lean#l162-avatarcompatat_of_stablyunram) · [驯指数的命名公式](/proof/notes?file=src%2FLib%2FGaloisRep%2FLocalGlobal%2FTameExponent.lean#l36-istameexponentpow_apply_charname) · [Lean 源码 · 局部相容性](/?file=src%2FNew%2FSelmer%2FLevelPlacesChosen.lean&view=source&end=84#L75)
 
 ### L86 isChosen_chosenPlace
 

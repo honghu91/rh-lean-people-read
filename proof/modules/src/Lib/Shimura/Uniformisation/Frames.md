@@ -8,7 +8,7 @@
 
 ### L27 AdelicTorsion
 
-标准整格 $\widehat{\mathcal O}_E^n$ 对加法及 $\mathcal O_E$ 的乘法封闭。沿它取商，得到 $\mathcal O_E$-模 $\mathbb A_{E,f}^n/\widehat{\mathcal O}_E^n$。每个有限 adèle 的分量只在有限多个位点可能有分母，可乘一个非零有理整数清除这些分母。因此每个商类都被某个非零整元消去，确是挠模。 [Lean 源码 · 整格子模及商模结构](/?file=src%2FLib%2FShimura%2FUniformisation%2FFrames.lean&view=source&end=28#L25)
+标准整格 $\widehat{\mathcal O}_E^n$ 对加法与 $\mathcal O_E$ 的标量乘法封闭，取商得到 $\mathcal O_E$-模 $\mathbb A_{E,f}^n/\widehat{\mathcal O}_E^n$。当坐标指标集有限时，每个向量的所有有限阿代尔坐标可由同一个非零有理整数乘为整向量。因此每个商类都被非零整元消去，商模是挠模。 [对有限族统一清除分母](/proof/notes?file=src%2FLib%2FAdelic%2FAdeles%2FAdeleTopology.lean#l99-exists_forall_mul_mem_%C3%B4) · [Lean 源码 · 整格子模及商模结构](/?file=src%2FLib%2FShimura%2FUniformisation%2FFrames.lean&view=source&end=28#L25)
 
 ### L35 IsFrameFor
 

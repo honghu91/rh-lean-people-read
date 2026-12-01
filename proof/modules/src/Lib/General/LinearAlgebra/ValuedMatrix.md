@@ -18,7 +18,7 @@
 
 ### L27 commute_conjTranspose_aeval
 
-$X$ 正规给 $X^\dagger X=XX^\dagger$。先用 L24 得 $X^\dagger$ 与 $w(X)$ 交换，再对等式取共轭转置，得 $w(X)^\dagger$ 与 $X$ 交换。用 L24 把后者推广到 $z(X)$。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FValuedMatrix.lean&view=source&end=29#L27)
+$X$ 正规给 $X^\dagger X=XX^\dagger$。先用多项式求值保持半共轭，得 $X^\dagger$ 与 $w(X)$ 交换。再取共轭转置，得 $w(X)^\dagger$ 与 $X$ 交换。再次应用该引理，得它与 $z(X)$ 交换。 [多项式求值保持半共轭](/proof/notes?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FValuedMatrix.lean#l24-aeval_semiconj) · [Lean 源码](/?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FValuedMatrix.lean&view=source&end=29#L27)
 
 ### L31 charpoly_dvd_charpoly_aeval_comp
 
@@ -30,7 +30,7 @@ $X$ 正规给 $X^\dagger X=XX^\dagger$。先用 L24 得 $X^\dagger$ 与 $w(X)$ �
 
 ### L45 exists_gl_map_eq_of_fixed
 
-逐项应用固定点假设，给 $g$ 的每个矩阵元选一个 $\psi$ 原像，组成 $N$。环映射保持逆，所以 $g^{-1}$ 也被 $\sigma$ 固定，同样选原像矩阵 $M$。对 $NM$ 应用 $\psi$ 得 $gg^{-1}=1$，利用 $\psi$ 的单射性得到 $NM=1$，从而 `mkOfMulEqOne` 构造 $R$ 上的可逆矩阵。逐项满足所需映射等式。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FValuedMatrix.lean&view=source&end=49#L45)
+设 $\psi$ 为单射环同态，且 $\sigma$ 的每个固定点都在 $\psi$ 的像中。对逐项固定的可逆矩阵 $g$，为其矩阵元选取原像，组成 $N$。映射保持逆，所以 $g^{-1}$ 也逐项固定，由同样办法得原像矩阵 $M$。对 $NM$ 应用 $\psi$ 得 $gg^{-1}=1$，由单射性得 $NM=1$。用 `mkOfMulEqOne` 得到系数环 $R$ 上的可逆矩阵，其像逐项等于原矩阵。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FValuedMatrix.lean&view=source&end=49#L45)
 
 ### L51 twistedNorm_diagGL
 

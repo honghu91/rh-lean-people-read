@@ -2,11 +2,11 @@
 
 ### L15 类型类实例 L15
 
-分别从两个射影嵌入见证中取带坐标线丛。用 LineBundle.IsProjEmbedding.mul 将两级嵌入的坐标作积，给复合结构态射一个射影嵌入。 [Lean 源码](/?file=src%2FLib%2FShimura%2FThetaModuli%2FThetaTorus.lean&view=source&end=16#L15)
+分别从两个射影嵌入见证中取带坐标线丛。用 `LineBundle.IsProjEmbedding.mul` 将两级嵌入的坐标作积，给复合结构态射一个射影嵌入。 [Lean 源码](/?file=src%2FLib%2FShimura%2FThetaModuli%2FThetaTorus.lean&view=source&end=16#L15)
 
 ### L21 HasProjEmbedding.pi
 
-对每个 $A_i/S$ 选带坐标的射影嵌入。各投影联合单态，由 isProjEmbedding_pi，它们的积线丛嵌入有限纤维积。再与 $i$ 的闭嵌入复合，得到 $W/S$ 的射影嵌入。 [Lean 源码](/?file=src%2FLib%2FShimura%2FThetaModuli%2FThetaTorus.lean&view=source&end=25#L21)
+对每个 $A_i/S$ 选带坐标的射影嵌入。各投影联合单态，由 isProjEmbedding_pi，它们的积线丛嵌入有限纤维积。再与 $i$ 的闭嵌入复合，得到 $W/S$ 的射影嵌入。 [有限乘积的射影嵌入](/proof/notes?file=src%2FLib%2FGeneral%2FGeometry%2FTensorPowers.lean#l91-linebundleisprojembedding_pi) · [Lean 源码](/?file=src%2FLib%2FShimura%2FThetaModuli%2FThetaTorus.lean&view=source&end=25#L21)
 
 ### L29 PeriodMap.isSignedFrameFor
 
@@ -26,7 +26,7 @@
 
 ### L58 ratLift
 
-以 frameTorsionClass 的满射性选代表函数 $\sigma$，再以 $\sigma(s)-\sigma(0)$ 为新代表，从而选择在零类处归一化。 [Lean 源码](/?file=src%2FLib%2FShimura%2FThetaModuli%2FThetaTorus.lean&view=source#L58)
+以 frameTorsionClass 的满射性选代表函数 $\sigma$，再以 $\sigma(s)-\sigma(0)$ 为新代表，从而选择在零类处归一化。 [标架扭类映射的满射性](/proof/notes?file=src%2FLib%2FShimura%2FUniformisation%2FPeriodLattice.lean#l26-frametorsionclass_surjective) · [Lean 源码](/?file=src%2FLib%2FShimura%2FThetaModuli%2FThetaTorus.lean&view=source#L58)
 
 ### L60 frameTorsionClass_ratLift
 
@@ -74,7 +74,7 @@ ratLift 在零类给 $\sigma(0)-\sigma(0)=0$，两个线性映射都保零，故
 
 ### L113 PeriodMap.dualLattice_inf_latticeOver_top
 
-在 $x.\operatorname{latticeOver}(\top)$ 中，每点可写成某个 $y\in E^n$ 的周期像。借 riemannForm_eq 及 fourierChar_polarisationForm，将该点与 $S$ 上格的 Riemann 相位为 $1$ 的条件，转为标架坐标下相应阿代尔配对的 Fourier 特征为 $1$。标架的单位因子不改变取值为 $1$ 的判据。反向转换需要把对有理坐标的检验延伸到阿代尔坐标：属于给定扭类子群是开条件，特征值等于 $1$ 是连续函数的闭条件，因有理标架坐标稠密，isClosed_property 给等价。于是按假设恰要求 $y$ 的标架扭类属于 $S'$。由 mem_latticeOver，两侧成员等价。 [Lean 源码](/?file=src%2FLib%2FShimura%2FThetaModuli%2FThetaTorus.lean&view=source&end=121#L113)
+在 $x.\operatorname{latticeOver}(\top)$ 中，每点可写成某个 $y\in E^n$ 的周期像。借 riemannForm_eq 及 fourierChar_polarisationForm，将该点与 $S$ 上格的 Riemann 相位为 $1$ 的条件，转为标架坐标下相应阿代尔配对的 Fourier 特征为 $1$。标架的单位因子不改变取值为 $1$ 的判据。反向转换需要把检验从有理坐标延伸到阿代尔坐标。属于给定扭类子群的原像是开条件，特征值等于 $1$ 是连续函数的闭条件，所以「属于原像则特征值为一」是闭条件。有理标架坐标稠密，应用 isClosed_property 即将该蕴含延伸到全体阿代尔坐标。于是按假设，这恰要求 $y$ 的标架扭类属于 $S'$。由 mem_latticeOver，两侧成员等价。 [极化形式与阿代尔特征的比较](/proof/notes?file=src%2FLib%2FShimura%2FUniformisation%2FRiemannFormAdelic.lean#l116-fourierchar_polarisationform) · [Lean 源码](/?file=src%2FLib%2FShimura%2FThetaModuli%2FThetaTorus.lean&view=source&end=121#L113)
 
 ### L123 PeriodMap.intAction_mem_periodLattice
 
@@ -102,7 +102,7 @@ $u$ 也在 $T$ 上的格，故 $|T|u$ 在周期格。乘 $\beta$ 后仍在周期
 
 ### L149 PeriodMap.isAppellHumbert_of_le
 
-用规范乘子的 Appell–Humbert 判据。其伴随条件由 riemannForm_intAction_rescaledBeta，实部的复结构条件由 re_symm。对 $L$ 中格点，$\beta_1$ 的作用仍在拉格朗日上格（由 lagrangian_le_T 和 intAction_rescaledBeta_mem_latticeOver）。该格在自己对偶格与全有理周期像的交中恰等于自己，由 dualLattice_inf_latticeOver_top 和 D.mem_lagrangian。故所需两格点间的 Riemann 相位为 $1$，可应用该判据。 [Lean 源码](/?file=src%2FLib%2FShimura%2FThetaModuli%2FThetaTorus.lean&view=source&end=152#L149)
+用规范乘子的 Appell–Humbert 判据。其伴随条件由 riemannForm_intAction_rescaledBeta，实部的复结构条件由 re_symm。对 $L$ 中格点，$\beta_1$ 的作用仍在拉格朗日上格（由 lagrangian_le_T 和 intAction_rescaledBeta_mem_latticeOver）。该格在自己对偶格与全有理周期像的交中恰等于自己，由 dualLattice_inf_latticeOver_top 和 D.mem_lagrangian。故所需两格点间的 Riemann 相位为 $1$，可应用该判据。 [规范乘子的 Appell–Humbert 判据](/proof/notes?file=src%2FLib%2FShimura%2FComplexTheta%2FCanonicalMultiplier.lean#l45-isappellhumbert_canonicalmultiplier) · [Lean 源码](/?file=src%2FLib%2FShimura%2FThetaModuli%2FThetaTorus.lean&view=source&end=152#L149)
 
 ### L154 PeriodMap.isAppellHumbert_periodLattice
 
@@ -186,7 +186,7 @@ $s$ 属于拉格朗日时，其提升落入对应上格。对一维空间生成�
 
 ### L267 PeriodMap.valuation_multiplier_mul_bicharacter
 
-$u$、$t$ 的提升及 $F(\beta_1)u$ 都在 $T$ 上格。乘 $|T|$ 后均落入周期格。由 exp_riemannForm_pow_eq_one，这些向量给出的规范乘子和配对相位是单位根。域的乘法赋值在单位根上为 $1$，故乘积赋值为 $1$。 [Lean 源码](/?file=src%2FLib%2FShimura%2FThetaModuli%2FThetaTorus.lean&view=source&end=271#L267)
+$u$、$t$ 的提升及 $F(\beta_1)u$ 都在 $T$ 上格。乘 $|T|$ 后均落入周期格。由 exp_riemannForm_pow_eq_one，这些向量给出的规范乘子和配对相位是单位根。域的乘法赋值在单位根上为 $1$，故乘积赋值为 $1$。 [Riemann 形式指数的有限阶](/proof/notes?file=src%2FLib%2FShimura%2FUniformisation%2FLieExponential.lean#l179-isappellhumbertexp_riemannform_pow_eq_one) · [Lean 源码](/?file=src%2FLib%2FShimura%2FThetaModuli%2FThetaTorus.lean&view=source&end=271#L267)
 
 ### L276 PeriodMap.hasGoodReduction_trivial
 
@@ -196,12 +196,12 @@ Appell–Humbert 条件与正性来自周期映射，规范乘子平方为 $1$�
 
 ### L286 PeriodMap.thetaNorm_thetaCoord
 
-沿第 $i$ 个提升平移零坐标，thetaShift_thetaCoord 给第 $i$ 坐标乘一个规范及特征因子，其赋值为 $1$。另一方面对偶格平移保持 theta 范数，由 thetaNorm_thetaShift。合并两式得第 $i$ 个与零坐标的范数相同。 [Lean 源码](/?file=src%2FLib%2FShimura%2FThetaModuli%2FThetaTorus.lean&view=source&end=290#L286)
+沿第 $i$ 个提升平移零坐标，thetaShift_thetaCoord 给第 $i$ 坐标乘一个规范及特征因子，其赋值为 $1$。另一方面对偶格平移保持 theta 范数，由 thetaNorm_thetaShift。合并两式得第 $i$ 个与零坐标的范数相同。 [theta 范数的平移不变性](/proof/notes?file=src%2FLib%2FShimura%2FThetaNormality%2FNormalGeneration.lean#l113-isampletypethetanorm_thetashift) · [Lean 源码](/?file=src%2FLib%2FShimura%2FThetaModuli%2FThetaTorus.lean&view=source&end=290#L286)
 
 ### L292 PeriodMap.formSpan_eq_normBall
 
-先证次数一：每个坐标与指定坐标同范数，且属于 theta 空间，所以整系数张成包含于相应范数球。反向用 mem_of_mem_normBall，只须该张成含有指定坐标的所有对偶格平移。对偶格是 $T$ 上格，故这些平移由 thetaShift_thetaCoord 是某坐标乘标量；标量赋值为 $1$，可在赋值整数环内乘。于是该球恰等于坐标张成。对 $r^j$ 次幂，应用 normBall_pow_pow；其对偶阶条件来自 $r$ 扭子群包含于拉格朗日及 nsmul_mem_latticeOver，而在拉格朗日上格的变换式由 L225 给出。所得范数球等于次数 $r^j$ 的坐标积张成。 [Lean 源码](/?file=src%2FLib%2FShimura%2FThetaModuli%2FThetaTorus.lean&view=source&end=301#L292)
+先证次数一：每个坐标与指定坐标同范数，且属于 theta 空间，所以整系数张成包含于相应范数球。反向用 mem_of_mem_normBall，只须该张成含有指定坐标的所有对偶格平移。对偶格是 $T$ 上格，故这些平移由 thetaShift_thetaCoord 是某坐标乘标量；标量赋值为 $1$，可在赋值整数环内乘。于是该球恰等于坐标张成。对 $r^j$ 次幂，应用 normBall_pow_pow；其对偶阶条件来自 $r$ 扭子群包含于拉格朗日及 nsmul_mem_latticeOver，而在拉格朗日上格的变换式由 L225 给出。所得范数球等于次数 $r^j$ 的坐标积张成。 [范数球的生成判据](/proof/notes?file=src%2FLib%2FShimura%2FThetaNormality%2FNormalGeneration.lean#l160-hasgoodreductionmem_of_mem_normball) · [范数球的幂](/proof/notes?file=src%2FLib%2FShimura%2FThetaNormality%2FNormalGeneration.lean#l190-hasgoodreductionnormball_pow_pow) · [Lean 源码](/?file=src%2FLib%2FShimura%2FThetaModuli%2FThetaTorus.lean&view=source&end=301#L292)
 
 ### L305 PeriodMap.thetaCoord_vector_ne_zero
 
-由 exists_apply_ne_zero，在 $z$ 处存在一个度 $r$、与周期数据相容的 theta 函数取值非零。用平凡赋值下的 exists_eq_smul_normBall 将它写成范数球中函数的标量倍，参考函数可取非零的 $\theta_0^r$。由 formSpan_eq_normBall，球中函数由次数 $r$ 的坐标积张成。若所有 $\theta_t(z)=0$，这些正次数积在 $z$ 都为零，所有线性组合及其标量倍也为零，与选取的函数矛盾。 [Lean 源码](/?file=src%2FLib%2FShimura%2FThetaModuli%2FThetaTorus.lean&view=source&end=312#L305)
+由 exists_apply_ne_zero，在 $z$ 处存在一个度 $r$、与周期数据相容的 theta 函数取值非零。用平凡赋值下的 exists_eq_smul_normBall 将它写成范数球中函数的标量倍，参考函数可取非零的 $\theta_0^r$。由 formSpan_eq_normBall，球中函数由次数 $r$ 的坐标积张成。若所有 $\theta_t(z)=0$，这些正次数积在 $z$ 都为零，所有线性组合及其标量倍也为零，与选取的函数矛盾。 [给定点存在非零 theta 取值](/proof/notes?file=src%2FLib%2FCM%2FSigma%2FSigmaFunction.lean#l24-isappellhumbertexists_apply_ne_zero) · [Lean 源码](/?file=src%2FLib%2FShimura%2FThetaModuli%2FThetaTorus.lean&view=source&end=312#L305)

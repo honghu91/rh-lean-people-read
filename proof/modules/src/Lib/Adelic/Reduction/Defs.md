@@ -47,7 +47,7 @@ $$
 \#\{\xi\in\operatorname{Mat}_{n\times r}(E):(XgX^{-1})^{-1}\xi\in\Omega\}\,dg<\infty .
 $$
 
-秩为零时群只有一个元素，矩阵集合至多一个元素。下设 $n>0$ 且 $2r<n$。记 $d$ 为无穷位数，$D_x=\operatorname{diag}(2_\infty^{x_i})$，$a_+=\max(a,0)$。 [Lean 源码 · 格点数的积分与秩条件](/?file=src%2FLib%2FAdelic%2FReduction%2FDefs.lean&view=source&end=75#L67)
+秩为零时群只有一个元素，Haar 测度有限，矩阵集合至多一个元素。下设 $n>0$ 且 $2r<n$。记 $d$ 为无穷位数，$D_x=\operatorname{diag}(2_\infty^{x_i})$，$a_+=\max(a,0)$。格点数是可数个可测指示函数之和，有理左平移置换这些指示函数的有理矩阵指标。 [Lean 源码 · 格点数的积分与秩条件](/?file=src%2FLib%2FAdelic%2FReduction%2FDefs.lean&view=source&end=75#L67)
 
 **规约基与格点数。** 对 $y=Xg$ 取有理基 $Y$ 和整数向量 $x$，使 $B=y^{-1}YD_x^{-1}$ 落在固定紧集且 $\sum_i x_i\le c$。后一结论用到 $|\det y|_{\mathbb A}=1$。若 $(XgX^{-1})^{-1}\xi\in\Omega$，则 $y^{-1}\xi\in X^{-1}\Omega$，而
 
@@ -111,7 +111,7 @@ $$
 
 ### L143 finRightRep
 
-把 $G_f$ 嵌入全阿代尔群为 $(1,a)$，再限制全群的右平移表示，得到 $a$ 作用于 $F$ 为 $g\mapsto F(g(1,a))$ 的表示。 [Lean 源码 · 沿有限部分的嵌入限制表示](/?file=src%2FLib%2FAdelic%2FReduction%2FDefs.lean&view=source&end=144#L141)
+把 $G_f$ 以 $a\mapsto(1,a)$ 嵌入全阿代尔群，再限制全群的右平移表示。所得表示中，$a$ 对 $F$ 的作用是 $g\mapsto F(g(1,a))$。 [Lean 源码 · 沿有限部分的嵌入限制表示](/?file=src%2FLib%2FAdelic%2FReduction%2FDefs.lean&view=source&end=144#L141)
 
 ### L148 ThetaKernel
 
@@ -119,11 +119,11 @@ $$
 
 ### L159 Space.IsAutomorphic
 
-自守函数须连续，在左侧由有理子群 $\Gamma$ 固定，在右侧由有限群的某个开子群固定。最后一个条件给出一个有限水平。 [Lean 源码 · 自守性的三个条件](/?file=src%2FLib%2FAdelic%2FReduction%2FDefs.lean&view=source&end=162#L157)
+自守函数须连续，在左侧由有理子群 $\Gamma$ 固定，在右侧由有限阿代尔群的某个开子群固定。最后一个条件给出有限水平。 [Lean 源码 · 自守性的三个条件](/?file=src%2FLib%2FAdelic%2FReduction%2FDefs.lean&view=source&end=162#L157)
 
 ### L164 Space.isAutomorphic_const
 
-常数函数连续，任意左右平移都保持函数值，故可取全有限群为右侧开子群，得到自守性。 [Lean 源码 · 常数的连续性和左右不变性](/?file=src%2FLib%2FAdelic%2FReduction%2FDefs.lean&view=source#L164)
+常数函数连续，任意左右平移都保持函数值，故可取整个有限阿代尔群为右侧开子群，得到自守性。 [Lean 源码 · 常数的连续性和左右不变性](/?file=src%2FLib%2FAdelic%2FReduction%2FDefs.lean&view=source#L164)
 
 ### L168 Space.petersson
 
@@ -183,4 +183,4 @@ $F\in L^2$ 使 $|F|^2$ 可积。若 Petersson 自配对为零，则非负函数 
 
 ### L232 Space.formRep
 
-因为右乘有限元保持型为 $e$ 的形式，该子空间在有限群的右平移表示下稳定。限制表示便得到形式空间上的作用。 [Lean 源码 · 将右平移表示限制到形式子空间](/?file=src%2FLib%2FAdelic%2FReduction%2FDefs.lean&view=source&end=233#L231)
+因右乘有限阿代尔元保持型为 $e$ 的形式，该子空间在有限阿代尔群的右平移表示下稳定。限制表示便得到形式空间上的作用。 [Lean 源码 · 将右平移表示限制到形式子空间](/?file=src%2FLib%2FAdelic%2FReduction%2FDefs.lean&view=source&end=233#L231)

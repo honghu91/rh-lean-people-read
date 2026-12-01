@@ -60,10 +60,10 @@ $$
 
 ### L84 Grading.IsAdaptedAt.exists_mem_besselFin
 
-设 $x,x'$ 有适应基 $b,b'$，且所有 $i\in F$ 的弦对角元逐位点赋值相同。于是对 $i\in F$，比值 $\beta_i/\beta'_i$ 是整 idèle 单位。以这个比值缩放 $b'$ 的相应列，保持它适应于同一个格，并使两组基在 $F$ 上的对角元精确相等。 [Lean 源码 · 以整坐标缩放使指定弦对角元相同](/?file=src%2FNew%2FSeesaw%2FEqualLinesOrbit.lean&view=source&end=92#L81)
+设 $E$ 稳定无分歧。设 $x,x'$ 有适应基 $b,b'$，且每个 $i\in F$ 的弦对角元逐位点赋值相同。于是对 $i\in F$，比值 $\beta_i/\beta'_i$ 是整 idèle 单位。用此比值缩放 $b'$ 的对应列，格及三角性都保持，且两组基在 $F$ 上的对角元精确相等。 [Lean 源码 · 以整坐标缩放使指定弦对角元相同](/?file=src%2FNew%2FSeesaw%2FEqualLinesOrbit.lean&view=source&end=92#L81)
 
 写 $k=(b^{-1}V.x_{\!f}x)^{-1}$，$k'=((b')^{-1}V.x_{\!f}x')^{-1}$。两者都整可逆，因此截取 $F$ 对应的列后仍有整左逆。对 $i,j\in F$ 有 $j\le\operatorname{rev}(i)$，所以两组列的 Gram 矩阵由前面公式和相同的对角元确定，彼此相等。应用整 Witt 延拓引理，得到整酉矩阵 $u$，将 $k$ 的这些列送到 $k'$ 的相应列。 [引用引理 · 相同 Gram 的整本原框架可由整酉矩阵匹配](/proof/notes?file=src%2FLib%2FAdelic%2FWitt%2FSpaceOperations.lean#l42-witt_%C3%B4) · [Lean 源码 · 验证子框架本原并应用整 Witt 延拓](/?file=src%2FNew%2FSeesaw%2FEqualLinesOrbit.lean&view=source&end=98#L93)
 
-令 $R_0$ 为 $x'u x^{-1}$ 在有理坐标中的矩阵。由上述列等式，对每个 $i\in F$，$R_0$ 把 $b$ 的第 $i$ 个弦列送到 $b'$ 的对应列。对这种 $i$，两个列都只含第 $0,\ldots,i$ 个弦向量，且在第 $i$ 个向量处的系数同为 $\beta_i$。因此 $R_0$ 保持由前 $i+1$ 个弦向量张成的旗标，并在相邻商上作用为恒等。换言之，对每个次数非负的弦基向量，$R_0$ 与恒等的差只含次数更高的弦向量。这正是有限 Bessel 群条件。取 $u\in K_f$ 即得 $x' u x^{-1}\in\operatorname{besselFin}$。 [Lean 源码 · 用格基的比较验证 Bessel 群的矩阵条件](/?file=src%2FNew%2FSeesaw%2FEqualLinesOrbit.lean&view=source&end=106#L99)
+令 $R_0$ 为 $x'u x^{-1}$ 在有理坐标中的矩阵。列等式表明对每个 $i\in F$，$R_0$ 将 $b$ 的第 $i$ 个弦列送到 $b'$ 的对应列。因 $4i+1<2s$，这两列只含第 $0,\ldots,i$ 个弦向量，且在第 $i$ 个向量处系数同为 $\beta_i$。因此 $R_0$ 保持由前 $i+1$ 个弦向量张成的旗标，在相邻商上为恒等。对每个次数非负的弦基向量，$R_0$ 与恒等的差于是只含次数更高的弦向量。由有限 Bessel 群判据，所取 $u\in K_f$ 满足 $x' u x^{-1}\in\operatorname{besselFin}$。 [有限 Bessel 群的条目判据](/proof/notes?file=src%2FLib%2FWeil%2FPeriods%2FDegreeAndUnipotent.lean#l117-gradingmem_besselgroup_iff_sub_one) · [Lean 源码 · 用格基的比较验证 Bessel 群的矩阵条件](/?file=src%2FNew%2FSeesaw%2FEqualLinesOrbit.lean&view=source&end=106#L99)
 
 [Lean 源码](/?file=src%2FNew%2FSeesaw%2FEqualLinesOrbit.lean&view=source&end=106#L84)

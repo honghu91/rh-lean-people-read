@@ -6,7 +6,7 @@
 
 令 $P_m$ 的分块编号为 $i\mapsto\min(i,m)$。$P_0$ 是整群，$P_N$ 是模极大理想上三角的 Iwahori。对 $k\in P_N$，其对角均为单位。用对角单位把对角归一到 $1$，得到 pro-p Iwahori 元素。指数在两者上都不变，因为 $\theta_i$ 在单位上平凡，所以 $\ell$ 对 $P_N$ 不变。只须从 $m=0$ 归纳证明 $\ell$ 消去每个 $P_m$ 固定空间，再在 $P_N$ 上平均。 [单位对角与 pro-p Iwahori 上的指数值](/proof/notes?file=src%2FLib%2FLocalGL%2FIwahori%2FIwahoriInjective.lean#l110-isexponentapply_diaggl_unit) · [Lean 源码 · 用单位归一化取得 $P_N$ 不变性](/?file=src%2FLib%2FLocalGL%2FTadic%2FChainLemma.lean&view=source&end=43#L32)
 
-已知 $\ell$ 消去 $P_m$ 固定向量。设 $x$ 被 $P_m$ 中固定第 $m$ 个剩余坐标线的子群固定，这包括 $P_{m+1}$ 固定的情形。记 $b_i=\ell(\rho(P_{(m\,i)})x)$、$a_i=(q-1)q^i b_i$，$q$ 为剩余域基数。余线的轨道计数给一个 $P_m$ 平均，其 $\ell$ 值为 $\sum_{i\ge m}a_i$，因此此和为零。还给向量 $z$，被将第 $m$ 行非对角项约化为零的相应块子群固定，且
+已知 $\ell$ 消去 $P_m$ 固定向量。设 $x$ 被 $P_m$ 中在约化后保持第 $m$ 个坐标线的子群固定。这个线稳定子包含于 $P_{m+1}$，因此涵盖 $P_{m+1}$ 固定的向量。记 $b_i=\ell(\rho(P_{(m\,i)})x)$、$a_i=(q-1)q^i b_i$，$q$ 为剩余域基数。列向量轨道计数给出一个 $P_m$ 平均，其 $\ell$ 值为 $\sum_{i\ge m}a_i$，故此和为零。它还给出被第 $m$ 行非对角项模极大理想为零的相应块子群固定的向量 $z$，满足
 
 $$
 \ell(\rho(P_{(m\,i)})z)=a_i+(1-q^{-1})\sum_{h>i}a_h\qquad(i\ge m).
@@ -20,7 +20,7 @@ $$
 x^*=\theta_j(\varpi)\rho(D)z-q^N(1-q^{-1})x.
 $$
 
-第 $m$ 列模极大理想消失的条件在 $D^{-1}(\cdot)D$ 下变成 $z$ 所需的第 $m$ 行条件，因此 $x^*$ 仍被原线稳定子群固定。单项式平移公式把 $\rho(D)$ 移到置换后第 $i$ 个对角坐标，给出指数因子 $q^{N-1-i}/\theta_i(\varpi)$。用上式求 $b_i^*$，$i>j$ 时为零，$i=j$ 时两项相消。归纳假设给 $b_m^*=0$。而 $\ell(\rho(P_{(m\,m)})z)=q^{-1}a_m$，故这个零等式在 $b_m\ne0$ 时迫使 $\theta_j(\varpi)=q\theta_m(\varpi)$。$q>1$ 与非增条件矛盾。 [单项式平移的赋值条件和特征值](/proof/notes?file=src%2FLib%2FLocalGL%2FIwahori%2FIwahoriInjective.lean#l117-isexponentapply_monomial_translate) · [Lean 源码 · 构造新的固定向量并用非增性排除等式](/?file=src%2FLib%2FLocalGL%2FTadic%2FChainLemma.lean&view=source&end=62#L50)
+对保持原线的元素作 $D^{-1}(\cdot)D$ 共轭，第 $m$ 列的非对角项除以 $\varpi$ 后仍整，而第 $m$ 行的非对角项乘 $\varpi$ 后入极大理想，其他所需的块条件不变。因此 $x^*$ 仍被原线稳定子固定。将 $\rho(D)$ 移到置换之后的第 $i$ 坐标，用单项式平移公式取出指数因子 $q^{N-1-i}/\theta_i(\varpi)$。这样计算 $b_i^*$，当 $i>j$ 时两项均为零，当 $i=j$ 时用 $a_j=(q-1)q^j b_j$ 得两项抵消。归纳假设给 $b_m^*=0$。由轨道公式及 $\sum_{i\ge m}a_i=0$，有 $\ell(\rho(P_{(m\,m)})z)=q^{-1}a_m$。代入 $b_m^*=0$，消去非零的 $b_m$ 后得 $\theta_j(\varpi)=q\theta_m(\varpi)$。因 $j>m$ 且 $q>1$，这与绝对值非增矛盾。 [单项式平移的赋值条件和特征值](/proof/notes?file=src%2FLib%2FLocalGL%2FIwahori%2FIwahoriInjective.lean#l117-isexponentapply_monomial_translate) · [Lean 源码 · 构造新的固定向量并用非增性排除等式](/?file=src%2FLib%2FLocalGL%2FTadic%2FChainLemma.lean&view=source&end=62#L50)
 
 取阈值 $j=N$，尾段为空，故每个原线稳定子群固定的向量都被消去。特别这给 $P_{m+1}$ 固定向量上的结论。从球形情形归纳到 $P_N$ 后，利用已证 $\ell$ 的 $P_N$ 不变性得到 $\ell=0$。 [Lean 源码 · 两层有限归纳及端点](/?file=src%2FLib%2FLocalGL%2FTadic%2FChainLemma.lean&view=source&end=62#L42)
 
@@ -60,7 +60,7 @@ $$
 
 在球形与部分球形的零号对偶公式中，用 $T_0^0x=T_0^1x=x$，得到 $x=t_N\rho(D\beta^{-1})x=\rho(D)s_n$。于是 $t_N\ne0$，$U'x=q^nt_N^{-1}s_n$，且 $UU'x=q^{2n}x$。这也表明 $U,U'$ 都保持 $V=\operatorname{span}\{s_0,\ldots,s_n\}$。 [超平面计数](/proof/notes?file=src%2FLib%2FLocalGL%2FIwahori%2FHeckeCounts.lean#l115-partialhecke_hyperplane_count) · [格的逆转置对偶](/proof/notes?file=src%2FLib%2FLocalGL%2FIwahori%2FHeckeCounts.lean#l173-partialhecke_dual) · [Lean 源码 · 对原表示及对偶表示读出递推和端点](/?file=src%2FLib%2FLocalGL%2FTadic%2FChainLemma.lean&view=source&end=120#L88)
 
-**建立除差的恒等式。** 令 $a_j=(-1)^jq^{\binom j2}t_j$，$p_m(X)=\sum_{j=0}^m a_jX^{m-j}$。$t_0=1$，且 $p_{m+1}=Xp_m+a_{m+1}$。上面的 $U$ 递推给 $v_m=p_m(U)x=(-1)^m q^{\binom m2}s_m$，故 $P(U)x=0$，并且 $V$ 也是 $x$ 的 $U$ 循环空间。记 $Q=q^{n-1}$。$U'$ 递推可写为 $U'v_m=q^{-m}a_mU'x+Qv_{m-1}$，对 $1\le m\le N$ 成立。最后一个指标由 $v_N=0$ 与 $U'x=q^nt_N^{-1}s_n$ 得到。
+**除差恒等式。** 令 $a_j=(-1)^jq^{\binom j2}t_j$，$p_m(X)=\sum_{j=0}^m a_jX^{m-j}$。由 $t_0=1$ 和 $p_{m+1}=Xp_m+a_{m+1}$，$U$ 的递推给 $v_m=p_m(U)x=(-1)^m q^{\binom m2}s_m$，直到 $m=N$。此时 $p_N=P$，所以 $P(U)x=0$，且 $V$ 是 $x$ 的 $U$ 循环空间。置 $Q=q^n/q=q^{n-1}$。$U'$ 的递推写成 $U'v_m=q^{-m}a_mU'x+Qv_{m-1}$，对 $1\le m\le N$ 成立，最后一项由 $v_N=0$ 和 $U'x=q^nt_N^{-1}s_n$ 验证。
 
 设 $D_{c,m}(X)=(p_m(X)-p_m(c))/(X-c)$，这是多项式，且 $D_{c,m+1}=cD_{c,m}+p_m$。结合 $U'$ 在 $v_m$ 上的递推，按 $m$ 归纳得到
 
@@ -111,6 +111,6 @@ $$
 
 因此根关于 $z\mapsto q^{N-1}/\bar z$ 成对。对 $z=cq^i$，对应根是 $cq^{k-1-i}$。 [球 Hecke 算子的对偶公式](/proof/notes?file=src%2FLib%2FWeil%2FUnramified%2FHeckeGL.lean#l190-heckegl_dual) · [Lean 源码 · 将伴随等式代入反序的多项式系数](/?file=src%2FLib%2FLocalGL%2FTadic%2FChainLemma.lean&view=source&end=179#L166)
 
-对 $0\le i<k$ 强归纳。$i=0$ 是假设。若 $i>0$ 且 $cq^i$ 不是根，前一根 $cq^{i-1}$ 的后继缺失。根串引理给 $|c|^2q^{2(i-1)}\ge q^{N-2}$，即 $2i\ge k$。此时 $j=k-1-i<i$，并且 $j\ge0$。归纳给 $cq^j$ 是根，借助反序对偶，$cq^i$ 也是根，矛盾。故整个指定根串都存在。 [Lean 源码 · 根的上端界迫使镜像索引已有归纳结论](/?file=src%2FLib%2FLocalGL%2FTadic%2FChainLemma.lean&view=source&end=182#L180)
+对 $0\le i<k$ 作强归纳。$i=0$ 是题设。若 $i>0$ 而 $cq^i$ 非根，则前一根 $cq^{i-1}$ 的后继缺失，根串上端界给 $|c|^2q^{2(i-1)}\ge q^{N-2}$。用 $|c|^2q^k=q^N$，得到 $2i\ge k$。因此 $j=k-1-i<i$ 且 $j\ge0$。归纳给 $cq^j$ 为根，而对偶配对使 $cq^i$ 亦为根，矛盾。故整个指定根串都存在。 [根串的上端界及相邻根消去](/proof/notes?file=src%2FLib%2FLocalGL%2FTadic%2FChainLemma.lean#l79-chain_lemma) · [Lean 源码 · 根的上端界迫使镜像索引已有归纳结论](/?file=src%2FLib%2FLocalGL%2FTadic%2FChainLemma.lean&view=source&end=182#L180)
 
 [Lean 源码](/?file=src%2FLib%2FLocalGL%2FTadic%2FChainLemma.lean&view=source&end=182#L166)

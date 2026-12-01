@@ -22,7 +22,7 @@ $$
 \sum_i \ell\bigl((L-L')e_i\bigr)\,b_i(Y)D(Y).
 $$
 
-它在无限集合的坐标积上消失。每个多项式只涉及有限变量，可逐变量用整环上一元多项式的零点判据推出它为零。带公共因子 $D$ 的基族线性无关，因此所有 $\ell((L-L')e_i)$ 均为零。坐标泛函分离向量，从而 $L=L'$。 [Lean 源码 · 用评价的单射性和带行列式因子的基坐标比较线性映射](/?file=src%2FLib%2FGLn%2FSchurModule%2FGram.lean&view=source&end=38#L29)
+这个多项式在无限集合的坐标积上消失。它只涉及有限变量。逐变量使用整环上一元多项式的零点个数上界，得到该多项式为零。由带公共因子 $D$ 的基族的线性无关性，所有 $\ell((L-L')e_i)$ 均为零。坐标泛函分离向量，所以 $L=L'$。 [带统一行列式因子的基族线性无关](/proof/notes?file=src%2FLib%2FGLn%2FSchurModule%2FSchurMatrix.lean#l93-polyreplinearindependent_nablabasis_mul_detpow) · [Lean 源码 · 用评价的单射性和带行列式因子的基坐标比较线性映射](/?file=src%2FLib%2FGLn%2FSchurModule%2FGram.lean&view=source&end=38#L29)
 
 ### L40 PolyRep.map_weylKernel
 
@@ -96,7 +96,7 @@ $$
 
 ### L120 toPoly_schur
 
-设源、目标秩适配。由 L32，只须在满足 $D(Y)\ne0$ 的评价向量上比较两种线性映射。对 $\xi=\operatorname{ev}_Y$，矩形 Schur 公式给 $D(Y)S_\kappa(Z)\xi=\operatorname{ev}_{ZY}$。再用 L91，将左边待比较的多项式乘以 $D(Y)$，即得目标秩的 Weyl 核 $K(X,ZY)$。
+在特征零整环上，设源、目标秩满足适配条件。由 L32，只须在满足 $D(Y)\ne0$ 的评价向量上比较两种线性映射。对 $\xi=\operatorname{ev}_Y$，矩形 Schur 公式给 $D(Y)S_\kappa(Z)\xi=\operatorname{ev}_{ZY}$。再用 L91，将左边待比较的多项式乘以 $D(Y)$，即得目标秩的 Weyl 核 $K(X,ZY)$。
 
 这个核在各位点对 $Y^{\mathsf T}Z^{\mathsf T}X$ 取主子式乘积。高度小于源秩的子式构成源空间的核 $K(Z^{\mathsf T}X,Y)$。源秩与目标秩之间没有其他允许高度，所以新增因子只可能来自恰等于源秩的整块行列式。该高度处用方阵乘法，将行列式分成 $D(Y)$ 与 $D(Z^{\mathsf T}X)$。于是
 
@@ -128,7 +128,7 @@ $$
 
 ### L154 weylGram_isSymm
 
-对两个标准坐标向量 $e_i,e_j$，由 L149，配对得 $H G_{\kappa,ij}$。交换向量并用 Fischer 配对的对称性，给出 $H G_{\kappa,ij}=H G_{\kappa,ji}$。因整数 $H$ 非零，可消去它，所以 $G_\kappa$ 对称。 [Lean 源码 · 在标准坐标向量上比较双侧 Fischer 配对](/?file=src%2FLib%2FGLn%2FSchurModule%2FGram.lean&view=source&end=156#L153)
+对标准坐标向量 $e_i,e_j$，L149 给出配对为 $H G_{\kappa,ij}$。交换两个向量并用 Fischer 配对的对称性，得到 $H G_{\kappa,ij}=H G_{\kappa,ji}$。hook number $H$ 是非零整数，因此消去它即得 $G_\kappa$ 对称。 [hook number 非零](/proof/notes?file=src%2FLib%2FGLn%2FSchurModule%2FHook.lean#l109-hooknumber_ne_zero) · [Lean 源码 · 在标准坐标向量上比较双侧 Fischer 配对](/?file=src%2FLib%2FGLn%2FSchurModule%2FGram.lean&view=source&end=156#L153)
 
 ### L162 weylGram_mul_fockPairing
 

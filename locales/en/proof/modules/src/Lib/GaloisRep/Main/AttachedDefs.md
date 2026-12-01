@@ -1,0 +1,13 @@
+# Attached representations and spherical local compatibility
+
+### L16 Attached
+
+Given $\rho:H\to\operatorname{GL}_n(\overline{\mathbb Q}_\ell)$, a map $j:H\to\operatorname{Gal}(\Omega/E)$ and a family of local polynomials $P_w$, require that $\rho$ be continuous, satisfy `IsTraceNondeg`, and that $j$ be open. For every $\eta>0$, impose the following eventual condition along the `mostFrobenii E` filter. If $y$ corresponds to the place $w$ and $x$ satisfies $j(x)=y.\mathrm{frob}$, then the characteristic polynomial of $\rho(x)$ and the transport of $P_w$ by $\iota_\ell$ differ in every coefficient by an element of norm at most $\eta$. If $j$ is unspecified it defaults to the identity. [Definition of trace nondegeneracy](/proof/notes?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FCommonEigenvectors.lean#l62-istracenondeg) · [Lean source](/?file=src%2FLib%2FGaloisRep%2FMain%2FAttachedDefs.lean&view=source&end=18#L16)
+
+### L25 SphericalCompat
+
+Fix the rank parameter $N$ and the place $w$. For every eigenform $f$ of weight $\kappa$ on the standard space with polynomial family $P$, require a representation satisfying `Attached P`. For any such $r$, suppose that $f$ is fixed by the standard maximal compact at $w$. Then for every place $A$ above $w$, the representation $r$ must satisfy `IsGoodAt`. Thus inertia acts trivially when $\ell$ is a unit at $A$, and the local representation is crystalline for every $\ell$-adic embedding inducing $A$. The jumps agree with $\operatorname{jumps}(\kappa,N)$ in the sense of `HasJumpsAt`. If $Q$ is a spherical Hecke polynomial at $w$, then for each $s$ whose inverse is arithmetic Frobenius, the transport of $Q$ to $\overline{\mathbb Q}_\ell$ satisfies `PolyKillsAt r A s`, the local polynomial annihilation condition. [Unramified and crystalline conditions](/proof/notes?file=src%2FLib%2FGaloisRep%2FMain%2FLocalEmbedding.lean#l30-isgoodat) · [Specified Hodge–Tate jumps](/proof/notes?file=src%2FLib%2FGaloisRep%2FMain%2FLocalEmbedding.lean#l52-hasjumpsat) · [Local polynomial annihilation condition](/proof/notes?file=src%2FLib%2FGaloisRep%2FMain%2FLocalEmbedding.lean#l40-polykillsat) · [Lean source](/?file=src%2FLib%2FGaloisRep%2FMain%2FAttachedDefs.lean&view=source&end=29#L25)
+
+### L31 isRoot_of_isRoot_charpoly
+
+By `charpoly_dvd_charpoly_aeval_comp`, the polynomial $\chi_M$ divides $\chi_{P(M)}\circ P$. If $P(M)=0$, the latter is $P^n$ with $n$ the matrix dimension. If $\chi_M(x)=0$ then $P(x)^n=0$. Here the exponent must be positive because a zeroth power is $1$. A field has no nonzero nilpotents, so $P(x)=0$. [Lean source](/?file=src%2FLib%2FGaloisRep%2FMain%2FAttachedDefs.lean&view=source&end=32#L31)

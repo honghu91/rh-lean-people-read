@@ -58,15 +58,15 @@ Weierstrass 方程在 $z+C.t\notin C.\Lambda$ 上成立。由 taylorAtZero_congr
 
 ### L106 CMLattice.norm_disc_eq_one
 
-记 $\gamma=(1+i\sqrt d)/2$ 为二次整数环生成元。取辅助量 $v(C)=240G_4(C)/\operatorname{sumInvPow}_4(C.t-\gamma C.t)-16$，写 $a(C)=|\iota(v(C))|$。令 $I=(1,-\gamma/2)$ 表示源码中所取扩格分式理想。先比较由 $I$ 放大格并再作缩放得到的相邻数据 $C,D$。记 $T=\gamma C.t$。由二扭点条件及整数环作用，缩放后 $D$ 的格恰为 $C.\Lambda$ 与 $T+C.\Lambda$ 的不交并。将 $D$ 的倒数四次幂和沿这两个陪集拆开，并提出缩放的四次幂。对 $C.t-T$ 与零点应用此等式，连同 phiThetaCube_spec、a₁_sq、g₂_eq 及 Weierstrass 导数恒等式，化简得
+记 $\gamma=(1+i\sqrt d)/2$ 为二次整数环生成元。令 $v(C)=240G_4(C)/\operatorname{sumInvPow}_4(C.t-\gamma C.t)-16$，并写 $a(C)=|\iota(v(C))|$。设 $I=(1,-\gamma/2)$ 为用来放大格的分式理想。先比较相邻数据 $C,D$，后者的格由前者的格乘该理想再缩放得到。记 $T=\gamma C.t$。由二扭点条件及整数环作用，撤去缩放后，$D$ 的格是 $C.\Lambda$ 与 $T+C.\Lambda$ 的不交并。将倒数四次幂和在这两个陪集上拆开，并提出缩放因子的负四次幂。在 $C.t-T$ 和零点应用这一恒等式，再代入 phiThetaCube_spec、a₁_sq、g₂_eq 及 Weierstrass 导数恒等式，化简得到 [$\operatorname{phiThetaCube}$ 的坐标恒等式及证明](/proof/notes?file=src%2FLib%2FCM%2FSigma%2FCurveTheta.lean#l342-cmlatticephithetacube_spec)
 $$
 v(D)=-(a_1(C)^4-64)v(C),\qquad
 (48+v(C)+a_1(C)^4-64)(-v(D))=4096.
 $$
 
-两项 $v(C),v(D)$ 均非零。故若 $a(C)=a(D)$，第一个等式即给出判别式的范数为 $1$。写 $A=a(C),D_0=a(D),q=|\iota(4096)|$。两式还给出 $(q\le D_0\ \text{且}\ A\notin(1,D_0))\iff D_0\le A\le1$。右向左用判别式的范数 $D_0/A\le1$ 及超度量不等式。左向右时 $|\iota(48+v(C)+a_1^4-64)|\le1$；如在 $A,D_0/A$ 中有严格大于 $1$ 的唯一最大项，和的范数便大于 $1$。若两者相等且大于 $1$，则 $1<A<D_0=A^2$，同样矛盾。剩下情形给出 $D_0\le A\le1$。
+第二个等式给出 $v(D)$ 非零，第一个等式从而给出 $v(C)$ 非零。特别地，若 $a(C)=a(D)$，第一个等式给出判别式的范数为 $1$。写 $A=a(C),D_0=a(D),q=|\iota(4096)|$。两式还给出 $(q\le D_0\ \land\ A\notin(1,D_0))\iff D_0\le A\le1$。若 $D_0\le A\le1$，则判别式的范数 $D_0/A\le1$，由超度量不等式和第二式得 $q\le D_0$。反向，由关于 $q$ 的不等式得 $|\iota(48+v(C)+a_1^4-64)|\le1$。若 $A,D_0/A$ 不相等且有一项大于 $1$，唯一最大范数会使和的范数大于 $1$。若两项相等且大于 $1$，则 $1<A<D_0=A^2$，与区间条件矛盾。因此 $D_0\le A\le1$。
 
-将这两个断言对理想类乘积归纳。乘积对应先经过中间 CM 格再缩放，缩放因子相乘；相邻范数的等价式用 $q\le1$ 作大小分支可复合，若首尾相等则中间范数也相等，第一步给出原格的判别式为单位。对 $I$ 重复类群的阶数次，其乘积类为主类，所以可让首尾数据同为 $C$，从而应用首尾范数相同的情形。 [Lean 源码](/?file=src%2FLib%2FCM%2FLocalHeight%2FIntegralParameter.lean&view=source&end=137#L106)
+对 $I$ 的理想类乘积归纳。乘积对应经过中间 CM 格并复合非零缩放。为合成范数关系，注意 $q\le1$。上述等价式将相邻范数 $A,B$ 分成三种情形。若 $A<q$，则 $A<B<q$。若 $q\le A\le1$，则 $q\le B\le A$。若 $A>1$，则 $B<q$ 或 $B>A$。这些规则可复合，首尾范数仍满足同一等价式。只有中间区间允许首尾相等，此时中间各项也都相等，用第一步便知原格的判别式是单位。取 $I$ 的幂，指数为理想类群的阶。这个幂的理想类是主类，故首尾数据都可取为 $C$，得到所求结论。 [Lean 源码](/?file=src%2FLib%2FCM%2FLocalHeight%2FIntegralParameter.lean&view=source&end=137#L106)
 
 ### L139 norm_lt_one_of_eq_mul_add_mul
 

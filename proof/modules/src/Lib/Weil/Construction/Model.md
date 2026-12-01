@@ -203,7 +203,7 @@ $$
 
 ### L229 Heisenberg.IsVacuum.integral_form_eq_mul_modelInner
 
-设 $B(v,w)=\int B_z(v,w)\,d\nu(z)$ 逐项可积，且同时平移两变量时不变。积分在每一变量给出相应的有界线性或共轭线性泛函，使以下真空积分可移过它。因为 $e\otimes w=w(0)e$，有
+设每个 $B_z$ 都是有界半双线性形式，第一变量共轭线性。令 $B(v,w)=\int B_z(v,w)\,d\nu(z)$，假设每对向量的被积函数都可积，且 $B$ 在同时对两变量施加 Heisenberg 位移时不变。固定任一变量，对另一变量应用 Banach 空间上的强积分引理。固定第二变量时可先取复共轭再作强积分。由此知积分所得的形式在每一变量分别连续，故可以将其移过真空积分。用 $e\otimes w=w(0)e$ 得到
 
 $$
 w(0)B(e,e)=\int e(x) B(e,\varrho(x)w)\,d\mu(x).
@@ -217,4 +217,4 @@ B(\varrho(y)e,w)=B(e,\varrho(-y)w)
 =B(e,e)\langle\varrho(y)e,w\rangle .
 $$
 
-真空平移决定连续泛函，故 $B(v,w)=B(e,e)\langle v,w\rangle$ 对所有 $v,w$ 成立。 [Lean 源码 · 用秩一积分及平移不变性确定积分形式](/?file=src%2FLib%2FWeil%2FConstruction%2FModel.lean&view=source&end=239#L226)
+真空平移决定连续泛函，故 $B(v,w)=B(e,e)\langle v,w\rangle$ 对所有 $v,w$ 成立。 [有界算子族的强积分公式](/proof/notes?file=src%2FLib%2FGeneral%2FAnalysis%2FOstrowskiTaussky.lean#l74-strongintegral_apply) · [Lean 源码 · 用秩一积分及平移不变性确定积分形式](/?file=src%2FLib%2FWeil%2FConstruction%2FModel.lean&view=source&end=239#L226)

@@ -40,7 +40,7 @@ $|\beta(x,y)|=1$，所以 $\beta(x,y)$ 非零。 [Lean 源码 · 由单位模得
 
 ### L40 Heisenberg.IsVacuum.norm_le_one
 
-在卷积恒等式将两个参数都取 $x$，右侧为 $e(x)^2$，左侧被积函数的模为 $|e(z)e(-z)|=|e(z)|^2$，因为两个字符均取单位模。积分三角不等式与 L36 给出 $|e(x)|^2\le1$，从而 $|e(x)|\le1$。 [Lean 源码 · 用扭转卷积的积分三角不等式控制真空点值](/?file=src%2FLib%2FWeil%2FConstruction%2FSubmoduleNormedSpace.lean&view=source&end=41#L40)
+两参数都取 $x$。卷积等式的右侧为 $e(x)^2$。两个双字符因子都取单位模，故左侧被积函数的模为 $|e(z)e(-z)|=|e(z)|^2$。用积分的三角不等式和真空的平方积分等式，得 $|e(x)|^2\le1$，从而 $|e(x)|\le1$。 [真空的平方积分](/proof/notes?file=src%2FLib%2FWeil%2FConstruction%2FSubmoduleNormedSpace.lean#l36-heisenbergisvacuumintegral_norm_sq_eq_one) · [Lean 源码 · 用扭转卷积的积分三角不等式控制真空点值](/?file=src%2FLib%2FWeil%2FConstruction%2FSubmoduleNormedSpace.lean&view=source&end=41#L40)
 
 ### L51 Heisenberg.Rep.moveBy
 

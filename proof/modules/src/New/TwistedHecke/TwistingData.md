@@ -99,7 +99,7 @@ $$
 \iota_s(x)\bigl(1-\iota_s(x^{q-1})\bigr)\equiv0\bmod p .
 $$
 
-$x$ 在极大理想中且 $q>1$，故 $1-x^{q-1}$ 为单位。它的像仍为单位，消去这个因子得到 $p\mid\iota_s(x)$，恰是所需的扭转矩阵元。 [Lean 源码 · 由旗标约束和循环 Frobenius 同余消去单位](/?file=src%2FNew%2FTwistedHecke%2FTwistingData.lean&view=source&end=124#L119)
+$x$ 在极大理想中且 $q>1$，故 $1-x^{q-1}$ 为单位。其像 $1-\iota_s(x^{q-1})$ 仍为单位，消去这一因子得到 $p\mid\iota_s(x)$，恰是所需的扭转矩阵元。 [迭代 Frobenius 同余](/proof/notes?file=src%2FNew%2FTwistedHecke%2FTwistingData.lean#l108-twistingdatafrobenius_pow_congr) · [Lean 源码 · 由旗标约束和循环 Frobenius 同余消去单位](/?file=src%2FNew%2FTwistedHecke%2FTwistingData.lean&view=source&end=124#L119)
 
 ### L128 TwistingData.polyAction_X
 
@@ -127,4 +127,4 @@ $x$ 在极大理想中且 $q>1$，故 $1-x^{q-1}$ 为单位。它的像仍为单
 
 ### L150 TwistingData.excessWeight_mem_Icc
 
-超额权的正项介于 $0$ 和 $1$，因为其中幂指数至多为 $L$。被减的项介于 $0$ 和 $1/5$，因为 $5P_0^{[s-i]_L}\le q$。两项相减，故整个权属于 $[-1/5,1]$。 [Lean 源码 · 分别限制两项并比较端点](/?file=src%2FNew%2FTwistedHecke%2FTwistingData.lean&view=source&end=152#L150)
+超额权的正项介于 $0$ 和 $1$，因为幂指数至多为 $L$。被减的项介于 $0$ 和 $1/5$，因为 $5P_0^{[s-i]_L}\le q$。两项相减，故超额权在 $[-1/5,1]$ 内。 [五倍 Frobenius 幂的上界](/proof/notes?file=src%2FNew%2FTwistedHecke%2FTwistingData.lean#l147-twistingdatafive_mul_p_pow_le_q) · [Lean 源码 · 分别限制两项并比较端点](/?file=src%2FNew%2FTwistedHecke%2FTwistingData.lean&view=source&end=152#L150)

@@ -12,7 +12,7 @@
 
 ### L43 Orbital.weyl_character_kTypeChar
 
-设 $l$ 单射且 $\nu$ 对 $-l$ 为 $K$ 优势权。在每个符号块中按 $l$ 排序，倒序后 $\nu$ 成为一列非增整数。用相邻差构造 Young 图形权，再加同一个行列式扭转，使其所有坐标恢复 $\nu$。把各块的 Weyl 模乘起来，记表示为 $R$。Weyl 模的最高系数公式给向量 $v$ 与线性泛函 $w$，使 $wR(k)v=m_\nu(k)$，且 $w(v)=m_\nu(1)=1$。 [Lean 源码 · 从有序整数权构造图形与扭转](/?file=src%2FLib%2FDiscreteSeries%2FCharacter%2FKTypeMultiplicity.lean&view=source&end=63#L38)
+设 $l$ 单射且 $\nu$ 对 $-l$ 为 $K$ 优势权。在每个符号块中按 $l$ 排序，倒序后 $\nu$ 成为非增整数列。用相邻差构造 Young 图形权，再对该块的所有坐标加同一行列式扭转，恢复 $\nu$。取各块 Weyl 模的张量积表示 $R$。最高系数公式给出向量 $v$ 与线性泛函 $w$，满足 $wR(k)v=m_\nu(k)$，且 $w(v)=m_\nu(1)=1$。 [Lean 源码 · 从有序整数权构造图形与扭转](/?file=src%2FLib%2FDiscreteSeries%2FCharacter%2FKTypeMultiplicity.lean&view=source&end=63#L38)
 
 令 $B=\int_K R(y)(vw)R(y)^{-1}\,dy$，其中 $vw$ 是秩一算子。由 Haar 不变性，$B$ 与 $R(K)$ 交换。各酉块可任意选取，故 Schur 引理给 $B=zI$。另一方面
 
@@ -59,7 +59,7 @@ $$
 
 ### L128 Orbital.exists_kType_multiplicity
 
-设 $\psi=\psi_\lambda$、$\Lambda$ 为最低 $K$ 型权，$\iota$ 为以形式维数归一化的 $L^2$ 嵌入。固定 $x\in G$，定义 $L^2$ 上的连续线性泛函
+设 $l$ 在正秩下满足大间隔条件，$\nu$ 对 $-l$ 为 $K$ 优势权。记 $\psi=\psi_\lambda$、$\Lambda$ 为最低 $K$ 型权，$\iota$ 为以形式维数归一化的 $L^2$ 嵌入。固定 $x\in G$，定义 $L^2$ 上的连续线性泛函
 
 $$
 \phi_x(w)=\int_K \overline{m_\nu(k)}
@@ -76,7 +76,7 @@ $$
 
 右边随 $j$ 在单位元附近解析。左三角变换律给导数的对角权 $\nu$，并使相反三角方向的导数为零。把这些导数通过 $\iota$ 的导出作用送回 $W_t$，再用同号矩阵单位互为伴随，可知 $z_t$ 本身满足权 $\nu$ 的最高向量条件。 [三角权的方向导数](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FFlenstedJensen%2FFlenstedJensenInvariance.lean#l21-fderiv_eq_of_borel_equivariant) · [Lean 源码 · 由泛函的变换律得到代表元的最高权](/?file=src%2FLib%2FDiscreteSeries%2FCharacter%2FKTypeMultiplicity.lean&view=source&end=162#L148)
 
-取 $s$ 至少是权 $\nu$ 与最低权的紧 Casimir 值之差。$z_{\max(s,t)}-z_s$ 与 $W_s$ 正交，且仍在权 $\nu$ 的紧 Casimir 特征空间中。由滤过的 Casimir 正交性，该差与所有滤过片正交。故同一个 $z_s$ 在整个生成模上代表 $\phi_x$。取 $V=W_s\cap\{y:y\text{ 是权 }\nu\text{ 的最高向量}\}$ 的标准正交基 $(b_i)$。最高权投影公式给 $\langle z_s,b_i\rangle=c_\nu b_i(x)$，于是 $z_s=\sum_i c_\nu\overline{b_i(x)}b_i$。 [Casimir 滤过的正交性](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FRigidity%2FCasimirGrowth.lean#l94-mem_orthogonal_filtration_of_casimirk) · [最高向量的紧群权投影](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FRigidity%2FKernelFixes.lean#l44-hcparamiskhighestintegral_conj_weightminors_smul) · [Lean 源码 · 用滤过正交合并所有 Riesz 代表](/?file=src%2FLib%2FDiscreteSeries%2FCharacter%2FKTypeMultiplicity.lean&view=source&end=172#L163)
+取 $s$ 至少是权 $\nu$ 与最低权的紧 Casimir 值之差。$z_{\max(s,t)}-z_s$ 与 $W_s$ 正交，且仍在权 $\nu$ 的紧 Casimir 特征空间中。由滤过的 Casimir 正交性，该差与所有滤过片正交。故同一个 $z_s$ 在整个生成模上代表 $\phi_x$。取 $W_s$ 中权为 $\nu$ 的最高向量组成的子空间 $V$ 的标准正交基 $(b_i)$。最高权投影公式给 $\langle z_s,b_i\rangle=c_\nu b_i(x)$，于是 $z_s=\sum_i c_\nu\overline{b_i(x)}b_i$。 [Casimir 滤过的正交性](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FRigidity%2FCasimirGrowth.lean#l94-mem_orthogonal_filtration_of_casimirk) · [最高向量的紧群权投影](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FRigidity%2FKernelFixes.lean#l44-hcparamiskhighestintegral_conj_weightminors_smul) · [Lean 源码 · 用滤过正交合并所有 Riesz 代表](/?file=src%2FLib%2FDiscreteSeries%2FCharacter%2FKTypeMultiplicity.lean&view=source&end=172#L163)
 
 两个泛函 $\phi_x$ 与 $\langle\iota z_s,\cdot\rangle$ 在生成模上相同。对二者之差使用系数映射的唯一性，等式也适用于 $R(x^{-1})\iota\psi$。由右平移酉性与再生公式，此时两边分别给 $\int_K\overline{m_\nu(k)}\psi(xkx^{-1})\,dk$ 和 $\overline{z_s(x)}$。所以
 

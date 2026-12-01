@@ -50,7 +50,7 @@ $\mathcal O_{\mathrm{Flat}}$ 是赋值环，其理想按包含构成全序。这
 
 ### L78 exists_tate_twist_unit
 
-由 exists_tPeriod 取 $\tau\in A_{\max}$，它与 $\mu p$ 相伴，且 $\varphi(\tau)=p\tau$、$j(g)(\tau)=\chi(g)\tau$。$p,\mu$ 在 $B_{\mathrm{cris}}$ 中为单位，故 $\tau$ 的像可视为单位 $u$。取 $P$ 为 $p$ 对应的单位、$t=u^{-c}$。Frobenius 与 Galois 作用以及乘 $p$ 交换，故对所有 $n$，$(\varphi^n,j(g))(u)=p^n\chi(g)u$。取整数幂后，$t$ 的变换因子为 $p^{-nc}\chi(g)^{-c}$。
+取与 $\mu p$ 伴随的 Tate 周期 $\tau\in A_{\max}$，满足 $\varphi(\tau)=p\tau$、$j(g)(\tau)=\chi(g)\tau$。由于 $p,\mu$ 在 $B_{\mathrm{cris}}$ 中都是单位，$\tau$ 的像给出单位 $u$。令 $P$ 为 $p$ 对应的单位，取 $t=u^{-c}$。利用 Frobenius 与 Galois 作用交换且固定 $p$，得 $(\varphi^n,j(g))(u)=p^n\chi(g)u$。取整数幂，$t$ 的变换因子为 $p^{-nc}\chi(g)^{-c}$。 [Tate 周期的存在与变换律](/proof/notes?file=src%2FLib%2FPadicHodge%2FPeriodRings%2FBdR.lean#l96-exists_tperiod)
 
 在纯张量上，$\sigma(g)=\chi(g)^c\rho(g)$ 多出的标量可从第二因子移到第一因子，正好消去 $\chi(g)^{-c}$，留下 $tP^{-nc}$ 乘 $\rho$ 的张量作用。由张量归纳处理零元和加法，得到对任意 $y$ 的等式。 [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FCrystalline%2FHodgeTateFrame.lean&view=source&end=86#L78)
 
@@ -92,7 +92,7 @@ nearOne 分别是沿 $j$ 及 $j\circ\phi$ 拉回的同一邻域滤子。由 map_
 
 ### L136 hasJumps_of_rows
 
-在基 $e$ 上求值将 $\gamma$ 半线性形式空间与 $\mathbb C_p^\iota$ 线性同构。以可逆矩阵 $Q$ 的行替换标准坐标行向量，用 Basis.ofEquivFun 拉回，得到基 $b$ 且 $b_i(e_\ell)=Q_{i\ell}$。所给矩阵等式在第 $\ell$ 列上正是 $b_i(\rho(g)e_\ell)=\chi(g)^{-k_i}j(g)(b_i(e_\ell))$。由 mem_hodgeTateMaps_of_span，将基上的最终关系推广到整个模，得 $b_i\in\mathrm{hodgeTateMaps}(\rho,\gamma,k_i)$。最后用 hasJumps_of_basis，跳跃为这些 $k_i$ 按指标计重的多重集。 [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FCrystalline%2FHodgeTateFrame.lean&view=source&end=143#L136)
+在基 $e$ 上求值，把 $\gamma$ 半线性形式空间与 $\mathbb C_p^\iota$ 线性识别。以可逆矩阵 $Q$ 的行替换标准坐标行向量，再沿求值同构拉回得基 $b$，使 $b_i(e_\ell)=Q_{i\ell}$。给定的矩阵等式在第 $\ell$ 列上就是 $b_i(\rho(g)e_\ell)=\chi(g)^{-k_i}j(g)(b_i(e_\ell))$。由生成元上的权重判据，这一最终等式推广到整个模，故 $b_i\in\mathrm{hodgeTateMaps}(\rho,\gamma,k_i)$。再由权空间基的跳跃判据，跳跃多重集由 $k_i$ 按指标计重给出。 [从生成元验证 Hodge–Tate 权重](/proof/notes?file=src%2FLib%2FPadicHodge%2FWachKisin%2FHodgeFrame.lean#l39-mem_hodgetatemaps_of_span) · [由权空间基读出跳跃重数](/proof/notes?file=src%2FLib%2FPadicHodge%2FWachKisin%2FHodgeFrame.lean#l68-hasjumps_of_basis) · [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FCrystalline%2FHodgeTateFrame.lean&view=source&end=143#L136)
 
 ### L148 IsPotCrys.top_le_span_fixed
 
@@ -102,7 +102,7 @@ nearOne 分别是沿 $j$ 及 $j\circ\phi$ 拉回的同一邻域滤子。由 map_
 
 ### L163 IsPotCrys.exists_isHodgeTateFrame
 
-由 exists_algHom_lift，将 $\gamma$ 提升为 $\delta\colon R\to\overline{\mathbb Q}_p$，其到 $\mathbb C_p$ 的复合为 $\gamma$。用 IsPotCrys.top_le_span_fixed 和 exists_GL_col_mem_of_span，从张成 $B_{\mathrm{dR}}^\iota$ 的最终固定向量中选一组列组成可逆矩阵 $U$。指标集有限，把各列的最终固定等式合成 $U$ 的矩阵等式。exists_hodge_frame 给出 $U$ 经列变换后可写成 $W\operatorname{diag}(t^{k_i})$，其中 $W$ 在 $B_{\mathrm{dR}}^+$ 上可逆，且分解后的矩阵仍满足同一最终不变式。
+先将 $\gamma$ 提升为 $\delta\colon R\to\overline{\mathbb Q}_p$，使其与嵌入 $\mathbb C_p$ 的复合为 $\gamma$。由 IsPotCrys.top_le_span_fixed，从张成 $B_{\mathrm{dR}}^\iota$ 的最终固定向量中抽取一组基，组为可逆矩阵 $U$ 的列。指标集有限，各列的最终固定等式可在同一滤子上合并成 $U$ 的矩阵等式。Hodge 框架引理将 $U$ 经列变换写成 $W\operatorname{diag}(t^{k_i})$，其中 $W$ 在 $B_{\mathrm{dR}}^+$ 上可逆，且所得矩阵仍满足同一最终不变式。 [由周期矩阵取得 Hodge 框架](/proof/notes?file=src%2FLib%2FPadicHodge%2FWachKisin%2FHodgeFrame.lean#l327-exists_hodge_frame)
 
 取 $P=\theta_{\mathrm{dR}}(W)$，它仍可逆。isHodgeTateFrame_of_hodgeMatrix 将分解后矩阵的不变式化为 $P$ 的框架关系，逐系数使用 $\delta$ 提升 $\gamma$ 的等式。对框架应用 inv_mul_apply_of_isHodgeTateFrame 得到 $P^{-1}$ 的行关系，最后用 hasJumps_of_rows 同时取得跳跃多重集和所求半线性形式基。 [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FCrystalline%2FHodgeTateFrame.lean&view=source&end=170#L163)
 

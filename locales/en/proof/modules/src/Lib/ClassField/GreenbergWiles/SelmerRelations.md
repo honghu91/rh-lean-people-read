@@ -1,0 +1,51 @@
+# Counting Selmer cocycles and relations at auxiliary split places
+
+### L22 selmerZ1.card_mul_pow_le
+
+Write $Y=\operatorname{selmerZ1}(M,S,A,L,\operatorname{range}s.v)$, let $T$ be the set of finite places above $N$, and let $J_v=L_v\cap Z^1(\operatorname{Dec}(A_v),M)$. Assume $S\subseteq T$. For each $v\in T\setminus S$, choose a Frobenius $\phi_v$ at $A_v$. Write $d(a)(g)=\rho(g)a-a$ and define the additive map
+$$
+F:Y\times\operatorname{Map}(T\sqcup\operatorname{Inf}(K),M)
+\longrightarrow \left(\prod_{v\in S}J_v\right)\times\operatorname{Map}(T\setminus S,M).
+$$
+For $(y,a)$, record the full restriction of $y-d(a_v)$ to $\operatorname{Dec}(A_v)$ for $v\in S$. For $v\in T\setminus S$, record just $(y-d(a_v))(\phi_v)$. The first kind of data lies in $J_v$ since $y$ satisfies the condition at $L_v$ and $L_v$ contains the local coboundaries.
+
+Suppose $(y,a)\in\ker F$. At each $v\in S$, we have $y=d(a_v)$ on the decomposition group by definition. In $T\setminus S$, the place $v$ is outside the split family, which lies away from $N$. Thus $y$ vanishes on inertia, and inertia acts trivially on $M$, so $d(a_v)$ also vanishes there. The difference $y-d(a_v)$ also vanishes at $\phi_v$. By `Z1.eq_zero_on_decompGroup`, it vanishes on the whole decomposition group. At an infinite place, `eq_one_or_isComplexConj` gives that each element of the stabilizer of the chosen place above is either the identity or a complex conjugation. Cocycle and coboundary values at the identity vanish. They also vanish at complex conjugation, by the Selmer condition for $y$ and the hypothesis of trivial action on $M$.
+
+Also $y$ vanishes on $I$, since the inertia groups in $I$ are all away from $N$ and the split family, hence also away from $S$. Choose orbit representatives via `PlaceAboveS.bijective_orbits`. Use `trivialisedCocycles.exists_mem_of_orbit_reps` to extend the values $a_v$ and the infinite-place values $a_w$ to a trivialization of $y$. The resulting map of $\ker F$ to trivialized cocycles is injective, because the second component recovers $y$ and the function values at the representatives recover all of $a$. The hypothesis gives $|\ker F|\le |M|^k$. By local finiteness `finite_Z1_local`, each $J_v$ is finite. The image of $F$ is therefore finite and has size at most that of its target. This yields
+$$
+|Y|\,|M|^{|T|+|\operatorname{Inf}(K)|}
+\le |M|^k\,\prod_{v\in S}|J_v|\,|M|^{|T\setminus S|}.
+$$
+By $S\subseteq T$ and $|M|>0$, cancel $|M|^{|T\setminus S|}$ to obtain the bound. [Lean source](/?file=src%2FLib%2FClassField%2FGreenbergWiles%2FSelmerRelations.lean&view=source&end=48#L22)
+
+### L56 selmerZ1.exists_split_primes_relations
+
+Write $Y(P)$ for the Selmer cocycle group with ramification allowed at the extra finite set of places $P$. It is increasing in $P$, since the vanishing condition on inertia is imposed outside $S\cup P$. Let $G=\operatorname{Gal}(\Omega/K)$ and let $\chi_m$ denote the cyclotomic character modulo $m$. Assume $U$ fixes $M$ and $\mu_m$ and contains no complex conjugations. Keep the preceding assumptions that $M$ is unramified outside $S$, that complex conjugations act trivially, and that $L_v$ contains the local coboundaries.
+
+**Choosing the level and split places.** Take $r$ sufficiently large and put $q=r!$. The condition $r\ge m$ gives $m\mid q$. The absolute norm of each prime ideal belongs to that prime ideal, so for any finite set of places, increasing $r$ ensures that their prime ideals contain $q$. First cover $S$ and the finite places ramified in $\Omega^U/K$. Since $\Omega^U/K$ is finite Galois, it has finitely many intermediate fields. For each such $F$, use `exists_sup_idelesUnitOff_eq_top` to choose a finite set of places such that principal idèles and idèles that are units outside that set generate all finite idèles. Increase $r$ again until these prime ideals also contain $q$. Each field then satisfies the required idèle generation condition, and the inertia groups of $K$ away from $q$ lie in $U$.
+
+The elements $x\in\Omega^\times$ satisfying $x^m\in\operatorname{fixedSUnits}(q,U)$ form a finitely generated group. The $m$-th power map has finite cyclic kernel $\mu_m$ and has image a subgroup of the finitely generated group of $q$-units given by `dirichlet_fixedSUnits`. Choose an open normal subgroup $O$ fixing a finite set of generators of these roots, hence fixing every such root. Put $\iota=G/O$ and let $\pi:G\to\iota$ be the locally constant quotient map. If $\pi(g)=\pi(h)$, then $g$ and $h$ act identically on all these roots.
+
+For each $i\in\iota$ whose coset meets $U$, take an element $u_i\in U$ in that coset. Otherwise take any $u_i\in U$. Apply Chebotarev to the nonempty open set $U\cap\pi^{-1}(\pi(u_i))$ to obtain a place with Frobenius in that set, excluding any prescribed finite set of places. This gives pairwise distinct $v_i$ away from $q$, with places $A_i$ above and Frobenius elements $\phi_i\in U$. Let $I$ be the union of inertia groups at the unselected places away from $q$. This gives the split family $s$. Choose tame inertia generators $\gamma_i$. For $g\in U$, the construction gives $\pi(\phi_{\pi(g)})=\pi(g)$. In particular, an $m$-th root of a $q$-unit of $\Omega^U$ fixed by every $\phi_i$ is fixed by every $g\in U$. This is the Frobenius detection property. Take the exceptional set $T$ to be the union of $S$, the places above $q$, and all the $v_i$.
+
+**Lower bound for the number of relations.** Suppose also that $M$ is finite and the number of trivialized cocycles satisfies the given bound. Write $Y_1=Y(\operatorname{range}s.v)$ and $Y_0=Y(\varnothing)$. Define $E:Y_1\to M^\iota$ by the evaluations $x(\gamma_i)$. The group $Y_0$ lies in $\ker E$ since $\gamma_i$ belongs to inertia at $v_i$ outside $S$. By `finite_unramified_cocycles`, $Y_1$ is finite. The group of $\mathbb Q/\mathbb Z$-valued relations is the annihilator $A_0$ of $\operatorname{im}E$ inside $(M^\iota)^\vee$. By `card_pairingAnnihilator_mul_card`, we have $|A_0|\,|\operatorname{im}E|=|M|^{|\iota|}$, hence $|Y_0||M|^{|\iota|}\le |Y_1||A_0|$. Apply the estimate for $Y_1$ in L22 and cancel the positive factor $|M|^{|\iota|}$ to obtain the lower bound. [Counting the annihilator](/proof/notes?file=src%2FLib%2FClassField%2FGaloisCohomology%2FCupProduct.lean#l43-card_pairingannihilator_mul_card)
+
+**Constructing a three-term relation.** The construction also applies to the union of the original split family and new split places. Let $i,j,k$ be indices of the family, and suppose $g\in G$ satisfies
+$$
+\pi(\phi_i)=\pi(\phi_j\,g\phi_k g^{-1}).
+$$
+For a $q$-unit $y$, choose $x^m=y$ and write the unit group additively to compare the actions on $x$. The equation above gives $\phi_i x=\phi_jg\phi_k g^{-1}x$. Expanding $\phi_i x-x$ gives $(\phi_jx-x)+\phi_jg(\phi_k(g^{-1}x)-g^{-1}x)$. Since $\phi_j\in U$ fixes $\mu_m$, the definition of the power residue symbol and the injective parameterization by a primitive root of unity give
+$$
+b(y)_i-b(y)_j-\chi_m(g)b(g^{-1}y)_k=0.
+$$
+On the product of the split family index set and $G/U$, use coefficients $1,-1,-\chi_m(g)$ at $(i,1),(j,1),(k,g^{-1}U)$, adding coefficients at coincident coordinates. This gives a relation of the symbols. Since $U$ contains no complex conjugations, $\Omega^U$ is totally imaginary. A real place there would give a complex conjugation in $U$. Apply the converse in `power_residue_reciprocity` to any $a\in M$ to obtain a trivialized cocycle $c$. Its contributions at $\gamma_i,\gamma_j,\gamma_k$ are $a,-a,-\chi_m(g)\rho(g^{-1})a$, respectively, and it is zero elsewhere. [Power residue reciprocity](/proof/notes?file=src%2FLib%2FClassField%2FGreenbergWiles%2FSplitPrimeReciprocity.lean#l47-splitplacespower_residue_reciprocity)
+
+The cocycle $c$ lies in the Selmer group allowing extra ramification at this split family. It is continuous, and its inertia values away from $q$ and the split family vanish by the condition on $I$. At a place above $q$ outside $S$, inertia fixes the place, so the cocycle value equals the coboundary of the trivializing value there. Inertia acts trivially on $M$, so that value is zero. At the chosen decomposition groups of $S$ the restriction is again a coboundary and therefore belongs to $L_v$. A complex conjugation fixes an infinite place and acts trivially on $M$, hence $c$ also vanishes there.
+
+**Extending the relations.** Take any family $\nu_i:M\to N$ satisfying the original Selmer relation. Apply it to the three-term cocycle for the original family to obtain
+$$
+\nu_i(a)=\nu_j(a)+\nu_k\bigl(\chi_m(g)\rho(g^{-1})a\bigr).
+$$
+Take $i=j=k=1$ and $g=1$. Since $\pi(\phi_1)=1$, we get $\nu_1=0$. Then take $j=\pi(\phi_i)$, $k=1$, and $g=1$ to get $\nu_{\pi(\phi_i)}=\nu_i$. For $a,b\in U$, take $i=\pi(a g b g^{-1})$, $j=\pi(a)$, and $k=\pi(b)$. The coset equality holds and gives the required addition and twisted conjugation formula.
+
+Finally take new split places $v_j$ outside $T$, with Frobenius elements $\phi'_j$ and tame inertia generators $\delta_j$, and a cocycle $x\in Y(\operatorname{range}v)$. The old and new places are distinct and all lie away from $q$, so their union is a split family. For each new $j$, apply the three-term construction in the union to the new $j$, the original index $\pi(\phi'_j)$, and the original index $1$, with $g=1$ and $a=x(\delta_j)$. This yields $c_j$. The only contribution of $c_j$ at the new places is $x(\delta_j)$ at $\delta_j$. Its old contributions at $\pi(\phi'_j)$ and $1$ are both $-x(\delta_j)$, added together when the indices coincide. Thus $x-\sum_j c_j$ vanishes at all $\delta_j$. By the tame generator vanishing lemma it vanishes on all inertia groups above the new places and belongs to the original $Y_1$. Since $x$ vanishes on the original $\gamma_i$, apply the original relation to this difference. The contribution at the original index $1$ vanishes because $\nu_1=0$, leaving $\sum_j\nu_{\pi(\phi'_j)}(x(\delta_j))=0$. This is the required relation for every new split family. [Testing vanishing on inertia at a tame generator](/proof/notes?file=src%2FLib%2FClassField%2FGreenbergWiles%2FSplitPrimeReciprocity.lean#l33-splitplacesapply_inertia_eq_zero) · [Lean source](/?file=src%2FLib%2FClassField%2FGreenbergWiles%2FSelmerRelations.lean&view=source&end=141#L56)

@@ -19,11 +19,11 @@ $$
 
 设 $P$ 只用 Hom 正坐标。令 $D_\pm(u_w)$ 为源酉元的正、负主子式，$n'_\pm$ 为目标的正、负坐标数。假设代入 $\operatorname{complexLinearPart}(\operatorname{pairHomInf}(u^{-1},1))$ 后，$P$ 的特征值为 $\lambda(u)=\prod_w D_+(u_w)^{\nu_w}D_-(u_w)^{c_w}$。因为任一异号二阶偏导都包含对负变量的偏导，$P$ 满足调和矩阵系数定理。 [数学证明 · 调和矩阵系数的代入公式](/proof/notes?file=src%2FLib%2FWeil%2FFock%2FFockHarmonicCoeff.lean#l121-fockmatrixcoeff_eq_realinner) · [Lean 源码 · 用正变量支撑验证调和条件](/?file=src%2FLib%2FWeil%2FFock%2FReproducingFormula.lean&view=source&end=48#L36)
 
-对 $u^{-1}$ 使用特征值条件，再反向代入 $\operatorname{complexLinearPart}(\operatorname{pairHomInf}(u,1))^{-1}$，得特征值 $\lambda(u^{-1})^{-1}$。该因子位于内积第一变量，故取共轭。由 $D_\pm(u_w^{-1})=\overline{D_\pm(u_w)}$，结果是 $\prod_w D_+(u_w)^{-\nu_w}D_-(u_w)^{-c_w}$。
+对 $u^{-1}$ 使用特征值条件，再反向代入 $\operatorname{complexLinearPart}(\operatorname{pairHomInf}(u,1))^{-1}$，得特征值 $\lambda(u^{-1})^{-1}$。这些主子式均非零，故可取逆。该因子位于内积第一变量，故取共轭。由 $D_\pm(u_w^{-1})=\overline{D_\pm(u_w)}$，结果是 $\prod_w D_+(u_w)^{-\nu_w}D_-(u_w)^{-c_w}$。 [酉元符号主子式非零](/proof/notes?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FBlockDiagonalDet.lean#l16-uprincipalminor_sign_ne_zero)
 
 在 $Z\mapsto Zu_w^{-1}$ 的负 Hom 坐标块上，每条正目标行贡献 $D_-(u_w^{-1})$，每条负目标行贡献 $D_+(u_w^{-1})$。于是调和矩阵系数定理另给因子 $\prod_w\overline{D_-(u_w)}^{-n'_+}\overline{D_+(u_w)}^{-n'_-}$。实角色还乘 $\prod_w(\det u_w)^{-e_w}$。
 
-用补主子式恒等式 $D_-=(\det u_w)\overline{D_+}$、$|\det u_w|=1$，三个因子在每个位合成
+用补主子式恒等式 $D_-=(\det u_w)\overline{D_+}$、$|\det u_w|=1$，三个因子在每个位合成 [Jacobi 的补主子式恒等式](/proof/notes?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FHuaIntegral.lean#l140-jacobi_complementary_minor)
 
 $$
 (\det u_w)^{n'_+-c_w-e_w}
@@ -58,13 +58,13 @@ u_{\tau,i}=-w_\tau+n'\mathbf1_{s_i=-1}
 -s_i\mathbf1_{s_i=c}\sum_{o_i<j<n'}\kappa_\tau(j),
 $$
 
-其中 $w_\tau$ 是定理的扭转权重在此位的值。指定的正优先序和 $l$ 的同符号顺序满足全纯数据定理的条件。用该定理合成无穷位，得到 $Q\ne0$ 且 $v_Q$ 以这个阶梯权重全纯。 [引用引理 · 阶梯子式积的非零性、调和性与最高权](/proof/notes?file=src%2FLib%2FWeil%2FLift%2FStaircase.lean#l183-staircaseweight "从这组定义或引理的第一条中文小节开始") · [Lean 源码 · 展开 Weyl 最高向量的字母代入并用阶梯定理](/?file=src%2FLib%2FWeil%2FFock%2FReproducingFormula.lean&view=source&end=92#L79)
+其中 $w_\tau$ 是定理的扭转权重在此位的值。指定的正优先序和 $l$ 的同符号顺序满足全纯数据定理的条件。用该定理合成无穷位，得到 $Q\ne0$ 且 $v_Q$ 以这个阶梯权重全纯。 [阶梯子式积的非零性、调和性与最高权](/proof/notes?file=src%2FLib%2FWeil%2FLift%2FStaircase.lean#l191-staircase_harmonic_highest) · [Lean 源码 · 展开 Weyl 最高向量的字母代入并用阶梯定理](/?file=src%2FLib%2FWeil%2FFock%2FReproducingFormula.lean&view=source&end=92#L79)
 
 ### L100 reproducing_formula_modKernel
 
 设源空间 $S$ 的秩为 $n$，目标 $T=I_{n'}$ 全正定且 $n'>2n$。取非平凡主模 $\mathfrak m=(N)$，$N\ne0$，两个角色的有限温和部分均平凡。设 $v_0=v_{Q_0}\ne0$ 为具有权重 $u$ 的全纯 Fock 向量，$u$ 对正优先序 $O$ 为 $K$-占优，且 $m=\operatorname{holMinorsPi}(u)$ 在实群上可积。给定坐标嵌入 $e:n\hookrightarrow n'$，以模 $\mathfrak m$ 的嵌入矩阵 $J_e$ 的单点指标作为有限测试函数。对目标的每个有限双陪集代表 $p$，取有限多项式族 $Q_{p,i}$，其向量张成空间包含 $v_0$ 的所有目标实群平移。
 
-固定 $x$。对源的快速衰减、主层 $N$ 右不变函数 $\psi$，令
+固定 $x$。对源的快速衰减、主层 $N$ 右不变自守函数 $\psi$，令 [主层上的快速衰减自守函数](/proof/notes?file=src%2FLib%2FWeil%2FLift%2FStaircase.lean#l53-rapidoflevel)
 
 $$
 K_x(\psi)=\int\psi(x(h,1))\,m(h)\,dh,\qquad

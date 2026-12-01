@@ -46,9 +46,9 @@ P(y-c)-\varphi^{-a}(\upsilon)\frac{gy-y}{\varphi^{-a}(\delta)}
 \equiv 0\pmod{F^{n+1}}.
 $$
 
-所以对 $x$ 用算子 $P-\upsilon(g-1)/\delta$，新取值便和固定域常量 $Pc$ 同余到 $F^{n+1}$。 [Lean 源码 · 非零深度](/?file=src%2FNew%2FLift%2FHodgeExpansion.lean&view=source&end=69#L54) · [值域上的差分](/proof/notes?file=src%2FLib%2FPadicHodge%2FWachKisin%2FDeRhamValues.lean#l101-liftkummerchartsmul_sub_mem_hodgefil_of_valuefield)
+所以对 $x$ 用算子 $P-\upsilon(g-1)/\delta$，新取值便和固定域常量 $Pc$ 同余到 $F^{n+1}$。 [深度步进引理](/proof/notes?file=src%2FNew%2FLift%2FExponentLattices.lean#l32-liftkummerchartexists_depth_step) · [Lean 源码 · 非零深度](/?file=src%2FNew%2FLift%2FHodgeExpansion.lean&view=source&end=69#L54) · [值域上的差分](/proof/notes?file=src%2FLib%2FPadicHodge%2FWachKisin%2FDeRhamValues.lean#l101-liftkummerchartsmul_sub_mem_hodgefil_of_valuefield)
 
-若 $n=0$，$y$ 已在 $F^0$。取零深度引理给出的 $P=p^{d+3a}$ 个图卡群元素 $g_l$。算子 $P+\sum_l(g_l-1)$ 等于 $\sum_l g_l$。对应取值的 Galois 差都属于 $F^1$，由固定点引理可减去一个固定域常量而进入 $F^1$。 [Lean 源码 · 零深度](/?file=src%2FNew%2FLift%2FHodgeExpansion.lean&view=source&end=74#L70)
+若 $n=0$，$y$ 已在 $F^0$。取零深度引理给出的 $P=p^{d+3a}$ 个图卡群元素 $g_l$。算子 $P+\sum_l(g_l-1)$ 等于 $\sum_l g_l$。对应取值的 Galois 差都属于 $F^1$，由固定点引理可减去一个固定域常量而进入 $F^1$。 [零深度的群元求和引理](/proof/notes?file=src%2FNew%2FLift%2FExponentLattices.lean#l68-liftkummerchartexists_depth_step_zero) · [Lean 源码 · 零深度](/?file=src%2FNew%2FLift%2FHodgeExpansion.lean&view=source&end=74#L70)
 
 [Lean 源码](/?file=src%2FNew%2FLift%2FHodgeExpansion.lean&view=source&end=74#L54)
 
@@ -98,7 +98,7 @@ $\varphi^l$ 保持局部环境模，并把 $i_{-l}$ 的字母送到 $i$。当 $a
 
 反过来，设 $x$ 满足这些标准指数。先证明 $x$ 可用 $\varphi^l(\tau)$ 的幂清分母而进入整格。从局部化的清分母式开始，原周期格的 $\tau$ 分母可由 $\varphi^l(\tau)$ 吸收。若分母是 $E_a$ 且 $a<l$，它也整除 $\varphi^l(\tau)$。若 $a\ge l$，就用 Hodge 基判据检查整格的每个坐标形式。基型 $\kappa$ 的取值由允许跳跃 $u\le\kappa$ 控制，深度至少 $-\kappa$，系数矩阵又提供深度 $\kappa$，从而任一整坐标的取值深度至少为 $0$。在清分母向量上多乘一个 $E_a$ 会使坐标达到深度 $1$，等价于坐标被 $E_a$ 整除。可逐次取消此类分母。 [Lean 源码 · 清除分母](/?file=src%2FNew%2FLift%2FHodgeExpansion.lean&view=source&end=169#L156)
 
-于是 $y=\varphi^{-l}x$ 属于整格的 $\tau$-饱和。要落在原周期格，还须检查 $y$ 的每个正次 Frobenius 的取值深度至少为 $0$。这些取值对应于 $x$ 的标准指数中 $a<l$ 的条件，或由 Frobenius 向前移位得到的零指数。用 Hodge 基判据将各型的取值整性合并为一般等变形式的整性。故 $y$ 属于原周期格，$x$ 属于其第 $l$ 次 Frobenius 像。 [Lean 源码 · 正次 Frobenius 的整性](/?file=src%2FNew%2FLift%2FHodgeExpansion.lean&view=source&end=174#L170)
+此时 $y=\varphi^{-l}x$ 属于整格的 $\tau$-饱和。要落在原周期格，还须检查 $y$ 的每个正次 Frobenius 的取值深度至少为 $0$。对 $m\ge1$，有 $\varphi^m y=\varphi^{-l}(\varphi^m x)$。由 Frobenius 移位，$\varphi^m x$ 在第 $l$ 层的指数在 $l<m$ 时为零，在 $l\ge m$ 时等于 $x$ 在第 $l-m<l$ 层的指数，也为零。用 Hodge 基判据将各型的取值整性合并为一般等变形式的整性。故 $y$ 属于原周期格，$x$ 属于其第 $l$ 次 Frobenius 像。 [Lean 源码 · 正次 Frobenius 的整性](/?file=src%2FNew%2FLift%2FHodgeExpansion.lean&view=source&end=174#L170)
 
 [Lean 源码](/?file=src%2FNew%2FLift%2FHodgeExpansion.lean&view=source&end=174#L148)
 

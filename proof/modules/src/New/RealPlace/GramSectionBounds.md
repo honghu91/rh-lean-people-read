@@ -34,7 +34,7 @@ $$
 
 ### L44 sectionFrame
 
-令 $s=\sqrt{1-\xi(Z)\xi(W)}$，其中平方根取主支。定义 $S(Z,W)=(FY(Z,W)+F'D(s))Z$。它将成为截面作用到 $F$ 的列矩阵。在 $W=Z^*$ 时，$s=\sqrt{\delta(Z)}$。 [Lean 源码 · 用原框架和补框架组成截面列](/?file=src%2FNew%2FRealPlace%2FGramSectionBounds.lean&view=source&end=44#L42)
+令 $s=\sqrt{1-\xi(Z)\xi(W)}$，取主平方根，定义 $S(Z,W)=(FY(Z,W)+F'D(s))Z$。这个矩阵的列将成为截面作用在 $F$ 上的像。若 $Z\in\Omega$ 且 $W=Z^*$，则 $s=\sqrt{\delta(Z)}$。 [Lean 源码 · 用原框架和补框架组成截面列](/?file=src%2FNew%2FRealPlace%2FGramSectionBounds.lean&view=source&end=44#L42)
 
 ### L48 sectionMatrix
 
@@ -79,7 +79,7 @@ $\mathfrak g(Z)$ 是两个连续的行列式模平方之差，故在所有矩阵
 
 ### L83 sqrt_eq_sqrt_cornerDefect
 
-对于可逆 $Z$，$\xi(Z^*)=\overline{\xi(Z)}$。因而 $1-\xi(Z)\xi(Z^*)=\delta(Z)$ 是正实数，其主复平方根就是正实平方根。 [Lean 源码 · 在共轭对上把复平方根换成实平方根](/?file=src%2FNew%2FRealPlace%2FGramSectionBounds.lean&view=source&end=84#L83)
+若 $Z\in\Omega$，则 $Z$ 可逆，且 $\xi(Z^*)=\overline{\xi(Z)}$。因此 $1-\xi(Z)\xi(Z^*)=\delta(Z)$ 是正实数，它的主复平方根等于正实平方根。 [Lean 源码 · 在共轭对上把复平方根换成实平方根](/?file=src%2FNew%2FRealPlace%2FGramSectionBounds.lean&view=source&end=84#L83)
 
 ### L89 differentiableAt_sectionMatrix
 
@@ -94,7 +94,7 @@ $$
 =\frac{\delta(Z)}{1+|\xi(Z)|}\ge \frac{1}{2P^2}.
 $$
 
-故 $|s|\le2$、$|s^{-1}|\le2P$。截面系数的范数至多 $1+P^2$，于是 $\|S(Z,W)\|\le2P^3$，而 $\|(F W^{-1}-S Y(W,Z))D(s^{-1})\|\le10P^6$。正交补上的投影范数至多一，所以复化截面矩阵的算子范数至多 $1+2P^3+10P^6\le P^{12}$。这特别给出 $\|\mathrm{sectionMatrix}(Z_0)\|\le P^{12}$。 [Lean 源码 · 在乘积球内控制复平方根、逆矩阵与截面各块](/?file=src%2FNew%2FRealPlace%2FGramSectionBounds.lean&view=source&end=111#L94)
+于是 $|s|\le2$ 且 $|s^{-1}|\le2P$。由截面系数公式，分数前后的投影与对角因子给出 $\|Y(Z,W)\|,\|Y(W,Z)\|\le1+P^2$。因 $F,F'$ 均为等距嵌入，$\|S(Z,W)\|\le(P^2+3)P\le2P^3$，而 $\|(F W^{-1}-S Y(W,Z))D(s^{-1})\|\le(P+2P^3(1+P^2))2P\le10P^6$。正交补上的投影范数至多为一，故复化截面矩阵的算子范数至多为 $1+2P^3+10P^6\le P^{12}$。特别地，$\|\mathrm{sectionMatrix}(Z_0)\|\le P^{12}$。 [Lean 源码 · 在乘积球内控制复平方根、逆矩阵与截面各块](/?file=src%2FNew%2FRealPlace%2FGramSectionBounds.lean&view=source&end=111#L94)
 
 复化截面在乘积球全纯且范数有界。乘积范数取两个分量的最大值，$Z\mapsto(Z,Z^*)$ 对差的范数保持。应用全纯有界函数的 Lipschitz 估计，再限制到这一共轭对，得到
 

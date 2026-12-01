@@ -30,7 +30,7 @@
 
 ### L53 crysCocycles
 
-取所有满足 $1\otimes c(g)=(j(g)\otimes\rho(g))y-y$ 的函数 $c:\Gamma\to T$，其中同一个 $y$ 适用于所有 $g$。零函数可用 $y=0$。对两个函数相加，见证取 $y+y'$，因为张量和群作用的映射都保持加法。对 $a\in R$，令 $M_a$ 为张量积上在 $T$ 因子乘以 $a$ 的映射。$\rho(g)$ 是 $R$ 线性的，故 $M_a$ 与对角作用交换。对原等式施以 $M_a$，便知 $M_a y$ 是 $ac$ 的见证。 [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FCrystalline%2FDefs.lean&view=source&end=56#L53)
+取所有满足 $1\otimes c(g)=(j(g)\otimes\rho(g))y-y$ 的函数 $c:\Gamma\to T$，其中同一个 $y\in B_{\mathrm{cris}}\otimes_{\mathbb Z_p}T$ 适用于所有 $g$。零函数可用 $y=0$。两个函数相加时取见证 $y+y'$，因为张量嵌入和群作用都保持加法。对 $a\in R$，令 $M_a$ 为张量积上在 $T$ 因子乘以 $a$ 的映射。$\rho(g)$ 是 $R$ 线性的，故 $M_a$ 与对角作用交换。对原等式施以 $M_a$，便知 $M_a y$ 是 $ac$ 的见证。 [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FCrystalline%2FDefs.lean&view=source&end=56#L53)
 
 ### L60 IsWeilPair
 
@@ -70,7 +70,7 @@
 
 ### L97 jump
 
-取权 $u$ 的半线性映射子空间在 $\overline{\mathbb Q}_p$ 上的 `finrank`，作为该权的跳跃重数。 [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FCrystalline%2FDefs.lean&view=source#L97)
+取权 $u$ 的半线性映射子空间在 $\overline{\mathbb Q}_p$ 上的 `finrank`，作为该权的跳跃重数。若空间无限维，按 `finrank` 的定义取零。 [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FCrystalline%2FDefs.lean&view=source#L97)
 
 ### L101 HasJumps
 

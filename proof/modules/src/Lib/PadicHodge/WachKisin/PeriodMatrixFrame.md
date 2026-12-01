@@ -10,13 +10,13 @@
 
 ### L53 Lift.Chart.IsPeriodMatrix.exists_frame
 
-记 $S=c.S$，$S_B=c.\mathrm{bicommutant}$，$\pi$ 为 Witt 向量的常数系数。由 exists_basis 取 $\det Q\ne0$、$Z$ 在 $S_B$ 上且 $UZ=E^hQ$。同一引理给出两条性质：对 $S_B$ 上的解 $Uy=E^hx$，有 $x\in QS^d$。对任意 $B^+$ 上的解，若 $p\nmid\delta$ 且行向量 $\ell Q$ 的各项被 $\delta$ 整除，则 $\delta\mid\ell x$。
+记 $S=c.S$，$S_B=c.\mathrm{bicommutant}$，$\pi$ 为 Witt 向量的常数系数。由 exists_basis 取 $\det Q\ne0$、$Z$ 在 $S_B$ 上且 $UZ=E^hQ$，其中写入周期环的系数已取自然像。同一引理给出两条性质：若 $Uy=E^hx$ 且 $y$ 在 $S_B$ 上，则 $x\in QS^d$。对任意 $B^+$ 上的解，若 $p\nmid\delta$ 且行向量 $\ell Q$ 的各项被 $\delta$ 整除，则 $\delta\mid\ell x$。 [周期矩阵的基与整除性质](/proof/notes?file=src%2FLib%2FPadicHodge%2FWachKisin%2FPeriodMatrixBasis.lean#l81-liftchartisperiodmatrixexists_basis)
 
 对 $UZ=E^hQ$ 施以 Frobenius 或 Galois 作用，并代入 $\rho\,m(U)=UF$、$w\,m(E)=Er$，得到 $U w^hF m(Z)=E^h r^h \rho m(Q)$。在 Frobenius 情形取 $\rho=v^{-1}I$、$w=E/\varphi(E)$、$r=1$。左侧的解矩阵在 $S_B$ 上，因为 $F,Z$ 在其中且 $\varphi(E)$ 在其中可逆，故逐列得到 $QB=v^{-1}\varphi(Q)$，$B$ 在 $S$ 上。若 $\pi(\det B)=0$，由行列式等式、$v$ 可逆及 $\varphi$ 为保 $p$ 的自同构，归纳得到 $p^n\mid\det Q$ 对所有 $n$ 成立。$p$ 进分离性与 $\det Q\ne0$ 矛盾。对于满足 FixesThetaZ 的 $g$，同一作用公式给出 $Ug(Z)=E^h\rho_g g(Q)$，其中 $\rho_g$ 已吸收 $g(E)/E$ 的 $h$ 次幂。若 $g$ 逐点固定 $S$，则它是保 $A_{\max}$ 像的 $S$ 线性映射，与乘 $Z$ 各项的映射交换。在 $1$ 处求值可知 $g(Z)=Z$。此时 $g$ 也满足 FixesThetaZ，消去 $E^h$ 得 $Q=\rho_g g(Q)$。
 
-先验证模 $p$ 饱和性。若 $Qt=pw$，$t\in S^d$，则 $Zt/p$ 在 $S_B^d$ 中并解出 $U(Zt/p)=E^hw$，故 $w=Qt'$，$t'\in S^d$。由 $\det Q\ne0$ 得 $t=pt'$。取 $Q$ 各行的所有 $(p,z)$ 进拓扑基的 $S$ 线性坐标作为行向量族。若 $t$ 与这些行的点积经 $\pi$ 全为零，$Qt$ 的每一项约化后都属于 $(\pi(z))^n$ 对所有 $n$ 成立，这是 adicBasis.mem_of_coord 对每个 $n$ 给出的包含关系。由倾斜环的 $(\pi(z))$ 进分离性和已证的饱和性，$\pi(t)$ 为零。于是 exists_det_ne_zero 给出由这些行组成的矩阵 $N$，使 $\pi(\det N)\ne0$。
+先验证模 $p$ 饱和性。若 $Qt=pw$，$t\in S^d$，则因 $p$ 在 $S_B$ 内可逆，$Zt/p$ 在 $S_B^d$ 中并满足 $U(Zt/p)=E^hw$。由基的性质得 $w=Qt'$，$t'\in S^d$。由 $\det Q\ne0$ 得 $t=pt'$。取 $Q$ 各行的所有 $(p,z)$ 进拓扑基的 $S$ 线性坐标作为行向量族。若 $t$ 与这些行的点积经 $\pi$ 全为零，则由 adicBasis.mem_of_coord，$Qt$ 的每一项约化后都属于 $(\pi(z))^n$，对所有 $n$ 成立。由倾斜环的 $(\pi(z))$ 进分离性和已证的饱和性，$\pi(t)$ 为零。于是 exists_det_ne_zero 给出由这些行组成的矩阵 $N$，使 $\pi(\det N)\ne0$。 [双交换子中的逆元](/proof/notes?file=src%2FLib%2FPadicHodge%2FWachKisin%2FChartScalars.lean#l172-liftchartexists_bicommutant_mul_p_eq_one) · [从分离向量族选取行列式非零的行](/proof/notes?file=src%2FLib%2FPadicHodge%2FWachKisin%2FPeriodMatrixFrame.lean#l25-liftchartexists_det_ne_zero)
 
-若 $p\mid\det Q$，由 exists_fixed_ker 给 $\pi(Q)$ 选核向量 $a$，使 $a_\nu=1$。当 $g$ 固定 $S$ 时，上述 $Q=\rho_g g(Q)$ 使 $g(a)$ 仍在核中，故 $g(a)=a$。设 $K=\pi(\det B)\pi(\det N)\ne0$。对任意完美化分量 $M$，由 eventually_exists_coeff_eq_of_fixed 和坐标的有限性，取同一个 $n$ 及 $s_i\in S$，使 $a_i$ 的第 $M$ 分量等于 $\pi(s_i)$ 的第 $M+n$ 分量。Frobenius 关系从 $C_0=I$ 递推 $C_{n+1}=B\varphi(C_n)$，给出
+若 $p\mid\det Q$，由 exists_fixed_ker 给 $\pi(Q)$ 选核向量 $a$，使 $a_\nu=1$。当 $g$ 固定 $S$ 时，上述 $Q=\rho_g g(Q)$ 使 $g(a)$ 仍在核中，故 $g(a)=a$。设 $K=\pi(\det B)\pi(\det N)\ne0$。对任意完美化分量 $M$，由 eventually_exists_coeff_eq_of_fixed 和坐标的有限性，取同一个 $n$ 及 $s_i\in S$，使 $a_i$ 的第 $M$ 分量等于 $\pi(s_i)$ 的第 $M+n$ 分量。Frobenius 关系从 $C_0=I$ 递推 $C_{n+1}=B\varphi(C_n)$，给出 [归一化的核向量](/proof/notes?file=src%2FLib%2FPadicHodge%2FWachKisin%2FPeriodMatrixFrame.lean#l40-exists_fixed_ker) · [逼近固定元素的分量](/proof/notes?file=src%2FLib%2FPadicHodge%2FWachKisin%2FChartScalars.lean#l59-liftcharteventually_exists_coeff_eq_of_fixed)
 \[
  \pi(Q)\pi(C_n)a^{p^n}=0,\qquad K\pi(\det C_n)\mid K^{p^n}.
 \]

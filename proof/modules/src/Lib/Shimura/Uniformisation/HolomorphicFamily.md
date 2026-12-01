@@ -79,7 +79,7 @@ $$
 
 ### L126 HasGermAt.exists_isHomogCoords
 
-用 exists_landsIn 在 $\phi(w_0)$ 选一个坐标非零的标准开集。令 $p_j$ 为第 $j$ 个截面除以该非零截面的正则比值沿 $\phi$ 的求值。L59 给出每个 $p_j$ 的 $Q$ 性质，并保证附近的点落在此图表。线性系统公理给出这些比值在图表上组成所需的齐次坐标。 [Lean 源码](/?file=src%2FLib%2FShimura%2FUniformisation%2FHolomorphicFamily.lean&view=source&end=128#L126)
+用 exists_landsIn 在 $\phi(w_0)$ 选一个坐标非零的标准开集。令 $p_j$ 为第 $j$ 个截面除以该非零截面的正则比值沿 $\phi$ 的求值。L59 给出每个 $p_j$ 的 $Q$ 性质，并保证附近的点落在此图表。线性系统公理给出这些比值在图表上组成所需的齐次坐标。 [复点落入线丛的一张坐标图](/proof/notes?file=src%2FLib%2FGeneral%2FGeometry%2FPointFunctions.lean#l20-linebundleexists_landsin) · [Lean 源码](/?file=src%2FLib%2FShimura%2FUniformisation%2FHolomorphicFamily.lean&view=source&end=128#L126)
 
 ### L134 HasGermAt.of_affine
 
@@ -91,7 +91,7 @@ $$
 
 ### L161 HasGermAt.of_jointly_mono
 
-给每个目标选一个投影嵌入，再用 L126 得到各复合点族的局部齐次坐标。proper 性与联合单态条件由 isProjEmbedding_pi 给出源的乘积投影嵌入。其 Segre 坐标逐项是有限个目标坐标的乘积。GermClass 对有限阶解析复合封闭，逐坐标得到 $Q$。取所有局部坐标关系同时成立的邻域，乘积坐标在那里满足源的齐次关系。应用 L150。 [Lean 源码](/?file=src%2FLib%2FShimura%2FUniformisation%2FHolomorphicFamily.lean&view=source&end=169#L161)
+给每个目标选一个投影嵌入，再用 L126 得到各复合点族的局部齐次坐标。proper 性与联合单态条件由 isProjEmbedding_pi 给出源的乘积投影嵌入。其 Segre 坐标逐项是有限个目标坐标的乘积。GermClass 对有限阶解析复合封闭，逐坐标得到 $Q$。取所有局部坐标关系同时成立的邻域，乘积坐标在那里满足源的齐次关系。应用 L150。 [联合单态族给出的乘积射影嵌入](/proof/notes?file=src%2FLib%2FGeneral%2FGeometry%2FTensorPowers.lean#l91-linebundleisprojembedding_pi) · [Lean 源码](/?file=src%2FLib%2FShimura%2FUniformisation%2FHolomorphicFamily.lean&view=source&end=169#L161)
 
 ### L171 HasGermAt.lift
 
@@ -103,7 +103,7 @@ $$
 
 ### L189 IsJet.unique
 
-选包含 $\phi(w_0)$ 的仿射开 $U$。两个喷流都落在 $U$，且 L68 使其对 $U$ 的每个截面给出相同求值。由 point_eq_of_ofSection_eq，在仿射开内这些值决定点，故两喷流相等。 [Lean 源码](/?file=src%2FLib%2FShimura%2FUniformisation%2FHolomorphicFamily.lean&view=source&end=190#L189)
+选包含 $\phi(w_0)$ 的仿射开 $U$。两个喷流都落在 $U$，且 L68 使其对 $U$ 的每个截面给出相同求值。由 point_eq_of_ofSection_eq，在仿射开内这些值决定点，故两喷流相等。 [仿射开中的点由截面求值确定](/proof/notes?file=src%2FLib%2FGeneral%2FGeometry%2FPointFunctions.lean#l73-pointfnpoint_eq_of_ofsection_eq) · [Lean 源码](/?file=src%2FLib%2FShimura%2FUniformisation%2FHolomorphicFamily.lean&view=source&end=190#L189)
 
 ### L192 IsJet.comp_hom
 
@@ -143,7 +143,7 @@ $$
 
 ### L240 HolomorphicAt.isFirstOrderConst_of_nsmul
 
-用 L211 取 $\phi$ 沿 $v$ 的喷流 $\tau$。由 L201，$\tau$ 和 $\phi(w_0)$ 的常项提升位于同一基纤维。由 L197，其差是约化为零的无穷小点。沿乘 $n$ 态射推前喷流由 L192 给出，再由一阶常值假设和 L189，两个点的 $n$ 倍相同，故差的 $n$ 倍为零。由于 $n\ne0$，它在 $\mathbb C\oplus M$ 中为单位。对该光滑群概形用 IsInfinitesimal.nsmul_injective_and_eq_zero，得差为零。故 $\tau$ 即常项提升。 [Lean 源码](/?file=src%2FLib%2FShimura%2FUniformisation%2FHolomorphicFamily.lean&view=source&end=248#L240)
+用 L211 取 $\phi$ 沿 $v$ 的喷流 $\tau$。乘 $n$ 是基上的态射。用 L192 将倍数族的一阶常值假设推到基底，再用 L189 的唯一性，得 $\tau$ 与 $\phi(w_0)$ 的常项提升在基底上有相同的像。因此两者的差可在该基纤维内取出，并由 L197 知其为无穷小点。沿乘 $n$ 态射推前喷流由 L192 给出，再由 L189 的唯一性及一阶常值假设，两者的 $n$ 倍相等，故其差被 $n$ 杀掉。由于 $n\ne0$，它在 $\mathbb C\oplus M$ 中为单位。对光滑群概形用 IsInfinitesimal.nsmul_injective_and_eq_zero，得到差为零。故 $\tau$ 是常项提升。 [可逆整数倍在无穷小点上的单射性](/proof/notes?file=src%2FLib%2FShimura%2FAbelianScheme%2FTangentCoords.lean#l178-isinfinitesimalnsmul_injective_and_eq_zero) · [Lean 源码](/?file=src%2FLib%2FShimura%2FUniformisation%2FHolomorphicFamily.lean&view=source&end=248#L240)
 
 ### L253 Uniformisation.hasSignature_iff
 

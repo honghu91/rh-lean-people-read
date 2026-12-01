@@ -129,7 +129,7 @@ $$
 K''=K\cap\bigcap_i a_i\bigl(K\cap\operatorname{Stab}_R(f_i)\bigr)a_i^{-1}.
 $$
 
-这是有限个开子群的交，且每个 $f_i(\cdot a_i)$ 都右 $K''$ 不变。从而在 $K''$ 上写出 $F$ 的归一化类和。交换两个有限求和，并将可加映射移过有理数权重。再对每个 $f_i(\cdot a_i)$ 用上一条的带平移形式，就得到 $\int F=\sum_iL_i(\int f_i)$。 [Lean 源码 · 选公共开层，在同一类和中交换有限求和](/?file=src%2FLib%2FAdelic%2FHecke%2FClassMean.lean&view=source&end=174#L162)
+这是有限个开子群的交，且每个 $f_i(\cdot a_i)$ 都右 $K''$ 不变。在 $K''$ 上写出 $F$ 的归一化类和，交换两个有限求和。两个有理向量空间之间的可加映射与有理数倍相容，因为除以非零整数所得的元素唯一。故可将可加映射移过有理数权重。对每个 $f_i(\cdot a_i)$ 应用带平移的换层公式，就得到 $\int F=\sum_iL_i(\int f_i)$。 [Lean 源码 · 选公共开层，在同一类和中交换有限求和](/?file=src%2FLib%2FAdelic%2FHecke%2FClassMean.lean&view=source&end=174#L162)
 
 ### L176 classIntegral_add
 

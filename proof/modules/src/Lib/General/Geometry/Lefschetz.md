@@ -30,17 +30,17 @@
 
 ### L66 etale_of_simply_transitive
 
-令 $t:B\to A$ 为群作用求和的迹。和在 $G$ 下固定，因而落在 $A$ 中，$A\to B$ 的单射性使其原像给出线性映射。对每个 $g$，取 $B\otimes_A B$ 到 $B$ 的映射 $b\otimes c\mapsto g(b)c$ 的核。不同的核两两互素；否则含两核的极大理想的剩余域给两条 $B\to k$ 映射，两个不同群元素把第一条送到第二条，违反唯一性。由中国剩余定理取 $u=\sum_i y_i\otimes x_i$，使其在单位元素的映射下为 $1$，其余为零。于是 $\sum_i t(zy_i)x_i=z$，给有限自由模与 $B$ 之间的分裂，故 $B$ 射影并平坦。将同一恒等式用于 $s y_i$ 并展开张量，得 $u$ 在两个张量因子上的 $s$ 作用相同，且乘法将 $u$ 送到 $1$。由 iff_exists_tensorProduct 得形式非分歧性，与平坦性合起来得到 étale。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FGeometry%2FLefschetz.lean&view=source&end=84#L66)
+令 $t:B\to A$ 为群作用求和的迹。和在 $G$ 下固定，故落在 $A$ 中，由 $A\to B$ 的单射性取原像给出线性映射。对每个 $g$ 取 $B\otimes_A B\to B$ 的映射 $b\otimes c\mapsto g(b)c$ 的核。这些核两两互素。否则，包含两核的极大理想的剩余域给出两条 $B\to k$ 映射，由两个不同群元素将第一条送到第二条，违反唯一性。用中国剩余定理取 $u=\sum_i y_i\otimes x_i$，令它在单位元素的映射下为 $1$、其余为零。于是 $\sum_i t(zy_i)x_i=z$，给出到有限自由模的分裂，故 $B$ 有限射影且平坦。对 $sy_i$ 用这条恒等式，得到 $\sum_i x_i\otimes sy_i=\sum_{i,j}t(sy_i y_j)x_i\otimes x_j$。右侧在交换两因子下对称，取 $s=1$ 时还表明 $u$ 本身对称，因而 $(s\otimes1)u=(1\otimes s)u$。乘法将 $u$ 送到 $1$，故由张量积判据得到形式非分歧性。结合有限射影和平坦性，即得 étale。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FGeometry%2FLefschetz.lean&view=source&end=84#L66)
 
 ### L90 isGaloisCovering_of_complex_points
 
-同纤维的一对特征零域点通过 $W\times_Z W$。取承载此点对的可数剩余域点，并将其域嵌入 $\mathbb C$，使嵌入延拓给定的 $R\to\mathbb C$。这里用 $R$ 到两域的映射单射及 exists_ringHom_complex_extend。复数点上的唯一群元素由假设得到；借域嵌入所给的谱态射为满态射，把等式及其唯一性降回可数域，再送回原域。覆盖的另外两个条件正是给定的不变性与满射性。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FGeometry%2FLefschetz.lean&view=source&end=102#L90)
+同纤维的一对特征零域点通过 $W\times_Z W$。取承载此点对的可数剩余域点，再将其域嵌入 $\mathbb C$，使该嵌入延拓给定的 $R\to\mathbb C$。这里用到 $R$ 到两域的映射单射。复点上存在唯一将第一点送到第二点的群元素。域嵌入诱导满态射，故等式及唯一性可降回可数域，再传给原域。覆盖的另两个条件为给定的不变性和满射性。 [可数剩余域点](/proof/notes?file=src%2FLib%2FGeneral%2FGeometry%2FSeparatingPoints.lean#l21-exists_countable_residue_point) · [Lean 源码](/?file=src%2FLib%2FGeneral%2FGeometry%2FLefschetz.lean&view=source&end=102#L90)
 
 ### L107 IsGaloisCovering.smoothOfRelativeDimension_baseChange
 
 由 $R\hookrightarrow k$，所求基变换经 $R$ 的分式域进行。先在泛纤维工作，之后用固定相对维数的光滑性在基变换下稳定。覆盖条件借两点的纤维积及其剩余域推出同纤维的任意两概形点在一个群轨道，故纤维有限；真性因此给有限态射。泛纤维的局部环是原局部环的平坦局部化，故 $W$ 的约化性传给泛纤维。$Z$ 的光滑图表给局部坐标环 $A$，它在一个整闭底环 $P$ 上 étale；原像仿射环 $B$ 有限、约化。群作用限制到这个原像，且对特征零域值点仍简单传递。
 
-为应用 L66，令 $F=\operatorname{Frac}(P)$ 并取有限 étale $F$ 代数 $A\otimes_P F$。它是各剩余域的乘积。由覆盖满射，在每个域的代数闭包上取一个 $B$ 的点，形成 $\chi$ 到这些代数闭包之积。其在 $A$ 上的限制单射，因为 $A$ 平坦且嵌入泛纤维，再嵌到域积。若 $b\in B$ 群不变，域值点的简单传递性使 $\chi(b)$ 的各分量在相应 Galois 群下固定，故来自 $A\otimes_P F$。它在 $A$ 上整，由 toIntegralClosure_bijective_of_smooth 来自某个 $a\in A$。对 $B$ 中任一素理想，取包含 $\ker\chi$ 且在 $A$ 上方给相同收缩的素理想，由纤维的轨道性质和 $b$ 的不变性推出 $b-a$ 落在原素理想。因此 $b-a$ 幂零，约化性给 $b=a$。L66 推出 $B/A$ étale。将相对维数零的这些图表与 $Z$ 的相对维数 $d$ 的图表复合，得 $W$ 泛纤维的相对维数 $d$ 光滑性。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FGeometry%2FLefschetz.lean&view=source&end=166#L107)
+为应用 L66，取 $F=\operatorname{Frac}(P)$，令有限 étale $F$ 代数 $A\otimes_P F$ 分解成剩余域之积。由覆盖满射，在各域的代数闭包上取一个 $B$ 的点，得到映射 $\chi$ 到这些代数闭包之积。它在 $A$ 上单射，因为 $A$ 平坦，嵌入泛纤维及域积。若 $b\in B$ 群不变，域值点的简单传递性使 $\chi(b)$ 的每个分量在相应 Galois 群下固定，故来自 $A\otimes_P F$。它在 $A$ 上整，而光滑图的整闭判据使它来自某个 $a\in A$。对 $B$ 的任一素理想，整扩张的上升引理给出一个包含 $\ker\chi$ 且在 $A$ 上有相同收缩的素理想。纤维轨道性质与 $b$ 的不变性使 $b-a$ 属于原素理想。因此 $b-a$ 幂零，约化性给 $b=a$。按 L66，$B/A$ 为 étale。将相对维数零的图表与 $Z$ 的相对维数 $d$ 的图表复合，即得 $W$ 泛纤维相对维数 $d$ 的光滑性。 [由简单传递性推出 étale](/proof/notes?file=src%2FLib%2FGeneral%2FGeometry%2FLefschetz.lean#l66-etale_of_simply_transitive) · [Lean 源码](/?file=src%2FLib%2FGeneral%2FGeometry%2FLefschetz.lean&view=source&end=166#L107)
 
 ### L174 IsNullHecke
 

@@ -30,7 +30,7 @@ $O$ 的拓扑由嵌入 $\overline{\mathbb Q}_\ell$ 诱导，矩阵空间也如�
 
 ### L56 IsLatticeIn.trace_eq
 
-因为 $F$ 保迹且 $F(u(g))=R(g)$，将 $\operatorname{tr}u(g)$ 嵌入 $\overline{\mathbb Q}_\ell$ 即得 $\operatorname{tr}R(g)$。 [Lean 源码 · 将迹送到扩张系数域](/?file=src%2FNew%2FSelmer%2FAptTuples.lean&view=source&end=57#L56)
+取稳定格给出的单射 $F$。因 $F$ 保迹且 $F(u(g))=R(g)$，将 $\operatorname{tr}u(g)$ 嵌入 $\overline{\mathbb Q}_\ell$ 即得 $\operatorname{tr}R(g)$。 [稳定格的矩阵代数嵌入](/proof/notes?file=src%2FNew%2FSelmer%2FAptTuples.lean#l44-islatticeinexists_alghom) · [Lean 源码 · 将迹送到扩张系数域](/?file=src%2FNew%2FSelmer%2FAptTuples.lean&view=source&end=57#L56)
 
 ### L64 IsApt.card_le
 

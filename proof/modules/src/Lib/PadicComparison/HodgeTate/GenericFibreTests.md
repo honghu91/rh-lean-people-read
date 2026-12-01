@@ -14,7 +14,7 @@
 
 ### L35 PadicTest.structMap_coe
 
-局部化映射在原环元素上就是原结构映射再进目标局部化。对 $x\in O_C$ 应用 map_eq，即有 $\operatorname{structMap}(x)=x$ 经 $O_C\to R\to R[1/p]$ 的像。 [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FHodgeTate%2FGenericFibreTests.lean&view=source&end=36#L35)
+在原环元素上，局部化映射等于原结构映射后合目标的局部化映射。因此对 $x\in O_C$，$\operatorname{structMap}(x)$ 等于 $x$ 经过 $O_C\to R\to R[1/p]$ 的像。 [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FHodgeTate%2FGenericFibreTests.lean&view=source&end=36#L35)
 
 ### L38 PadicTest.类型类实例 L38
 
@@ -26,7 +26,7 @@
 
 ### L45 PadicTest.thetaGeneric_algebraMap_ainf
 
-在来自 $A_{\inf}$ 的元素上先用 map_eq，将泛纤维映射换成原 Fontaine 映射再进局部化。用 fontaineTheta_map_tiltMap 与结构映射交换，最后用 structMap_coe，即得 $a$ 的像为 $\operatorname{structMap}(\theta(a))$。 [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FHodgeTate%2FGenericFibreTests.lean&view=source&end=46#L45)
+对来自 $A_{\inf}$ 的元素，用局部化的取值公式，先在整环上施加 Fontaine 映射，再进入泛纤维。Fontaine 映射在倾斜映射下自然，故得到 $a$ 的像为 $\operatorname{structMap}(\theta(a))$。 [Fontaine 映射与倾斜函子相容](/proof/notes?file=src%2FLib%2FPadicHodge%2FPeriodRings%2FCpIntegers.lean#l43-fontainetheta_map_tiltmap) · [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FHodgeTate%2FGenericFibreTests.lean&view=source&end=46#L45)
 
 ### L48 PadicTest.thetaGeneric_mu
 
@@ -46,7 +46,7 @@ $J^2\subseteq J$，故 $\theta_{\mathrm{gen}}$ 经 $W(R^\flat)[1/p]/J^2$ 唯一�
 
 ### L61 PadicTest.thetaGeneric_spec
 
-绝对整闭性给出整的 Fontaine 映射满射，反演 $p$ 后仍满射，经平方核商的投影也满射。局部化后的核是原核的扩张，由整的 Fontaine 核公式，它由 $\xi$ 的像生成。 [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FHodgeTate%2FGenericFibreTests.lean&view=source&end=63#L61)
+测试环的绝对整闭性保证整的 Fontaine 映射满射，反演 $p$ 后仍满射。因此经平方核取商所得的投影也满射。局部化后的核是整核的扩张。整核公式给出其生成元为 $\xi$ 的像。 [绝对整闭测试环上的 Fontaine 映射满射](/proof/notes?file=src%2FLib%2FPadicHodge%2FPeriodRings%2FCpIntegers.lean#l62-fontainetheta_surjective_of_isaic) · [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FHodgeTate%2FGenericFibreTests.lean&view=source&end=63#L61)
 
 ### L67 PadicTest.ker_thickeningProj_sq
 
@@ -54,7 +54,7 @@ $J^2\subseteq J$，故 $\theta_{\mathrm{gen}}$ 经 $W(R^\flat)[1/p]/J^2$ 唯一�
 
 ### L72 PadicTest.existsUnique_lift_thickening
 
-$\mathbb Z_p\to\mathbb Q_p$ 是局部化，$\mathbb Q_p\to\overline{\mathbb Q}_p$ 是可分代数扩张，两者形式 étale，复合也形式 étale。加厚投影是 $\mathbb Z_p$-代数映射，因为它与 $A_{\inf}$ 上的 Fontaine 映射相容，后者在 $\mathbb Z_p$ 上给出 $O_C$ 的同一结构映射。投影满射，核平方为零。于是 $\overline{\mathbb Q}_p\to\mathbb C_p\to R[1/p]$ 由形式光滑性经投影提升，形式非分歧性保证提升唯一。 [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FHodgeTate%2FGenericFibreTests.lean&view=source&end=78#L72)
+局部化 $\mathbb Z_p\to\mathbb Q_p$ 与可分代数扩张 $\mathbb Q_p\to\overline{\mathbb Q}_p$ 都形式 étale，故复合也形式 étale。加厚投影是 $\mathbb Z_p$-代数映射，因为其在 $A_{\inf}$ 上的复合经 Fontaine 映射，而 Fontaine 映射保持基环 $\mathbb Z_p$ 的结构。加厚投影满射，核平方为零。因此形式光滑性将 $\overline{\mathbb Q}_p\to\mathbb C_p\to R[1/p]$ 沿投影提升，形式非分歧性保证该提升唯一。 [投影满射及 Fontaine 核的生成元](/proof/notes?file=src%2FLib%2FPadicComparison%2FHodgeTate%2FGenericFibreTests.lean#l61-padictestthetageneric_spec) · [加厚投影的核平方为零](/proof/notes?file=src%2FLib%2FPadicComparison%2FHodgeTate%2FGenericFibreTests.lean#l67-padictestker_thickeningproj_sq) · [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FHodgeTate%2FGenericFibreTests.lean&view=source&end=78#L72)
 
 ### L83 PadicTest.uniqueLift
 
@@ -90,7 +90,7 @@ $\mathbb Z_p\to\mathbb Q_p$ 是局部化，$\mathbb Q_p\to\overline{\mathbb Q}_p
 
 ### L125 exists_periodAlg_iso_genericAlg
 
-先用自然的 thetaIso，将 $O_C\otimes_{A_{\inf}}W(R^\flat)$ 的 $p$ 进完备化识别为 $R$ 的完备化。测试环 $R$ 已 $p$ 进完备，故再用自然的完备化映射的逆识别到 $R$，其中 $1\otimes w$ 给出 Fontaine 值 $\theta(w)$。最后基变换 $\mathbb C_p\otimes_{O_C}R$，由局部化的推出性质得到 $R[1/p]$。这最后的同构在测试态射上自然，可在简单张量上用 mapGeneric 的线性及 mapGeneric_algebraMap 检查。三步合成，$a\otimes(1\otimes w)$ 的像就是 $\operatorname{structMap}(a)\,\theta(w)$（第二因子再入局部化）。 [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FHodgeTate%2FGenericFibreTests.lean&view=source&end=134#L125)
+先用 Fontaine 自然同构，将 $O_C\otimes_{A_{\inf}}W(R^\flat)$ 的 $p$-进完备化识别为 $R$ 的完备化，再由 $R$ 本身 $p$-进完备，识别为 $R$。在此识别下 $1\otimes w$ 映到 $\theta(w)$。最后作换基 $\mathbb C_p\otimes_{O_C}R$，由局部化的推出性质得到 $R[1/p]$。这个同构的自然性可在纯张量上验证，所用的是泛纤维映射的线性及其在原环元素上的取值公式。复合三步，$a\otimes(1\otimes w)$ 的像是 $\operatorname{structMap}(a)\,\theta(w)$，其中第二因子取其在局部化中的像。 [Fontaine 自然同构](/proof/notes?file=src%2FLib%2FCohomology%2FEtale%2FConnectedComponents.lean#l120-padictestthetaiso) · [泛纤维映射在原环元素上的取值](/proof/notes?file=src%2FLib%2FPadicComparison%2FHodgeTate%2FGenericFibreTests.lean#l94-padictestmapgeneric_algebramap) · [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FHodgeTate%2FGenericFibreTests.lean&view=source&end=134#L125)
 
 ### L140 类型类实例 L140
 
@@ -114,7 +114,7 @@ $\mathbb Z_p\to\mathbb Q_p$ 是局部化，$\mathbb Q_p\to\overline{\mathbb Q}_p
 
 ### L158 hasZariskiDescent_genericOver
 
-应用 HasPartitions.hasZariskiDescent。自然映射逐对象为 $R\to R[1/p]$，其自然性是 mapGeneric_algebraMap。它单射，因为若 $x$ 局部化为零，则某个 $p$ 的幂杀掉 $x$，而测试环上 $p$ 正则。局部化中的任意元素与某个原环元素相伴，故测试环中借幂等元切分后的整除比较传到局部化。所需三项都成立，因而 $F$ 对泛纤维满足 Zariski 下降。 [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FHodgeTate%2FGenericFibreTests.lean&view=source&end=161#L158)
+应用分割给出 Zariski 下降的引理。逐对象的自然映射是 $R\to R[1/p]$，自然性由泛纤维映射的取值公式给出。它单射，因为若 $x$ 局部化为零，则某个 $p$ 幂杀掉 $x$，而测试环上 $p$ 正则。局部化中的元素与某个原环元素相伴，故测试环中用幂等元切分实现的整除比较传到局部化。三项均成立，因此 $F$ 对泛纤维满足 Zariski 下降。 [由分割推出 Zariski 下降](/proof/notes?file=src%2FLib%2FCohomology%2FEtale%2FPartitions.lean#l142-haspartitionshaszariskidescent) · [测试环嵌入其泛纤维](/proof/notes?file=src%2FLib%2FPadicComparison%2FCrystalline%2FTestGenericFibre.lean#l123-padictesteq_zero_of_algebramap_genericring) · [沿相伴元传递整除比较](/proof/notes?file=src%2FLib%2FCohomology%2FEtale%2FTestRings.lean#l44-istestiscomparablering_of_associated) · [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FHodgeTate%2FGenericFibreTests.lean&view=source&end=161#L158)
 
 ### L166 thickeningOver.proj
 
@@ -144,9 +144,9 @@ $\mathbb Z_p\to\mathbb Q_p$ 是局部化，$\mathbb Q_p\to\overline{\mathbb Q}_p
 
 记 $A=W(R^\flat)[1/p]$，$\theta=\theta_{\mathrm{gen}}$，$K=R[1/p]$，$J=(\xi)=\ker\theta$。投影 $A/J^2\to K$ 已知满射。由 $\mu=\xi\tau$，且 $\theta(\tau)$ 是来自 $\mathbb C_p$ 的非零元素的像，令 $t=\theta(\tau)\in K^\times$。
 
-这里 $\xi$ 在 $A$ 上是非零因子。若它杀掉一个非零 Witt 向量，写该向量为 $V^j(y)$，其中 $V$ 是 Verschiebung 且 $y_0\ne0$。由 iterate_verschiebung_mul_coeff，其乘积的第 $j$ 个坐标为 $\xi_0^{p^j}y_0$。$\xi_0$ 是 $p^\flat$ 的像，在测试环的 tilt 中正则，故不可能为零。反演 $p$ 是平坦局部化，保持乘 $\xi$ 的单射性。
+乘 $\xi$ 在 $A$ 上是单射。先在 Witt 环中验证。若 $\xi$ 杀掉非零向量，将此向量写成 $V^j(y)$，其中 $V$ 是 Verschiebung，$y_0\ne0$，而 $j$ 是首个非零坐标的下标。乘积的第 $j$ 个坐标为 $\xi_0^{p^j}y_0$。因 $\xi_0$ 是 $p^\flat$ 的结构像，在测试环的倾斜中正则，乘积不为零，矛盾。反演 $p$ 是平坦局部化，保持乘 $\xi$ 的单射性。
 
-对 $a=\theta(x)\in K$ 与 $y\in A$，有 $\operatorname{mulMu}(a)=[\xi y]$ 恰当 $\xi(\tau x-y)\in(\xi^2)$。约去正则元 $\xi$ 后，就是 $\theta(\tau x-y)=0$，即 $ta=\theta(y)$。取 $y=0$，因 $t$ 为单位得到单射性。投影核中任意类可写作 $[\xi y]$，由该等价式它来自 $t^{-1}\theta(y)$。反向包含由 proj_mulMu，故序列正合。 [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FHodgeTate%2FGenericFibreTests.lean&view=source&end=204#L191)
+取 $a=\theta(x)\in K$ 和 $y\in A$。由定义，$\operatorname{mulMu}(a)=[\xi y]$ 当且仅当 $\xi(\tau x-y)\in(\xi^2)$。消去正则元 $\xi$，得 $\tau x-y\in(\xi)$，等价于 $\theta(\tau x-y)=0$，即 $ta=\theta(y)$。取 $y=0$，由 $t$ 为单位得单射性。投影核中的任意类写成 $[\xi y]$，按等价式它是 $t^{-1}\theta(y)$ 的像。反向包含由投影杀掉乘 $\mu$ 的映射，故序列正合。 [投影杀掉左端映射](/proof/notes?file=src%2FLib%2FPadicComparison%2FHodgeTate%2FGenericFibreTests.lean#l178-thickeningoverproj_mulmu) · [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FHodgeTate%2FGenericFibreTests.lean&view=source&end=204#L191)
 
 ### L208 thickeningOver.teichmullerLift
 

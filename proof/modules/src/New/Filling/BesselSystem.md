@@ -1,6 +1,6 @@
 # 填充证明所用的实位 Bessel 系统
 
-记 $o=\varrho$、$n=o+1$、$k=\dim X_0$、$r=k+2o+1$。$I$ 是 Bessel 向量的坐标集，$\deg$ 是形式次数，$b$ 是尺度，$f$ 是控制误差的正整数参数。这里给出截断、均方界和带宽条件的具体公式。 [数学证明 · 截断与各阶 Schur 界的构造](/proof/notes?file=src%2FNew%2FRealPlace%2FBesselCut.lean)
+记 $o=\varrho$、$n=o+1$、$k=\dim X_0$、$r=k+2o+1$。$I$ 是 Bessel 向量的有限坐标集，$\deg$ 是形式次数，$b$ 是尺度，$f$ 是控制截断误差的自然数参数。以下给出截断、均方界和带宽条件的公式。 [数学证明 · 截断与各阶 Schur 界的构造](/proof/notes?file=src%2FNew%2FRealPlace%2FBesselCut.lean)
 
 ### L18 Shape.openCellConst
 
@@ -38,7 +38,7 @@ $$
 
 ### L44 cellMass
 
-对具有正判别量 $\mathfrak g$ 的胞腔，令 $d_0$ 表示传入的尺度因子。其质量上界使用
+对于框架 Gram 矩阵判别量为 $\mathfrak g$ 的群元 $y$，以 $\rho$ 为框架尺度、$d_0$ 为传入的尺度因子。在 $\mathfrak g>0$ 的开胞腔，质量上界所用的系数为
 
 $$
 \left(\frac{\rho^{9n}}{\mathfrak g}\right)^{10^5 n^4}
@@ -67,7 +67,7 @@ $$
 \,d\nu(\gamma)\le D\int_{G_1}^-|\phi(y)|^2\,dy ,
 $$
 
-其中 $\nu$ 是沿幺幂子群的轨道测度。 [Lean 源码 · 加权积分的 Schur 界](/?file=src%2FNew%2FFilling%2FBesselSystem.lean&view=source&end=55#L52)
+其中 $\nu$ 是沿幺幂子群取商后使用的测度。对左 $\mathcal U$ 不变的函数，它给出在 $\mathcal U\backslash G_1$ 上的积分。 [Bessel 商测度的定义](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FBessel%2FUnipotentCoords.lean#l244-besselquotmeasure) · [Lean 源码 · 加权积分的 Schur 界](/?file=src%2FNew%2FFilling%2FBesselSystem.lean&view=source&end=55#L52)
 
 ### L59 HasSchurBound
 
@@ -93,7 +93,7 @@ Haar 测度用于相关张量。权重把胞腔归一化与各坐标的幂收进
 
 ### L74 HasBandLimits
 
-对截断向量 $W$，带宽条件要求一族 $J_i(p,q)$ 组成复数上的筛系统，零层有 $\|J_0\|\le(1+b^{-10})/\deg$。用 $\ell_m(t)=t^m\min(1,t)^6$ 记阻尼幂。头部权是 $\ell_{n^6}$ 作用于若干坐标部分积的模之倒数后相乘，频率界使用 $\Theta b^{2000n^9}\ell_{k-n^7}(|\xi|^{-1})$，其中下标中的减法按自然数计算。当 $p,q$ 的末坐标相同，并由同一个 $\sigma\in U(X_0\oplus\mathbb C z)$ 的框架 Gram 末项实现时，最高层 $J_n(p,q)$ 必须等于两个归一化相关向量的内积。 [数学说明 · 筛系统的递推、正性和离对角界](/proof/notes?file=src%2FNew%2FFilling%2FEichlerFlag.lean#l81-sievesystem) · [Lean 源码 · 具体频率权和最高层 Gram 内积](/?file=src%2FNew%2FFilling%2FBesselSystem.lean&view=source&end=77#L71)
+对截断向量 $W$，带宽条件要求各层 $J_i(p,q)$ 组成复数域上的筛系统，使用标准加性字符和坐标取逆的映射。零层对每对 $(p,q)$ 有 $|J_0(p,q)|\le(1+b^{-10})/\deg$。记阻尼幂为 $\ell_m(t)=t^m\min(1,t)^6$。第 $i$ 层的头部权为 $\Lambda_i(p)=\prod_{j<i}\ell_{n^6}(|p_0\cdots p_j|^{-1})$，频率界中的因子为 $\Theta b^{2000n^9}\ell_{k-n^7}(|\xi|^{-1})$，其中下标的减法按自然数计算。若同一个 $\sigma\in U(X_0\oplus\mathbb C z)$ 的框架 Gram 末项同时等于 $p$ 与 $q$ 的末坐标，则顶层 $J_n(p,q)$ 是对 $p,q$ 分别在 $y=\sigma$ 处计算的归一化相关向量的内积。 [数学说明 · 筛系统的递推、正性和离对角界](/proof/notes?file=src%2FNew%2FFilling%2FEichlerFlag.lean#l81-sievesystem) · [Lean 源码 · 具体频率权和最高层 Gram 内积](/?file=src%2FNew%2FFilling%2FBesselSystem.lean&view=source&end=77#L71)
 
 ### L80 Side
 
@@ -109,7 +109,7 @@ $$
 \|V-F\|_{L^2(\nu)}^2\le b^{-10r^2}|I|.
 $$
 
-$V$ 的非零点必须落在截断区。还要求一个左 $\mathcal U$ 不变的可测上界 $A(y)$ 与有限测度 $m$。两函数的范数都由 $A(y)$ 控制，若 $V(y)\ne F(y)$，乘上 $b^{3r^3 f}$ 后仍由它控制。令 $O_y=\{g:yg\text{ 在截断区}\}$，最后要求
+$V$ 的非零点必须落在截断区。还要求一个左 $\mathcal U$ 不变的可测上界 $A(y)$ 与有限测度 $m$。两函数在 $y$ 处相等时，要求它们的范数各自不超过 $A(y)$。若 $V(y)\ne F(y)$，要求两者的范数分别乘上 $b^{3r^3 f}$ 后不超过这个上界。令 $O_y=\{g:s(yg)\le b^{6n+2}\}$，最后要求
 
 $$
 A(y)\le m(O_y),\qquad
@@ -120,4 +120,4 @@ $$
 
 ### L102 BesselSystem
 
-系统给出非空有限坐标集 $I$、完整和截断函数、正形式次数 $\deg$ 以及紧酉子群的酉表示。要求该表示的交换子只有标量矩阵，截断满足 L85 的全部条件。完整函数的导数 Schur 常数在每个 $P\ge b^5$ 可取 $D=|I|/\deg$，逐字长的增长用 L59 的 $P^{2|w|}$。再要求 $8r\le b$，并为截断函数给出一个满足 L74 的带宽筛系统。 [Lean 源码 · 实位 Bessel 系统的全部字段](/?file=src%2FNew%2FFilling%2FBesselSystem.lean&view=source&end=109#L100)
+系统给出非空有限坐标集 $I$、完整和截断函数、正形式次数 $\deg$ 及紧酉子群的酉表示。要求该表示的交换子只有标量矩阵，两函数构成截断对。完整函数在每个 $P\ge b^5$ 都具有导数 Schur 界，基础常数取 $D=|I|/\deg$、字长增长因子为 $P^{2|w|}$。另要求 $8r\le b$，并为截断函数给出带宽筛系统。 [截断对的条件](/proof/notes?file=src%2FNew%2FFilling%2FBesselSystem.lean#l85-iscutpair) · [各阶导数的 Schur 界](/proof/notes?file=src%2FNew%2FFilling%2FBesselSystem.lean#l59-hasschurbound) · [带宽条件](/proof/notes?file=src%2FNew%2FFilling%2FBesselSystem.lean#l74-hasbandlimits) · [Lean 源码 · 实位 Bessel 系统的全部字段](/?file=src%2FNew%2FFilling%2FBesselSystem.lean&view=source&end=109#L100)

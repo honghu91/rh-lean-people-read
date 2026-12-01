@@ -18,13 +18,13 @@ $H$ 的第 $n$ 次条件使底层限制映射单射。restrictToPairs 再把该�
 
 ### L35 HodgeTatePair.isSquareZero_toGeneric
 
-以 exact_mulMu_proj 的满射性提升 $t\in T$ 到加厚环，取模分量为零，得 $B_{S,M}\to T$ 满射。核中的元素具有零标量分量，第一分量在加厚投影的核、第二分量在平凡平方零扩张的模部。两个这类元素相乘，第一分量由 ker_thickeningProj_sq 消失，模部的乘积也为零，故核平方为零。 [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FHodgeTate%2FGaloisTwist.lean&view=source&end=39#L35)
+由 exact_mulMu_proj 的满射性，将 $t\in T$ 提升到加厚环，并在平方零扩张的模部取零，得 $B_{S,M}\to T$ 满射。核中的元素在第一因子中属于加厚投影的核，在第二因子中只有平凡平方零扩张的模分量。两核元素相乘，第一分量由 ker_thickeningProj_sq 消失，第二分量也因平方零乘法为零，故核平方为零。 [加厚上的短正合列](/proof/notes?file=src%2FLib%2FPadicComparison%2FHodgeTate%2FGenericFibreTests.lean#l191-thickeningoverexact_mulmu_proj) · [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FHodgeTate%2FGaloisTwist.lean&view=source&end=39#L35)
 
 ### L43 IsChartCovered.pairRestrictBijective
 
 令 $V$ 为所有图的像子函子之并。每个域值点进一张开图，由 isLocallyEverything_of_open_cover 得 $V$ Zariski 局部包含所有点。测试上的泛纤维系数有幂等分解性质（hasPartitions_periodAlg）。配对上的同一性质由沿幂等元切割测试并保留秩得到。切割的配对态射在模上送标准基到对应基，底层分解和 existsUnique_hom 使其具有唯一分解性质，乘积分解由测试系数继承。故可在测试侧用 hasZariskiDescent_genericOver 代入 $V(T)$，配对侧代入其在 $X(B_{S,M})$ 中的逆像，两次替换都保持上同调。
 
-剩下的限制用 HasUnivPoints.isBijective。对 $S$ 上 $T$ 值的图中点，选图 $a$ 和其表示 $\zeta:R_a\to T$。提升每个坐标值到加厚环，并赋予配对 $(S,T^n)$ 的第 $i$ 个标准基向量作模分量。toGeneric 的核平方为零，故由 etale_polyEval_iff 有唯一图坐标环提升 $s:R_a\to B_{S,T^n}$ 满足这些坐标值。其图中点降回给定点，而且配对系数与原测试的标量系数相同。
+剩下的限制用 HasUnivPoints.isBijective。对 $S$ 上 $T$ 值的图中点，选图 $a$ 和其表示 $\zeta:R_a\to T$。提升每个坐标值到加厚环，并赋予配对 $(S,T^n)$ 的第 $i$ 个标准基向量作模分量。toGeneric 的核平方为零，故由 etale_polyEval_iff 有唯一图坐标环提升 $s:R_a\to B_{S,T^n}$ 满足这些坐标值。其图中点降回给定点，而且配对系数与原测试的标量系数相同。 [由通用点得到比较双射](/proof/notes?file=src%2FLib%2FCohomology%2FEtale%2FBijectiveComparisons.lean#l191-comparisonhasunivpointsisbijective) · [平展图在平方零扩张上的提升](/proof/notes?file=src%2FLib%2FGeneral%2FGeometry%2FEtaleCharts.lean#l55-etale_polyeval_iff)
 
 若在目标配对 $D$ 上有一点，其约化沿 $f:S\to D.\mathrm{test}$ 来自给定点，则图的开性与平方零性质使整个提升仍在同一张图（IsOpenSub.mem_of_isSquareZero）。选其环态射 $\psi$。图点的单射性保证 $\psi$ 与沿 $f$ 的 $s$ 有同一约化。每个坐标的加厚分量之差落在投影核，由 exact_mulMu_proj 唯一写为 $\mathrm{mulMu}(t_i)$。模分量直接给出目标模元素 $m_i$。于是配对态射必须送第 $i$ 个基向量到 $(t_i,m_i)$，由 existsUnique_hom 唯一存在。比较坐标，再用平展提升的唯一性，得该态射把通用图点送到给定点。由此满足所需通用性，最后沿前述两个上同调等价传回原限制比较。 [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FHodgeTate%2FGaloisTwist.lean&view=source&end=72#L43)
 

@@ -8,7 +8,7 @@
 
 ### L20 Filling.tsum_inv_index_pow_le_of_congr
 
-令 $R=\widehat{\mathcal O}_E$，$c$ 为整伊代尔，$d=[R:cR]$。给定整矩阵族 $Y(a)$，各有 $h$ 行和 $t+s$ 列，及本原的 $(t+s)\times t$ 整矩阵 $m$。令 $M_a=Y(a)mR^t$。设 $cR^h\subseteq K$，$[M_a:M_a\cap K]\mid n(a)$，且任一非空集合上若所有 $Y(a)$ 逐列模 $K$ 相同，该集合的元素数至多为 $x$。要证对 $l\ge t$，
+令 $R=\widehat{\mathcal O}_E$，取整伊代尔 $c$，记 $d=[R:cR]$。设指标集为 $B$，每个 $Y(a)$ 是 $h$ 行、$t+s$ 列的整矩阵，$m$ 是本原的 $(t+s)\times t$ 整矩阵。令 $M_a=Y(a)mR^t$。设 $cR^h\subseteq K$ 且 $[M_a:M_a\cap K]\mid n(a)$。若 $B$ 的任一非空子集上所有 $Y(a)$ 的对应列都模 $K$ 相同，假设该子集大小至多为 $x$。约定以下和在 $B$ 上取，正指数时零的倒数权取零，零次幂取一。则对 $l\ge t$，
 
 $$
 \sum_a \big(n(a)^l\big)^{-1}\le d^{h(h+s)}x.
@@ -45,7 +45,7 @@ $$
 
 先给 $C$ 作本原化，取 $a$ 使 $Ca$ 本原，取整左逆 $P$ 满足 $P Ca=I$。系数取 $aP\Lambda$ 时，第一个矩阵 $CaP\Lambda$ 整，第二个矩阵 $(Cx_f-gCaP\Lambda\xi_f)t_f$ 是原整矩阵左乘 $CaP$，因为 $CaPC=C$。两个整性条件都是有限阿代尔参数的开条件，利用有理矩阵在有限阿代尔矩阵中的稠密性，可换成有理系数 $\mu$ 同时满足二者。因此 $C\mu_f$ 整，且 $C L_f$ 整，其中 $L=(x-g\mu\xi)t$。 [数学证明 · 本原化给出整左逆](/proof/notes?file=src%2FLib%2FGeneral%2FAlgebra%2FLatticeComplement.lean#l68-exists_preimagelattice_eq_collattice) · [Lean 源码 · 在两个整性开条件内取有理逼近](/?file=src%2FNew%2FRealPlace%2FVolumeKernel.lean&view=source&end=111#L103)
 
-对于 $b\ge j$ 或 $b=o$，所选各向同性行满足 $\xi Y^{-1}\mathbf e_b=0$，因为相应框架列与 $X$ 正交。故 $L$ 的第 $b$ 列是两个受控的 $X_0$ 列之差再除以 $g$。由前面的中间坐标界，每个无穷位的平方范数至多 $4/(5g^2)<1$。它又在类 $c$ 的格中，故该列为零。因此 $L$ 只在 $a<\min(j,o)$ 的列上有贡献，那里 $Y$ 的行就是所选的 $\xi$ 行。于是 $LY=L_{\rm sel}\xi$，其中 $L_{\rm sel}$ 按所选行取列。重写 $L=(x-g\mu\xi)g^{-1}Y^{-1}$，得到 $x=g(\mu+L_{\rm sel})\xi$，且 $C(\mu+L_{\rm sel})_f$ 整。这就是所需的整格平移。 [Lean 源码 · 用各位短向量消去其余列，得到准确的平移](/?file=src%2FNew%2FRealPlace%2FVolumeKernel.lean&view=source&end=122#L112)
+当 $b\ge j$ 或 $b=o$，框架列与原各向同性空间正交，所以 $\xi Y^{-1}\mathbf e_b=0$。于是 $L$ 的第 $b$ 列就是两个受控的 $X_0$ 列之差除以 $g$。两列每个无穷位的范数至多 $1/\sqrt5$。用 $g\ge1$，差除以 $g$ 的平方范数至多 $4/(5g^2)<1$。因该列在类 $c$ 的格中，它必为零。因此 $L$ 只在 $a<\min(j,o)$ 的列上有贡献，对应 $Y$ 的行都在 $\xi$ 中。令 $L_{\rm sel}$ 依照 $\xi$ 的选行取 $L$ 的列，便有 $LY=L_{\rm sel}\xi$。重排 $L=(x-g\mu\xi)g^{-1}Y^{-1}$，得到 $x=g(\mu+L_{\rm sel})\xi$，且 $C(\mu+L_{\rm sel})_f$ 整。 [共有框架列的中间坐标界](/proof/notes?file=src%2FNew%2FRealPlace%2FVolumeKernel.lean#l55-fillinghaslevelmiddle_shared_vector_le) · [范数小于一的整列消失](/proof/notes?file=src%2FNew%2FRealPlace%2FVolumeKernel.lean#l63-fillingcol_eq_zero_of_norm_lt_one) · [Lean 源码 · 用各位短向量消去其余列，得到准确的平移](/?file=src%2FNew%2FRealPlace%2FVolumeKernel.lean&view=source&end=122#L112)
 
 [Lean 源码](/?file=src%2FNew%2FRealPlace%2FVolumeKernel.lean&view=source&end=122#L87)
 
@@ -87,7 +87,7 @@ $$
 
 的 $\gamma$ 所给出的体积权 $(\Delta(y)/\Delta(\gamma^{-1}y))^{k+n}$，其中参数为矩阵 $A$。 [Lean 源码 · 给定框架主块及 $X_0$ 上的仿射变化](/?file=src%2FNew%2FRealPlace%2FVolumeKernel.lean&view=source&end=171#L160)
 
-由 Bessel 大小的定义及实现引理，选 $\omega$ 使 $\|\omega y\|\le\theta$。$\omega$ 在框架上的矩阵为单位上三角。令 $T$ 为该框架矩阵的前 $j$ 阶主块乘 $\theta$，则 $\det T=\theta^j$，且 $\det(E_e^*TE_e)=\theta^s$。定义
+用 Bessel 大小的代表引理取 $\omega\in\mathcal U$ 使 $\|\omega y\|\le\theta$，于是 $\theta>0$。$\omega$ 的框架矩阵为上单位三角。令 $T$ 为此前 $j$ 阶主块乘 $\theta$，得 $\det T=\theta^j$。按原坐标次序排列所选行列后，$E_e^*TE_e$ 同样上三角且对角均为 $\theta$，故 $\det(E_e^*TE_e)=\theta^s$。定义 [Bessel 大小给出范数代表](/proof/notes?file=src%2FNew%2FRealPlace%2FFrameNorm.lean#l38-exists_norm_le_of_besselsize_le)
 
 $$
 B=(V_-^*y^{-1}F)^{-1}V_-^*y^{-1},\qquad

@@ -2,7 +2,7 @@
 
 ### L23 locallyQuasiFinite_of_pull_picClass
 
-由 $B\to S$ 分离而 $A\to S$ 适当，$f$ 适当。对任意 $b\in B$，记纤维为 $V$。$N^m$ 仍是射影嵌入线性系，由 $f^\ast c=m[N]$，它在 $V$ 上的类经 $\operatorname{Spec}\kappa(b)$ 拉回，故为零。由 exists_isFrame_of_picClass_eq_zero 选平凡化。把每个坐标截面除以同一标架，得到全局函数 $a_j$，以它们定义 $V\to\mathbb A^{\{j\}}_{\kappa(b)}$。若两个测试点有相同的仿射像，则各 $a_j$ 的值相同。在两点各自的坐标图上，转移坐标写成 $a_j$ 乘标架，且坐标图自身的对角坐标为 $1$。用这个等式归一化，ext_of_transition_eq_mul 使拉回的线性系相同。射影嵌入线性系分离同底的点，故它们在 $A$ 中相同，再由纤维拉回性质得两点相同。于是仿射坐标映射为单态。它也适当，由适当单态为闭浸入，所以纤维仿射。纤维已适当，故有限。应用 locallyQuasiFinite_iff_isFinite_fiber。 [Lean 源码](/?file=src%2FLib%2FShimura%2FThetaGroup%2FSectionLifts.lean&view=source&end=37#L23)
+设 $A$ 在 $S$ 上适当，$B$ 在 $S$ 上分离，$N$ 是 $A$ 上的射影嵌入线性系。若 $f^\ast c=m[N]$ 且 $m\ne0$，则 $N^m$ 仍给出射影嵌入线性系，而 $f:A\to B$ 适当。对 $b\in B$ 的纤维 $V$，$N^m$ 在 $V$ 上的类由 $c$ 沿 $\operatorname{Spec}\kappa(b)$ 拉回得到，故为零。取它的标架并用标架除每个坐标截面，得全局函数 $a_j$，定义 $V\to\mathbb A^{\{j\}}_{\kappa(b)}$。若两个同底测试点的仿射像相同，它们的 $a_j$ 取值全部相同。在各自坐标图上，坐标截面的值是 $a_j$ 乘同一标架，且每张图的对角转移坐标为 $1$。用此坐标归一化，转移坐标的比例判据说明两个点拉回的线性系相同。射影嵌入分离这些点，因此它们在 $A$ 中相等，再由纤维的拉回性质知它们相等。这个仿射坐标映射为单态，且由纤维适当、仿射目标分离可知它适当。适当单态是闭浸入，故 $V$ 仿射。适当且仿射的纤维有限，于是 $f$ 局部拟有限。 [Picard 类为零时取平凡化](/proof/notes?file=src%2FLib%2FGeneral%2FGeometry%2FProjectiveSpace.lean#l109-linebundleexists_isframe_of_picclass_eq_zero) · [转移坐标的比例判据](/proof/notes?file=src%2FLib%2FGeneral%2FGeometry%2FProjectiveSpace.lean#l187-linebundleislinearsystemext_of_transition_eq_mul) · [Lean 源码](/?file=src%2FLib%2FShimura%2FThetaGroup%2FSectionLifts.lean&view=source&end=37#L23)
 
 ### L43 Pic.ParallelogramLaw.pairing_add_add_pairing_sub
 

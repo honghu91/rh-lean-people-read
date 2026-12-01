@@ -56,9 +56,9 @@
 
 ### L96 HasSignature.of_points
 
-令 $q=m(b)-\rho(b')I$。对每个 $\sigma_n$，有 $\sigma_n(q)=X\xi^{\mathsf T}$，且 $m(b)$ 的特征方程给出 $\sigma_n(q)X=\sigma_n(\rho(b)-\rho(b'))X$。另一方面外积乘 $X$ 等于 $\operatorname{tr}(\sigma_n(q))X$。在 $X$ 的单位坐标处约去它，得到迹等式。在同一特化中，$q$ 的各列也都满足各个 $m(a)$ 的特征方程，并且所有二阶子式为零。由 $\sigma_n$ 的联合核为零，迹等式、列方程和子式等式都在 $B$ 中成立。
+假设环映射 $\sigma_n$ 的联合核为零，且每次特化后都有给定签名。令 $q=m(b)-\rho(b')I$。对每个 $\sigma_n$，有 $\sigma_n(q)=X\xi^{\mathsf T}$，且 $m(b)$ 的特征方程给出 $\sigma_n(q)X=\sigma_n(\rho(b)-\rho(b'))X$。另一方面外积乘 $X$ 等于 $\operatorname{tr}(\sigma_n(q))X$。在 $X$ 的单位坐标处约去，得到迹等式。在同一特化中，$q$ 的各列都满足各个 $m(a)$ 的特征方程，所有二阶子式均为零。由联合核为零，迹、列及子式等式都在 $B$ 中成立。
 
-在局部环 $C$ 中，$\phi(q)$ 的迹是单位，故有一个单位对角元 $u=\phi(q_{kk})$。取 $X$ 为第 $k$ 列、$\xi^{\mathsf T}$ 为第 $k$ 行除以 $u$，于是 $X_k=u$。前述列方程给出特征条件，经过 $\phi$ 的二阶子式等式给出 $\phi(q_{ij})=X_i\xi_j$，所以得到要求的签名。 [Lean 源码](/?file=src%2FLib%2FShimura%2FAbelianScheme%2FTangentCoords.lean&view=source&end=108#L96)
+设 $C$ 为局部环，且 $\phi(\rho(b)-\rho(b'))$ 是单位。由迹等式，$\phi(q)$ 的迹是单位，故有一个单位对角元 $u=\phi(q_{kk})$。取 $X$ 为第 $k$ 列、$\xi^{\mathsf T}$ 为第 $k$ 行除以 $u$，于是 $X_k=u$。列方程给出特征条件，经过 $\phi$ 的二阶子式等式给出 $\phi(q_{ij})=X_i\xi_j$，得到要求的签名。 [Lean 源码](/?file=src%2FLib%2FShimura%2FAbelianScheme%2FTangentCoords.lean&view=source&end=108#L96)
 
 ### L114 IsInfinitesimal.smul
 

@@ -1,6 +1,6 @@
 # 类幺幂群的基本域与共体积
 
-设 $\mathcal U_\infty$ 为各无穷位幺幂群的乘积，$\Gamma_c$ 是 $\mathcal U_c(g)$ 在其中的有理像。我们要计算 $\Gamma_c$ 的共体积，并解释为何换列类 $c$ 时它不变。记 $\varrho=o$、$V_{\mathcal O}=\operatorname{vol}(\widehat{\mathcal O}_E)$、$B_c$ 为类格基。 [共体积等式](#l24-fillinglintegral_classcutoff_eq_unipcovolume)
+设 $\mathcal U_\infty$ 是各无穷位幺幂群的乘积，$\Gamma_c$ 是 $\mathcal U_c(g)$ 在其中的有理像。要计算其共体积，并证明它不随列类 $c$ 改变。记 $\varrho=o$，$f$ 为无穷位数，$V_{\mathcal O}=\operatorname{vol}(\widehat{\mathcal O}_E)$，$B_c$ 为类格基，$D_E$ 为 $E$ 的判别式。 [共体积等式](#l24-fillinglintegral_classcutoff_eq_unipcovolume)
 
 ## 分层坐标和体积
 
@@ -14,7 +14,7 @@
 
 主层条件给出 $g^{-1}B_c^{-1}(\gamma-I)B_c$ 整。由于 $B_c$ 在 $e_a$ 的外侧块为恒等，这在第 $a$ 行给出 $g^{-1}(\gamma-I)_{a,\cdot}B_c$ 整。取 $J_a$ 的项正是上述复平移的整性条件。在虚部阶段，对应有理元素除以 $g$ 后整，而且酉等式使它反自伴，所以虚部平移也属于所列的反自伴格。由分层基本盒引理，取每种平移格的严格基本域并求积，便得到 $\Gamma_c$ 右作用的严格基本域。取逆给出左作用的基本域，Haar 测度不变。 [Lean 源码 · 从主层条件读出两个平移格](/?file=src%2FNew%2FFilling%2FUnipotentCovolume.lean&view=source&end=92#L67) · [数学证明 · 分层坐标的严格基本盒](/proof/notes?file=src%2FLib%2FGeneral%2FNumberTheory%2FFundamentalDomains.lean#l42-fillingexistsunique_mul_mem_box)
 
-现计算体积。令 $d_a=|J_a|=k+1+2(o-a-1)$，因此 $d=\sum_{a<o} d_a=o(k+o)$。$B_c$ 在 $J_a$ 的子块转置是复平移整性中使用的矩阵 $M_a$。$J_a$ 包含整个非恒等的中间块，故 $\det M_a=\det B_c$。类代表的行列式为范数一而广义指数为 $1$，格基的特殊列贡献 $\bar\pi^{-1}$ 型的因子。由 $\pi\bar\pi=N$ 及共轭保持广义指数，得 $\mathrm{genIndex}(\det M_a)=N^{-f}$，与 $c$ 无关。 [Lean 源码 · 计算类格基和每层子块的行列式指数](/?file=src%2FNew%2FFilling%2FUnipotentCovolume.lean&view=source&end=43#L29)
+令 $d_a=|J_a|=k+1+2(o-a-1)$，则 $d=\sum_{a<o} d_a=o(k+o)$。复平移整性所用的矩阵 $M_a$ 是 $B_c$ 在 $J_a$ 的方块转置。该列集含整个非恒等中间块，故 $\det M_a=\det B_c$。类代表的行列式与其共轭的积为 $1$，而广义指数乘法性、共轭不变性及正性迫使该行列式的广义指数为 $1$。格基的特殊列贡献 $\bar\pi^{-1}$ 的因子。由 $\pi\bar\pi=N$，再次用共轭不变性及正性，得 $\mathrm{genIndex}(\det M_a)=N^{-f}$，与 $c$ 无关。 [Lean 源码 · 计算类格基和每层子块的行列式指数](/?file=src%2FNew%2FFilling%2FUnipotentCovolume.lean&view=source&end=43#L29)
 
 复平移基本域的体积由阿代尔格公式给出。对每个 $v$，$J_a$ 中双曲对的尺度互为倒数，$X_0$ 的尺度为 $1$，余下 $z$ 的尺度平方为 $1/N$。所以 $\prod_{j\in J_a}|s_{v,j}|^2=1/N$，各位点相乘正好抵消 $1/\mathrm{genIndex}(\det M_a)=N^f$。因此第 $a$ 行两种基本域的体积为
 
@@ -34,6 +34,6 @@ $$
 \frac{|D_E|^{o/4}}{\mathrm{frameScaleProd}},
 $$
 
-即 $\mathrm{unipCovolume}$。在左基本域中展开 $\int_{\mathcal U_\infty}\beta_c(u y)\,du$，对每条有理轨道的 $\beta_c$ 之和等于 $1$，因此该积分等于基本域体积，且与 $y$ 无关。 [Lean 源码 · 用轨道截断和化为基本盒体积并整理尺度乘积](/?file=src%2FNew%2FFilling%2FUnipotentCovolume.lean&view=source&end=107#L93)
+这正是 $\mathrm{unipCovolume}$。有理幺幂群到无穷位乘积的映射单射，因为域嵌入单射。将 $\int_{\mathcal U_\infty}\beta_c(u y)\,du$ 展开为左基本域各平移上的积分。用 Haar 不变性把它们拉回左基本域，再由非负性把求和移入积分。每条有理轨道上的 $\beta_c$ 之和为 $1$，故积分等于基本域的体积，与 $y$ 无关。 [截断在有理轨道上的和为一](/proof/notes?file=src%2FNew%2FFilling%2FBoxPartition.lean#l507-fillingtsum_classcutoff_eq_one) · [Lean 源码 · 用轨道截断和化为基本盒体积并整理尺度乘积](/?file=src%2FNew%2FFilling%2FUnipotentCovolume.lean&view=source&end=107#L93)
 
 [Lean 源码](/?file=src%2FNew%2FFilling%2FUnipotentCovolume.lean&view=source&end=107#L24)

@@ -83,7 +83,7 @@ $$
 
 ### L96 Grading.mem_besselGroup_iff
 
-设 $g$ 在有理坐标中的矩阵为 $M$。Bessel 条件直接规定 $M-I$ 在非负级串基列中，凡行级数不超过列级数的条目均为零。现在考虑任意 $\lambda(i)\le\lambda(k)$ 且至少有一个端点是串基的条目 $(i,k)$。如果 $k$ 是非负级串基，已由原条件处理。其余可能情形下，$i$ 必是非正级串基。
+记 $M$ 为 $g$ 在有理坐标中的矩阵。Bessel 条件直接规定 $M-I$ 在非负级串基列中，凡行级数不超过列级数的条目均为零。现取满足 $\lambda(i)\le\lambda(k)$ 且至少有一个端点是串基的条目 $(i,k)$。若 $k$ 是非负级串基，原条件直接适用。否则 $i$ 必是非正级串基。 [Bessel 子群的列条件](/proof/notes?file=src%2FLib%2FWeil%2FPeriods%2FDegreeAndUnipotent.lean#l117-gradingmem_besselgroup_iff_sub_one)
 
 在后一情形，对 $g^{-1}$ 考察反转条目 $(k^\vee,i^\vee)$。列 $i^\vee$ 是非负级串基，行级数 $-\lambda(k)$ 至多为该列的级数 $-\lambda(i)$。由于 $g^{-1}$ 仍在 Bessel 子群，$M^{-1}-I$ 的该条目为零。结合 $(M^{-1}-I)^\sharp=M-I$ 和 L91，即得到原条目为零。反向限制到定义要求的列即可。 [Lean 源码 · 用逆元的反转条目补足原列条件](/?file=src%2FLib%2FWeil%2FPeriods%2FFiniteBesselGroup.lean&view=source&end=102#L96)
 
@@ -93,7 +93,7 @@ $$
 
 ### L108 Grading.exists_besselGroup_proj
 
-对 $g\in B_Y$，定义 $p(g)$ 为有理矩阵的 $X\to X$ 块。由 L96、L104，矩阵不降低级数，并且在每个同级的串基相关条目上与 $I$ 一致。因此相乘时，计算 $X\to X$ 块只会经过 $X$ 的中间指标，故 $p$ 保持乘法。
+对 $g\in B_Y$，定义 $p(g)$ 为有理矩阵的 $X\to X$ 块。由 L96、L104，矩阵不降低级数，并且在每个同级的串基相关条目上与 $I$ 一致。因此在乘积的正定块中，中间指标必须为零级。同级的串基指标与 $X$ 的交叉条目为零，故只有 $X$ 的中间指标能贡献，因而 $p$ 保持乘法。
 
 对两个 $X$ 基向量，像只含其 $X$ 块与正级分量。正级分量只与负级配对，因此不贡献这些像的内积。$g$ 保持配对遂给出 $p(g)^*p(g)=I$，所以 $p(g)\in U(X)$。取矩阵块连续，并且标准群坐标由矩阵给出，所以 $p$ 连续。
 

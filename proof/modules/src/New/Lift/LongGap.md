@@ -198,7 +198,7 @@ $$
 \sum_j s_j v_j-f(E)c
 $$
 
-在 $E$ 处具有附加指数 $o(u)\le A$。把它拆为常项 $D_0=\sum_j w(s_j)v_j-f_0 c$ 加上 $E$ 倍的移位表达式。由于 $l>0$，后者在 $E$ 处至少有深度 $1$，于是 $D_0$ 至少有深度 $\min(1,o(u))$。$D_0$ 仍是差分深度 $A$ 的点，因为 Witt 常系数被图卡群固定。改进指数引理给 $D_0$ 在 $o(u)>0$ 时深度 $A$，否则至少为 $0$。 [Lean 源码 · 提取常项](/?file=src%2FNew%2FLift%2FLongGap.lean&view=source&end=445#L426)
+在 $E$ 处具有附加指数 $o(u)\le A$。将它拆为常项 $D_0=\sum_j w(s_j)v_j-f_0 c$ 加上 $E$ 倍的移位表达式。因 $l>0$，后者在 $E$ 处至少有深度 $1$，故 $D_0$ 至少有深度 $\min(1,o(u))$。Witt 常系数被图卡群固定，所以 $D_0$ 仍在标准局部格内，且差分深度为 $A$。若 $o(u)>0$，改进指数引理把常项的点深度提升到 $A$。其余情形由标准局部格条件保留深度 $0$。 [Lean 源码 · 提取常项](/?file=src%2FNew%2FLift%2FLongGap.lean&view=source&end=445#L426)
 
 由于 $o(u)\le A$，可先减去 $D_0$，再除以 $E$，余式的附加指数为 $o(u)-1$。这把 $s_j$ 改为 $t(s_j)$，把 $f$ 变成去掉常项后除以 $X$ 的多项式。归纳 $n$ 次得到差分深度仍为 $A$ 的
 
@@ -216,7 +216,7 @@ $$
 
 ### L463 Lift.KummerChart.PairingSide.pointsOver_nonempty_of_long_gap
 
-设图卡无分歧，$l>0$，$E^s$ 消去当前字母的余核，$p^\kappa$ 消去前第 $l$ 个字母的余核。中间各字母的允许跳跃至多为 $g$。先取提升 $y$，其在 $E$ 处带指数 $-u-s$，其他层指数为 $-u$。令
+设图卡无分歧，$l>0$，$E^s$ 消去当前字母的余核，$p^\kappa$ 消去前第 $l$ 个字母的余核。当前字母及两者之间各字母的允许跳跃至多为 $g$。先取提升 $y$，其在 $E$ 处带指数 $-u-s$，其他层指数为 $-u$。令
 
 $$
 f(T)=T^s\prod_{j=0}^{l-1}\big((T-p)^{p^j}+p\big)^g,\qquad
@@ -225,7 +225,7 @@ $$
 
 由于 $E=z+p$，有 $f(E)=E^s\prod_{j<l}E_j^g$。$f$ 是首一的 $N$ 次多项式。乘 $f(E)$ 后，$y$ 的前 $l$ 层指数变为 $g-u\ge0$，高层保留 $-u$，所以得到 $\varphi^l M$ 中的点。 [Lean 源码 · 构造跨层多项式](/?file=src%2FNew%2FLift%2FLongGap.lean&view=source&end=476#L460)
 
-假设 $N<A$、$3e\le p^l$、$eA\le p^l\delta_0$。框架定理给出 $p^{4\delta_0}f(E)y=\sum_j s_j v_j$，其中 $v_j$ 的差分在 $E$ 处有深度 $A$。投影到当前字母后，对上式取第 $N$ 个 $E$ 系数。由系数引理，得到点 $d=\sum_j w(t^{\,N}(s_j))v_j$，其在 $E$ 处的点指数在 $g-u>N$ 时为 $A$，否则至少为 $0$。这保证指数至少为 $\min(A,-u-N)$，并保留 $A$ 的差分深度。 [Lean 源码 · 框架定理与系数提取](/?file=src%2FNew%2FLift%2FLongGap.lean&view=source&end=482#L475)
+假设 $N<A$、$3e\le p^l$、$eA\le p^l\delta_0$。框架定理给出 $p^{4\delta_0}f(E)y=\sum_j s_j v_j$，其中 $v_j$ 的差分在 $E$ 处有深度 $A$。投影到当前字母后，对上式取第 $N$ 个 $E$ 系数。由系数引理，得到点 $d=\sum_j w(t^{\,N}(s_j))v_j$。当 $g-u>N$ 时，它在 $E$ 处的点指数至少为 $A$。否则指数至少为 $0$，而 $-u-N\le-g\le0$。两种情形都给出指数至少为 $\min(A,-u-N)$，并保留 $A$ 的差分深度。 [Lean 源码 · 框架定理与系数提取](/?file=src%2FNew%2FLift%2FLongGap.lean&view=source&end=482#L475)
 
 同样对等式的商像取第 $N$ 个系数。$f$ 首一，故 $q(d)-p^{4\delta_0}y_i(c)$ 在 $E$ 处有深度 $A$。除以 $E^A$ 得平凡商的第 $l$ 层标准点。由前一端的余核消去元和 Frobenius 移位，找同层提升 $v$，使
 

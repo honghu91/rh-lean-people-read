@@ -2,7 +2,7 @@
 
 ### L16 Lift.tau_ne_zero
 
-$\theta(\tau)\ne0$，而环同态将零映为零，因此 $\tau\ne0$。 [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FWachKisin%2FPeriodMatrixBasis.lean&view=source#L16)
+$\theta(\tau)\ne0$，而环同态将零映为零，因此 $\tau\ne0$。 [theta 像的非零性](/proof/notes?file=src%2FLib%2FPadicHodge%2FPeriodRings%2FThetaKernel.lean#l115-theta_tau_ne_zero) · [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FWachKisin%2FPeriodMatrixBasis.lean&view=source#L16)
 
 ### L21 Lift.lifting_the_exponent
 
@@ -60,4 +60,4 @@ $\theta(\tau)\ne0$，而环同态将零映为零，因此 $\tau\ne0$。 [Lean �
 \]
 对每个 $m$ 如此，由 dvd_of_approx 得 $\delta\mid l\cdot(p^Nx)$。因 $p$ 是素元且 $p\nmid\delta$，逐个除去见证中的 $p$ 因子并约去，得到 $\delta\mid l\cdot x$。
 
-最后，若 $lQ=0$，对任意 $x$，用 $Wx$ 解 $Uy=E^h(\tau^h x)$。取 $\delta=z^m$、$g=0$，因为 $p\nmid z^m$，刚证的整除给出每个 $z^m$ 都整除 $\tau^h(l\cdot x)$。在 $B^+$ 用 eq_zero_of_z_pow_dvd 得乘积为零，嵌入单射且 $\tau\ne0$，故对每个 $x$ 有 $l\cdot x=0$。取坐标向量即 $l=0$，排除非零左核，因而 $\det Q\ne0$。 [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FWachKisin%2FPeriodMatrixBasis.lean&view=source&end=153#L81)
+最后，若 $lQ=0$，对任意 $x$，用 $Wx$ 解 $Uy=E^h(\tau^h x)$。取 $\delta=z^m$、$g=0$，因为 $p\nmid z^m$，刚证的整除给出每个 $z^m$ 都整除 $\tau^h(l\cdot x)$。在 $B^+$ 用 eq_zero_of_z_pow_dvd 得乘积为零。嵌入单射且 $\tau\ne0$，故对每个 $x$ 有 $l\cdot x=0$。取坐标向量即 $l=0$，因此 $\det Q\ne0$。 [以 Frobenius 收缩取得整性](/proof/notes?file=src%2FLib%2FPadicHodge%2FPeriodRings%2FBdR.lean#l115-exists_ainf_eq_of_contraction) · [有限秩模的自由性](/proof/notes?file=src%2FLib%2FPadicHodge%2FPeriodRings%2FAmaxStructure.lean#l97-free_finite_of_rank_le) · [由各阶逼近推出整除](/proof/notes?file=src%2FLib%2FPadicHodge%2FPeriodRings%2FThetaKernel.lean#l214-dvd_of_approx) · [各阶整除推出零](/proof/notes?file=src%2FLib%2FPadicHodge%2FWachKisin%2FChartScalars.lean#l228-liftcharteq_zero_of_z_pow_dvd) · [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FWachKisin%2FPeriodMatrixBasis.lean&view=source&end=153#L81)

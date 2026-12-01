@@ -10,7 +10,7 @@ const query = byId("query");
 const results = byId("search-results");
 const reroot = byId("reroot");
 const direction = byId("direction");
-const api = site.api;
+const { api, t } = site;
 const documents = new Map();
 const openWalkthroughSteps = new Map();
 let project;
@@ -98,7 +98,7 @@ function branch(node, ancestors, context, initialChildren) {
     toggle = element("button", "tree-toggle", "+");
     toggle.type = "button";
     toggle.setAttribute("aria-expanded", "false");
-    toggle.setAttribute("aria-label", "展开 " + node.label);
+    toggle.setAttribute("aria-label", t("展开 {name}", { name: node.label }));
   } else {
     toggle = element("span", "tree-toggle placeholder");
     toggle.setAttribute("aria-hidden", "true");
@@ -111,14 +111,14 @@ function branch(node, ancestors, context, initialChildren) {
     label.target = "_blank";
     label.rel = "noreferrer";
   }
-  const hint = repeated ? "已在此路径出现"
-    : node.type === "external" ? (node.kind ?? "外部模块")
+  const hint = repeated ? t("已在此路径出现")
+    : node.type === "external" ? t(node.kind ?? "外部模块")
     : node.line ? node.file + " · L" + node.line : node.file;
   label.append(element("strong", "", node.label), element("small", "", hint));
   if (node.relation) {
-    label.title = node.relation.region + " · 第 " + node.relation.line + " 行";
+    label.title = t(node.relation.region) + " · " + t("第 {line} 行", { line: node.relation.line });
     if (node.relation.uses) {
-      const uses = node.relation.uses.map(use => use.region).join("、");
+      const uses = node.relation.uses.map(use => t(use.region)).join(site.language === "en" ? ", " : "、");
       label.lastElementChild.prepend(uses + " · ");
     }
   }
@@ -140,7 +140,7 @@ function branch(node, ancestors, context, initialChildren) {
   async function open(expand) {
     toggle.textContent = expand ? "−" : "+";
     toggle.setAttribute("aria-expanded", String(expand));
-    toggle.setAttribute("aria-label", (expand ? "收起 " : "展开 ") + node.label);
+    toggle.setAttribute("aria-label", t(expand ? "收起 {name}" : "展开 {name}", { name: node.label }));
     children.hidden = !expand;
     if (!expand || loaded || loading) return;
     if (initialChildren) {
@@ -148,7 +148,7 @@ function branch(node, ancestors, context, initialChildren) {
       return;
     }
     loading = true;
-    children.replaceChildren(element("li", "tree-message", "正在读取引用…"));
+    children.replaceChildren(element("li", "tree-message", t("正在读取引用…")));
     try {
       const data = await treeQuery(node, context.direction);
       if (context.version === treeVersion) fill(data.children);
@@ -171,10 +171,10 @@ async function paintTree() {
   byId("tree-note").hidden = treeScope !== "declaration";
   markSelection();
   if (!treeRoot) {
-    tree.replaceChildren(element("p", "tree-message", "此文件没有已索引的声明。"));
+    tree.replaceChildren(element("p", "tree-message", t("此文件没有已索引的声明。")));
     return;
   }
-  tree.replaceChildren(element("p", "tree-message", "正在读取引用…"));
+  tree.replaceChildren(element("p", "tree-message", t("正在读取引用…")));
   try {
     const data = await treeQuery(treeRoot, activeDirection);
     if (version !== treeVersion) return;
@@ -188,7 +188,7 @@ async function paintTree() {
         rootBranch.item.querySelector(".children .tree-toggle:not(.placeholder)")?.click();
       }
     } else {
-      tree.append(element("p", "tree-message", activeDirection === "incoming" ? "暂无已索引的被引用记录。" : "暂无已索引的引用。"));
+      tree.append(element("p", "tree-message", t(activeDirection === "incoming" ? "暂无已索引的被引用记录。" : "暂无已索引的引用。")));
     }
     markSelection();
   } catch (error) {
@@ -206,7 +206,7 @@ function labelDocument(data) {
   const slash = data.file.lastIndexOf("/");
   location.replaceChildren(document.createTextNode(slash < 0 ? "" : data.file.slice(0, slash + 1)),
     element("strong", "", data.file.slice(slash + 1)));
-  document.title = data.label + " · Lean 引用浏览器";
+  document.title = data.label + " · " + t("Lean 引用浏览器");
 }
 
 function guideLink(target, text = target.label) {
@@ -217,14 +217,14 @@ function guideLink(target, text = target.label) {
   }
   if (target.url) {
     const source = /^https:\/\/github\.com\/leanprover-community\/mathlib4\/blob\/[^#?]+\.lean(?:[?#]|$)/.test(target.url);
-    const link = element("a", "", source ? "Mathlib 源码 · " + text : text);
+    const link = element("a", "", source ? t("Mathlib 源码") + " · " + text : text);
     link.href = target.url;
     link.target = "_blank";
     link.rel = "noreferrer";
     return link;
   }
   const link = localLink(target, "", true, target.guided ? "markdown" : "source");
-  link.textContent = target.guided ? text : "Lean 源码 · " + text;
+  link.textContent = target.guided ? text : t("Lean 源码") + " · " + text;
   return link;
 }
 
@@ -239,7 +239,7 @@ function linkedSteps(steps) {
   const list = element("ul", "guide-steps");
   for (const { target, role, text } of steps) {
     const item = element("li");
-    item.append(element("span", "step-role", role), guideLink(target));
+    item.append(element("span", "step-role", t(role)), guideLink(target));
     if (text) item.append(guideText(text));
     list.append(item);
   }
@@ -248,7 +248,7 @@ function linkedSteps(steps) {
 
 function renderWalkthrough(node, steps) {
   const section = element("section", "walkthrough");
-  section.append(element("h3", "", node.kind === "定义" ? "逐项展开定义" : "逐步推导"));
+  section.append(element("h3", "", t(node.kind === "定义" ? "逐项展开定义" : "逐步推导")));
   const list = element("ol", "walkthrough-list");
   const openSteps = openWalkthroughSteps.get(node.id) ?? new Set([0]);
   openWalkthroughSteps.set(node.id, openSteps);
@@ -266,13 +266,13 @@ function renderWalkthrough(node, steps) {
     for (const [label, value] of [["前提", step.premises], ["推导", step.derivation], ["结论", step.conclusion]]) {
       const detail = element("dd");
       detail.append(guideText(value));
-      reasoning.append(element("dt", "", label), detail);
+      reasoning.append(element("dt", "", t(label)), detail);
     }
     const links = element("div", "walkthrough-links");
     for (const { label, target } of step.links) links.append(guideLink(target, label));
     const [start, end] = step.lines;
     const source = localLink({ file: node.file, line: start }, "walkthrough-source", false, "source", end);
-    source.textContent = "Lean 源码 · L" + start + (end > start ? "–" + end : "");
+    source.textContent = t("Lean 源码") + " · L" + start + (end > start ? "–" + end : "");
     links.append(source);
     body.append(reasoning, links);
     details.append(body);
@@ -288,7 +288,7 @@ function renderGuide(container, node, { statement, proof }) {
   const isDefinition = node.kind === "定义" || node.kind === "缩写定义";
   const walkthrough = proof.walkthrough ?? [];
   if (statement.typeName || statement.text || statement.references.length) {
-    content.append(element("h3", "", isDefinition ? "定义是什么" : "命题是什么"));
+    content.append(element("h3", "", t(isDefinition ? "定义是什么" : "命题是什么")));
     if (statement.text) {
       content.append(guideText(statement.text));
     } else if (statement.typeName) {
@@ -298,22 +298,22 @@ function renderGuide(container, node, { statement, proof }) {
     }
     const definitions = element("div", "definition-links");
     if (statement.equivalent) {
-      definitions.append(guideLink(statement.equivalent, "项目中的同一命题 · " + statement.equivalent.label));
+      definitions.append(guideLink(statement.equivalent, t("项目中的同一命题") + " · " + statement.equivalent.label));
     }
     if (statement.definition) {
       const { definition } = statement;
-      definitions.append(guideLink(definition, definition.url ? definition.label : "跳到定义 · " + definition.label));
+      definitions.append(guideLink(definition, definition.url ? definition.label : t("跳到定义") + " · " + definition.label));
     }
     if (definitions.childNodes.length) content.append(definitions);
     if (statement.references.length) {
       const references = element("div", "statement-references");
-      references.append(element("span", "", "陈述中引用"));
+      references.append(element("span", "", t("陈述中引用")));
       for (const reference of statement.references) references.append(guideLink(reference));
       content.append(references);
     }
   }
 
-  if (!isDefinition) content.append(element("h3", "", "证明用了什么"));
+  if (!isDefinition) content.append(element("h3", "", t("证明用了什么")));
   if (proof.text) content.append(guideText(proof.text));
   if (proof.preview) {
     const raw = element("pre", "proof-term");
@@ -321,7 +321,7 @@ function renderGuide(container, node, { statement, proof }) {
     if (proof.preview.includes("\n") || proof.truncated) {
       const excerpt = element("details", "guide-disclosure");
       const excerptLabel = isDefinition ? "Lean 定义片段" : proof.truncated ? "Lean 证明片段" : "Lean 证明表达式";
-      excerpt.append(element("summary", "", excerptLabel), raw);
+      excerpt.append(element("summary", "", t(excerptLabel)), raw);
       content.append(excerpt);
     } else {
       content.append(raw);
@@ -333,7 +333,7 @@ function renderGuide(container, node, { statement, proof }) {
   if (proof.references.length) {
     if (walkthrough.length || proof.highlighted.length || proof.references.length > 4) {
       const references = element("details", "guide-disclosure");
-      references.append(element("summary", "", "其他引用（" + proof.references.length + "）"),
+      references.append(element("summary", "", t("其他引用（{count}）", { count: proof.references.length })),
         linkedSteps(proof.references));
       content.append(references);
     } else {
@@ -342,7 +342,7 @@ function renderGuide(container, node, { statement, proof }) {
   }
   if (proof.application) content.append(linkedSteps([proof.application]));
   const source = localLink({ file: node.file, line: proof.line }, "guide-source-link", false, "source");
-  source.textContent = (isDefinition ? "查看定义源码" : "查看证明源码") + " · L" + proof.line;
+  source.textContent = t(isDefinition ? "查看定义源码" : "查看证明源码") + " · L" + proof.line;
   content.append(source);
   container.replaceChildren(content);
 }
@@ -352,14 +352,14 @@ function addGuide(heading, node) {
   panel.id = "guide-L" + node.line;
   const body = element("div", "guide-body");
   const label = node.kind === "定义" || node.kind === "缩写定义" ? "定义说明" : "定义与证明";
-  panel.append(element("summary", "", label), body);
+  panel.append(element("summary", "", t(label)), body);
   heading.after(panel);
   let complete = false;
   let loading = false;
   panel.addEventListener("toggle", async () => {
     if (!panel.open || complete || loading) return;
     loading = true;
-    body.replaceChildren(element("p", "guide-status", "正在读取定义和证明…"));
+    body.replaceChildren(element("p", "guide-status", t("正在读取定义和证明…")));
     try {
       const data = await api("explain", { file: node.file, line: node.line });
       if (!panel.isConnected) return;
@@ -384,7 +384,8 @@ function buildDocumentView(data) {
       continue;
     }
     if (!heading || section.tagName !== "P") continue;
-    const match = /^Lean 声明（第 (\d+) 行）$/.exec(section.textContent.trim());
+    const declarationLine = site.language === "en" ? /^Lean declaration \(line (\d+)\)$/ : /^Lean 声明（第 (\d+) 行）$/;
+    const match = declarationLine.exec(section.textContent.trim());
     if (match) {
       heading.id = "L" + match[1];
       heading = null;
@@ -400,7 +401,7 @@ function buildDocumentView(data) {
   outline.replaceChildren(...data.declarations.map(node => {
     const link = localLink(node, "", true);
     link.textContent = node.label;
-    link.title = node.kind + " · 第 " + node.line + " 行";
+    link.title = t(node.kind) + " · " + t("第 {line} 行", { line: node.line });
     return link;
   }));
   byId("outline-count").textContent = data.declarations.length;
@@ -417,7 +418,7 @@ function buildSource(data) {
     row.id = "source-L" + number;
     const link = localLink({ file: data.file, line: number }, "line-number");
     link.textContent = number;
-    link.setAttribute("aria-label", "第 " + number + " 行");
+    link.setAttribute("aria-label", t("第 {line} 行", { line: number }));
     row.append(link, document.createTextNode(text || " "));
     fragment.append(row);
   });
@@ -467,7 +468,7 @@ async function openDocument(file, line, { root = false, record = false, switchPa
   if (changed) {
     readerStatus.hidden = false;
     readerStatus.classList.remove("error");
-    readerStatus.textContent = "正在加载文档…";
+    readerStatus.textContent = t("正在加载文档…");
     paper.hidden = sourceCode.hidden = true;
     byId("outline-panel").hidden = true;
     byId("display-mode").hidden = true;
@@ -533,7 +534,7 @@ function updateSearch() {
           node.file + (node.line ? " · L" + node.line : "")));
         return link;
       });
-      showSearch(links.length ? links : [element("p", "", "没有匹配的文件或声明。")]);
+      showSearch(links.length ? links : [element("p", "", t("没有匹配的文件或声明。"))]);
     } catch (error) {
       if (version === searchVersion) showSearch([element("p", "", error.message)]);
     }
@@ -606,7 +607,7 @@ byId("home").addEventListener("click", event => {
   try {
     project = await api("project");
     byId("project-name").textContent = project.name;
-    byId("project-count").textContent = project.modules.toLocaleString("zh-CN") + " 个文件";
+    byId("project-count").textContent = t("{count} 个文件", { count: project.modules.toLocaleString(site.locale) });
     if (matchMedia("(max-width: 1220px)").matches) byId("outline-details").open = false;
     const { file, line, view, endLine } = readLocation();
     await openDocument(file, line, { root: true, view, endLine });

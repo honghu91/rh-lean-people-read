@@ -14,7 +14,7 @@ $$
 \int_{\Lambda\backslash H}\sum_{\gamma\in\Gamma} f(\gamma\pi(h))\,dh .
 $$
 
-被积和左 $\Lambda$ 不变，因为 $\pi(\Lambda)\subseteq\Gamma$。若将 $f$ 的参数再右乘 $a\in G$，用满射性选 $b\in H$ 使 $\pi(b)=a$，上述和就改成在 $hb$ 上取值。商测度的右平移公式使积分保持，所以 $M$ 右不变。它是两个可数有限测度的乘积所作的推前，因而为 $s$ 有限。由右不变测度的比例定理，$M=d\mu$，其中 $d$ 是非负扩展实数。 [数学证明 · 商积分的右平移](/proof/notes?file=src%2FLib%2FAdelic%2FQuotientMeasure%2FUnimodular.lean#l168-identdistrib_orbitmeasure_mul_right) · [数学证明 · 右不变测度与 Haar 测度成比例](/proof/notes?file=src%2FLib%2FAdelic%2FQuotientMeasure%2FUnimodular.lean#l205-exists_eq_smul_haar) · [Lean 源码 · 将 $\Gamma$ 计数轨道与推前扩展为右不变测度](/?file=src%2FLib%2FAdelic%2FQuotientMeasure%2FCocompactIntegrable.lean&view=source&end=34#L28)
+被积和左 $\Lambda$ 不变，因为 $\pi(\Lambda)\subseteq\Gamma$。若将 $f$ 的参数右乘 $a\in G$，用满射性选 $b\in H$ 使 $\pi(b)=a$，上述和便改在 $hb$ 上取值。商积分右平移不变，所以 $M$ 右不变。原乘积测度可写成可数个有限测度的和，而推前保持每个分量测度有限，并与可数和交换。因此 $M$ 也可写成可数个有限测度的和。由此类右不变测度与 Haar 测度的比例定理，$M=d\mu$，其中 $d$ 是非负扩展实数。 [数学证明 · 商积分的右平移](/proof/notes?file=src%2FLib%2FAdelic%2FQuotientMeasure%2FUnimodular.lean#l168-identdistrib_orbitmeasure_mul_right) · [数学证明 · 右不变测度与 Haar 测度成比例](/proof/notes?file=src%2FLib%2FAdelic%2FQuotientMeasure%2FUnimodular.lean#l205-exists_eq_smul_haar) · [Lean 源码 · 将 $\Gamma$ 计数轨道与推前扩展为右不变测度](/?file=src%2FLib%2FAdelic%2FQuotientMeasure%2FCocompactIntegrable.lean&view=source&end=34#L28)
 
 对左 $\Gamma$ 不变的可测 $F$，重新沿 $\Gamma$ 展开表明 $F\circ\pi$ 在 $\Lambda\backslash H$ 上的分布，与 $F$ 在 $M$ 所诱导的 $\Gamma$ 商测度上的分布相同。由于商测度从固定截断乘底测度而来，后者是原来 $\Gamma\backslash G$ 商测度乘 $d$。对于 Lean 的总定义 Bochner 积分，乘非负扩展实测度系数对应乘实数 $d.\mathrm{toReal}$。故取 $c=d.\mathrm{toReal}$ 即得 $\int_{\Lambda\backslash H}F\circ\pi=c\int_{\Gamma\backslash G}F$。 [引用引理 · 保测展开传递不变函数的分布](/proof/notes?file=src%2FLib%2FAdelic%2FQuotientMeasure%2FPacking.lean#l21-identdistrib_orbitmeasure_of_unfold) · [Lean 源码 · 沿 $\Gamma$ 再取商并对分布相同的函数积分](/?file=src%2FLib%2FAdelic%2FQuotientMeasure%2FCocompactIntegrable.lean&view=source&end=36#L35)
 
@@ -22,7 +22,7 @@ $$
 
 ### L41 integral_quotMeasure_stages
 
-设 $i:H\to G$ 单射并把 $\Lambda$ 映到 $\Gamma$，且 $(z,h)\mapsto i(h)T(z)$ 将 $m\times\nu$ 送到 $\mu$。先沿 $\Lambda$ 展开 $\nu$，把 $h$ 写成 $\lambda h_0$，其中 $h_0$ 以 $\Lambda\backslash H$ 的商测度积分。这样，原来的保测乘法成为 $(z,h_0,\lambda)\mapsto i(\lambda)i(h_0)T(z)$。$\lambda\mapsto i(\lambda)$ 把计数测度送到 $\Gamma$ 的计数测度。沿 $\Gamma$ 取商，故 $F$ 在 $\Gamma\backslash G$ 上的分布等于 $(z,h_0)\mapsto F(i(h_0)T(z))$ 在外层和内层的乘积测度上的分布。若 $F$ 在前者可积，后者也可积。由 Fubini，
+设 $i:H\to G$ 单射且 $i(\Lambda)=\Gamma$，并且 $(z,h)\mapsto i(h)T(z)$ 将 $m\times\nu$ 推前为 $\mu$。先沿 $\Lambda$ 展开 $\nu$，把 $h$ 写成 $\lambda h_0$，其中 $h_0$ 以 $\Lambda\backslash H$ 的商测度积分。原来的保测乘法成为 $(z,h_0,\lambda)\mapsto i(\lambda)i(h_0)T(z)$。双射 $\lambda\mapsto i(\lambda)$ 将 $\Lambda$ 的计数测度推前为 $\Gamma$ 的计数测度。沿 $\Gamma$ 展开商测度，得到 $F$ 在 $\Gamma\backslash G$ 上的分布等于 $(z,h_0)\mapsto F(i(h_0)T(z))$ 在外层和内层的乘积测度上的分布。因 $F$ 在商上可积，后一个函数也可积。由 Fubini， [双射保持计数测度的证明](/proof/notes?file=src%2FLib%2FAdelic%2FQuotientMeasure%2FUnimodular.lean#l30-measurepreserving_count)
 
 $$
 \int_{\Gamma\backslash G}F

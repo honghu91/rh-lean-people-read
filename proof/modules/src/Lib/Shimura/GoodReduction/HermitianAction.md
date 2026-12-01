@@ -14,7 +14,7 @@
 
 ### L37 action_injective
 
-因为 $R$ 在 $\mathbb Z$ 上有限，`exists_smul_eq_mul` 给 $b\in R$ 及非零整数 $k$，使 $ab=k\cdot1$。若 $F(a)x=F(a)y$，施以 $F(b)$ 并用 $F$ 保持乘法与整数标量，就有 $kx=ky$。$k$ 在复数中非零，所以 $x=y$。 [Lean 源码](/?file=src%2FLib%2FShimura%2FGoodReduction%2FHermitianAction.lean&view=source&end=38#L37)
+设 $a\ne0$。由于整环 $R$ 是有限生成的 $\mathbb Z$ 模，代数性引理 `exists_smul_eq_mul` 给出 $b\in R$ 和非零整数 $k$，使 $ab=k\cdot1$。若 $F(a)x=F(a)y$，施以 $F(b)$，利用 $F$ 保持乘法和整数标量得 $kx=ky$。$k$ 在复数中非零，故 $x=y$。 [Lean 源码](/?file=src%2FLib%2FShimura%2FGoodReduction%2FHermitianAction.lean&view=source&end=38#L37)
 
 ### L41 action_isInvertible
 
@@ -50,7 +50,7 @@ $z$ 作为拉回格的元素，自带 $F(a)z\in L$ 的条件，直接取该条�
 
 ### L77 IsHermitianAction.isAppellHumbert
 
-共轭对称给 $B$ 的实部对称，L74 给 `isAppellHumbert_canonicalMultiplier` 所需的 Riemann 伴随等式。又 $F(\beta)$ 保持格，故 $E(F(\beta)l,m)$ 对格中的 $l,m$ 为整数。应用该引理得到 Appell–Humbert 条件。 [Lean 源码](/?file=src%2FLib%2FShimura%2FGoodReduction%2FHermitianAction.lean&view=source&end=78#L77)
+由共轭对称性，$B$ 的实部对称。L74 给出 Riemann 形式的伴随等式。又 $F(\beta)$ 保持格，故 $E(F(\beta)l,m)$ 对格中的 $l,m$ 取整数值。应用规范乘子的引理，推出 Appell–Humbert 条件。 [规范乘子的 Appell–Humbert 条件](/proof/notes?file=src%2FLib%2FShimura%2FComplexTheta%2FCanonicalMultiplier.lean#l45-isappellhumbert_canonicalmultiplier) · [Lean 源码](/?file=src%2FLib%2FShimura%2FGoodReduction%2FHermitianAction.lean&view=source&end=78#L77)
 
 ### L80 IsHermitianAction.riemannPhase_eq_one
 
@@ -68,7 +68,7 @@ $\bigl(B(F(\beta)x,x)-B(x,F(\beta)x)\bigr)/2$。
 
 ### L94 IsHermitianAction.card_mulKernel
 
-用 `relIndex_comap_lattice`。$F(a)$ 保持满秩格且由 L37 单射，故拉回格相对 $L$ 的指数等于复线性行列式乘其共轭。该指数就是 L59 所述商的基数。 [Lean 源码](/?file=src%2FLib%2FShimura%2FGoodReduction%2FHermitianAction.lean&view=source&end=95#L94)
+设 $a\ne0$，并设 $L$ 是满秩格。$F(a)$ 保持 $L$，由 L37 又为单射。格指数公式给出 $[F(a)^{-1}L:L]=\det F(a)\,\overline{\det F(a)}$，即 L59 所述商的基数。 [满秩格的拉回指数公式](/proof/notes?file=src%2FLib%2FShimura%2FAbelianScheme%2FThetaFamily.lean#l107-relindex_comap_lattice) · [Lean 源码](/?file=src%2FLib%2FShimura%2FGoodReduction%2FHermitianAction.lean&view=source&end=95#L94)
 
 ### L97 IsHermitianAction.类型类实例 L97
 
@@ -76,6 +76,6 @@ L37 使线性自同态的行列式非零，故 L94 的乘积非零。由商的�
 
 ### L104 IsHermitianAction.normShift_sum_eq_char_smul
 
-写 $N_z$ 为正规化平移。只要 $z,z'\in L$，由 `normalizedShift_normalizedShift` 及 L80，复合 $N_zN_{z'}$ 等于 $N_{z+z'}$。这里相位为 $1$，因为 $L$ 包含在对偶格内，且 $F(\beta)$ 保持 $L$。因此对 $v\in F(a)^{-1}L$，替换代表 $v$ 为 $v+l$、$l\in L$ 时，$N_{F(a)(v+l)}f$ 不变，由题设 $N_{F(a)l}f=f$。
+记 $N_z$ 为正规化平移，$\xi$ 为乘法核上的加法特征标。设所有 $l\in L$ 都满足 $N_{F(a)l}f=f$，并令 $s=\sum_k\xi(-k)N_{F(a)k.\mathrm{out}}f$。当 $z,z'\in L$ 时，正规化平移复合律与 L80 给出 $N_zN_{z'}=N_{z+z'}$。相位为一，因为 $L$ 包含于对偶格，且 $F(\bar\beta)$ 保持 $L$。故对 $v\in F(a)^{-1}L$，将其换为 $v+l$ 不改变 $N_{F(a)v}f$。 [正规化平移的复合律](/proof/notes?file=src%2FLib%2FShimura%2FComplexTheta%2FCanonicalMultiplier.lean#l54-isappellhumbertnormalizedshift_normalizedshift)
 
 把 $N_{F(a)y}$ 施给求和式。在每一项中，两个平移的参数都在 $L$，所以复合为 $N_{F(a)(y+k.\mathrm{out})}$。把和按 $k'=[y]+k$ 重编号。由代表独立性，平移项变成用 $k'.\mathrm{out}$ 的项。特征满足 $\xi(-k)=\xi([y])\xi(-k')$。提出共同因子 $\xi([y])$，剩下的和正是 $s$。 [Lean 源码](/?file=src%2FLib%2FShimura%2FGoodReduction%2FHermitianAction.lean&view=source&end=111#L104)

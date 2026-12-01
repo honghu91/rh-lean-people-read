@@ -30,7 +30,7 @@ $$
 
 上式的 $\theta$ 采用 $Q=q^d$，最后一步使用从 $q^d$ 到 $q$ 的范数。若 $z=0$，两边的字符值均为零。记 L13 的根缩放为 $P_a$。由尖型函数的比较引理，得到 $\tau_{P_a}(g)=\tau_P(g)\chi(\det g)$。[范数与根命名](/proof/notes?file=src%2FLib%2FLocalGL%2FGreen%2FCuspidalInnerProduct.lean#l43-thetachar_mul "从这组定义或引理的第一条中文小节开始") · [尖型函数的比较](/proof/notes?file=src%2FLib%2FLocalGL%2FGreen%2FCuspidalSupport.lean#l47-greencuspidal_congr)
 
-对标签的因子数归纳。Hall 乘法对稳定子空间求和，每项由限制和商上的两个函数值相乘。行列式等于限制行列式与商行列式的乘积，所以两因子的扭转合成 $\chi(\det g)$。缩放也与因子乘积交换，因此 $\Xi_c(g)\chi(\det g)=\Xi_{c.\mathrm{scaleRoots}(a)}(g)$。该归纳在各秩同时成立。[Lean 源码 · 证明](/?file=src%2FLib%2FLocalGL%2FGreen%2FLabelIdempotents.lean&view=source&end=57#L37)
+对标签的因子数归纳。空乘积对应 Hall 代数的单位，支撑在秩零且空行列式为一。Hall 乘法对稳定子空间求和，每项由限制和商上的两个函数值相乘。行列式等于限制行列式与商行列式的积，因此每项的两个扭转合成 $\chi(\det g)$。根缩放也与因子乘积交换，所以 $\Xi_c(g)\chi(\det g)=\Xi_{c.\mathrm{scaleRoots}(a)}(g)$。这个归纳在各秩同时成立。 [Lean 源码 · 证明](/?file=src%2FLib%2FLocalGL%2FGreen%2FLabelIdempotents.lean&view=source&end=57#L37)
 
 ### L66 labelIdem_orthogonal
 
@@ -40,7 +40,7 @@ $$
 
 设 $l\ne0$，令 $W=\ker l$，并选 $e$ 使 $l(e)=1$。所有可逆的 $h=I+ul^{\mathsf T}$ 组成固定 $W$ 每个向量的有限子群 $H$。写 $u=(a-1)e+b$ 后，每个 $h$ 唯一对应 $a\in k^\times,b\in W$，在 $ke\oplus W$ 的块矩阵为 $\begin{pmatrix}a&0\\ b&I\end{pmatrix}$，行列式为 $a$。[Lean 源码 · 分解矩阵](/?file=src%2FLib%2FLocalGL%2FGreen%2FLabelIdempotents.lean&view=source&end=89#L75)
 
-在标签 $c$ 的不可约表示中，$|H|^{-1}\sum_{h\in H}\chi(\det h)^{-1}\rho(h)$ 是投影到 $\chi\circ\det$ 型的算子。它的迹是 $H$ 上的字符内积，可先对 $b$ 平均，再对 $a$ 用 $\chi(a)^{-1}$ 加权。内层正是 Hall 的块平均，外层等于用秩一行列式字符取得的 skew 函数在 $I_W$ 的值。若 $a_\chi=x_\chi$ 不是 $c$ 的根，秩一标签 $X-a_\chi$ 不整除 $c$，所以该 skew 函数恒为零。投影迹等于其秩，故投影为零。由此反射和在 $e_c$ 投出的不可约成分上作用为零，与 $e_c$ 相乘得到零。无效标签情形由 $e_c=0$ 立即成立。[秩一 skew 消失](/proof/notes?file=src%2FLib%2FLocalGL%2FShintani%2FLabelCharacters.lean#l482-skew_detchar_labelchar_eq_zero) · [Lean 源码 · 将反射平均化为 skew](/?file=src%2FLib%2FLocalGL%2FGreen%2FLabelIdempotents.lean&view=source&end=101#L90)
+在标签 $c$ 的不可约表示中，$|H|^{-1}\sum_{h\in H}\chi(\det h)^{-1}\rho(h)$ 是投到 $\chi\circ\det$ 型子空间的算子。它的迹是 $H$ 上的字符内积。用上述参数化，先对 $b$ 平均，再用 $\chi(a)^{-1}$ 对 $a$ 加权平均。内层是 Hall 块平均，做完外层平均后得到用秩一行列式字符形成的 skew 函数在 $I_W$ 的值。若 $a_\chi=x_\chi$ 不是 $c$ 的根，则秩一标签 $X-a_\chi$ 不整除 $c$，该 skew 函数恒为零。投影的迹等于秩，所以投影为零。原反射和作用等于 $|H|$ 倍该投影，因此在 $e_c$ 投出的不可约成分上为零。与 $e_c$ 相乘后各不可约成分都为零，由正则表示的忠实性得乘积为零。无效标签情形由 $e_c=0$ 立即成立。 [秩一 skew 消失](/proof/notes?file=src%2FLib%2FLocalGL%2FShintani%2FLabelCharacters.lean#l482-skew_detchar_labelchar_eq_zero) · [Lean 源码 · 将反射平均化为 skew](/?file=src%2FLib%2FLocalGL%2FGreen%2FLabelIdempotents.lean&view=source&end=101#L90)
 
 [Lean 源码](/?file=src%2FLib%2FLocalGL%2FGreen%2FLabelIdempotents.lean&view=source&end=101#L77)
 

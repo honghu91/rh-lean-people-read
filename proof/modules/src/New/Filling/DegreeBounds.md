@@ -12,7 +12,7 @@
 
 ### L18 Data.exists_last_stage_map
 
-在末层，$Y_m$ 是标准空间，无穷参数恰与 $(\mathrm{columnsY},e_m)$ 的权相合。因此有从该型的自守形式到相应代数形式的线性同构。令 $R$ 为先应用 $X_m\to Y_m$ 的代数限制映射，再应用该同构的逆。于是只要 $Y_m$ 侧的提升等于 $R$ 作用于正定链的组合，转为代数形式就得到 $\iota_\vartheta=B_\vartheta^\Psi$ 对该输入成立。 [数学证明 · 末端代数限制映射](/proof/notes?file=src%2FNew%2FColumns%2FColumnDefs.lean#l93-datarestricttoy) · [引用引理 · 固定无穷型的形式与代数形式同构](/proof/notes?file=src%2FLib%2FAdelic%2FCuspForms%2FAlgebraicForms.lean#l64-spaceisform_ofalgform "从这组定义或引理的第一条中文小节开始") · [Lean 源码 · 以代数形式同构定义 $R$](/?file=src%2FNew%2FFilling%2FDegreeBounds.lean&view=source&end=24#L18)
+在末层，$Y_m$ 是标准空间，无穷参数恰与 $(\mathrm{columnsY},e_m)$ 的权相合，故有从该型自守形式到相应代数形式的线性同构。令 $R$ 为先将 $X_m$ 上的代数形式限制到 $Y_m$，再应用该同构的逆。若限制侧的提升等于 $R$ 作用于正定链的组合，转为代数形式便得到 $\iota_\vartheta=B_\vartheta^\Psi$。 [数学证明 · 末端代数限制映射](/proof/notes?file=src%2FNew%2FColumns%2FColumnDefs.lean#l93-datarestricttoy) · [引用引理 · 固定无穷型的形式与代数形式同构](/proof/notes?file=src%2FLib%2FAdelic%2FCuspForms%2FAlgebraicForms.lean#l64-spaceisform_ofalgform "从这组定义或引理的第一条中文小节开始") · [Lean 源码 · 以代数形式同构定义 $R$](/?file=src%2FNew%2FFilling%2FDegreeBounds.lean&view=source&end=24#L18)
 
 固定取末层矩阵系数的线性泛函 $t$。对这样的被积函数 $F$，分支周期引理把 $F\bar x$ 的 Bessel 积分写成常数 $C_0$ 乘正定有限陪集和。该和将测试形式 $x$ 对应的 Gram 泛函，与 $\mathrm{br}$ 作用在 $\psi$ 的块限制上的结果配对。末层分级的 Bessel 群就是次数零的标准群，因而对应点正是 $\operatorname{diag}(g,1)$，可直接使用分支周期公式。 [引用引理 · 分支的矩阵系数周期化为有限陪集和](/proof/notes?file=src%2FLib%2FWeil%2FCompactLift%2FBranchingPeriod.lean#l151-integral_algformcoeff_blockemb) · [Lean 源码 · 识别末层 Bessel 群的嵌入和配对](/?file=src%2FNew%2FFilling%2FDegreeBounds.lean&view=source&end=34#L25)
 
@@ -40,7 +40,7 @@ $$
 
 ### L52 Data.rowParameter_sub_mem
 
-写 $\varsigma_i$ 为第 $i$ 个行参数。它是严格递减的整数列，所以当 $i<l$ 时，$\varsigma_i-\varsigma_l\ge1$。若 $l<k-1$，两项都在首段 $\varsigma_i=k/2-1-i$，差为 $l-i\le k-2\le w_0(v)$。这时自然数指标 $l+2-k$ 截断为 $0$。若 $l\ge k-1$，有 $\varsigma_l=h_2-w_{l+2-k}(v)$，而各 $\varsigma_i\le h_2$，所以 $\varsigma_i-\varsigma_l\le w_{l+2-k}(v)$。两种情况合起来给出所需区间。 [行参数的定义](/proof/notes?file=src%2FNew%2FSeesaw%2FIndexTypes.lean#l126-datarowparameter) · [严格递减](/proof/notes?file=src%2FNew%2FExchange%2FAlgebraicPartDefs.lean#l46-datavarsigma_strictanti "从这组定义或引理的第一条中文小节开始") · [Lean 源码 · 分段估计参数之差](/?file=src%2FNew%2FFilling%2FDegreeBounds.lean&view=source&end=54#L52)
+写 $\varsigma_i$ 为第 $i$ 个行参数。它是严格递减的整数列，故 $i<l$ 时 $\varsigma_i-\varsigma_l\ge1$。若 $l<k-1$，则两项均在首段 $\varsigma_i=k/2-1-i$，其中 $k$ 为偶数。差为 $l-i\le k-2\le w_0(v)$，且自然数指标 $l+2-k$ 截断为 $0$。若 $l\ge k-1$，有 $\varsigma_l=h_2-w_{l+2-k}(v)$，而所有 $\varsigma_i\le h_2$，故 $\varsigma_i-\varsigma_l\le w_{l+2-k}(v)$。这给出所需区间。 [行参数的定义](/proof/notes?file=src%2FNew%2FSeesaw%2FIndexTypes.lean#l126-datarowparameter) · [严格递减](/proof/notes?file=src%2FNew%2FExchange%2FAlgebraicPartDefs.lean#l46-datavarsigma_strictanti "从这组定义或引理的第一条中文小节开始") · [Lean 源码 · 分段估计参数之差](/?file=src%2FNew%2FFilling%2FDegreeBounds.lean&view=source&end=54#L52)
 
 [Lean 源码](/?file=src%2FNew%2FFilling%2FDegreeBounds.lean&view=source&end=56#L52)
 
@@ -64,7 +64,7 @@ $$
 \ge w(v),
 $$
 
-其中 $w$ 是名义权，而首段的最小值 $1-k/2$ 与 $h$ 相加仍非负。其余项的对数也非负，因为参数差至少为 $1$。$l$ 共有 $m$ 个，因此总下界为 $\sum_v m(k-1)\log w(v)$。 [数学证明 · 名义权的取整下界](/proof/notes?file=src%2FNew%2FData%2FWeights.lean#l29-datanominalweight_le_w_sub) · [Lean 源码 · 只取首段的 $k-1$ 个指标得到下界](/?file=src%2FNew%2FFilling%2FDegreeBounds.lean&view=source&end=71#L64)
+这里 $w$ 是名义权。由权的定义 $w_j(v)=w_0(v)+jh$，其中 $h=2h_2$。首段最小值为 $1-k/2$，加上 $h$ 仍非负，故上式中的第一道不等式成立。其余项的对数也非负，因为参数差至少为 $1$。$l$ 共有 $m$ 个，故总下界为 $\sum_v m(k-1)\log w(v)$。 [数学证明 · 名义权的取整下界](/proof/notes?file=src%2FNew%2FData%2FWeights.lean#l29-datanominalweight_le_w_sub) · [Lean 源码 · 只取首段的 $k-1$ 个指标得到下界](/?file=src%2FNew%2FFilling%2FDegreeBounds.lean&view=source&end=71#L64)
 
 为得上界，因为 $j=l+2-k\le m$，上一条和权的对数误差给出
 

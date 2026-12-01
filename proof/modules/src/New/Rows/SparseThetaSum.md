@@ -33,7 +33,7 @@ $$
 \int \overline{F(x_\theta(u,1))}\,K_\theta(u)M_w(u)\,du=0 .
 $$
 
-比较 $\theta=0$ 的固定测试 $K_{0}$ 和任意 $K_\theta$；二者之差至多 $2\epsilon\max\|u\|^{6m}$。将积分里的 $K_\theta$ 换成 $K_{0}$ 时，以 L30 控制误差，模至多 $4\epsilon |F(z)| B^{7m} I_k$。同时乘补偿紧群权的单位模相位，并对 $\theta$ 作圆平均。因为 $K_0$ 固定且与有界参考函数相差受控，L30 给积分换序所需的可积性。全纯圆平均把 $F$ 的因子变为 $\overline{F(z)M_k(u)}$。[Lean 源码 · 权旋转、误差与 Fubini](/?file=src%2FNew%2FRows%2FSparseThetaSum.lean&view=source&end=80#L58) · [全纯圆平均](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FHolomorphic%2FHolomorphicMinor.lean#l46-isholofweightcircle_mean_holminorspi)
+取 $\theta=0$ 对应的固定测试函数 $K_{0}$。它与任意 $K_\theta$ 之差至多 $2\epsilon\max\|u\|^{6m}$。换用 $K_{0}$ 后，L30 给出积分的误差界 $4\epsilon |F(z)| B^{7m} I_k$。乘上补偿紧群权的单位模相位，再作圆平均。圆积分只使用固定的 $K_0$，其与有界参考函数之差已受控制，故 L30 保证 Fubini 所需的可积性。全纯圆平均将 $F$ 的因子变为 $\overline{F(z)M_k(u)}$。 [全纯子式的积分估计](/proof/notes?file=src%2FNew%2FRows%2FSparseThetaSum.lean#l30-integral_mul_holminorspi_le) · [Lean 源码 · 权旋转、误差与 Fubini](/?file=src%2FNew%2FRows%2FSparseThetaSum.lean&view=source&end=80#L58) · [全纯圆平均](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FHolomorphic%2FHolomorphicMinor.lean#l46-isholofweightcircle_mean_holminorspi)
 
 $K_{0}M_w$ 是权 $k$ 的全纯函数。用再生式得其与 $\overline{M_k}$ 的积分为 $I_k K_{0}(1)$。除以 $|F(z)|I_k>0$，得到 $|K_{0}(1)|\le4\epsilon B^{7m}$。最后 $|K_{\rm ref}(1)-K_{0}(1)|\le\epsilon$，即得 $|K_{\rm ref}(1)|\le(4B^{7m}+1)\epsilon$。[全纯再生式](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FHolomorphic%2FHolomorphicMinor.lean#l58-isholofweightintegral_mul_conj_holminorspi) · [Lean 源码 · 求出单位点的值](/?file=src%2FNew%2FRows%2FSparseThetaSum.lean&view=source&end=84#L81)
 

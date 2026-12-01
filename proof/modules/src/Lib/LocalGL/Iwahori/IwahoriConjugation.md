@@ -24,7 +24,7 @@
 
 ### L42 exists_twisted_conj_diag
 
-设整数环紧，$\sigma:F\to F$ 连续且保持 $v$，并在矩阵群上满射。令 $D=D_t$，各 $v(t_i)$ 严格递增，且 $g\in I D I$。对 $j\in\mathbb Z$ 定义
+设整数环紧，$\sigma:F\to F$ 为连续保赋值的域自同态，且在相应一般线性群上诱导满射。令 $D=D_t$，各 $v(t_i)$ 严格递增，并取 $g\in I D I$。对 $j\in\mathbb Z$ 定义
 
 $$
 H_j=\{h:D^jhD^{-j}\in I\},\qquad X(k)=D^{-1}k^{-1}g\,\sigma(k)

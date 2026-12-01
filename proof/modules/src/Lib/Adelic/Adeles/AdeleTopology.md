@@ -132,7 +132,7 @@ $a\in\mathcal O_E$ 本身是代数整数，因此由上一条，其对角像在 
 
 ### L118 exists_dvd_sub_algebraMap
 
-给定非零 $a\in\mathcal O_E$ 与 $x\in\widehat{\mathcal O}_E$。对每个整除 $(a)$ 的素理想 $\mathfrak p$，记其在 $(a)$ 中的指数为 $e_{\mathfrak p}$。用局部整元逼近选 $c_{\mathfrak p}\in\mathcal O_E$，使 $c_{\mathfrak p}-x_{\mathfrak p}$ 的赋值至多为 $v_{\mathfrak p}(a)$。有限个不同素理想的幂互素，故由中国剩余定理可取一个 $b\in\mathcal O_E$，使 $b\equiv c_{\mathfrak p}\pmod{\mathfrak p^{e_{\mathfrak p}}}$ 对所有这些位成立。由超度量不等式，那里 $v_{\mathfrak p}(b-x_{\mathfrak p})\le v_{\mathfrak p}(a)$。在其余位，$a$ 是单位，$b$ 和 $x$ 都整，同样满足所需不等式。由逐位整除判据，$a$ 在整阿代尔中整除 $b-x$。 [Lean 源码 · 选局部逼近、应用中国剩余定理并检查每一处的赋值](/?file=src%2FLib%2FAdelic%2FAdeles%2FAdeleTopology.lean&view=source&end=127#L116)
+给定非零 $a\in\mathcal O_E$ 与 $x\in\widehat{\mathcal O}_E$。对每个整除 $(a)$ 的素理想 $\mathfrak p$，记其在 $(a)$ 中的指数为 $e_{\mathfrak p}$。用局部整元逼近选 $c_{\mathfrak p}\in\mathcal O_E$，使 $c_{\mathfrak p}-x_{\mathfrak p}$ 的赋值至多为 $v_{\mathfrak p}(a)$。有限个不同素理想的幂两两互素，故由中国剩余定理可取 $b\in\mathcal O_E$，使各处均有 $b\equiv c_{\mathfrak p}\pmod{\mathfrak p^{e_{\mathfrak p}}}$。模数中的素理想幂指数与主理想中的指数相同，因此同余式给出 $v_{\mathfrak p}(b-c_{\mathfrak p})\le v_{\mathfrak p}(a)$。再用超度量不等式，得到 $v_{\mathfrak p}(b-x_{\mathfrak p})\le v_{\mathfrak p}(a)$。在其余位，$a$ 是单位，$b$ 和 $x$ 都整，同样满足所需不等式。由逐位整除判据，$a$ 在整阿代尔中整除 $b-x$。 [局部整元可由全局整元逼近的证明](/proof/notes?file=src%2FLib%2FAdelic%2FAdeles%2FAdeleTopology.lean#l28-exists_int_approx) · [整阿代尔的逐位整除判据及证明](/proof/notes?file=src%2FLib%2FAdelic%2FAdeles%2FAdeleTopology.lean#l107-exists_eq_mul_iff_v_le) · [Lean 源码 · 选局部逼近、应用中国剩余定理并检查每一处的赋值](/?file=src%2FLib%2FAdelic%2FAdeles%2FAdeleTopology.lean&view=source&end=127#L116)
 
 ### L129 dense_Ô
 

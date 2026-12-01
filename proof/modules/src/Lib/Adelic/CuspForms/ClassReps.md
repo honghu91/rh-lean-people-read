@@ -134,6 +134,6 @@ $$
 
 ### L119 weylNormSq_deltaForm_le
 
-固定 $\sigma\in\operatorname{Aut}(\mathbb C)$。对每个形如 $\chi(k)\rho(\gamma^{-1})v$ 的项，$\sigma(\chi(k))$ 仍是单位根，且对向量取 $\sigma$ 后，有理群作用保持 Gram 配对。因此每个非零项的 Gram 范数等于 $\|\sigma v\|_H$。满足 $x^{-1}\gamma_fg\in K$ 的 $\gamma$ 在 $g$ 和 $x$ 属于同一双陪集时构成类稳定子的挠子，数目等于 $|\operatorname{Aut}(x)|$，在其他双陪集上数目为零。三角不等式给 $\|\sigma\delta_x(v)(g)\|_H\le|\operatorname{Aut}(x)|\|\sigma v\|_H$。两边皆非负，平方得到所需上界。 [传送元的数目](/proof/notes?file=src%2FLib%2FAdelic%2FHecke%2FClassMean.lean#l64-exists_transporter) · [共轭后的权表示保持 Gram 配对](/proof/notes?file=src%2FLib%2FGLn%2FSchurModule%2FWeightRepBasic.lean#l121-gramform_map_weightrep) · [Gram 范数的三角不等式](#l84-sqrt_weylnormsq_sum_le)
+固定 $\sigma\in\operatorname{Aut}(\mathbb C)$。对形如 $\chi(k)\rho(\gamma^{-1})v$ 的项，$\sigma(\chi(k))$ 仍是单位根，且对向量取 $\sigma$ 后，有理群作用保持 Gram 配对。因此每个非零项的 Gram 范数等于 $\|\sigma v\|_H$。若 $g$ 和 $x$ 属于同一双陪集，满足 $x^{-1}\gamma_fg\in K$ 的有理元 $\gamma$ 构成类稳定子的主齐性空间，数目为 $|\operatorname{Aut}(x)|$。若它们属于不同双陪集，则不存在这样的元素。三角不等式给出 $\|\sigma\delta_x(v)(g)\|_H\le|\operatorname{Aut}(x)|\|\sigma v\|_H$。两边皆非负，平方得到所需上界。 [传送元的数目](/proof/notes?file=src%2FLib%2FAdelic%2FHecke%2FClassMean.lean#l64-exists_transporter) · [共轭后的权表示保持 Gram 配对](/proof/notes?file=src%2FLib%2FGLn%2FSchurModule%2FWeightRepBasic.lean#l121-gramform_map_weightrep) · [Gram 范数的三角不等式](#l84-sqrt_weylnormsq_sum_le)
 
 [Lean 源码](/?file=src%2FLib%2FAdelic%2FCuspForms%2FClassReps.lean&view=source&end=126#L119)

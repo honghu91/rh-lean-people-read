@@ -4,7 +4,7 @@
 
 ### L27 stepanov_count
 
-在剩余域有限时，为每个剩余类选一个提升 $r$。两个不同剩余类的提升之差是局部环的单位，其在目标环中的像仍为单位，故线性多项式 $X-\iota(r)$ 两两互素。Taylor 条件说明每个 $(X-\iota(r))^E$ 都整除 $\Phi$，于是这些幂的乘积也整除 $\Phi$。该乘积首一，次数为 $E$ 乘剩余域基数，故非零 $\Phi$ 的次数至少这么大。剩余域无限时 Lean 的自然数基数为零，结论直接成立。 [Lean 源码 · 取剩余类代表并用首一多项式的次数](/?file=src%2FNew%2FTwistedHecke%2FRootLemma.lean&view=source&end=34#L24)
+设 $\Phi\ne0$，且对每个 $r$，在 $\iota(r)$ 处的 Taylor 多项式都被 $X^E$ 整除。剩余域有限时，为每个剩余类选一个提升 $r$。不同剩余类的提升之差是局部环单位，其像仍为单位，故各 $X-\iota(r)$ 两两互素。Taylor 条件说明 $(X-\iota(r))^E\mid\Phi$，因此这些幂的乘积也整除 $\Phi$。该乘积首一，次数为 $E$ 乘剩余域基数，所以 $\Phi$ 的次数至少为此值。若剩余域无限，则所用自然数基数按定义为零，结论直接成立。 [Lean 源码 · 取剩余类代表并用首一多项式的次数](/?file=src%2FNew%2FTwistedHecke%2FRootLemma.lean&view=source&end=34#L24)
 
 ### L38 IsRealFiltration
 
@@ -42,13 +42,13 @@
 
 ### L88 TwistingData.root_lemma
 
-令 $y_s=u_s$、$x_s=\bar u_s$ 是两个坐标在各字母上的根变量，固定字母 $i$。假定这两个坐标同属 Levi 的一个块，并且 $2/5\le c(y_s)-c(x_s)\le8/5$。设 $\lambda=l+c\cdot\alpha$，所有 Levi 平移的项都在 Gauss 滤过的第 $\lambda$ 层，且 $\varpi^{l+1}\nmid f_\alpha$。以下在商环 $R/(\varpi^{l+1})$ 提取一个一元多项式，比较其次数与在每个剩余类提升处的零点重数。 [Lean 源码 · 根不等式的前提](/?file=src%2FNew%2FTwistedHecke%2FRootLemma.lean&view=source&end=91#L83)
+取同一 Levi 块内两个不同坐标。令 $y_s=u_s$ 和 $x_s=\bar u_s$ 为各字母的两个根变量，假定 $2/5\le c(y_s)-c(x_s)\le8/5$。固定字母 $i$。设 $\lambda=l+c\cdot\alpha$，所有 Levi 平移的项都在 Gauss 滤过第 $\lambda$ 层，且 $\varpi^{l+1}\nmid f_\alpha$。在 $R/(\varpi^{l+1})$ 中构造一个一元多项式，比较它的次数与各剩余类提升处的零点重数。 [Lean 源码 · 根不等式的前提](/?file=src%2FNew%2FTwistedHecke%2FRootLemma.lean&view=source&end=91#L83)
 
 **带参数的代入。** 记 $P_0=p^{o_0}$、$q=P_0^L$、$d_s=[s-i]_L$，取 $q\omega=c(y_i)-c(x_i)$，于是 $\omega>0$。用 $\pi$ 把 $y_i$ 合并到 $x_i$，其余变量保留。令 $m_{x_s}=qP_0^{d_s}$，其他 $m_z$ 为零。令 $e_{y_i}=q$，对 $s\ne i$ 取 $e_{y_s}=P_0^{d_s}$，其余 $e_z$ 为零。写 $M=m\cdot\alpha$、$E=e\cdot\alpha$。第一次代入 $\chi$ 将 $X_z$ 送到 $T^{m_z}X_{\pi z}$。第二次在其上减去修正项 $\eta$，它在 $i$ 处为零；在 $s\ne i$ 处把 $X_{x_s}$ 的像减去 $\epsilon_s T^{P_0^{d_s}}X_{y_s}$，把 $X_{y_s}$ 的像减去 $\epsilon_s X_{x_s}$。其中 $\epsilon_s=\pm1$ 是相应根群的符号。记 $\Phi(T)$ 为第二次代入的 $X^{\pi_*\alpha}$ 系数在商环中的像。 [Lean 源码 · 合并变量、定义两次代入与指数标签](/?file=src%2FNew%2FTwistedHecke%2FRootLemma.lean&view=source&end=111#L92)
 
-**次数上界和非零性。** 先给 $T$ 权 $-\omega$，给 $X_z$ 权 $c(z)+\omega m_z$，系数采用 $\varpi$ 的滤过。$x_i$ 和 $y_i$ 的新权相同，$\chi(X_z)$ 的总权等于 $c(z)$。对 $s\ne i$，$P_0^{d_s}\ge5$ 且 $P_0^{d_s}/q\le1/5$。修正项在 $y_s$ 处的增益至少为 $5(2/5)-8/5=2/5$，在 $x_s$ 处至少为 $2/5-(8/5)/5=2/25$，两者均超过 $1/20$。故修正后的多项式与 $\chi(f)$ 的差处于高出 $1/20$ 的滤过层。$X^{\pi_*\alpha}T^j$ 的系数在 $\chi(f)$ 中须有阶数至少 $l+\omega(j-M)$，所以 $j>M$ 时在商环为零，且修正项在 $j=M$ 时也为零。若 $\pi_*\beta=\pi_*\alpha$ 且 $m\cdot\beta=M$，除合并的两个变量外指数已相同，而第二个等式固定 $x_i$ 的原指数，故 $\beta=\alpha$。因此 $\Phi$ 的 $T^M$ 系数是非零的 $f_\alpha$ 的像，$\deg\Phi=M$。 [Lean 源码 · 比较两次代入的滤过并抽取唯一的最高项](/?file=src%2FNew%2FTwistedHecke%2FRootLemma.lean&view=source&end=118#L105) · [Lean 源码 · 由系数的阶数推出次数上界与非零性](/?file=src%2FNew%2FTwistedHecke%2FRootLemma.lean&view=source&end=154#L135)
+**次数与非零性。** 先给 $T$ 权 $-\omega$，给 $X_z$ 权 $c(z)+\omega m_z$，系数采用 $\varpi$ 的滤过。$x_i,y_i$ 的新权相同，因而 $\chi(X_z)$ 的总权等于 $c(z)$。对 $s\ne i$，$P_0^{d_s}\ge5$ 且 $P_0^{d_s}/q\le1/5$。修正项在 $y_s$ 处的增益至少为 $5(2/5)-8/5=2/5$，在 $x_s$ 处至少为 $2/5-(8/5)/5=2/25$。都超过 $1/20$，故修正项造成的多项式差的滤过层比 $\lambda$ 高 $1/20$。$\chi(f)$ 中 $X^{\pi_*\alpha}T^j$ 的系数阶数至少为 $l+\omega(j-M)$，所以 $j>M$ 时在商环中消失；差的系数在 $j=M$ 时也消失。若 $\pi_*\beta=\pi_*\alpha$ 且 $m\cdot\beta=M$，除合并的两个变量外各指数已相同，而第二式固定 $x_i$ 的指数，所以 $\beta=\alpha$。因此 $\Phi$ 的 $T^M$ 系数为 $f_\alpha$ 的非零像，故 $\deg\Phi=M$。 [代入和代入差的 Gauss 滤过界](/proof/notes?file=src%2FNew%2FTwistedHecke%2FRootLemma.lean#l70-aeval_sub_mem_of_gaussfiltration) · [Lean 源码 · 比较两次代入的滤过并抽取唯一的最高项](/?file=src%2FNew%2FTwistedHecke%2FRootLemma.lean&view=source&end=118#L105) · [Lean 源码 · 由系数的阶数推出次数上界与非零性](/?file=src%2FNew%2FTwistedHecke%2FRootLemma.lean&view=source&end=154#L135)
 
-**每个零点的重数。** 给定 $r\in W$，取同块内的交换与根群平移组成的 $g_r$。它作用为交换 $x_s,y_s$，并在 $y_s$ 的像上加 $\epsilon_s\iota_s(r)X_{y_s}$，其中 $\epsilon_i=-1$。对 $g_r^{-1}f$ 依次施加 $g_r$、第二次代入和 $T\mapsto T+\iota_i(r)$，所得提取系数就是 $\Phi(T+\iota_i(r))$。现在给 $T$ 权 $\omega$，给 $X_z$ 权 $c(z)-\omega e_z$；$x_i,y_i$ 的新权仍相同。相邻映射的迭代同余给出
+**零点重数。** 给定 $r\in W$，在同一个 Levi 块内取交换与根群平移的乘积 $g_r$。在 $x_s$ 的像中只交换到 $y_s$；在 $y_s$ 的像中交换到 $x_s$ 后加 $\epsilon_s\iota_s(r)X_{y_s}$，且 $\epsilon_i=-1$。对 $g_r^{-1}f$ 施加 $g_r$、第二次代入和 $T\mapsto T+\iota_i(r)$，抽取的系数就是 $\Phi(T+\iota_i(r))$。现在给 $T$ 权 $\omega$，给 $X_z$ 权 $c(z)-\omega e_z$，$x_i,y_i$ 的新权仍相同。Frobenius 同余给出
 
 $$
 (T+\iota_i(r))^{P_0^j}\equiv T^{P_0^j}+\iota_{i+j}(r)\pmod p.
@@ -57,6 +57,6 @@ $$
 取 $j=d_s$ 或 $L+d_s$，用这个式子化简上述复合代入。若 $s\ne i$，$x_s$ 的像为 $X_{y_s}-\epsilon_sX_{x_s}$，两项权均至少 $c(x_s)$。$y_s$ 的像模 $p$ 是
 $T^{qP_0^{d_s}}X_{x_s}-\epsilon_s T^{P_0^{d_s}}X_{y_s}$，两项权均至少 $c(y_s)$。在 $i$ 处，两个像模 $p$ 分别为 $X_{x_i}$ 和 $T^qX_{x_i}$，也有各自所需的权。所有被省略的系数含 $p=\varpi^2$，其增加的 $2$ 个层数足以支付 $c(y_s)-c(x_s)\le8/5$ 以及非首字母上最多 $(8/5)/5$ 的权调整。在 $i$ 处误差只乘 $X_{x_i}$，同样由 $2>8/5$ 控制。故复合代入保持第 $\lambda$ 层。此时 $X^{\pi_*\alpha}T^j$ 系数的阶数至少为 $l+\omega(E-j)$，在 $j<E$ 时于商环消失。因此 $\iota_i(r)$ 是 $\Phi$ 的至少 $E$ 重零点。 [Lean 源码 · 根群作用、Frobenius 同余和代入的逐变量权比较](/?file=src%2FNew%2FTwistedHecke%2FRootLemma.lean&view=source&end=134#L112) · [Lean 源码 · 从 Taylor 系数的层数推出零点重数](/?file=src%2FNew%2FTwistedHecke%2FRootLemma.lean&view=source&end=143#L135)
 
-剩余域有 $q$ 个元素，零点计数给出 $qE\le\deg\Phi=M$。根据 $e,m$ 的定义，待证的超额权正是 $E/q-M/q^2$，代入该不等式便得它至多为零。 [Lean 源码 · 代入剩余域基数并整理超额权](/?file=src%2FNew%2FTwistedHecke%2FRootLemma.lean&view=source&end=145#L141)
+剩余域有 $q$ 个元素，零点计数给 $qE\le\deg\Phi=M$。按 $e,m$ 的定义，超额权等于 $E/q-M/q^2$，由该不等式知其至多为零。 [用零点重数给次数下界](/proof/notes?file=src%2FNew%2FTwistedHecke%2FRootLemma.lean#l27-stepanov_count) · [Lean 源码 · 代入剩余域基数并整理超额权](/?file=src%2FNew%2FTwistedHecke%2FRootLemma.lean&view=source&end=145#L141)
 
 [Lean 源码](/?file=src%2FNew%2FTwistedHecke%2FRootLemma.lean&view=source&end=154#L88)

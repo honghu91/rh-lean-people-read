@@ -10,9 +10,9 @@ $\mu(g)$ 是非零标量，故扭转前后的像张成同一子空间。若 $\op
 
 ### L33 IsTraceNondeg.exists_cancel_chars
 
-把所有 $r_i$ 与 $\psi_{ij}$ 一起放在积代数 $\prod_{i=0,1}(M_m(k)\times k^t)$ 中。若像的张成内有 $x$ 满足 $x\rho(g)x=0$ 对每个 $g$ 成立，则矩阵分量由 IsTraceNondeg.hasSemiprimeSpan 为零，各标量分量在 $g=1$ 取值时平方为零，亦为零。由 exists_wedderburn，写 $\rho=F\circ s$，其中 $s(G)$ 张成有限个矩阵代数的积。定义 $\tau_i$ 为取 $F$ 的第 $i$ 组矩阵迹再减去该组标量分量之和。两 $\tau_i$ 在 $s(G)$ 上都为 $T$，所以线性映射相等。又由矩阵迹的循环性及标量的交换性，$\tau_0(xy)=\tau_0(yx)$。
+设 $k$ 代数闭且特征零。两表示 $r_i$ 都迹非退化，维数为 $\#n+\#t$，并满足 $\operatorname{tr}r_i(g)=T(g)+\sum_j\psi_{ij}(g)$。假定两组标量字符不相交。把所有 $r_i$ 和 $\psi_{ij}$ 组成积代数 $\prod_{i=0,1}(M_m(k)\times k^t)$ 中的群像 $\rho$。若张成内的 $x$ 满足 $x\rho(g)x=0$ 对所有 $g$ 成立，矩阵分量因迹非退化给出的半素性而为零，标量分量在单位元处的平方也为零，因此 $x=0$。用 Wedderburn 分解写 $\rho=F\circ s$，其中 $s(G)$ 张成有限矩阵代数直积。令 $\tau_i$ 取 $F$ 的第 $i$ 组矩阵迹减该组标量之和。两 $\tau_i$ 在 $s(G)$ 上按对应的群元素都给出 $T$，由线性性知它们相等。迹的循环性和标量的交换性给 $\tau_0(xy)=\tau_0(yx)$。 [半素张成的 Wedderburn 分解](/proof/notes?file=src%2FLib%2FGaloisRep%2FPseudocharacter%2FSemisimpleReps.lean#l105-exists_wedderburn)
 
-对任一块的对角矩阵单位 $e=E_{00}$，若 $\tau_0(e)$ 不是自然数的像，则在每一组 $i$ 中都必须有某个标量分量 $j_i$ 在 $e$ 上非零。否则 $\tau_i(e)$ 是幂等矩阵的迹，由 trace_of_idempotent 等于其秩。选出的标量分量在 $e$ 上取 $1$。由 $e\,s(g)\,e=(s(g)_{00})e$，该块读出的两个标量字符都等于 $g\mapsto s(g)_{00}$。这与两组待消去字符不相交矛盾。故每个这样的 $e$ 上，$\tau_0(e)$ 都是自然数。又 $\tau_0(1)=\#m-\#t=\#n$，因此 exists_rep_of_trace 给出所需维数及迹非退化性，其迹在 $g$ 处为 $\tau_0(s(g))=T(g)$。 [Lean 源码](/?file=src%2FLib%2FGaloisRep%2FPseudocharacter%2FFibreSum.lean&view=source&end=49#L33)
+取任一块的对角矩阵单位 $e=E_{00}$。若 $\tau_0(e)$ 不是自然数的像，则每组 $i$ 的某个标量分量 $j_i$ 在 $e$ 上非零。否则 $\tau_i(e)$ 是一个幂等矩阵的迹，等于其秩。非零的标量幂等值必为 $1$。由 $e\,s(g)\,e=(s(g)_{00})e$，取各组所选标量分量得两个字符均为 $g\mapsto s(g)_{00}$，与两组字符不相交矛盾。故每个这样的 $e$ 上，$\tau_0(e)$ 都是自然数的像。又 $\tau_0(1)=\#m-\#t=\#n$，于是从循环迹形式构造出指定维数的迹非退化表示，其迹在 $g$ 处为 $\tau_0(s(g))=T(g)$。 [从循环迹形式构造表示](/proof/notes?file=src%2FLib%2FGaloisRep%2FPseudocharacter%2FSemisimpleReps.lean#l55-exists_rep_of_trace) · [Lean 源码](/?file=src%2FLib%2FGaloisRep%2FPseudocharacter%2FFibreSum.lean&view=source&end=49#L33)
 
 ### L57 det_aeval_neg_eq_prod_roots
 
@@ -24,7 +24,7 @@ $\mu(g)$ 是非零标量，故扭转前后的像张成同一子空间。若 $\op
 
 ### L70 charpoly_eq_mul_of_trace_pow_add
 
-设 $U$ 是 $A$ 的特征根多重集，$V$ 是 $B$ 的特征根加上所有 $\alpha_e$（按重数）。由 trace_pow_eq_sum_roots，二者的幂和对每个 $m\ge0$ 相等。将多重集写成各个 $x\in k$ 的有限支撑重数，从而得到关于互异函数 $m\mapsto x^m$ 的一个有限线性关系。它们是加法幺半群 $\mathbf N$ 中不同的乘法特征，由 linearIndependent_monoidHom 线性无关。特征零使重数的自然数嵌入单射，故 $U=V$。将双方的首一特征多项式按根分解即得结论。 [Lean 源码](/?file=src%2FLib%2FGaloisRep%2FPseudocharacter%2FFibreSum.lean&view=source&end=76#L70)
+设域代数闭且特征零，并假定 $\operatorname{tr}(A^m)=\operatorname{tr}(B^m)+\sum_e\alpha_e^m$ 对所有 $m\ge0$ 成立。令 $U$ 为 $A$ 的特征根重集，$V$ 为 $B$ 的特征根与各 $\alpha_e$ 合成的重集。矩阵幂的迹公式给两重集相同的幂和。将重集写成各个 $x\in k$ 的有限支撑重数，得关于互异函数 $m\mapsto x^m$ 的有限线性关系。它们是从加法幺半群 $\mathbf N$ 到域的乘法幺半群的互异同态，因而线性无关。特征零使重数的自然数嵌入单射，所以 $U=V$。把首一特征多项式按根分解，得到 $\chi_A=\chi_B\prod_e(X-\alpha_e)$。 [矩阵幂的迹等于特征根的幂和](/proof/notes?file=src%2FLib%2FGaloisRep%2FPseudocharacter%2FFibreSum.lean#l62-trace_pow_eq_sum_roots) · [Lean 源码](/?file=src%2FLib%2FGaloisRep%2FPseudocharacter%2FFibreSum.lean&view=source&end=76#L70)
 
 ### L86 uniformClosure
 
@@ -58,19 +58,19 @@ $\mu(g)$ 是非零标量，故扭转前后的像张成同一子空间。若 $\op
 
 ### L140 exists_rep_of_pseudo
 
-令 $d=\#n$。将 $T$ 线性延拓为 $t:k[G]\to k$。任一在所有 $k[G]\to M_d(k)$ 的迹上成立的多项式恒等式也对 $t$ 成立，因为把代表群环元素 $\sum_g a_g g$ 的变量换为 $\sum_g a_g X_g$，即可对原假设应用。对 $xy-yx$ 用此原则，得到 $t(xy)=t(yx)$。于是 $I=\{x:\forall y,\ t(xy)=0\}$ 是双边理想，取 $y=1$ 见 $t$ 在 $I$ 上为零。故 $t$ 下推成 $Q=k[G]/I$ 上的迹形式 $\tau$。
+设 $k$ 代数闭且特征零，$d=\#n$。假定 $T$ 满足每个对 $d$ 维表示的迹恒成立的多项式恒等式。把 $T$ 线性延拓为 $t:k[G]\to k$。对群环上的变量，把代表元素 $\sum_g a_g g$ 的变量替换为 $\sum_g a_g X_g$，得到 $t$ 也满足相应的群环迹恒等式。特别地，对 $xy-yx$ 求值给 $t(xy)=t(yx)$。因此 $I=\{x:\forall y,\ t(xy)=0\}$ 是双边理想，取 $y=1$ 见 $t$ 在 $I$ 为零，故下推到 $Q=k[G]/I$ 上的迹形式 $\tau$。
 
 证明 $Q$ 有限维。若可选 $d^2+1$ 个模 $I$ 线性无关的类，选代表 $x_i$，则线性形式 $y\mapsto t(x_i y)$ 线性无关。对任意同样多的 $y_j$，$\det(\operatorname{tr}(\rho(x_i y_j)))$ 在每个 $\rho:k[G]\to M_d(k)$ 上为零，因为矩阵空间仅有 $d^2$ 维。将这个行列式视为迹的多项式恒等式，可知 $\det(t(x_i y_j))=0$ 对所有 $(y_j)$ 成立。由 minors_eq_zero_iff，这些线性形式相关，矛盾。
 
-若 $x\in Q$ 满足 $x^{m+1}=\ell^m x$ 对所有 $m\ge0$，取 $x$ 的群环代表。由 eval_newtonPoly 及 trace_pow_eq_sum_roots，在任意 $d$ 阶矩阵的各幂之迹上，$N_{d+1,1}$ 的值为零，因为它是 $d+1$ 阶初等对称函数乘 $(d+1)!$。将这恒等式用于代表的各幂，得 $N_{d+1,1}((\tau(x^i))_i)=0$。按 $N$ 的递归，$N_{j+1,m+1}$ 在这些值上等于 $\ell^m\prod_{i=0}^j(\tau(x)-i\ell)$。在 $m=0$ 用域中零积性质，得 $\tau(x)=i\ell$ 对某个 $0\le i\le d$。
+若 $x\in Q$ 且 $x^{m+1}=\lambda^m x$ 对所有 $m\ge0$ 成立，取它的群环代表。在任意 $d$ 阶矩阵的各幂之迹上，$N_{d+1,1}$ 的值为零，因为它等于 $d+1$ 阶初等对称函数乘 $(d+1)!$。由迹恒等式得到 $N_{d+1,1}((\tau(x^i))_i)=0$。所给幂关系与递归一起说明，$N_{j+1,m+1}$ 在这些值上的值为 $\lambda^m\prod_{i=0}^j(\tau(x)-i\lambda)$。在 $m=0$ 用零积性质，得 $\tau(x)=i\lambda$ 对某个 $0\le i\le d$ 成立。
 
-令 $\pi:G\to Q$ 为规范映射。若 $x\pi(g)x=0$ 对所有 $g$ 成立，则 $x\pi(g)$ 平方为零。以上结论用 $\ell=0$ 得 $\tau(x\pi(g))=0$ 对所有 $g$ 成立，故 $x=0$，因为这些群元素张成且已除去迹配对的核。用 exists_wedderburn 将 $\pi$ 经过有限矩阵代数积表示，记为 $F\circ s$。$\tau\circ F$ 循环，每个对角矩阵单位为幂等元，应用 $\ell=1$ 的结论得迹值为自然数。单位元的迹为 $d$，由恒等式 $X_1-d=0$ 得到。用 exists_rep_of_trace 构造 $d$ 维迹非退化表示，其迹在 $g$ 处等于 $\tau(\pi(g))=T(g)$。 [Lean 源码](/?file=src%2FLib%2FGaloisRep%2FPseudocharacter%2FFibreSum.lean&view=source&end=170#L140)
+令 $\pi:G\to Q$ 为规范映射。若 $x\pi(g)x=0$ 对所有 $g$，则每个 $x\pi(g)$ 的平方为零。以上结论取 $\lambda=0$ 给 $\tau(x\pi(g))=0$，由群像的张成性和已除去的迹核得 $x=0$。用 Wedderburn 分解写 $\pi=F\circ s$，因而 $\tau\circ F$ 是有限矩阵代数直积上的循环形式。每个对角矩阵单位的像是幂等元，取 $\lambda=1$ 知迹值来自自然数。恒等式 $X_1-d=0$ 给单位元的迹为 $d$。从该循环形式构造 $d$ 维迹非退化表示，其迹在 $g$ 处等于 $\tau(\pi(g))=T(g)$。 [从循环迹形式构造表示](/proof/notes?file=src%2FLib%2FGaloisRep%2FPseudocharacter%2FSemisimpleReps.lean#l55-exists_rep_of_trace) · [Lean 源码](/?file=src%2FLib%2FGaloisRep%2FPseudocharacter%2FFibreSum.lean&view=source&end=170#L140)
 
 ### L175 exists_trace_limit
 
 固定 $g$。对任一 $\eta>0$，沿 $F(g)$ 的加权有限和收敛，因为其各坐标收敛。$N$ 上的一致估计使第一坐标可由这些和一致逼近。因此在 $F(g)$ 与自身的乘积滤子上，第一坐标的差趋于 $0$。滤子非平凡，故第一坐标为 Cauchy，且最终落在完备集 $L$，得极限 $T(g)\in L$。与各坐标的迹极限合起来，由 $N$ 闭知 $p_g=(T(g),(\operatorname{tr}r_i(g))_i)$ 属于 $N$。
 
-在各 $p_g$ 上，$T$ 是连续函数的有限加权和的一致极限，故连续。若多项式 $D$ 在所有同维表示的迹上为零，则上述各坐标的 $D$ 值为零。由 IsApproximatingMonoid.tendstoUniformly_eval，其加权和的极限是 $D(T)$，故 $D(T)=0$。施行 exists_rep_of_pseudo，得迹为 $T$ 的迹非退化表示 $R$。由 IsTraceNondeg.continuous_of_trace，它连续，而 $p_g\in N$ 给出最后的成员条件。 [Lean 源码](/?file=src%2FLib%2FGaloisRep%2FPseudocharacter%2FFibreSum.lean&view=source&end=187#L175)
+在所有 $p_g$ 上，统一逼近表明 $T$ 是连续函数的有限加权和的一致极限，故连续。若迹变量的多项式 $D$ 在所有同维表示的迹上为零，则每个已有表示坐标代入 $D$ 都为零。多项式求值的一致收敛使这些零值的加权和趋于 $D(T)$，故 $D(T)=0$。由伪特征标构造定理得到迹为 $T$ 的迹非退化表示 $R$。再用迹的连续性引理得到 $R$ 连续，而 $p_g\in N$ 给所需成员条件。 [从伪特征标构造表示](/proof/notes?file=src%2FLib%2FGaloisRep%2FPseudocharacter%2FFibreSum.lean#l140-exists_rep_of_pseudo) · [迹连续推出表示连续](/proof/notes?file=src%2FLib%2FGaloisRep%2FPseudocharacter%2FSemisimpleReps.lean#l159-istracenondegcontinuous_of_trace) · [Lean 源码](/?file=src%2FLib%2FGaloisRep%2FPseudocharacter%2FFibreSum.lean&view=source&end=187#L175)
 
 ### L189 det_one_sub_smul_eq_prod_roots
 
@@ -78,4 +78,4 @@ $\mu(g)$ 是非零标量，故扭转前后的像张成同一子空间。若 $\op
 
 ### L193 finsum_image_eq_zero_of_fibers
 
-把有限集 $S$ 的和按 $\psi$ 的纤维分组。对 $c\in\psi(S)$，该纤维非空且有限。其每个元素贡献 $G(t)/D=F(c)/\#\psi^{-1}(c)$，其中纤维取在 $S$ 内，故纤维的总贡献为 $F(c)$。于是像集上的和等于 $(\sum_{t\in S}G(t))/D=0$。 [Lean 源码](/?file=src%2FLib%2FGaloisRep%2FPseudocharacter%2FFibreSum.lean&view=source&end=198#L193)
+按 $\psi$ 的纤维对有限集 $S$ 求和。对 $c\in\psi(S)$，在 $S$ 内的纤维非空且有限。由假设，其中每项的贡献 $G(t)/D$ 等于 $F(c)/\#\psi^{-1}(c)$，所以整个纤维总贡献为 $F(c)$。像集上的和遂等于 $(\sum_{t\in S}G(t))/D=0$。这里沿用 Lean 中除以零为零的约定，故 $D=0$ 时同一计算仍成立。 [Lean 源码](/?file=src%2FLib%2FGaloisRep%2FPseudocharacter%2FFibreSum.lean&view=source&end=198#L193)

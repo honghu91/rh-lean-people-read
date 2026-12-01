@@ -1,4 +1,4 @@
-# 抽象赋有限 Galois 群的对应、嵌入与限制
+# 抽象预有限 Galois 群的对应、嵌入与限制
 
 ### L13 类型类实例 L13
 
@@ -38,7 +38,7 @@ $\Omega$ 本身代数闭。它在 $\mathbb Q$ 上代数，故由塔式性质，�
 
 ### L55 continuous_of_equivariant_emb
 
-给 $\Omega$ 取离散拓扑。忠实作用把 $\Gamma$ 连续单射到函数空间 $\Omega^\Omega$，坐标为 $g\mapsto gx$，由 L43 连续。因源紧、目标 Hausdorff，这是闭嵌入。只须验证 $\varphi$ 和各坐标复合后连续。对固定 $x$，$g\mapsto g\,j(x)$ 局部常值，且由 $j(\varphi(g)x)=g\,j(x)$ 和 $j$ 单射，$g\mapsto\varphi(g)x$ 在相同邻域中恒定，故连续。 [Lean 源码](/?file=src%2FLib%2FClassField%2FPlaces%2FProfiniteGalois.lean&view=source&end=59#L55)
+设 $j:\Omega\hookrightarrow\Omega'$ 为域嵌入，$\varphi:\Gamma'\to\Gamma$ 与作用相容。给 $\Omega$ 离散拓扑。忠实作用将 $\Gamma$ 连续单射到函数空间 $\Omega^\Omega$，坐标为 $g\mapsto gx$，由 L43 连续。源紧、目标 Hausdorff，故为闭嵌入。于是只需验证 $\varphi$ 与各坐标复合连续。对固定 $x$，$g\mapsto g\,j(x)$ 局部常值。由 $j(\varphi(g)x)=g\,j(x)$ 与 $j$ 的单射性，$g\mapsto\varphi(g)x$ 在相同邻域中恒定，故连续。 [Lean 源码](/?file=src%2FLib%2FClassField%2FPlaces%2FProfiniteGalois.lean&view=source&end=59#L55)
 
 ### L63 toAlgAut_surjective
 

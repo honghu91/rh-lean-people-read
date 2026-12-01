@@ -37,7 +37,7 @@ $$
 
 设 $g$ 为阿代尔酉群元素，$\Gamma=Xg_0X^{-1}$ 是其 $J$ 坐标。取到赋范域 $K$ 的连续环同态 $f:\mathbb A_E\to K$，以及 $e\in\mathbb A_E$，满足 $f(e)=f(\bar e)=0$。设 $\iota=f|_E$。考虑有理矩阵 $A$ 和阿代尔矩阵 $C$，沿着 $A_{\mathbb A}+eC\to\Gamma$ 的邻域滤子。由于 $f$ 连续且消去两种修正，相应矩阵对 $(\iota(A),\iota(A^*))$ 趋于 $(f(\Gamma),f(\Gamma^*))$。这里将两份矩阵分别映射，无需让 $f$ 与共轭交换。
 
-在极限处，$\Gamma^*J_{\mathbb A}\Gamma=J_{\mathbb A}$ 给出 $Q=N$，其经 $f$ 后的值为 $(\iota(c)1-f(\Gamma^*))\iota(J)$。若 $\iota(c)$ 不是 $f(\Gamma^*)$ 的特征值，该矩阵可逆。例外只有有限个 $c$，因为特征多项式的根集有限，且域嵌入 $\iota$ 单射。对其余 $c$，矩阵逆在这一点连续，故 Cayley 公式中的 $1-DN$ 趋于零。于是 $f(M_{\mathbb A})\to f(\Gamma)$。最后用 $f(X)$ 作换坐标，得到 Cayley 映射在 $f$ 所读分量上趋于 $f(g_0)$。 [Cayley 矩阵的公式](#l19-spacecayleymap)
+在极限处，$\Gamma^*J_{\mathbb A}\Gamma=J_{\mathbb A}$ 给出 $Q=N$，其经 $f$ 后的值为 $(\iota(c)1-f(\Gamma^*))\iota(J)$。若 $\iota(c)$ 不是 $f(\Gamma^*)$ 的特征值，该极限矩阵可逆。例外只有有限个 $c$，因为特征多项式的根集有限，且域嵌入 $\iota$ 单射。对其余 $c$，映射后的行列式趋于非零值，因此原矩阵 $Q$ 最终也可逆，取逆与 $\iota$ 相容。由矩阵逆的连续性，Cayley 公式中的 $1-DN$ 经映射后趋于零。于是 $f(M_{\mathbb A})\to f(\Gamma)$。最后用 $f(X)$ 换坐标，得到 Cayley 映射在 $f$ 所读分量上趋于 $f(g_0)$。 [Cayley 矩阵的公式](#l19-spacecayleymap)
 
 [Lean 源码](/?file=src%2FLib%2FAdelic%2FLandherr%2FWeakApprox.lean&view=source&end=40#L26)
 

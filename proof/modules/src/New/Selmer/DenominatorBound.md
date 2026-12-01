@@ -2,9 +2,9 @@
 
 ### L26 exists_cycChar_pow_sub_one_dvd
 
-要选 $\gamma\in G_E$，使 $0<a<D.t$ 时 $\chi_\ell(\gamma)^a-1$ 都整除同一个 $\ell^h$，且 $h\le v_\ell(D.\mathrm{chosenGroupOrder})$。若 $\ell>D.h_2^2$，取模 $\ell$ 的圆分特征等于 $\mathbb F_\ell^\times$ 生成元的惯性元素。惯性固定导子所需的与 $\ell$ 互素的单位根，故此元素属于 $G_E$。由 $a<D.t<\ell-1$，其 $a$ 次幂模 $\ell$ 不等于 $1$，于是相减为单位，取 $h=0$。 [Lean 源码 · 大素数](/?file=src%2FNew%2FSelmer%2FDenominatorBound.lean&view=source&end=36#L23)
+要选 $\gamma\in G_E$ 与 $h\le v_\ell(D.\mathrm{chosenGroupOrder})$，使 $0<a<D.t$ 时 $\chi_\ell(\gamma)^a-1$ 整除同一个 $\ell^h$。若 $\ell>D.h_2^2$，在 $\ell$ 上方取惯性元素，使它的模 $\ell$ 圆分特征值生成 $\mathbb F_\ell^\times$。数据的圆分导子小于 $\ell$，因此与 $\ell$ 互素，惯性固定其单位根，从而固定 $E$。由数据的大小界，$a<\ell-1$，故该生成元的 $a$ 次幂不为 $1$。相减得到 $\mathbb Z_\ell$ 的单位，取 $h=0$。 [指定模素数圆分值的惯性元素](/proof/notes?file=src%2FLib%2FCyclotomic%2FKolyvagin%2FComponentBound.lean#l44-exists_inertia_cycchar_eq) · [Lean 源码 · 大素数](/?file=src%2FNew%2FSelmer%2FDenominatorBound.lean&view=source&end=36#L23)
 
-若 $\ell\le D.h_2^2$，选一个避开 $\ell$ 的指定分歧位点，取该处 Frobenius。圆分特征值由此位点的范数给出。指定素数的幂减一整除 $D.\mathrm{chosenGroupOrder}$，所以在 $\mathbb Z_\ell$ 中也整除 $\ell^{v_\ell(D.\mathrm{chosenGroupOrder})}$。取该赋值为 $h$ 即可。 [Lean 源码 · 小素数](/?file=src%2FNew%2FSelmer%2FDenominatorBound.lean&view=source&end=40#L36)
+若 $\ell\le D.h_2^2$，取一个不在 $\ell$ 上方的选定位点 $w$，其剩余域大小等于指定素数 $g_i$。取该位点的算术 Frobenius，其圆分值为 $g_i$。因 $1\le a\le D.rD.t$，$g_i^a-1$ 整除 $D.\mathrm{chosenGroupOrder}$。在 $\mathbb Z_\ell$ 中该群阶与 $\ell^{v_\ell(D.\mathrm{chosenGroupOrder})}$ 相差一个单位，取 $h=v_\ell(D.\mathrm{chosenGroupOrder})$ 即可。 [避开系数素数的选定位点](/proof/notes?file=src%2FNew%2FSelmer%2FAptTuples.lean#l33-exists_chosen_notmem_placesdividing) · [群阶整除公式](/proof/notes?file=src%2FNew%2FSelmer%2FAptTuples.lean#l15-g_pow_sub_one_dvd_chosengrouporder) · [Lean 源码 · 小素数](/?file=src%2FNew%2FSelmer%2FDenominatorBound.lean&view=source&end=40#L36)
 
 [Lean 源码](/?file=src%2FNew%2FSelmer%2FDenominatorBound.lean&view=source&end=40#L26)
 
@@ -19,7 +19,7 @@ $$
 
 应用 Gram 行列式引理，足以对每个非零生成提升构造一个在生成提升上逐点为标量的算子，证明它在指定提升上的本征值范数下界，并证明它对投影后测试形式的配对整性。 [分母条件](/proof/notes?file=src%2FNew%2FSelmer%2FFitTwists.lean#l50-denominatorle) · [Lean 源码 · 约化到算子估计](/?file=src%2FNew%2FSelmer%2FDenominatorBound.lean&view=source&end=59#L42) · [Gram 行列式引理](/proof/notes?file=src%2FNew%2FSelmer%2FDeterminantBound.lean#l111-norm_gram_det_le_of_operators)
 
-**固定标签和有限个特征系统。** 固定待保留的生成提升及其标签 $c$。$c$ 的幂等算子消去其他标签，其余生成提升是相应 Hecke 同型空间的特征向量。固定一个容纳这些特征系统的基底层，并对它们使用归一化 Galois 表示 $N_x$。整格保证其特征多项式系数为整。将所有 $N_x(g)$ 均有根 $1$ 的特征系统组成集合 $\mathcal S$。提升的迹是扭转行的迹加上 Tate 字符串，故归一化后含平凡字符，属于 $\mathcal S$。 [Lean 源码 · 标签和基底层](/?file=src%2FNew%2FSelmer%2FDenominatorBound.lean&view=source&end=83#L60) · [基底层的构造与局部惯性条件](/proof/notes?file=src%2FNew%2FSelmer%2FBaseLevelOfLabel.lean#l23-exists_baselevel)
+**固定标签和特征系统。** 固定待保留的非零生成提升及其标签 $c$。标签 $c$ 的幂等算子消去其他标签。留下的生成提升各在一个 Hecke 同型空间内。固定一个容纳这些形式的基底层，在其有限多个特征系统上记归一化 Galois 表示为 $N_x$。稳定格给出各特征多项式的系数整性。令 $\mathcal S$ 为对所有 $g$、$N_x(g)$ 的特征多项式都以 $1$ 为根的特征系统集合。生成提升的归一化迹为扭转行的迹加 Tate 字符串。对 $g$ 的各次幂使用同一公式，特征多项式分解出相应的 Tate 因子，其中含平凡字符。所以这些提升的特征系统属于 $\mathcal S$。 [由幂迹得到特征多项式分解](/proof/notes?file=src%2FLib%2FGaloisRep%2FPseudocharacter%2FFibreSum.lean#l70-charpoly_eq_mul_of_trace_pow_add) · [Lean 源码 · 标签和基底层](/?file=src%2FNew%2FSelmer%2FDenominatorBound.lean&view=source&end=83#L60) · [基底层的构造与局部惯性条件](/proof/notes?file=src%2FNew%2FSelmer%2FBaseLevelOfLabel.lean#l23-exists_baselevel)
 
 **区分缺少根 $1$ 的特征系统。** 取有限支撑的正规化线性组合，令 $b_x$ 为它作用于矩阵差 $N_x(g)-1$ 所得的行列式。对于 $x\notin\mathcal S$，有某个 $g$ 使 $N_x(g)-1$ 可逆。向正规化量加入该矩阵差的一个非零固定倍数再乘整数参数，行列式是参数的多项式，最高项系数非零。先前已非零的有限多个行列式的常数项非零，因此可同时避开各自有限的坏参数。对有限个 $x$ 归纳，可使所有 $x\notin\mathcal S$ 的 $b_x\ne0$。取以这些 $b_x$ 为根的有限乘积多项式，清去系数的分母，得到整多项式 $P$。它的常数项非零，因为各 $b_x$ 都非零。这样 $P(b_x)\ne0$ 就保证 $x\in\mathcal S$。 [Lean 源码 · 同时选择正规化量和多项式](/?file=src%2FNew%2FSelmer%2FDenominatorBound.lean&view=source&end=97#L82)
 

@@ -74,10 +74,10 @@ $x\in\widehat O_E$ 保证 $v$ 分量的赋值至多 $1$。用 L63 赋值等价�
 
 ### L114 exists_openNormalSubgroup_apply_eq
 
-令坏集合 $B=\{(g,y):f(g,y)\ne f(1,y)\}$。因 $X$ 离散，互异关系闭，两函数连续，故 $B$ 闭。$Y$ 紧，投影到 $\Gamma$ 仍闭，而 $1$ 不在其像中。因此像的补集是 $1$ 的开邻域。赋有限群的开正规子群构成单位邻域基，取一个包含于这个开邻域的 $U$，就对全部 $u\in U$ 和 $y$ 有所求等式。 [Lean 源码](/?file=src%2FLib%2FClassField%2FPlaces%2FUnramifiedCharacters.lean&view=source&end=119#L114)
+令 $B=\{(g,y):f(g,y)\ne f(1,y)\}$。由于 $X$ 离散，互异关系是闭集，而两个取值映射连续，故 $B$ 闭。$Y$ 紧，所以 $B$ 在 $\Gamma$ 中的投影也是闭集，且不含 $1$。其补集是 $1$ 的开邻域。profinite 群的开正规子群构成单位元的邻域基，取 $U$ 包含于这个开邻域，便对所有 $u\in U$ 和 $y$ 有所求等式。 [Lean 源码](/?file=src%2FLib%2FClassField%2FPlaces%2FUnramifiedCharacters.lean&view=source&end=119#L114)
 
 ### L124 existsUnique_unramified_char
 
-令 $q$ 为剩余域基数，$d$ 为 $r\in\mathbb Q/\mathbb Z$ 的加法阶，取正整数 $N=q^d-1$。$q$ 在 $A$ 中赋值小于 $1$，故 $N$ 的赋值为 $1$。因而模 $N$ 圆分特征在惯性上平凡，且将 $\phi$ 送到 $q\bmod N$。若该像的阶为 $a$，则 $q^a\equiv1\pmod N$；由 $q^d-1\mid q^a-1$ 可得 $d\mid a$（以 $a$ 除以 $d$，余数 $b$ 有 $0\le b<d$，若 $b>0$，则 $0<q^b-1<q^d-1$）。因此在此像生成的循环子群中可将它送到 $r$，并由 $\mathbb Q/\mathbb Z$ 可除性经 `QZ.exists_extend` 延拓到整个单位群。与连续的模 $N$ 圆分特征复合，得到连续非分歧特征，且在 $\phi$ 处取 $r$。
+令 $q$ 为剩余域基数，$d$ 为给定值 $r\in\mathbb Q/\mathbb Z$ 的加法阶。取 $N=q^d-1>0$。$q$ 在 $A$ 中赋值小于 $1$，故 $N$ 的赋值为 $1$。所以模 $N$ 圆分特征在惯性上平凡，并将算术 Frobenius $\phi$ 送至 $q\bmod N$。设这个像的阶为 $a$，则 $q^a\equiv1\pmod N$。将 $a$ 除以 $d$，余数 $b$ 满足 $0\le b<d$，并由 $q^d\equiv1\pmod N$ 得 $q^b\equiv1\pmod N$。若 $b>0$，则 $0<q^b-1<q^d-1$，矛盾。故 $d\mid a$。所以在该像生成的循环子群上有将其生成元送到 $r$ 的同态。由 $\mathbb Q/\mathbb Z$ 的可除性，用 `QZ.exists_extend` 延拓到整个单位群。与连续的模 $N$ 圆分特征复合，得到惯性上平凡且在 $\phi$ 处取 $r$ 的连续特征。 [圆分特征在惯性上平凡](/proof/notes?file=src%2FLib%2FClassField%2FPlaces%2FCyclotomicCharacter.lean#l84-cyccharmod_of_mem_inertiagroup) · [Frobenius 在圆分特征下的像](/proof/notes?file=src%2FLib%2FClassField%2FPlaces%2FCyclotomicCharacter.lean#l81-isfrobmem_ker_cyccharmod_iff)
 
-若两连续非分歧特征在 $\phi$ 上相同，则它们在 $\phi$ 的各幂及惯性上相同。由 Frobenius 的生成性质，这些元素生成稠密子群。目标离散，所以等值集闭，两个特征必处处相等。 [Lean 源码](/?file=src%2FLib%2FClassField%2FPlaces%2FUnramifiedCharacters.lean&view=source&end=136#L124)
+若两个连续非分歧特征在 $\phi$ 相同，则在 $\phi$ 的幂及惯性上也相同。这些元素由 Frobenius 的生成性质生成稠密子群。目标离散，因此两特征的等值集闭，故它们处处相同。 [Frobenius 与惯性的生成性质](/proof/notes?file=src%2FLib%2FClassField%2FPlaces%2FLocalFrobenius.lean#l81-islocalgaloisfrobenius_spec) · [Lean 源码](/?file=src%2FLib%2FClassField%2FPlaces%2FUnramifiedCharacters.lean&view=source&end=136#L124)

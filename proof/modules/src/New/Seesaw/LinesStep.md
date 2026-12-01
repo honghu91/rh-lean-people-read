@@ -8,7 +8,7 @@
 
 ### L17 Grading.IsAdaptedAt.ideleLogVal_add_rev_nonpos
 
-设 $\beta$ 是 $x$ 处的适应基弦对角元。因为该适应基与 $V.x_{\!f}x$ 只差整可逆换基，对应的 Gram 矩阵整。取第 $i$ 个弦向量与对向 $i^{\rm rev}$ 的 Gram 元素。若 $i\ne i^{\rm rev}$，原 Gram 元素为 $1$，故
+设 $E$ 稳定非分歧，$N=\pi\bar\pi$ 是沿 $P$ 分裂的平方自由层。若弦长 $s$ 为奇数，假设不存在有限 Bessel 元 $n$ 和 $w\in P$，使共轭后有 $(nx)^{-1}K_w(X)(nx)\subseteq K_w(V)$，其中小群通过分级嵌入。设 $\beta$ 为 $x$ 处适应基的弦对角元。该基与 $V.x_{\!f}x$ 相差一个整可逆换基，故 Gram 矩阵整。取第 $i$ 个弦向量与对向 $i^{\rm rev}$ 的 Gram 元素。若 $i\ne i^{\rm rev}$，原 Gram 元素为 $1$，因而 [平方自由分裂层的定义](/proof/notes?file=src%2FNew%2FSeesaw%2FLatticeAndTorsionDefs.lean#l58-issplitsquarefree)
 
 $$
 \ell_w(\beta_i)+\ell_{\bar w}(\beta_{i^{\rm rev}})\le0.
@@ -38,7 +38,7 @@ $$
 
 ### L57 Grading.HasNearLines.step
 
-设旧弦长 $s$，新弦长 $s'=s-1$。旧、新尺度指数为 $m,m'$，满足 $m=m'$ 当 $s$ 为奇数，$m=m'+1$ 当 $s$ 为偶数。写 $A=a/\bar a$，且分级常数 $c$ 的局部赋值等于 $a\bar a$ 的赋值。旧适应基 $B$ 的弦对角元 $\gamma_j$ 相对标准对角值，误差在 $Q\cup\bar Q$ 上至多为 $k$，在其余位点为零。任取新格的适应基 $B'$，弦对角元记为 $\gamma'_i$。 [Lean 源码 · 单步定理的尺度、模数和非零前提](/?file=src%2FNew%2FSeesaw%2FLinesStep.lean&view=source&end=64#L53)
+设旧弦长 $s$，新弦长 $s'=s-1$。旧、新尺度指数 $m,m'$ 满足 $m=m'$ 当 $s$ 为奇数，$m=m'+1$ 当 $s$ 为偶数。写 $A=a/\bar a$。分级常数 $c$ 的局部赋值等于 $a\bar a$ 的赋值。旧适应基 $B$ 的弦对角元 $\gamma_j$ 相对标准尺度的赋值误差在 $Q\cup\bar Q$ 上至多为 $k$，在其余位点为零。任取新格的适应基 $B'$，记其弦对角元为 $\gamma'_i$。要证新格在尺度指数 $m'$ 下满足同一条件，只把误差限改为 $k+1$。 [弦赋值接近标准尺度的条件](/proof/notes?file=src%2FNew%2FSeesaw%2FEqualLinesOrbit.lean#l42-gradinghasnearlines) · [Lean 源码 · 单步定理的尺度、模数和非零前提](/?file=src%2FNew%2FSeesaw%2FLinesStep.lean&view=source&end=64#L53)
 
 **提取整矩阵。** 记 $F_x=V.x_{\!f}x_f$、$F_{x'}=V'.x_{\!f}x'_f$，并写 $T$ 为单步的弦频率矩阵。令 $g$ 为有限 Hom 空间上的酉作用，作用在矩阵上为 $L\mapsto x'_f L x_f^{-1}$。取 $M=bg$、$M'=\bar b^{-1}g$，则 $M(M')^*=1$。输入有限数据在 $b$ 乘标准格的平移下固定，因此经 $g$ 移动的数据在 $M$ 乘标准格的平移下固定。常数项非零，支持引理便给出标准 Hom 格中的整矩阵 $L$，使频率平移与 $M'L$ 相差一个在各负次数坐标消失的向量。这里 Hom 的次数是目标次数减源次数。该结论成立，因为常数项取的是正次数各向同性框架的零项，正次数框架经 Gram 对偶测试的正是负次数坐标。 [引用引理 · 非零有限零项的支持定理](/proof/notes?file=src%2FNew%2FSeesaw%2FEdgePair.lean#l46-zerotermfin_support) · [引用引理 · 正次数框架的 Gram 对偶投影](/proof/notes?file=src%2FLib%2FWeil%2FPeriods%2FUnfoldingStep.lean#l160-gradingexists_splitting_constterm) · [Lean 源码 · 应用支持定理并提取负次数矩阵元](/?file=src%2FNew%2FSeesaw%2FLinesStep.lean&view=source&end=82#L70)
 

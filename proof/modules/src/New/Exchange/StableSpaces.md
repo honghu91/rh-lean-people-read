@@ -22,7 +22,7 @@ $$
 y=k^{-1}x m+t k^{-1}(Z-xm).
 $$
 
-于是 $y$ 本原，且小平移不变性和相配列数据的右作用公式给 $\Psi(y)=\chi(\det m)^{-1}\Psi(k^{-1}x)$。另一方面 $p(Z)=r(Z)\chi(\det m)^{-1}$，其模为 $r(Z)$。因此对每个 $k,y$，
+于是 $y$ 整，又因 $sd=s$，有 $sky=m$。所以 $m^{-1}sk$ 是整左逆，$y$ 本原。小平移不变性和相配列数据的右作用公式给 $\Psi(y)=\chi(\det m)^{-1}\Psi(k^{-1}x)$。另一方面 $p(Z)=r(Z)\chi(\det m)^{-1}$，其模为 $r(Z)$。因此对每个 $k,y$，
 
 $$
 \Psi(k^{-1}x)p(dky)=|p(dky)|\Psi(y).
@@ -44,6 +44,6 @@ $$
 
 若 $\Lambda(S_0)\ne0$，由于整参数的剪切保持 $S_0$，用单条目整剪切得到 $\psi(T_{ij}a)=1$ 对所有 $a\in\mathcal O$ 成立，故 $T$ 每项整。当 $\overline T$ 可逆时，$T$ 本原，原假设给 $\Lambda(S_0)=0$。当 $\overline T$ 不可逆时，$\Lambda(U)$ 是 $\Lambda(S_0)$ 乘行列式角色在该频率的矩阵 Gauss 和。其 Fourier 变换只支持于可逆矩阵，故为零。因此所有指定的系数都消去 $U$，从而 $U\in P$。[矩阵 Gauss 和的支撑](/proof/notes?file=src%2FLib%2FWeil%2FGaussSum%2FLocalHomUnit.lean#l73-matrix_gauss_sum) · [Lean 源码 · 构造有限和并消去系数](/?file=src%2FNew%2FExchange%2FStableSpaces.lean&view=source&end=80#L57)
 
-接着把 $U$ 沿标量 $-\varpi^{-1}$ 平移，记 $p(y)=U(-\varpi^{-1}y)\in P$。若某个求和项非零，令 $Z=-\varpi^{-1}y-\varpi^{-2}L\widetilde r sy$、$m=sZ=-\varpi^{-1}sy$，其中用到 $sL=0$。此时 $Z$ 整，$m$ 与 $r$ 可逆，且 $y=L\widetilde r m-\varpi Z$。因此 $y$ 整，$L'y$ 在剩余环上的约化等于 $r\overline m$。该项的角色系数 $\eta(\det r)\chi(\det m)^{-1}$ 正等于 $\chi(\det L'y)^{-1}$。故 $p(y)$ 等于 $\Psi_{L'}(y)$ 乘以非零项的自然数计数。取 $x=L-\varpi K$，有 $L'x=I$，此处 $r=I$ 的项确实非零。L29 遂给所有相配列数据都属于 $P$。[Lean 源码 · 平移后按非零项计数](/?file=src%2FNew%2FExchange%2FStableSpaces.lean&view=source&end=88#L68)
+沿标量 $-\varpi^{-1}$ 平移 $U$，记 $p(y)=U(-\varpi^{-1}y)\in P$。若某个求和项非零，令 $Z=-\varpi^{-1}y-\varpi^{-2}L\widetilde r sy$、$m=sZ=-\varpi^{-1}sy$，其中用到 $sL=0$。此时 $Z$ 整，$m$ 与 $r$ 可逆，且 $y=L\widetilde r m-\varpi Z$。因此 $y$ 整，$L'y$ 的约化等于 $r\overline m$。该项的角色系数 $\eta(\det r)\chi(\det m)^{-1}$ 等于 $\chi(\det L'y)^{-1}$。故 $p(y)$ 等于 $\Psi_{L'}(y)$ 乘以非零项的自然数计数。取 $x=L-\varpi K$，有 $L'x=I$。此处取 $r=I$ 得 $Z=K$ 和 $m=I$，所以这一项非零。标准列数据的生成引理于是给出 $\Psi\in P$。 [从一个标准列数据生成相配数据](/proof/notes?file=src%2FNew%2FExchange%2FStableSpaces.lean#l29-partner_mem_of_stdcoldatum) · [Lean 源码 · 平移后按非零项计数](/?file=src%2FNew%2FExchange%2FStableSpaces.lean&view=source&end=88#L68)
 
 [Lean 源码](/?file=src%2FNew%2FExchange%2FStableSpaces.lean&view=source&end=88#L57)

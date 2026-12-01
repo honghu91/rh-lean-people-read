@@ -45,7 +45,7 @@ $$
 
 ### L40 Data.w_le_two_mul_b
 
-对 $j\le2m$，依次使用两条上界，得到 $w_j(v)\le w(v)+x^{42}\le2b$。 [Lean 源码 · 串接两条上界](/?file=src%2FNew%2FData%2FWeights.lean&view=source&end=41#L39)
+对 $j\le2m$，先用提升权与名义权的差值上界，再用名义权的上界，得到 $w_j(v)\le w(v)+x^{42}\le2b$。 [提升权的加性误差](/proof/notes?file=src%2FNew%2FData%2FWeights.lean#l36-dataw_le_nominalweight_add) · [加上误差后的名义权上界](/proof/notes?file=src%2FNew%2FData%2FWeights.lean#l25-datanominalweight_add_le) · [Lean 源码 · 串接两条上界](/?file=src%2FNew%2FData%2FWeights.lean&view=source&end=41#L39)
 
 ### L43 零号提升权的上界
 

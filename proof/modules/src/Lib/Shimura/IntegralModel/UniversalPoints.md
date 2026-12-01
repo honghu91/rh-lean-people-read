@@ -96,7 +96,7 @@ exists_ball_family 将 $a$ 的周期数据放进某个球上的解析族，并�
 
 先设 $s=u$。由 L178，模型的底对象及记录的全部点相同。对底对象的恒等同态用 exists_matrix_of_hom 得 $z\in\mathrm{GL}_n(E)$，它共轭反射、保持 Riemann 形式，并将两个一致化比较为沿 $z$ 的作用。记 $k=b.x^{-1}za.x$。torsionPoint_comp 说明在扭类上比较是乘 $k$。全级单射性使 $k$ 和 $k^{-1}$ 保持整向量，逐个试标准基得两者逐项整。由极化形式的等式和非退化迹配对，两个极化矩阵经 $z$ 共轭相符。结合它们的框架等式，得 $k$ 的标量框架条件可取有理比例 $1$，故 $k\in GU$。
  
-全级标记使 $k$ 固定被 $\mathfrak N$ 杀掉的扭类，积点的非零标记使它固定被 $\mathfrak m$ 杀掉的非零扭类，零类也固定。对任一级参数 $d$，将这一点用于 $d^{-1}e_j$ 的类，得到 $(k-I)e_j$ 逐项属于 $d\widehat O_E$。于是 $k\in K(\mathfrak N)\cap K(\mathfrak m)$。最后，$P_i$ 在积上的像相同，沿 $z$ 比较一致化后，这等价于 $zP_i-P'_i$ 落入目标的框架格。合并即为所求 IsLevelIso。
+全级标记使 $k$ 固定被 $\mathfrak N$ 杀掉的扭类。纤维幂以每个非零 $\mathfrak m$ 扭类为一个坐标指标，因此积点相等使 $k$ 固定每一个这样的类，零类也自动固定。对任一级参数 $d$，在 $d^{-1}e_j$ 的扭类上使用固定性，得到 $(k-I)e_j$ 逐项属于 $d\widehat O_E$，故 $k\in K(\mathfrak N)\cap K(\mathfrak m)$。最后，各 $P_i$ 的像相等，沿 $z$ 比较一致化后，等价于差 $zP_i-P'_i$ 在目标框架格中。合并得到 IsLevelIso。
  
 反过来，给定 $z$ 满足上述级、反射及格条件。级条件给出整性以及逆矩阵的比例 $1$ 框架。用 exists_isogeny 得整数环线性的同源，它保持 Picard 类、比较两一致化，并在扭类上作用为 $k$。若 $k-I$ 逐项被 $d$ 整除，$k$ 固定所有 $d$ 扭类，因为 $(k-I)v$ 是某个整矩阵作用于整向量 $dv$。对 $d=\mathfrak N$ 得级点相容，再由 eq_of_hom 的刚性结论得底对象相等且同源与族映射相容。对 $d=\mathfrak m$ 得积中的扭点分量一致，格条件使所有 $P_i$ 分量一致。由 L178 得 $s=u$。 [Lean 源码](/?file=src%2FLib%2FShimura%2FIntegralModel%2FUniversalPoints.lean&view=source&end=232#L196)
 
@@ -134,7 +134,7 @@ GraphClosure 的定义给出到各纤维幂的积的闭嵌入。各因子满足 
 
 ### L266 UniversalFamily.fibrePower_spec
 
-被 $1$ 杀掉的非零挠类组成空类型，所以只剩 $\nu$ 个阿贝尔族因子。归纳构造有限积，零个因子的结构映射为恒等，每加入一个因子就沿原积底变换该阿贝尔概形的光滑映射。相对维数相加，故积到通用底的光滑相对维数为 $\nu\,\mathrm{abelianDim}$。再与通用底的光滑映射复合，得题设维数。
+被 $1$ 杀掉的非零挠类组成空类型，只剩 $\nu$ 个阿贝尔族因子。归纳构造有限积，零个因子的结构态射为恒等。每加入一个因子，都沿原积基变换该阿贝尔概形的光滑态射。相对维数相加，积在通用底上光滑，相对维数为 $\nu\,\mathrm{abelianDim}$。再复合通用底到 $R$ 的光滑态射，所得相对维数为 $|D.\mathrm{Index}|-1+\nu\,\mathrm{abelianDim}$。
  
 通用底的模型复点稠密。对任一这样的底点及其纤维上的复点，逐坐标用模型一致化的满射性选择原像。把这些原像用作 $P_i$，L178 和 L244 说明所得 datumPoint 是选定的纤维点。由光滑映射上的逐纤维稠密性引理，所有 datumPoint 在总空间稠密。
  

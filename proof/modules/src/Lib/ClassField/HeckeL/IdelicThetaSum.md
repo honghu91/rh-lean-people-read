@@ -42,7 +42,7 @@ $\widehat O_K$ 开且紧，因此闭。有限分量条件为此开闭集在连�
 
 ### L62 exists_abs_sub_thetaSum_le
 
-令 $j$ 为 $K$ 在全阿代尔中的加法对角嵌入，并令 $D=[K:\mathbb Q]>0$。用 `exists_hasFundDomain` 取体积为 $1$ 的基本域 $F$，包含在无穷部分的闭球 $\overline B(0,R)$ 与 $\widehat O_K$ 的乘积中，其中 $R>0$。该格子 $j(K)$ 离散。忘却单位结构给主伊代尔到 $j(K)$ 的连续单射，故主伊代尔也离散。记
+设 $0<r<1$。令 $j$ 为 $K$ 在全阿代尔中的加法对角嵌入，$D=[K:\mathbb Q]>0$。取体积为 $1$ 的基本域 $F$，包含在无穷部分的闭球 $\overline B(0,R)$ 与 $\widehat O_K$ 的乘积中，其中 $R>0$。该格子 $j(K)$ 离散。忘却单位结构给主伊代尔到 $j(K)$ 的连续单射，故主伊代尔也离散。记 [阿代尔的基本域](/proof/notes?file=src%2FLib%2FAdelic%2FAdeles%2FRationalPoints.lean#l92-exists_hasfunddomain)
 $$
 B_\rho=\{x:\|x_\infty\|<\rho,\ d x_f\in\widehat O_K\}.
 $$

@@ -114,7 +114,7 @@ $$
 
 ### L158 Filling.le_genIndex_det_of_fixesNormAtLeast
 
-设 $k\in K$ 的剩余矩阵满足 $\mathrm{Agrees}$。设两条整线性形式 $\ell_1,\ell_2$ 都消灭 $X$ 与 $kX$，记 $\delta$ 为它们在 $z,kz$ 上的两行两列配对行列式，按源码中共轭转置的次序取值。假设 $\delta$ 是伊代尔。若某组位点 $A$ 的范数乘积至少为 $x$，且在每个 $p\in A$ 剩余矩阵固定 $F$ 的跨度内一个非零向量，证明 $x\le[\delta]$。可用两形式作为行的配对矩阵计算，行列式共轭不改变广义指数。 [Lean 源码 · 整配对矩阵和所选位点](/?file=src%2FNew%2FFilling%2FBoxPartition.lean&view=source&end=170#L158)
+设 $k\in K$ 的剩余矩阵满足 $\mathrm{Agrees}$。设两条整线性形式 $\ell_1,\ell_2$ 都消灭 $X$ 与 $kX$，记 $\delta$ 为它们在 $z,kz$ 上的两行两列配对行列式，按源码中共轭转置的次序取值。假设 $\delta$ 是伊代尔。若一组选定位点或其共轭组成的位点集 $A$ 的范数乘积至少为 $x$，且在每个 $p\in A$ 剩余矩阵固定 $F$ 的跨度内一个非零向量，证明 $x\le[\delta]$。可用两形式作为行的配对矩阵计算，行列式共轭不改变广义指数。 [Lean 源码 · 整配对矩阵和所选位点](/?file=src%2FNew%2FFilling%2FBoxPartition.lean&view=source&end=170#L158)
 
 固定 $p\in A$，以 $K_p$ 表示 $k$ 在该处的约化。假定最后两列的配对行列式在该处非零。任意共有向量 $F\xi=K_pF\eta$ 与两形式配对时，只有 $z,K_pz$ 的系数留下。可逆的两行两列矩阵迫使 $\xi_o=\eta_o=0$。将证明按框架指标从大到小归纳，目标是每个共有向量的 $\xi_a$ 都为零。 [Lean 源码 · 归纳起点及末坐标消去](/?file=src%2FNew%2FFilling%2FBoxPartition.lean&view=source&end=183#L174)
 
@@ -225,7 +225,7 @@ $xRows(Z)$ 保留 $Z$ 的前 $o$ 行和全部列。对有理框架的内积矩�
 
 ### L353 Filling.pairInvariant
 
-取 $\gamma,\gamma'$ 的共同链接在 $X_0$ 的投影 $V$，置 $k=h_c^{-1}\gamma_fh_{c'}$，将 $L_c\cap V$ 的判别式、取 $a=1$ 的框架值指数和 $k$ 的饱和指数相乘。 [Lean 源码 · 三个因子的乘积](/?file=src%2FNew%2FFilling%2FBoxPartition.lean&view=source&end=354#L351)
+取链接相交且两端末坐标为零的部分，将它投影到第一份 $X_0$，记为 $V$。这两个链接分别对应 $\gamma,\gamma'$。置 $k=h_c^{-1}\gamma_fh_{c'}$，将 $L_c\cap V$ 的判别式、取 $a=1$ 的框架值指数和 $k$ 的饱和指数相乘。 [Lean 源码 · 三个因子的乘积](/?file=src%2FNew%2FFilling%2FBoxPartition.lean&view=source&end=354#L351)
 
 ### L357 Filling.termElem
 
@@ -301,7 +301,7 @@ $$
 
 ### L453 Filling.isBoxPartition_epsilon
 
-固定类 $c$。先证明对任意无穷位幺幂元组 $t=(t_v)_v$，存在一个有理 $u\in\mathcal U_c(g)$，使所有 $t_vu_{\infty,v}$ 的框架矩阵项绝对值至多 $b^{60o+91}$。按行指标从小到大处理有限个矩阵项。对角线及以下已满足界。要调第 $(a,j)$ 项且 $a<j$，选用上一节的单行 Eichler 变换，其形式只在 $f_j$ 取值 $-Nx$，其中 $x\in E$ 待选。若 $x$ 整，这个形式在类格上整。对 $f_j=z$ 的情形，格基中有 $z$ 坐标 $1/N$ 的向量，因子 $N$ 使它的取值仍整。 [Lean 源码 · 按行处理矩阵项和检查单行形式的整性](/?file=src%2FNew%2FFilling%2FBoxPartition.lean&view=source&end=467#L454)
+固定类 $c$。先证明对任意无穷位幺幂元组 $t=(t_v)_v$，存在一个有理 $u\in\mathcal U_c(g)$，使所有 $t_vu_{\infty,v}$ 的框架矩阵项绝对值至多 $b^{60o+91}$。按行指标从大到小处理这些矩阵项。对角线及以下已满足界。要调第 $(a,j)$ 项且 $a<j$，选用上一节的单行 Eichler 变换，其形式只在 $f_j$ 取值 $-Nx$，其中 $x\in E$ 待选。若 $x$ 整，这个形式在类格上整。对 $f_j=z$ 的情形，格基中有 $z$ 坐标 $1/N$ 的向量，因子 $N$ 使它的取值仍整。 [Lean 源码 · 按行处理矩阵项和检查单行形式的整性](/?file=src%2FNew%2FFilling%2FBoxPartition.lean&view=source&end=467#L454)
 
 在第 $v$ 处，右乘该 Eichler 元把 $(a,j)$ 项减去 $r_v\Phi_v(x)$，其中 $r_v=gN s_{v,j}/s_{v,a}\ne0$。其他列不动，第 $j$ 列在行 $>a$ 的项也不动，因为此前的框架矩阵是上三角幺幂矩阵。在归纳中已处理的项位于这些保持不变的位置。把希望消去的项除以 $r_v$，得到各无穷位的目标。阿代尔逼近引理取一个共同的整 $x$，各处误差至多 $(2f)^2|\Phi_v(\varpi)|$。用 $|s_{v,j}/s_{v,a}|\le1$、$g\le b^{22}$、$N\le b^{60n}$、$|\Phi_v(\varpi)|\le b$ 和 $2f\le b$，修正后的项绝对值至多 $b^{60o+91}$。 [数学证明 · 带整性约束的阿代尔逼近](/proof/notes?file=src%2FLib%2FAdelic%2FTransference%2FMassBasic.lean#l116-exists_rat_near_of_mem_differentideal) · [Lean 源码 · 换基后是一个单项列运算](/?file=src%2FNew%2FFilling%2FBoxPartition.lean&view=source&end=479#L468)
 

@@ -26,7 +26,7 @@ $\alpha:N'\to N$ 在 `pairAlg` 上逐点给出 $N'(B_{S,M})\to N(B_{S,M})$。沿
 
 ### L51 hodgeTateMap_scale
 
-$\operatorname{scale}(t)$ 来自测试对象的自然映射 $(a,m)\mapsto(a,tm)$。由 `mapExactFunctor_naturality`，限制到测试对后，它在第一变元的拉回可写成在形式系数上的缩放。该缩放与 `contractionPow h` 的复合由 `scaleModule_comp_contractionPow` 等于 $t^h$ 倍的原缩并幂。用结合律与 `comp_smul` 把 $t^h$ 提到整个类前，即得 $\lambda_h(\operatorname{scale}(t)x)=t^h\lambda_h(x)$。 [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FHodgeTate%2FHodgeTateMap.lean&view=source&end=55#L51)
+$\operatorname{scale}(t)$ 来自测试对象的自然映射 $(a,m)\mapsto(a,tm)$。由 `mapExactFunctor_naturality`，限制到测试对后，它在第一变元的拉回可写成在形式系数上的缩放。该缩放与 `contractionPow h` 的复合由 `scaleModule_comp_contractionPow` 等于 $t^h$ 倍的原缩并幂。用结合律与 `comp_smul` 把 $t^h$ 提到整个类前，即得 $\lambda_h(\operatorname{scale}(t)x)=t^h\lambda_h(x)$。 [缩并幂的缩放公式](/proof/notes?file=src%2FLib%2FPadicComparison%2FHodgeTate%2FHodgeTatePairs.lean#l133-hodgetatepairscalemodule_comp_contractionpow) · [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FHodgeTate%2FHodgeTateMap.lean&view=source&end=55#L51)
 
 ### L62 HodgeTatePair.cross
 
@@ -34,11 +34,11 @@ $\operatorname{scale}(t)$ 来自测试对象的自然映射 $(a,m)\mapsto(a,tm)$
 
 ### L72 HodgeTatePair.contractionPow_cup
 
-写 $\Lambda=\bigwedge_T M_{\rm test}$ 为形式系数，$D$ 为缩并 cocycle，$u_l$ 为其第 $l$ 个 Yoneda 幂后接次数零投影的类。对 $l$ 归纳。$l=0$ 时，命题是先楔积再投到次数零与先投影两个因子再相乘相同。对纯张量这是 `ExteriorAlgebra.algebraMapInv` 的乘法性，故对外积类也相同。
+写 $\Lambda=\bigwedge_T M_{\rm test}$ 为形式系数，$D$ 为缩并余循环，$u_l$ 为其第 $l$ 个 Yoneda 幂后接次数零投影的类。设 $x$ 为 $a$ 次类，$y$ 可取总 Ext 中的任意类。要证明楔积后接 $u_l$ 等于 $\sum_{h=0}^{l}\binom lh(-1)^{(a+h)(l-h)}(x u_h)\times(y u_{l-h})$，其中乘号表示外积后的标量系数乘法。对 $l$ 归纳。$l=0$ 时，先楔积再投到次数零等于先投影两个因子再相乘。对纯张量这是 `ExteriorAlgebra.algebraMapInv` 的乘法性，故对外积类也相同。
 
 归纳步在 $\Lambda\otimes\Lambda$ 上用一个取值于两份 $\Lambda\otimes\Lambda$ 的 cocycle $E$。对测试态射 $f$，两分量分别为 $D(f)\otimes\Lambda(f)$ 与 $\Lambda(f)\otimes D(f)$。把 $D$ 的 cocycle 恒等式分别代入两边，对纯张量展开即得 $E$ 的恒等式。把 $E$ 的扩张类接到 $x\mathbin{\mathrm{cup}}y$ 后，第一分量是 $(xD)\mathbin{\mathrm{cup}}y$，第二分量是 $(-1)^a x\mathbin{\mathrm{cup}}(yD)$。为验证这两式，将 $D$ 的逐对象分裂 $v\mapsto(0,v)$ 分别张量在两侧，它们提升恒等映射且自然性差额正是 $E$ 的对应分量。因此 `Cocycle.cohomClass_comp_eq_extClass` 识别相应的扩张类。第二分量还需把次数一的扩张越过次数 $a$ 的 $x$，由 `extClass_sign_comm` 得 $(-1)^a$。
 
-由缩并的分次 Leibniz 公式 `contraction_mul`，沿楔积拉回单次缩并，等于先取上述两分量，并在第二分量的第一因子施加外代数分次对合 $\sigma=\operatorname{scale}(-1)$，再相加后取楔积。由自然性和结合律，将余下的 $l$ 次缩并分别交给归纳假设。若额外一次作用于 $x$，其次数增为 $a+1$，原来的左侧缩并次数 $h$ 改为总次数 $j=h+1$，符号的指数 $(a+1+h)(l-h)$ 正是 $(a+j)(l+1-j)$。若额外一次作用于 $y$，左次数仍为 $j=h$。$\sigma$ 由 `scaleModule_comp_contractionPow` 在 $u_h$ 上给出 $(-1)^h$，故合并的符号指数为
+由缩并的分次 Leibniz 公式 `contraction_mul`，沿楔积拉回单次缩并，等于先取上述两分量，并在第二分量的第一因子施加外代数分次对合 $\sigma=\operatorname{scale}(-1)$，再相加后取楔积。由自然性和结合律，将余下的 $l$ 次缩并分别交给归纳假设。若额外一次作用于 $x$，其次数增为 $a+1$，原来的左侧缩并次数 $h$ 改为总次数 $j=h+1$，符号的指数 $(a+1+h)(l-h)$ 正是 $(a+j)(l+1-j)$。若额外一次作用于 $y$，左次数仍为 $j=h$。$\sigma$ 由 `scaleModule_comp_contractionPow` 在 $u_h$ 上给出 $(-1)^h$，故合并的符号指数为 [缩并的分次 Leibniz 公式](/proof/notes?file=src%2FLib%2FCohomology%2FDuality%2FContraction.lean#l525-contraction_mul)
 $$
 a+h+(a+h)(l-h)=(a+h)(l+1-h).
 $$
@@ -46,4 +46,4 @@ $$
 
 ### L110 hodgeTateMap_cup
 
-沿测试对限制 Hodge 类时，`Comparison.pull_cup` 说明乘积限制为两限制类的外积再后接楔乘，且次数由 $b+a=n$ 确定。将这些类放入总 Ext，后接 `contractionPow l`。应用 `contractionPow_cup`，第 $h$ 项的两个因子就是 $\lambda_h(x)$ 与 $\lambda_{l-h}(y)$，系数为 $\binom lh(-1)^{(a+h)(l-h)}$，从而得等式。 [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FHodgeTate%2FHodgeTateMap.lean&view=source&end=113#L110)
+沿测试对限制 Hodge 类时，`Comparison.pull_cup` 说明乘积限制为两限制类的外积再后接楔乘，且次数由 $b+a=n$ 确定。将这些类放入总 Ext，后接 `contractionPow l`。应用 `contractionPow_cup`，第 $h$ 项的两个因子就是 $\lambda_h(x)$ 与 $\lambda_{l-h}(y)$，系数为 $\binom lh(-1)^{(a+h)(l-h)}$。因此 $\lambda_l(x\wedge y)=\sum_{h=0}^l\binom lh(-1)^{(a+h)(l-h)}\lambda_h(x)\times\lambda_{l-h}(y)$。 [缩并幂的二项式展开](/proof/notes?file=src%2FLib%2FPadicComparison%2FHodgeTate%2FHodgeTateMap.lean#l72-hodgetatepaircontractionpow_cup) · [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FHodgeTate%2FHodgeTateMap.lean&view=source&end=113#L110)

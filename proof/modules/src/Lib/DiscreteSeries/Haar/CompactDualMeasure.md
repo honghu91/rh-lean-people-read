@@ -26,7 +26,7 @@ $$
 w_J(y)=\bigl(|\det J|\,|\det D_J(y)|^2\bigr)^{-N}.
 $$
 
-在 $\det D_J(y)\ne0$ 的坐标域上，这是拉回的群上微分形式的绝对 Jacobian。 [Lean 源码 · Cayley 密度的公式](/?file=src%2FLib%2FDiscreteSeries%2FHaar%2FCompactDualMeasure.lean&view=source&end=35#L33)
+在 $\det D_J(y)\ne0$ 的坐标域上，这个密度等于所拉回的群上微分形式的绝对 Jacobian。 [Cayley 对数微分的绝对行列式](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FHaar%2FCompactDualMeasure.lean#l128-abs_det_logderivu_cayleychart) · [Lean 源码 · Cayley 密度的公式](/?file=src%2FLib%2FDiscreteSeries%2FHaar%2FCompactDualMeasure.lean&view=source&end=35#L33)
 
 ### L39 sphereDensity
 
@@ -105,7 +105,7 @@ $$
 
 ### L112 cayleyChart_jacobian
 
-设局部形状为 $\Phi(p)=a\mathcal C_J(y(p))b$，其中 $a,b$ 为可逆矩阵，$b^*(\epsilon J)b=J'$，$\epsilon$ 是非零实数。设 $L=dy_p$，$e$ 为参数空间到实矩阵空间的线性坐标。写 $g=\mathcal C_J(y(p))$ 和 $X=D_J(y(p))^{-1}$。左因子在对数微分中消去，故
+设 $J'$ 也是 Hermitian 对合。设在 $p$ 附近，取值于 $U(J')$ 的映射写成 $\Phi(q)=a\mathcal C_J(y(q))b$，其中 $a,b$ 可逆、$b^*(\epsilon J)b=J'$，且 $\epsilon$ 为非零实数。假设 $L=dy_p$ 存在，$D_J(y(p))$ 可逆。记 $e$ 为参数空间到实矩阵空间的线性坐标，并写 $g=\mathcal C_J(y(p))$、$X=D_J(y(p))^{-1}$。左因子在对数微分中消去，故
 
 $$
 J'\Phi^{-1}d\Phi(v)
@@ -127,7 +127,7 @@ $$
 
 ### L135 Haar.lintegral_chart_rotate_le
 
-设 $\Phi$ 在可测集 $A$ 上单射，并在各点可微。设拉回的 $Jg^{-1}dg$ 在给定的保测线性坐标中具有绝对 Jacobian $w(p)$。对固定 $g\in U(J)$，使 $e^{it}g+I$ 奇异的 $t$ 必须使 $e^{it}$ 落在 $-g^{-1}$ 的有限谱中。这些实数 $t$ 构成零测集。用 Fubini 交换 $t,p$，对几乎每个 $t$，可在 $A$ 的一个全测度子集 $A_t$ 上取
+设 $\Phi$ 从有限维实赋范空间映至 $U(J)$，在可测集 $A$ 上单射且可微。设 $Jg^{-1}dg$ 的拉回在给定保测线性坐标中的绝对 Jacobian 为 $w(p)$。对固定 $g\in U(J)$，若 $e^{it}g+I$ 奇异，则 $e^{it}$ 在 $-g^{-1}$ 的有限谱内。对应的 $t$ 至多可数，因而是零测集。利用 Fubini 交换 $t,p$，对几乎每个 $t$，可在 $A$ 的可测全测度子集 $A_t$ 上取
 
 $$
 u(p)=\mathcal C_J^{-1}(e^{it}\Phi(p)).
@@ -135,7 +135,7 @@ $$
 
 $u$ 在 $A_t$ 上单射，因为 $\Phi$、旋转和逆图都单射。逆图由光滑的矩阵运算组成，所以 $u$ 在这些点可微。 [Lean 源码 · 用有限谱找出几乎处处可用的旋转和逆坐标](/?file=src%2FLib%2FDiscreteSeries%2FHaar%2FCompactDualMeasure.lean&view=source&end=151#L132)
 
-固定这样的 $t$。左乘常矩阵 $e^{it}I$ 保持 $Jg^{-1}dg$，而 $\Phi$ 的旋转等于 $\mathcal C_J\circ u$。由 L112，$w(p)$ 是 $w_J(u(p))$ 乘普通坐标换元的绝对 Jacobian。对单射 $u$ 应用面积公式，左侧积分化为 $u(A_t)\subseteq\mathcal D_J$ 上的 Cayley 密度积分。扩大到整个 $\mathcal D_J$，得到对任意 $f\ge0$，
+固定这样的 $t$。左乘常矩阵 $e^{it}I$ 保持 $Jg^{-1}dg$，而旋转后的 $\Phi$ 等于 $\mathcal C_J\circ u$。由 Cayley 复合的 Jacobian 公式，$w(p)$ 是 $w_J(u(p))$ 乘普通坐标变换的绝对 Jacobian。对单射 $u$ 应用面积公式，左侧积分化为 $u(A_t)\subseteq\mathcal D_J$ 上的 Cayley 密度积分。扩大到整个 $\mathcal D_J$，得到对任意 $f\ge0$ 的不等式 [含坐标复合的 Cayley Jacobian 公式](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FHaar%2FCompactDualMeasure.lean#l112-cayleychart_jacobian)
 
 $$
 \int_A^-\frac{w(p)}{V_N}f(e^{it}\Phi(p))\,dp
@@ -148,7 +148,7 @@ $$
 
 ### L163 lintegral_comp_le_haarU
 
-设双射 $\phi:U(J)\to U(J')$ 给为 $\phi(g)=agb$，且 $b^*(\epsilon J)b=J'$。对图 $\phi\circ\mathcal C_J$，L112 给出原来的密度 $w_J$。因此 L135 给出对几乎每个 $t$ 的旋转积分界。同时对 $J'$ 自己的 Cayley 图施加 L135，可以要求 $-t$ 也满足其旋转积分界。两条条件同时成立的 $t$ 存在，因为 $t\mapsto-t$ 保测。对第一条界取测试函数 $g'\mapsto f(e^{-it}g')$，再用第二条界，得到
+设双射 $\phi:U(J)\to U(J')$ 由 $\phi(g)=agb$ 给出，其中 $a,b$ 可逆、$\epsilon$ 为非零实数，且 $b^*(\epsilon J)b=J'$。复合图 $\phi\circ\mathcal C_J$ 的 Jacobian 仍为 $w_J$。旋转积分界对几乎每个 $t$ 成立。同时要求 $-t$ 对 $J'$ 自己的 Cayley 图也满足该积分界。由于 $t\mapsto-t$ 保持 Lebesgue 测度，两条件可同时成立。给第一条界取测试函数 $g'\mapsto f(e^{-it}g')$，旋转在左侧抵消。再用第二条界，得到 [Cayley 复合图的 Jacobian](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FHaar%2FCompactDualMeasure.lean#l112-cayleychart_jacobian) · [旋转后换元的积分界](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FHaar%2FCompactDualMeasure.lean#l135-haarlintegral_chart_rotate_le)
 
 $$
 \int_{U(J)}^- f(\phi(g))\,d\mu_J(g)
@@ -160,8 +160,8 @@ $$
 
 ### L173 measurePreserving_haarU
 
-逆映射为 $\phi^{-1}(g')=a^{-1}g'b^{-1}$，并满足 $(b^{-1})^*(\epsilon^{-1}J')b^{-1}=J$。对它应用 L163，得到反向积分不等式。于是 $\phi$ 保持所有非负可测测试函数的积分，也就是 $\phi_*\mu_J=\mu_{J'}$。 [Lean 源码 · 对双射及其逆分别应用积分界](/?file=src%2FLib%2FDiscreteSeries%2FHaar%2FCompactDualMeasure.lean&view=source&end=177#L171)
+逆映射为 $\phi^{-1}(g')=a^{-1}g'b^{-1}$，且 $(b^{-1})^*(\epsilon^{-1}J')b^{-1}=J$。对逆映射和测试函数 $f\circ\phi$ 应用积分界，得到反向不等式。因此 $\phi$ 保持非负可测测试函数的积分，即 $\phi_*\mu_J=\mu_{J'}$。 [双射的积分上界](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FHaar%2FCompactDualMeasure.lean#l163-lintegral_comp_le_haaru) · [Lean 源码 · 对双射及其逆分别应用积分界](/?file=src%2FLib%2FDiscreteSeries%2FHaar%2FCompactDualMeasure.lean&view=source&end=177#L171)
 
 ### L181 Cayley 测度是 Haar 测度
 
-坐标域上的密度连续有限，故可用可数个有限测度的集合覆盖。经可测嵌入推前，得到 $\sigma$ 有限测度 $\mu_J$。又在 $y=0$ 附近，分母可逆且密度严格为正，所以测度非零。对任意左平移，在 L173 中令右矩阵为 $I$，即证 $\mu_J$ 左不变。由左不变测度的 Haar 唯一性，$\mu_J$ 是 Haar 测度的正比例倍数。 [Lean 源码 · 证明 σ 有限、正性和左不变性，再用 Haar 唯一性](/?file=src%2FLib%2FDiscreteSeries%2FHaar%2FCompactDualMeasure.lean&view=source&end=189#L181)
+用同时限制坐标范数和密度大小的可数族覆盖坐标域，各集合的加权 Lebesgue 测度有限。可测嵌入将它们送到可测集，像外测度为零，故推前 $\mu_J$ 是 $\sigma$ 有限的。在 $y=0$ 附近分母可逆且密度严格为正，因此测度非零。对任意左平移，在保测公式中取右矩阵为 $I$，得 $\mu_J$ 左不变。由左不变测度的 Haar 唯一性，$\mu_J$ 是 Haar 测度的正倍数。 [Cayley 测度的保测公式](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FHaar%2FCompactDualMeasure.lean#l173-measurepreserving_haaru) · [Lean 源码 · 证明 σ 有限、正性和左不变性，再用 Haar 唯一性](/?file=src%2FLib%2FDiscreteSeries%2FHaar%2FCompactDualMeasure.lean&view=source&end=189#L181)

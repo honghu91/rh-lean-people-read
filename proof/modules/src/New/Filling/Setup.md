@@ -8,7 +8,7 @@
 
 ### L22 Filling
 
-数据 $S$ 给定 CM 域 $E$ 上的分裂素数 $N=\pi\bar\pi$、两个辅助素数 $q_i$ 及其上选定的剩余域位点。每组有 $f$ 个位点，所选位点互异且不含彼此的共轭。它还给定满足 $\bar\varpi=-\varpi$ 的不同理想生成元 $\varpi$、列的有限阿代尔层 $K_c$、各无穷位的 Bessel 系统，以及关于 $b,o,k,N,q_i$ 的大小假设。列层的假设包括类自同构群平凡。 [Lean 源码 · 数据与假设](/?file=src%2FNew%2FFilling%2FSetup.lean&view=source&end=58#L19)
+数据 $S$ 给定 CM 域 $E$ 上方满足分裂条件的有理素数 $N$，以及整有限伊代尔 $\bar\pi$，满足 $N=\pi\bar\pi$，其中 $\pi$ 是其共轭。每个位点的两个共轭分量至少有一个是单位，且 $\bar\pi$ 的非单位分量只在 $N$ 上方。数据还给定两个辅助素数 $q_i$ 及其上选定的位点。每组有 $f$ 个位点，所有选定位点互异，且选定集合不含其中任何位点的共轭。它还给定满足 $\bar\varpi=-\varpi$ 的不同理想生成元 $\varpi$、列的有限阿代尔层 $K_c$、各无穷位的 Bessel 系统，以及关于 $b,o,k,N,q_i$ 的大小假设。列层有限，且每个类的自同构群平凡。 [Lean 源码 · 数据与假设](/?file=src%2FNew%2FFilling%2FSetup.lean&view=source&end=58#L19)
 
 ### L70 Filling.g
 

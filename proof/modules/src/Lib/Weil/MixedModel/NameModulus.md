@@ -88,7 +88,7 @@ $e_S x$ 在 $S$ 上等于 $x$，且仍整，故 L111 给出 $\operatorname{red}_
 
 ### L127 Modulus.apply_reduction_eq_of_algebraMap
 
-设 $f\circ\operatorname{red}_{\mathfrak m}$ 与环同态 $g$ 在全局整数上相等。取非零 $a\in\mathfrak m$。给定任意整有限阿代尔 $x$，可取全局整数 $b$，使 $x-b$ 属于 $a\widehat{\mathcal O}_E$。两个同态都将 $a$ 映到零，所以将 $x$ 与 $b$ 送到同一值。它们在 $b$ 的值已相等，因而在 $x$ 的值也相等。 [Lean 源码 · 用模非零整数的全局近似扩张两个同态的相等](/?file=src%2FLib%2FWeil%2FMixedModel%2FNameModulus.lean&view=source&end=131#L127)
+设 $f\circ\operatorname{red}_{\mathfrak m}$ 与环同态 $g$ 在全局整数上相等。取 $\mathfrak m$ 中的非零元素 $a$。给定整有限阿代尔 $x$，按整格中的模数逼近取全局整数 $b$，使 $x-b\in a\widehat{\mathcal O}_E$。两个整阿代尔上的同态在 $a$ 的全局嵌入处都取零，故均在 $x$ 和 $b$ 上取同一值。它们在 $b$ 上相等，因而在 $x$ 上也相等。 [用全局整数模整格逼近有限阿代尔](/proof/notes?file=src%2FLib%2FAdelic%2FAdeles%2FAdeleTopology.lean#l118-exists_dvd_sub_algebramap) · [Lean 源码 · 用模非零整数的全局近似扩张两个同态的相等](/?file=src%2FLib%2FWeil%2FMixedModel%2FNameModulus.lean&view=source&end=131#L127)
 
 ### L133 Modulus.factor_reduction
 

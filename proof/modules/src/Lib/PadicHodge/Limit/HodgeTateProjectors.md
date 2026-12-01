@@ -50,7 +50,7 @@ $D(g)Y'-Y'=\sum_x D(s(x))(D(a(x,g))Y-Y)$。
 
 若 $O(y)=e z$，写 $p^c e z=a+\xi^{m+1}v$，$a\in A_{\max}$。于是 $a=\xi^m(\delta p^cz-\xi v)$ 在 $B_{\mathrm{dR}}^+$ 中。用 BdRPlus.xi_pow_dvd_iff 把整除降至 $B^+$，写 $a=\xi^m a'$，$a'\in B^+$。因为 $\xi\mid\mu$，由 amaxImage.p_pow_mul_mem_of_dvd_mu，$p^{2m}a'$ 来自 $A_{\max}$。完备化中消去非零元 $\xi^m$，再用 $\theta_{\mathrm{dR}}(\xi)=0$，说明 $\theta_{\mathrm{dR}}(\kappa z)$ 是这个 $A_{\max}$ 元素经 $\theta_{A_{\max}}$ 的像，在 $\mathcal O_C$ 中，故范数至多一。
 
-**投影向量。** 现在对给定格 $T$ 和基 $\varepsilon$ 使用上述 $U,U'$。因 $e$ 在 $B_{\mathrm{dR}}$ 中可逆，$U$ 在那里可逆。exists_hodge_frame 取行列式一的代数整矩阵 $Y$ 与 $W\in\mathrm{GL}(B_{\mathrm{dR}}^+)$，使 $UY=W\operatorname{diag}(t_{\mathrm{per}}^{k_i})$，该矩阵仍固定。取滤子为 $\top$，故 $Y$ 的每项被所有 $j(g)$ 固定，且范数至多一，由 $R$ 的选择可将 $Y$ 提升成 $O$ 上的矩阵 $y$，即 $O(y)=Y$。令 $D(k)$ 为对角矩阵，对角值 $1_{k_i=w}$，并设 $Z=W D(k)W^{-1}[\!x\!]_\varepsilon$。
+**投影向量。** 对给定格 $T$ 和基 $\varepsilon$ 使用上述 $U,U'$。因 $e$ 在 $B_{\mathrm{dR}}$ 中可逆，$U$ 在那里可逆。用 exists_hodge_frame 取行列式一的代数整矩阵 $Y$ 和 $W\in\mathrm{GL}(B_{\mathrm{dR}}^+)$，使 $UY=W\operatorname{diag}(t_{\mathrm{per}}^{k_i})$，该矩阵仍固定。滤子取 $\top$，故 $Y$ 的每项被所有 $j(g)$ 固定，且范数至多一。由 $R$ 的选择，$Y$ 提升为 $A_{\max}\otimes_{\mathbb Z_p}R$ 上的矩阵 $y$，满足 $O(y)=Y$。令 $D(k)$ 为对角矩阵，对角值为 $1_{k_i=w}$，并设 $Z=W D(k)W^{-1}[\!x\!]_\varepsilon$。
 
 因 $D(k)$ 与 $\operatorname{diag}(t_{\mathrm{per}}^{k_i})$ 交换，$UY$ 共轭 $D(k)$ 的结果就是 $W D(k)W^{-1}$。又 $\det Y=1$，故 $O(\operatorname{adj}y)=Y^{-1}$。结合 $UU'=e\,1$，得到 $U y D(k)\operatorname{adj}(y)U'[\!x\!]_\varepsilon$ 的像为 $eZ$。这等式先在分式域计算，再由 $B_{\mathrm{dR}}^+$ 的单射性降回。于是可取 $z_s=\theta_{\mathrm{dR}}(\kappa Z_s)$，由上段的估计有 $\|z_s\|\le1$。
 
@@ -58,4 +58,4 @@ $D(g)Y'-Y'=\sum_x D(s(x))(D(a(x,g))Y-Y)$。
 $\sum_s\theta_{\mathrm{dR}}(Z_s)\beta_\ell(\varepsilon_s)=1_{k_\ell=w}\beta_\ell(x)$。
 线性延到同权张成，逐项给出 $\sum_s\theta_{\mathrm{dR}}(Z_s)F(\varepsilon_s)=D(k')F(x)$。
 
-左乘 $P$ 后取迹。由 $u(x)=1$ 和迹的循环性，右边迹为 $\operatorname{tr}D(k')$，即 HasJumps 给出的权 $w$ 的重数。左边是未乘 $\theta_{\mathrm{dR}}(\kappa)$ 的所求迹和。取常量 $t=\theta_{\mathrm{dR}}(\kappa)^{-1}$，即可抵消 $z_s$ 中的共同因子，得到结论。 [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FLimit%2FHodgeTateProjectors.lean&view=source&end=153#L99)
+左乘 $P$ 后取迹。由 $u(x)=1$ 和迹的循环性，右边迹是 $\operatorname{tr}D(k')$，即 HasJumps 给出的权 $w$ 的重数。左边是未乘 $\theta_{\mathrm{dR}}(\kappa)$ 的迹和。取常量 $t=\theta_{\mathrm{dR}}(\kappa)^{-1}$ 抵消 $z_s$ 中的公共因子，得 $t\sum_s z_s\gamma(\operatorname{tr}u(\varepsilon_s))$ 正是该重数。 [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FLimit%2FHodgeTateProjectors.lean&view=source&end=153#L99)

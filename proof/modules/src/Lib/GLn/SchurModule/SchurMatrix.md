@@ -8,7 +8,7 @@
 
 ### L25 prod_tableauPoly_mem_nabla
 
-把各位点的填表列合并成一组按位点着色的列。各填表多项式的乘积就是这组列的子式乘积。子式乘积满足相应 Borel 半不变性，其列权在坐标 $p$ 上计算为比 $p$ 高的列数，即图形权，所以整体落入指定权的半不变模。 [Lean 源码 · 将各位点的填表乘积识别为带图形权的子式乘积](/?file=src%2FLib%2FGLn%2FSchurModule%2FSchurMatrix.lean&view=source&end=27#L24)
+将各位点的填表合并为一族按位点着色的列。各填表多项式的乘积就是这族列的子式乘积。其列权在给定颜色和高度坐标 $p$ 上计入该颜色中高度严格大于 $p$ 的列，恰为图形权。由子式乘积的半不变性，整个乘积属于图形权的半不变模。 [子式乘积的半不变性](/proof/notes?file=src%2FLib%2FGLn%2FSchurModule%2FBordering.lean#l81-polyrepminorproduct_mem_nabla) · [Lean 源码 · 将各位点的填表乘积识别为带图形权的子式乘积](/?file=src%2FLib%2FGLn%2FSchurModule%2FSchurMatrix.lean&view=source&end=27#L24)
 
 ### L29 isStdTableauSet_epsilon
 

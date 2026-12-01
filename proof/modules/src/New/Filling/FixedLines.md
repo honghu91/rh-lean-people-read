@@ -32,9 +32,9 @@ $$
 
 ### L40 Filling.IsFillingLevel.exists_intermediateGroup_one_prime
 
-设 $g^{-1}$ 在 $T_0$ 外整。若未指定需固定向量的位点，取 $Z=K_T$，上界即为等式。现设给定一个 $w$，其上剩余域阶为 $q_0$，并且 $T=T_0\cap\{w,\bar w\}$。由于 $g$ 在 $w$ 处有正赋值，$g^{-1}$ 在该处不整，所以 $w\in T_0$，从而 $w\in T$。从全局整格稳定子 $K$ 取 $T$ 分量，得满射 $p:K\to K_T$，因为任一 $T$ 上的整元可以在其他位点以单位矩阵延拓。 [数学证明 · 将局部酉元在其余位点延拓为一](/proof/notes?file=src%2FNew%2FFilling%2FGlobalToLocal.lean#l78-exists_toplaces_eq) · [Lean 源码 · 确定像与选中位点](/?file=src%2FNew%2FFilling%2FFixedLines.lean&view=source&end=58#L40)
+设 $g^{-1}$ 在 $T_0$ 外整。若未指定需固定向量的位点，取 $Z=K_T$，上界即为等式。若指定了 $w$，记其剩余域阶为 $q_0$，并设 $T=T_0\cap\{w,\bar w\}$。因 $g$ 在 $w$ 处的加法阶为正，$g^{-1}$ 在该处不整，所以 $w\in T_0$，从而 $w\in T$。从全局整格稳定子 $K$ 取 $T$ 分量得到满射 $p:K\to K_T$，因为可将任意局部整酉元在其余位点延为单位矩阵。 [数学证明 · 将局部酉元在其余位点延拓为一](/proof/notes?file=src%2FNew%2FFilling%2FGlobalToLocal.lean#l78-exists_toplaces_eq) · [Lean 源码 · 确定像与选中位点](/?file=src%2FNew%2FFilling%2FFixedLines.lean&view=source&end=58#L40)
 
-令 $H\le K$ 为在 $w$ 所给的约化方向下固定指定非零向量的子群。对共轭方向，用取逆转置并经 Gram 矩阵共轭的群自同构转换约化。因为 $w\in T$，$p^{-1}(C_T)$ 的元素在 $w$ 约化为一，所以 $p^{-1}(C_T)\subset H$。取 $Z=p(H)$ 得 $C_T\le Z\le K_T$，且它含有每个满足给定固定条件的全局矩阵的 $T$ 分量。 [Lean 源码 · 用稳定子的像构造中间子群](/?file=src%2FNew%2FFilling%2FFixedLines.lean&view=source&end=61#L52)
+令 $H\le K$ 为在 $w$ 所指定的约化方向固定非零向量的子群。共轭方向用逆转置并经 Gram 矩阵共轭的自同构换回原方向。因为 $w\in T$，$p^{-1}(C_T)$ 中的矩阵在 $w$ 约化为单位元，所以 $p^{-1}(C_T)\subset H$。取 $Z=p(H)$，得 $C_T\le Z\le K_T$，且它含有满足固定条件的全局矩阵的 $T$ 分量。 [两种约化方向的转换](/proof/notes?file=src%2FNew%2FFilling%2FLevelBridge.lean#l119-idorinvadjoint) · [Lean 源码 · 用稳定子的像构造中间子群](/?file=src%2FNew%2FFilling%2FFixedLines.lean&view=source&end=61#L52)
 
 因为 $H$ 含 $\ker p$，有 $[K_T:Z]=[K:H]$。约化满射，加上共轭方向的群自同构，说明该指数等于 $\mathrm{GL}_r(\mathbb F_{q_0})$ 中单个非零向量的稳定子指数。框架包含映射单射，给定的框架坐标确实给出非零向量。一般线性群在非零向量上可迁，故指数为 $q_0^r-1$。因此
 
@@ -52,7 +52,7 @@ $$
 
 对 $K_T$，只保留外层积分中 $x\in C_T$ 的部分。$C_T$ 在 $K_T$ 中正规，此时内层相位恒为一，所以 $Q(K_T)\ge M(K_T)^2M(C_T)$。同时 $M(K_T)\ge2^{-n}$。 [引用引理 · 底层相位积分的上界](/proof/notes?file=src%2FNew%2FFilling%2FTopFloor.lean#l387-integralplaceisstdlevelfloorzeroform_le_main_term) · [引用引理 · 主层上的精确积分和整体体积下界](/proof/notes?file=src%2FNew%2FFilling%2FTopFloor.lean#l133-integralplaceisstdlevelfloorzeroform_on_conggroup) · [Lean 源码 · 代入非单位体积与主层积分](/?file=src%2FNew%2FFilling%2FFixedLines.lean&view=source&end=69#L63)
 
-由 $q_0^r-1\ge q_0^{r-1}\ge b^{10k}$，有 $b^{6k}M(Z)\le b^{-4k}M(K_T)\le M(K_T)/2$。又 $9(t+1)-6k=3k-9D+9\ge1$，故 $b^{6k-9(t+1)}2^{-n}\le M(K_T)/2$。把两项相加再代入上述积分界，得到 $Q(Z)M(K_T)b^{6k}\le Q(K_T)M(Z)$。 [Lean 源码 · 用指数与参数链压低两项](/?file=src%2FNew%2FFilling%2FFixedLines.lean&view=source&end=81#L70)
+一般线性群的维数是 $r=k+2o+1$，而 $q_0\ge b^{10}$。由 $q_0^r-1\ge q_0^{r-1}\ge b^{10k}$，得 $b^{6k}M(Z)\le b^{-4k}M(K_T)\le M(K_T)/2$。另一方面，$9(t+1)-6k=3k-9D+9\ge1$，故 $b^{6k-9(t+1)}2^{-n}\le M(K_T)/2$。将两项相加后代入相位积分上下界，得到 $Q(Z)M(K_T)b^{6k}\le Q(K_T)M(Z)$。 [整个空间的基指标](/proof/notes?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FExtendColumns.lean#l51-shapebesselindex) · [Lean 源码 · 用指数与参数链压低两项](/?file=src%2FNew%2FFilling%2FFixedLines.lean&view=source&end=81#L70)
 
 [Lean 源码](/?file=src%2FNew%2FFilling%2FFixedLines.lean&view=source&end=81#L40)
 

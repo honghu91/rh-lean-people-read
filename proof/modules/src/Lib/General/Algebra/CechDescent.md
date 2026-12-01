@@ -84,7 +84,7 @@
 
 ### L135 isCohomEquiv_iff_subsingleton
 
-在反变长正合列中，沿 $S.f$ 的箭头是 $g_n$。若每个 $g_n$ 双射，则其满射性使每个 $\delta_n=0$，故 $f_n$ 单射（零次也成立）。其单射性又使 $f_n$ 的像为零，于是每个 $\operatorname{Ext}^n(S_3,F)$ 都为零。反过来，若这些群全为零，$g_n$ 的前一项与后一项均为零，由正合得到 $g_n$ 双射。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FAlgebra%2FCechDescent.lean&view=source&end=138#L135)
+在反变长正合列中，沿 $S.f$ 的箭头是 $g_n$。若每个 $g_n$ 双射，则这些拉回的满射性使每个 $\delta_n=0$。由正合知 $f_n$ 单射，零次的单射由序列起始条件给出。各拉回的单射性又使 $f_n$ 的像为零，故每个 $\operatorname{Ext}^n(S_3,F)$ 都为零。反过来，若这些群全为零，则 $g_n$ 的前一项与后一项均为零，由正合知 $g_n$ 双射。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FAlgebra%2FCechDescent.lean&view=source&end=138#L135)
 
 ### L142 isCohomEquiv_quotient_of_acyclic
 

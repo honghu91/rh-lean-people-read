@@ -14,7 +14,7 @@
 
 ### L35 有理框架的 Hermitian 非退化性
 
-双曲块为 $\begin{pmatrix}0&1\\1&0\end{pmatrix}$，中间块为 $\operatorname{diag}(I,-N)$。这些矩阵均 Hermitian，双曲块的行列式为 $-1$，中间块为 $-N\ne0$。故整个 Gram 矩阵 Hermitian 且可逆。 [Lean 源码 · 有理 Gram 矩阵的可逆性](/?file=src%2FNew%2FFilling%2FLevelBridge.lean&view=source#L35)
+双曲块为 $\begin{pmatrix}0&1\\1&0\end{pmatrix}$，中间块为 $\operatorname{diag}(I,-N)$。这些块均为 Hermitian 矩阵。双曲块的行列式为 $-1$，中间块的行列式为 $-N\ne0$。故整个 Gram 矩阵 Hermitian 且可逆。 [Lean 源码 · 有理 Gram 矩阵的可逆性](/?file=src%2FNew%2FFilling%2FLevelBridge.lean&view=source#L35)
 
 ### L39 toLatBasis_mem_besselU
 

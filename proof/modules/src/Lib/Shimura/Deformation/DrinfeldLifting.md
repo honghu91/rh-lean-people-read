@@ -6,11 +6,11 @@
 
 ### L34 finrank_le_of_placeTorsion
 
-设 $n=|D.\mathrm{Index}|$，$F=\mathcal O_E/\ker(x.\mathrm{baseHom})$，$q=|F|$，$r=\dim_F A_x[w](k)$。良性假设给出非零素理想 $w$、其中一个非零元 $p$ 以及相对零截面的切线 $Z(a)$。该切线是加性的，$\mathcal O_E$ 按 $F$ 在 $k$ 中的像作用，缩放双数的 $\varepsilon$ 把 $Z(1)$ 送到 $Z(a)$，且 $Z(1)\ne0$。
+设 $n=|D.\mathrm{Index}|$，$F=\mathcal O_E/\ker(x.\mathrm{baseHom})$，$q=|F|$，$r=\dim_F A_x[w](k)$。好约化假设给出非零素理想 $w$ 及其中的非零元 $p$。取相对零截面的切线 $Z(a)$，它可加，$\mathcal O_E$ 通过 $F$ 在 $k$ 中的像作用。在对偶数环中缩放 $\varepsilon$ 把 $Z(1)$ 送到 $Z(a)$，且 $Z(1)\ne0$。
 
-用 Dedekind 环的二生成元引理写 $w=(p,c)$。取乘 $p$、乘 $c$ 的共同核。乘 $p$ 有限，故共同核由有限 $k$-代数 $\Gamma$ 表示（exists_finite_kernel_ring）。在零点处局部化，得局部代数 $B$ 及其通用点 $u$。从 $B$ 到任意 $k$-代数的映射由 $u$ 的像决定。对局部 $C$ 及 $k$-代数映射 $\pi:C\to k$，任何沿 $\pi$ 约化为零的点都来自 $B\to C$，因为 $\Gamma$ 上在零点处非零的元素在 $C$ 中有非零剩余像，因而可逆。特别地，$Z(1)$ 来自 $s:B\to k[\varepsilon]$。记 $z=\operatorname{fst}\circ s$。
+用 Dedekind 环的二生成元引理写 $w=(p,c)$，取乘 $p$ 和乘 $c$ 的共同核。乘 $p$ 有限，故共同核由有限 $k$ 代数 $\Gamma$ 表示。在零点局部化得局部代数 $B$ 和通用点 $u$。从 $B$ 到任意 $k$ 代数的映射由 $u$ 的像决定。对局部 $C$ 和 $k$ 代数映射 $\pi:C\to k$，任何沿 $\pi$ 约化为零的点都来自 $B\to C$，因为 $\Gamma$ 上在零点非零的元素在 $C$ 中有非零剩余像，从而可逆。特别地，$Z(1)$ 来自 $s:B\to k[\varepsilon]$。置 $z=\operatorname{fst}\circ s$。 [有限核的表示环](/proof/notes?file=src%2FLib%2FShimura%2FAbelianScheme%2FKernelRing.lean#l155-exists_finite_kernel_ring)
 
-由 exists_param_pow_card_eq_zero，约化同态 $\nu:T\to A_x[w](k)$ 给出 $\tau\in\ker z$，使 $\tau^N=0$，其中 $N=|\ker\nu|$，且杀掉 $\tau$ 的任意基变换都把 $u$ 送到零。于是 $B\to B/(\tau)$ 和经 $z$ 取常值的映射在 $u$ 上相同，两者相等。故 $\ker z=(\tau)$。若 $s(\tau)$ 的 $\varepsilon$ 项也为零，就会有 $Z(1)=0$，故该项非零。反复将 $b\in B$ 写作 $z(b)+\tau b'$，利用幂零性得 $B=k[\tau]$。$\tau$ 的最小多项式是 $X$ 的幂，故 $\tau\mapsto a\tau$ 对每个 $a\in k$ 都延拓为代数自同态，所得通用点的像在 $s$ 下为 $Z(a)$。当 $\tau^i\ne0$ 时，乘 $\tau^i$ 的零化子含于 $\ker z$，因为可逆元不能杀掉 $\tau^i$。故在线性映射的像上先定义取系数泛函，再延拓成 $\gamma_i:B\to k$，满足 $\gamma_i(\tau^i b)=z(b)$。
+应用局部参数引理。设所给约化同态为 $\nu:T\to A_x[w](k)$，则有 $\tau\in\ker z$ 使 $\tau^N=0$，其中 $N=|\ker\nu|$，且杀掉 $\tau$ 的基变换都把 $u$ 送到零。故商映射 $B\to B/(\tau)$ 和经 $z$ 再取常值的映射在 $u$ 上相同，从而两者相等。因此 $\ker z=(\tau)$。若 $s(\tau)$ 的 $\varepsilon$ 项为零，$s$ 会经该商映射取常值，从而 $Z(1)=0$，所以该项非零。反复将 $b\in B$ 写为 $z(b)+\tau b'$ 并用幂零性，得到 $B=k[\tau]$。$\tau$ 的最小多项式是 $X$ 的幂，故 $\tau\mapsto a\tau$ 对所有 $a\in k$ 都延拓为代数自同态，所得通用点的像沿 $s$ 映为 $Z(a)$。当 $\tau^i\ne0$ 时，乘 $\tau^i$ 的零化子属于 $\ker z$，因为单位不能使 $\tau^i$ 为零。所以在线性映射的像上定义取系数泛函，再延拓为 $\gamma_i:B\to k$，满足 $\gamma_i(\tau^i b)=z(b)$。 [挠群约化的局部参数](/proof/notes?file=src%2FLib%2FShimura%2FCongruenceRelation%2FKernelReduction.lean#l207-exists_param_pow_card_eq_zero)
 
 取 $C=k$、$\pi=\mathrm{id}$ 应用参数引理，每条 $\nu$ 的纤维都非空，否则幂零式的指数为零。由 card_torsionBySet_adelicTorsion，$q^n=Nq^r$。于是 $\tau^{q^j}\ne0$ 蕴含 $q^j<N$，即 $j<n-r$。特别地 $\tau\ne0$ 给出 $n-r>0$。把 $\ell\in W$ 送到它在所有 $k$-点上的取值所成的 $F$-线性泛函，以及所有 $0<j<n-r$ 的 $\gamma_{q^j}(f_B(u)(\ell))$。对恒为零的 $\tau^{q^j}$ 可任取相应泛函。这是到一个 $k$-维数为 $r+(n-r-1)=n-1$ 的空间的 $k$-线性映射。
 

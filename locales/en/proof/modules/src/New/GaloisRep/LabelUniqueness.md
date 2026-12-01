@@ -1,0 +1,25 @@
+# Uniqueness of a primitive label in a Hecke eigensystem
+
+The block-parabolic action gives a local product label. Inertial compatibility then gives an annihilating polynomial and a determinant formula for the attached representation. These are the inputs to the comparison below. [Reading the label from the block-parabolic action](/proof/notes?file=src%2FLib%2FGaloisRep%2FLocalGlobal%2FParahoricTypeLabel.lean#l31-hasparahorictypehasproductlabel) · [Inertial compatibility for product labels](/proof/notes?file=src%2FLib%2FGaloisRep%2FLocalGlobal%2FLabelCompatibility.lean#l24-attachedislabelledat)
+
+### L13 Data.isEigenform_of_hasHeckePolyAt
+
+Suppose $f\ne0$ and the specified Hecke polynomial holds at every split place away from the level. Outside the finite set of level places and their conjugates, every place with residue field of rational-prime size is split. Thus the required Hecke eigenrelations hold at those places. Together with nonvanishing of $f$, this is the condition $\mathrm{IsEigenform}$. [Lean source · proof](/?file=src%2FNew%2FGaloisRep%2FLabelUniqueness.lean&view=source&end=16#L13)
+
+### L23 Data.occurringLabels_subsingleton
+
+Let $L$ inject the original principal-level forms into algebraic forms on a definite group. For a fixed Hecke eigensystem $p$, assume the image under $L$ of its eigenspace has common spherical Hecke data at split places away from the level and satisfies the given block-parabolic action at the selected place $w$. The bottom block is twisted by $\psi$. The other diagonal block characters $\chi_l$ are pairwise distinct, and their orders and that of $\psi$ divide $M_\omega$.
+
+**Transfer both occurring labels to the definite forms.** Suppose the primitive labels $c_1,c_2$ both occur in the $p$-part. For each label choose a vector in the $p$-part with nonzero local label projection. Injectivity preserves that nonzero projection after applying $L$. Block-parabolic reciprocity gives the product label of the image
+
+$$
+C_i=c_{i,\psi}\prod_l(X-x_{\chi_l})^{t_l},
+$$
+
+Here $c_{i,\psi}$ is obtained by multiplying the roots of $c_i$ by the named unit $x_\psi$. Because $x_\psi^{M_\omega}=1$ and $M_\omega^2\mid q_w-1$, both $c_{i,\psi}$ are still primitive labels of degree $r$. Since $r>1$, these irreducible polynomials have no root at a base-field value of a character $\chi_l$, as required for the product labels. Both images are nonzero eigenforms for the same system. [Root scaling of a primitive label](/proof/notes?file=src%2FNew%2FTrace%2FBadShare.lean#l35-isprimitivelabelscaleroots) · [Lean source · constructing product labels and eigenforms](/?file=src%2FNew%2FGaloisRep%2FLabelUniqueness.lean&view=source&end=43#L29)
+
+**Compare both labels on the same inertia matrix.** Take the auxiliary prime $\ell=2$. The selected place has residue characteristic greater than $2$, so local–global compatibility gives both annihilating polynomials and determinant formulas. Choose a representation attached to the common spherical eigensystem and apply compatibility to each eigenform for this representation. Choose an inertia element $s$ of tame exponent exactly $1$ at the place. Send the roots of both $C_i$ into the $2$-adic coefficient field using $\iota_2\circ T$. Both resulting polynomials annihilate the same matrix $\rho(s)$, and both products of roots are $\det\rho(s)$. [Attached representations of spherical eigenforms](/proof/notes?file=src%2FLib%2FGaloisRep%2FMain%2FSphericalAllRanks.lean#l16-sphericalcompat_std) · [Choosing an inertia element of tame exponent one](/proof/notes?file=src%2FLib%2FGaloisRep%2FLocalGlobal%2FTameExponent.lean#l60-exists_istameexponent) · [Lean source · applying compatibility](/?file=src%2FNew%2FGaloisRep%2FLabelUniqueness.lean&view=source&end=47#L40)
+
+If $c_{1,\psi}\ne c_{2,\psi}$, the two monic irreducible polynomials have no common root. Injectivity of $\iota_2\circ T$ on the multiplicative group of the algebraic closure of the residue field preserves disjointness of their root sets. Every eigenvalue of $\rho(s)$ belongs to both annihilating root sets, so it must come from a linear factor of order dividing $M_\omega$. Thus $\det(\rho(s))^{M_\omega}=1$. On the other hand, the determinant formula for the first label makes all linear-factor contributions $1$ when raised to the power $M_\omega$. It leaves the power $M_\omega$ of the root product of $c_{1,\psi}$ mapped by $\iota_2\circ T$. The root product has order $q_w-1>M_\omega$, so its power $M_\omega$ differs from $1$, a contradiction. The scaled labels coincide. Invert root scaling to obtain $c_1=c_2$. [Divisibility and lower bound for the residue-field size](/proof/notes?file=src%2FNew%2FSelmer%2FFitTwists.lean#l155-datadvd_card_resfield_sub_one) · [Order of the root product of a primitive label](/proof/notes?file=src%2FNew%2FTrace%2FBadShare.lean#l45-isprimitivelabelisprimitiveroot_prod_roots) · [Lean source · comparing eigenvalues and determinants](/?file=src%2FNew%2FGaloisRep%2FLabelUniqueness.lean&view=source&end=59#L48)
+
+[Lean source](/?file=src%2FNew%2FGaloisRep%2FLabelUniqueness.lean&view=source&end=59#L23)

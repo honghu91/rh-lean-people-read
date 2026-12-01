@@ -39,7 +39,7 @@ $$
 
 ### L39 abs_det_skew_congruence
 
-令 $L_C(X)=C^*XC$，其作用保持斜 Hermitian 子空间 $\mathcal K$。任意复矩阵都唯一写成 $S+iT$，其中 $S,T\in\mathcal K$，即把斜 Hermitian 部分和 Hermitian 部分分别取出。$L_C$ 是复线性的，所以在实分解 $\mathcal K\oplus i\mathcal K$ 上有两个相同的块。由左右乘矩阵的实行列式公式，整个空间上的行列式为 $|\det C|^{4N}$。因此单个块的绝对行列式为 $|\det C|^{2N}$。
+设 $C$ 为 $N\times N$ 复矩阵。令 $L_C(X)=C^*XC$，其作用保持斜 Hermitian 子空间 $\mathcal K$。任意复矩阵唯一写作 $S+iT$，其中 $S,T\in\mathcal K$，由斜 Hermitian 部分和 Hermitian 部分得到。$L_C$ 复线性，所以在实分解 $\mathcal K\oplus i\mathcal K$ 上有两个相同的块。由左右乘矩阵的实行列式公式，整个空间上的行列式为 $|\det C|^{4N}$。因此单块的绝对行列式为 $|\det C|^{2N}$。
 
 若还复合一个参数线性映射，则乘上该映射写在同一实坐标中的绝对行列式。这也涵盖 $C$ 奇异时两边同为零的情形。 [数学证明 · 复矩阵空间中左右乘法的实行列式](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FHaar%2FSkewCoordinates.lean#l14-det_mulleft_mulright_real) · [Lean 源码 · 将全矩阵空间分成两个相同的实块](/?file=src%2FLib%2FDiscreteSeries%2FHaar%2FLogDerivative.lean&view=source&end=46#L36)
 
@@ -59,7 +59,7 @@ $$
 
 ### L63 矩阵坐标上的 Gaussian 归一化
 
-设单个 $V$ 坐标的 Gaussian 函数由 $q$ 给出。矩阵上的对应函数是把所有 $q(x_{ab})$ 相加，所以指数函数分解为各矩阵项上的乘积。按有限积测度积分，归一化指数是单坐标指数乘矩阵项数。 [Lean 源码 · 对行和列各应用一次 Gaussian 乘积结构](/?file=src%2FLib%2FDiscreteSeries%2FHaar%2FLogDerivative.lean&view=source&end=64#L63)
+设单个 $V$ 坐标的 Gaussian 函数由 $q$ 给出。矩阵上的函数是所有 $q(x_{ab})$ 之和，故 Gaussian 指数函数逐项分解。沿行列的有限积测度逐次积分，各因子使用单坐标归一化，因此新归一化指数等于单坐标指数乘矩阵项数。 [Gaussian 积分归一化](/proof/notes?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FHuaIntegral.lean#l68-hasgaussianintegral) · [Lean 源码 · 对行和列各应用一次 Gaussian 乘积结构](/?file=src%2FLib%2FDiscreteSeries%2FHaar%2FLogDerivative.lean&view=source&end=64#L63)
 
 ### L67 circleScalar
 

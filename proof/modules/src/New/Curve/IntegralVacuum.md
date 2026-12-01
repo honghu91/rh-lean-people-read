@@ -22,7 +22,7 @@ $$
 
 另一个因子 $\psi'(-a\cdot b)$ 是有限阶相位，可并入平移项的系数。若整阿代尔 $d$ 满足 $dq\equiv0\bmod\mathfrak m$，则在模数支撑上的位点 $w\nmid q$，$d_w/\mathbf m_w$ 整，因为 $q$ 是当地单位。因此逐位点有 $\bar d\,t_b$ 在 $q$ 外整，所需的平移支撑条件成立。 [引用引理 · Fourier 特征对应投影后的平移](/proof/notes?file=src%2FLib%2FWeil%2FMixedModel%2FNameModulus.lean#l182-modulusname_char_eq_translate_projon) · [Lean 源码 · 从模数消去条件验证 $\bar d\,t_b$ 的整性](/?file=src%2FNew%2FCurve%2FIntegralVacuum.lean&view=source&end=37#L32)
 
-若 $gq\in\mathfrak m$，则 $\mathrm N\mathfrak m=|R|$ 整除 $|\mathrm N_{E/\mathbb Q}(gq)|$，即整除 $\mathrm N(g)\,q^{[E:\mathbb Q]}$，其中 $\mathrm N(g)$ 是主理想 $(g)$ 的绝对范数，零理想的范数在源码中记为 $0$。因此 $|R|^n$ 整除 $\mathrm N(g)^n q^{n[E:\mathbb Q]}$，可用 $\mathrm N(g)^n$ 作内层平均的分母参数。内层有 $|R|^n$ 项，每项在每个复共轭下模为 $|R|^{-n}$，故大小为 $1$。外层系数 $\Psi(a)$ 由假设在 $q$ 外整，且当要求复大小时有总和上界 $B$。复合两层可容许组合，得到分母参数 $\mathrm N(g)^n$ 和大小参数 $B$。 [数学证明 · 整除关系控制层外分母](/proof/notes?file=src%2FNew%2FSeesaw%2FIntegralAway.lean#l21-div_mem_integralaway) · [数学证明 · 复合有限组合的规则](/proof/notes?file=src%2FNew%2FSeesaw%2FAdmissibleComb.lean#l32-isadmissiblecombbind) · [Lean 源码 · 将范数整除和 Fourier 平均用于分母及大小](/?file=src%2FNew%2FCurve%2FIntegralVacuum.lean&view=source&end=34#L28)
+若 $gq\in\mathfrak m$，则 $\mathrm N\mathfrak m=|R|$ 整除 $|\mathrm N_{E/\mathbb Q}(gq)|=\mathrm N(g)q^{[E:\mathbb Q]}$。这里 $\mathrm N(g)$ 是主理想 $(g)$ 的绝对范数，零理想的范数按约定为 $0$。因此 $|R|^n$ 整除 $\mathrm N(g)^nq^{n[E:\mathbb Q]}$，所以内层平均的系数乘 $\mathrm N(g)^n$ 后在 $q$ 外整。它有 $|R|^n$ 项，每项及其任一复共轭的模为 $|R|^{-n}$，模的总和为 $1$。外层系数 $\Psi(a)$ 在 $q$ 外整，且当要求大小界时，其共轭模的总和不超过 $B$。复合两层，得到分母参数 $\mathrm N(g)^n$ 和大小参数 $B$。 [数学证明 · 整除关系控制层外分母](/proof/notes?file=src%2FNew%2FSeesaw%2FIntegralAway.lean#l21-div_mem_integralaway) · [数学证明 · 复合有限组合的规则](/proof/notes?file=src%2FNew%2FSeesaw%2FAdmissibleComb.lean#l32-isadmissiblecombbind) · [Lean 源码 · 将范数整除和 Fourier 平均用于分母及大小](/?file=src%2FNew%2FCurve%2FIntegralVacuum.lean&view=source&end=34#L28)
 
 [Lean 源码](/?file=src%2FNew%2FCurve%2FIntegralVacuum.lean&view=source&end=39#L19)
 
@@ -38,7 +38,7 @@ $$
 
 ### L53 Parameters.integralAfter
 
-给定基域整数 $\delta$ 及一组有限位点，取所有满足 $\delta x_i$ 在这些位点逐坐标整的有限阿代尔向量。积分环对加法封闭，故这是一个加法子群。[Lean 源码 · 逐坐标的局部整性](/?file=src%2FNew%2FCurve%2FIntegralVacuum.lean&view=source&end=55#L51)
+给定基域整数 $\delta$ 和一组有限位点，取所有满足 $\delta x_i$ 在这些位点逐坐标整的有限阿代尔向量。各局部整数环对加法及取负封闭，故这些向量构成加法子群。 [Lean 源码 · 逐坐标的局部整性](/?file=src%2FNew%2FCurve%2FIntegralVacuum.lean&view=source&end=55#L51)
 
 ### L59 Parameters.standardData
 

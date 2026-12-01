@@ -98,7 +98,7 @@ c_0\ell&Z'+c_0\ell u
 \end{pmatrix}.
 $$
 
-对固定的 $c_0$，余块只作平移，两组分别有 $n-1$ 个复坐标的首行、首列各乘 $c_0$。因此实 Jacobian 因子为 $|c_0|^{4(n-1)}$。代码以另一个上三角幺幂矩阵的共轭转置表示 $L$，其坐标共轭保持 Lebesgue 测度。$c_0=0$ 的集合零测。对余块归纳，并用 Tonelli 展开非负积分，得到全体因子 $\prod_{a=0}^{n-1}|c_a|^{4(n-1-a)}$，零阶时是空积。 [Lean 源码 · 对首行首列缩放、余块平移并按矩阵阶归纳](/?file=src%2FLib%2FDiscreteSeries%2FBessel%2FUnipotentCoords.lean&view=source&end=138#L113)
+固定 $c_0$ 后，余块只作平移，首行与首列各有 $n-1$ 个复坐标乘以 $c_0$，所以实 Jacobian 因子为 $|c_0|^{4(n-1)}$。用上三角幺幂矩阵的共轭转置表示 $L$ 时，坐标共轭保持 Lebesgue 测度。矩阵空间中首项满足 $c_0=0$ 的超平面零测。对余块归纳，并对任意非负可测函数使用 Tonelli 定理，得到总因子 $\prod_{a=0}^{n-1}|c_a|^{4(n-1-a)}$，零阶时为空积。 [Lean 源码 · 对首行首列缩放、余块平移并按矩阵阶归纳](/?file=src%2FLib%2FDiscreteSeries%2FBessel%2FUnipotentCoords.lean&view=source&end=138#L113)
 
 ### L149 conjTranspose_inclMatrix_mul
 

@@ -2,7 +2,7 @@
 
 ### L27 exists_near_max
 
-设非零自守形式 $F$ 快速衰减，在有限处具有纯虚的整数层 $\varsigma$。每个无限嵌入 $w$ 满足 $0<\operatorname{Im}\Phi_w(\varsigma)\le c$，且其全纯权 $u_w$ 的坐标绝对值至多 $B$，正负块之间有至少 $1$ 的权间隙。假设 $B\ge2,c\ge1$。要找 $z$ 使 $0<|F(z)|$、全局有 $|F|\le2|F(z)|$，并使任何 $|F(g)|\ge|F(z)|$ 的点所移动格的第一极小值至少为 $(Bc)^{-1/2}$。 [Lean 源码 · 全部假设和显式极小值界](/?file=src%2FLib%2FDiscreteSeries%2FHolomorphic%2FNearMaximum.lean&view=source&end=31#L22)
+设非零自守形式 $F$ 快速衰减，在有限处有纯虚整数层 $\varsigma$。在每个无限嵌入 $w$，有 $0<\operatorname{Im}\Phi_w(\varsigma)\le c$。将正号坐标排在负号坐标前。全纯权 $u_w$ 的每个坐标绝对值至多 $B$，且任一正块权加 $1$ 不超过任一负块权。假设 $B\ge2,c\ge1$。要找 $z$ 使 $0<|F(z)|$，全局有 $|F|\le2|F(z)|$，并且任一满足 $|F(g)|\ge|F(z)|$ 的 $g$ 所移动的格，其第一极小值至少为 $(Bc)^{-1/2}$。 [Lean 源码 · 全部假设和显式极小值界](/?file=src%2FLib%2FDiscreteSeries%2FHolomorphic%2FNearMaximum.lean&view=source&end=31#L22)
 
 **分解复秩一扰动。** 固定一个无限处，记 $S=\operatorname{diag}(\varepsilon_j)$，$M=I-tvv^*S$，其中 $v^*Sv=0$。设 $y>1$、$0<\eta\le1/2$ 且 $1-\operatorname{Re}(t)\|v\|^2=y-\eta$。要找 $M=h b$，$h^*S h=S$，$b$ 为按 $o$ 的可逆上三角矩阵。置
 
@@ -12,7 +12,7 @@ p(a)=1-\tau\sum_{o_j<a}x_j,\qquad
 L_j=\log p(o_j+1)-\log p(o_j).
 $$
 
-因为正号在前且 $\sum_j x_j=0$，各部分和在 $0$ 与 $\|v\|^2/2$ 之间，故 $p(a)\ge\min(1,y-\eta)>0$。写 $r_j=e^{-L_j/2}/p(o_j)$ 与 $\beta_j=\varepsilon_j\bar v_j r_j$。取上三角 $C$，其对角项是 $r_jp(o_j)$，在 $o_i<o_j$ 时令 $C_{ij}=\tau v_i\beta_j$。对角非零，且依定义 $v^*SC=\beta$。 [Lean 源码 · 构造正的主元与可逆三角矩阵](/?file=src%2FLib%2FDiscreteSeries%2FHolomorphic%2FNearMaximum.lean&view=source&end=97#L80)
+因为正号排在前面且 $\sum_j x_j=0$，任一部分和介于 $0$ 与 $\|v\|^2/2$ 之间。因此 $p(a)\ge\min(1,y-\eta)>0$。令 $r_j=e^{-L_j/2}/p(o_j)$ 与 $\beta_j=\varepsilon_j\bar v_j r_j$。取上三角矩阵 $C$，对角项为 $r_jp(o_j)$，在 $o_i<o_j$ 时令 $C_{ij}=\tau v_i\beta_j$。其对角项非零。计算 $v^*SC$ 的第 $j$ 项，得到 $\beta_j(\tau\sum_{o_i<o_j}x_i+p(o_j))=\beta_j$，故 $v^*SC=\beta$。 [Lean 源码 · 构造正的主元与可逆三角矩阵](/?file=src%2FLib%2FDiscreteSeries%2FHolomorphic%2FNearMaximum.lean&view=source&end=97#L80)
 
 各向同性给 $M^*SM=S-\tau Svv^*S$，于是 $C^*M^*SMC=C^*S(C-\tau v\beta)$。括号中的矩阵严格上三角部分为零，故右侧在 $o_i<o_j$ 时为零。对角项为 $\varepsilon_j r_j^2p(o_j)p(o_j+1)=\varepsilon_j$，另一侧由 Hermite 对称性确定。得到 $h=MC$ 酉于 $S$ 且 $b=C^{-1}$。 [Lean 源码 · 检验三角校正后的 Hermite 型](/?file=src%2FLib%2FDiscreteSeries%2FHolomorphic%2FNearMaximum.lean&view=source&end=118#L110)
 
@@ -39,7 +39,7 @@ X_w(\zeta)=I-\Phi_w(\varsigma)(\zeta-i)Y_wY_w^*S,\qquad
 a_w=\|Y_w\|^2\operatorname{Im}\Phi_w(\varsigma).
 $$
 
-每个 $a_w>0$，因为非零格向量的无限分量在任意嵌入都非零。且 $\sum_w a_w\le c\|v\|_{\rm arch}^2<1/B$。前面的三角分解适用于 $\eta=a_w\le1/2$、$y=1+a_w\operatorname{Im}\zeta>1$。全纯权条件提供延拓 $\phi$，在 $X_w(\zeta)=h_w b_w$ 时使 $\phi(X(\zeta))=(\prod_w\operatorname{diagChar}(u_w,b_w))F(g(h,1))$，并保证它在每个这样的矩阵元组处解析。故 $\zeta\mapsto\phi(X(\zeta))$ 全纯且满足
+每个 $a_w>0$，因为非零格向量经域嵌入及可逆矩阵作用后仍非零。又有 $\sum_w a_w\le c\|v\|_{\rm arch}^2<1/B$。在 $\zeta$ 处取 $\eta=a_w\le1/2$ 及 $y=1+a_w\operatorname{Im}\zeta>1$。由 $\Phi_w(\varsigma)$ 纯虚，秩一扰动的实部条件化为 $1-\operatorname{Re}(\Phi_w(\varsigma)(\zeta-i))\|Y_w\|^2=y-\eta$，故先前的三角分解适用。全纯权条件给出延拓 $\phi$，使在 $X_w(\zeta)=h_w b_w$ 时有 $\phi(X(\zeta))=(\prod_w\operatorname{diagChar}(u_w,b_w))F(g(h,1))$，且在这种矩阵元组处解析。因此 $\zeta\mapsto\phi(X(\zeta))$ 全纯，并满足
 
 $$
 |\phi(X(\zeta))|

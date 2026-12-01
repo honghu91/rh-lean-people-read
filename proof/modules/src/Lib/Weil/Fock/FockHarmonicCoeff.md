@@ -4,7 +4,7 @@
 
 ### L19 exists_enorm_le_mul_weightedNorm_of_sub
 
-设连续线性泛函 $\ell$ 满足小位移条件。当 $t<1$ 时，若对所有 $\|y\|_\infty\le t$ 有 $|\ell(v)-\ell(U(y)v)|\le B$，则 $|\ell(v)|\le B$。令 $M_N$ 表示第 $N$ 阶矩。要证 $|\ell(v)|\le C_N\|\ell\|t^N M_N(v)$，由真空重建，只需将
+固定自然数 $N$、实数 $t\ge0$ 及连续线性泛函 $\ell$。若 $t<1$，假设对每个向量 $v$ 及每个实数 $B$，只要 $|\ell(v)-\ell(U(y)v)|\le B$ 对所有 $\|y\|_\infty\le t$ 成立，就有 $|\ell(v)|\le B$。记 $M_N$ 为第 $N$ 阶加权矩。要证明 $|\ell(v)|\le C_N\|\ell\|t^N M_N(v)$，由真空重建引理，只需将
 
 $$
 F(z)=\frac{|\ell(U(z)e)|}{(1+\|z\|_\infty)^N}

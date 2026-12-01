@@ -26,7 +26,7 @@
 
 ### L59 norm_sq_add_re_trace_le
 
-设 $J=\operatorname{diag}(\epsilon)$，$X=g-I$。签名酉条件给 $g^{-1}=Jg^*J$。由于 $w$ 是实对角权，
+以下矩阵范数为 Frobenius 范数。设 $J=\operatorname{diag}(\epsilon)$，$X=g-I$，由签名酉条件得 $g^{-1}=Jg^*J$。实对角权 $w$ 的矩阵与 $J$ 交换，因此逆矩阵的加权迹与原加权迹共轭，故
 
 $$
 2\operatorname{Re}\operatorname{tr}(\operatorname{diag}(w)X)
@@ -61,7 +61,7 @@ $$
 
 ### L119 IsTwoFactor.exists_near_one
 
-写 $j(s)=(g,g')$，假设两者异号块的范数平方之和至多 $r^2$，且 $0<r\le1/100$。令 $Q$ 为左侧 $X$ 块的包含，$R=I-QQ^*$，$c=R(g-I)$。在逐项矩阵不等式中取左权为 $-\Lambda$、二次项为 $B\|c\|^2$，右权为 $\Lambda'$、二次项为零。纯虚相位等式使两侧的加权实迹相消，得到 $\|c\|^2\le6r^2$。另对左侧取二次系数 $-1$、权为负的补块指标，得 $-2\operatorname{Re}\operatorname{tr}c\le\|c\|^2$。 [Lean 源码 · 加权实迹相消与补块估计](/?file=src%2FNew%2FDiscreteSeries%2FTwoFactorSetup.lean&view=source&end=132#L123)
+写 $j(s)=(g,g')$。设 $B\ge1$、$0<r\le1/100$，且两者异号块的 Frobenius 范数平方之和至多 $r^2$。令 $Q$ 为左侧 $X$ 块的包含，$R=I-QQ^*$，$c=R(g-I)$。在逐项不等式中取左权 $-\Lambda$、二次项 $B\|c\|^2$，右权 $\Lambda'$、二次项为零。由相位纯虚，两加权实迹相加时抵消。相加两不等式并除以 $B$，得到 $\|c\|^2\le6r^2$。再在左侧取二次系数 $-1$，权取补块的负指标函数，得 $-2\operatorname{Re}\operatorname{tr}c\le\|c\|^2$。 [逐项比较 Frobenius 范数与迹](/proof/notes?file=src%2FNew%2FDiscreteSeries%2FTwoFactorSetup.lean#l59-norm_sq_add_re_trace_le) · [Lean 源码 · 加权实迹相消与补块估计](/?file=src%2FNew%2FDiscreteSeries%2FTwoFactorSetup.lean&view=source&end=132#L123)
 
 **构造共同的零权块变换。** 令 $W=(I+c/2)^{-1}$，$N=(g-I)WQ$，$v=WQ=Q-\frac12 RN$。将 $g^*Jg=J$ 的增量形式夹在 $v^*$ 和 $v$ 之间，得 $v^*JN+N^*Jv+N^*JN=0$。用 $JQ=Q$、$JR=RJ$ 代入，等式化为
 

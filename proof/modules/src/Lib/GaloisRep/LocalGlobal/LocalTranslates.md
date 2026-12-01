@@ -4,11 +4,11 @@
 
 $K_f\setminus H$ 紧，因为 $K_f$ 紧且 $H$ 开。它被各处分量不等于 $1$ 的开集覆盖，因为各处分量全为 $1$ 的元素为恒等。取有限子覆盖，便有有限集 $S$ 使 $K_f\cap G_f.\mathrm{trivialOn}(S)\subset H$，再取满足此条件的包含极小 $S$。
 
-若 $\mathrm{maxCompactAt}(w)\subset H$，令 $S'=S\setminus\{w,\bar w\}$。对 $g\in K_f$ 且在 $S'$ 平凡，用 `Gf.exists_supportedOn_mul_trivialOn` 分解 $g=ab$，其中 $a,b$ 都在 $K_f$，$a$ 支撑于 $w,\bar w$，$b$ 在 $w$ 平凡。由共轭分量关系，$b$ 也在 $\bar w$ 平凡。对 $S'$ 的各点，$a$ 与 $g$ 均平凡，故 $b$ 在整个 $S$ 平凡。于是 $a,b$ 都在 $H$，从而 $g\in H$。由极小性 $S'=S$，即 $w,\bar w$ 都不在 $S$ 中。 [Lean 源码](/?file=src%2FLib%2FGaloisRep%2FLocalGlobal%2FLocalTranslates.lean&view=source&end=27#L19)
+若 $\mathrm{maxCompactAt}(w)\subset H$，令 $S'=S\setminus\{w,\bar w\}$。取 $g\in K_f$，在 $S'$ 上平凡。分解为 $g=ab$，其中 $a,b\in K_f$，$a$ 支撑于 $w,\bar w$，$b$ 在 $w$ 平凡。有限阿代尔群的共轭分量关系使 $b$ 在 $\bar w$ 也平凡。对 $S'$，因 $a$ 与 $g$ 都平凡，$b$ 也平凡，从而 $b$ 在整个 $S$ 上平凡。于是 $a,b\in H$，故 $g\in H$。由 $S$ 的极小性得 $S'=S$，即 $w,\bar w$ 都不在 $S$ 中。 [分离指定分量的乘积分解](/proof/notes?file=src%2FLib%2FAdelic%2FAdeles%2FLocalComponents.lean#l108-gfexists_supportedon_mul_trivialon) · [Lean 源码](/?file=src%2FLib%2FGaloisRep%2FLocalGlobal%2FLocalTranslates.lean&view=source&end=27#L19)
 
 ### L31 hasHeckePolyAt_iff
 
-展开 `HasHeckePolyAt`，将形式空间嵌入右正则表示。球形条件在底层函数上和子空间中相同。嵌入与右平移和标量作用相容，故由 `map_heckeSplit` 也与每个 Hecke 算子相容。利用嵌入的单射性，子空间的特征向量等式等价于底层函数的等式，给出所述刻画，Hecke 多项式仍由同一组标量 $t_j$ 构成。 [Lean 源码](/?file=src%2FLib%2FGaloisRep%2FLocalGlobal%2FLocalTranslates.lean&view=source&end=35#L31)
+在分裂位点 $w$，把形式空间嵌入右正则表示。嵌入与右平移及标量作用相容，故也与 Hecke 算子相容。由单射性，底层形式有 Hecke 多项式 $P$ 等价于它被 $K_w$ 固定，且每个 $T_{w,j}$ 按标量 $t_j$ 作用，并满足 $P(X)=\sum_{j=0}^{N}(-1)^j q_w^{j(j-1)/2}t_jX^{N-j}$，其中 $N=\#n$。 [Lean 源码](/?file=src%2FLib%2FGaloisRep%2FLocalGlobal%2FLocalTranslates.lean&view=source&end=35#L31)
 
 ### L39 offPartComap
 
@@ -16,7 +16,7 @@ $K_f\setminus H$ 紧，因为 $K_f$ 紧且 $H$ 开。它被各处分量不等于
 
 ### L46 le_span_isSphericalOff
 
-由 `Space.exists_isUnitary_formTranslation` 取使右平移酉的内积。在分裂且 $w,\bar w$ 都不在 $S$ 中的地方，$M$ 中每个形式都被该处极大紧子群固定，因为它包含于假设给出的定水平子群。这些地方在共轭下稳定。结合有限维性与 Hecke 稳定性，`IsUnitary.le_span_hecke_eigenvectors` 使 $M$ 落在共同特征向量的张成空间中。零向量自动落在目标张成空间中。对每个非零共同特征向量，用该处的特征值定义 $P(w)=\mathrm{heckePoly}(q_w,\#n,t_w)$，在其余地方任选 $P(w)$。由 L31，这个向量在规定地方具有 Hecke 多项式 $P(w)$。结合其水平条件即得 `IsSphericalOff`，故每个所需的共同特征向量均在目标张成空间中。 [Lean 源码](/?file=src%2FLib%2FGaloisRep%2FLocalGlobal%2FLocalTranslates.lean&view=source&end=53#L46)
+设 $M$ 有限维，并被 $K_f$ 中在 $S$ 上平凡的子群固定。取使右平移酉的内积。在 $w,\bar w$ 都不属于 $S$ 的分裂位点，该处极大紧子群包含于上述水平子群，故 $M$ 中形式都球形。这样的位点在共轭下稳定。加上 $M$ 对这些位点的 Hecke 算子稳定，球形谱分解给出一组共同特征向量张成 $M$。对每个非零共同特征向量，用本征值定义 $P(w)=\mathrm{heckePoly}(q_w,\#n,t_w)$，在其他地方任选 $P(w)$。由 Hecke 多项式的刻画，该向量在规定范围具有多项式 $P(w)$，再结合水平条件，便是层外球形本征向量。 [球形共同特征向量的张成性](/proof/notes?file=src%2FLib%2FWeil%2FUnramified%2FSphericalHecke.lean#l106-isunitaryle_span_hecke_eigenvectors) · [Hecke 多项式的刻画](/proof/notes?file=src%2FLib%2FGaloisRep%2FLocalGlobal%2FLocalTranslates.lean#l31-hasheckepolyat_iff) · [Lean 源码](/?file=src%2FLib%2FGaloisRep%2FLocalGlobal%2FLocalTranslates.lean&view=source&end=53#L46)
 
 ### L60 embedAtSplit
 
@@ -32,7 +32,7 @@ $K_f\setminus H$ 紧，因为 $K_f$ 紧且 $H$ 开。它被各处分量不等于
 
 ### L77 类型类实例 L77
 
-取开子群 $K$，其离开 $w,\bar w$ 的部分固定 $x$，且 $w$ 分量重编号后属于 pro-Iwahori 子群。这是 L39 的开原像与局部分量的开原像之交。在 $x$ 的任一局部平移上，$k\in K$ 的离处分量与局部平移交换且固定 $x$，所以 $k$ 的作用等于其重编号的 $w$ 分量的作用。两个线性作用由 `LinearMap.eqOn_span` 在整个循环张成空间上相同。因此其中被 pro-Iwahori 固定的向量皆被 $K$ 固定。由 `finite_formTranslation_levelSpace`，$K$ 固定空间有限维。所求空间由包含映射嵌入其中，故也有限维。 [Lean 源码](/?file=src%2FLib%2FGaloisRep%2FLocalGlobal%2FLocalTranslates.lean&view=source&end=83#L77)
+取 $K$ 为两个开子群的交。一方要求去掉 $w,\bar w$ 分量后的元素固定 $x$，另一方要求 $w$ 分量重编号后落在 pro-Iwahori 子群。在 $x$ 的局部平移上，$k\in K$ 的离处分量与该平移交换且固定 $x$，故 $k$ 的作用等同其重编号的 $w$ 分量。两个线性作用在生成向量上相同，因而在整个循环张成空间上相同。其中被 pro-Iwahori 固定的向量因此也被 $K$ 固定。全局水平有限维性给 $K$ 固定空间有限维，所求局部固定子空间嵌入其中，故也有限维。 [固定水平的形式空间有限维](/proof/notes?file=src%2FLib%2FAdelic%2FCuspForms%2FFormRepresentation.lean#l29-spacefinite_formtranslation_levelspace) · [Lean 源码](/?file=src%2FLib%2FGaloisRep%2FLocalGlobal%2FLocalTranslates.lean&view=source&end=83#L77)
 
 ### L85 isUnitary_localFormRep
 
@@ -40,8 +40,8 @@ $K_f\setminus H$ 紧，因为 $K_f$ 紧且 $H$ 开。它被各处分量不等于
 
 ### L91 IsEigenform.of_mem_cyclicSpan
 
-由于 $y\ne0$，其底层形式也非零。把 $w$ 和 $\bar w$ 从 $x$ 的 Hecke 多项式成立的余有限集合中去掉。对余下任一素数范数的地方 $u$，由 L31 得到球形条件与特征值 $t_j$。所有在 $w$ 的局部平移与 $u$ 的极大紧子群交换，亦由 `heckeSplit_comm_of_trivialOn` 与 $u$ 的各 Hecke 算子交换，因为它们在 $u,\bar u$ 平凡。于是每个平移都在球形子空间和原特征值的特征空间中，其张成空间同样如此。$y$ 因而由 L31 有同一 $P(u)$，得到所求特征形式。 [Lean 源码](/?file=src%2FLib%2FGaloisRep%2FLocalGlobal%2FLocalTranslates.lean&view=source&end=97#L91)
+若 $x$ 是具有多项式族 $P$ 的本征形式，设 $y$ 是其在 $w$ 的局部平移的线性组合，且 $y\ne0$。从 $x$ 的 Hecke 多项式成立的余有限集合删去 $w,\bar w$。在余下任一素数范数位点 $u$，由多项式刻画取得球形条件和本征值 $t_j$。$w$ 的局部平移在 $u,\bar u$ 平凡，故与该处极大紧子群和 Hecke 算子交换。每个平移都留在同一球形子空间和原本征空间内，线性组合亦然。因此 $y$ 在 $u$ 仍有同一多项式 $P(u)$，从而具有原 Hecke 特征系统。 [不同支撑的平移与 Hecke 算子交换](/proof/notes?file=src%2FLib%2FWeil%2FUnramified%2FSphericalHecke.lean#l51-heckesplit_comm_of_trivialon) · [Lean 源码](/?file=src%2FLib%2FGaloisRep%2FLocalGlobal%2FLocalTranslates.lean&view=source&end=97#L91)
 
 ### L102 hasHeckePolyAt_iff_localFormRep
 
-由 L31 用球形与 Hecke 算子特征值刻画左边。重编号的群同构把局部整数矩阵群送到 $\mathrm{GL}_{\#n}(O_w)$，所以球形恰等价于局部表示的固定条件。对于这些固定向量，重编号保持基本双陪集和它们的示性函数。由沿满射同态比较 Hecke 作用的引理 `heckeFun_comp`，每个 $\mathrm{heckeSplit}$ 的作用等于相应的 $\mathrm{heckeGL}$ 作用。两边因此使用同一组 $t_j$，多项式等式也相同。 [Lean 源码](/?file=src%2FLib%2FGaloisRep%2FLocalGlobal%2FLocalTranslates.lean&view=source&end=110#L102)
+先用球形条件与 Hecke 本征值刻画所给多项式。重编号的群同构把局部整数矩阵群送到 $\mathrm{GL}_{\#n}(O_w)$，故球形正是局部表示被此子群固定。对这些固定向量，重编号保持基本双陪集和其示性函数。沿满射同态的 Hecke 比较公式给 $\mathrm{heckeSplit}$ 与相应 $\mathrm{heckeGL}$ 的作用一致。两种表示因而有同样的本征值 $t_j$，给出同一个 Hecke 多项式。 [沿满射同态比较 Hecke 作用](/proof/notes?file=src%2FLib%2FAdelic%2FHecke%2FHeckeBasic.lean#l72-heckefun_comp) · [Lean 源码](/?file=src%2FLib%2FGaloisRep%2FLocalGlobal%2FLocalTranslates.lean&view=source&end=110#L102)

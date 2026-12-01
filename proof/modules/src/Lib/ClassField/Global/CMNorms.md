@@ -26,11 +26,11 @@ $$
 
 其中 $a_f$ 是主有限 idèle。另一个全局范数定理说明，$b$ 属于 $f$ 的核恰当且仅当 $b=x_f N_{L/K}(z)$，其中 $x\in K^\times$ 全正，$z$ 为 $L$ 的有限 idèle。 [引用引理 · Artin 的符号律](/proof/notes?file=src%2FLib%2FClassField%2FGlobal%2FArtinReciprocity.lean#l134-char_artinmap_principalidele_eq_one_iff) · [引用引理 · 全局核是全正主 idèle 与范数的乘积](/proof/notes?file=src%2FLib%2FClassField%2FGlobal%2FNormTheorems.lean#l62-char_artinmap_eq_one_iff) · [Lean 源码 · 将符号律用于 CM 型](/?file=src%2FLib%2FClassField%2FGlobal%2FCMNorms.lean&view=source&end=50#L39)
 
-**固定于共轭的 idèle 的分解。** 若 $t$ 固定于共轭，则由有限 adèle 的 Galois 下降，$t$ 来自 $K$ 的有限 adèle。它的逆也固定，故该原像 $b$ 是 $K$ 的有限 idèle。给定无穷位的符号组 $(s_v)$，乘积为 $1$。若 $f(b)=1$，选符号组 $r_v=s_v$；若 $f(b)=-1$，选 $r_v$ 恰在一个位点为负。取 $a\in K^\times$ 具有符号 $r_v$。Lean 先在 $L$ 中弱逼近，找 $y$ 使每个 $\operatorname{Re}\Phi_v(y)$ 取指定符号，再取 $a=\operatorname{Tr}_{L/K}(y)$，因为 $\Phi_v(a)=2\operatorname{Re}\Phi_v(y)$。
+**共轭不变有限 idèle 的分解。** 若 $t$ 固定于共轭，则由有限 adèle 的 Galois 下降，$t$ 来自 $K$ 的有限 adèle。它的逆也固定，故该原像 $b$ 是 $K$ 的有限 idèle。给定无穷位的符号组 $(s_v)$，乘积为 $1$。若 $f(b)=1$，选符号组 $r_v=s_v$。若 $f(b)=-1$，选 $r_v$ 恰在一个位点为负。要取 $a\in K^\times$ 具有符号 $r_v$，先在 $L$ 中用无穷位的弱逼近取 $y$，使各 $\operatorname{Re}\Phi_v(y)$ 具有指定符号。取 $a=\operatorname{Tr}_{L/K}(y)$，则 $\Phi_v(a)=2\operatorname{Re}\Phi_v(y)$。
 
 这样 $f(a_f)=f(b)$，所以 $b/a_f$ 在 $f$ 的核内。由全局范数定理，$b/a_f=x_fN_{L/K}(z)$，其中 $x$ 全正。包含到 $L$ 后，范数变成 $z\bar z$，得到 $t=(ax)_f z\bar z$。若 $t=1$，则 $b=1$，最初选的就是 $r_v=s_v$，乘全正的 $x$ 不改变这些符号。 [数学证明 · 有限 adèle 的 Galois 下降](/proof/notes?file=src%2FLib%2FAdelic%2FAdeles%2FIdeleHilbert90.lean#l150-mem_range_finadeleincl_iff) · [Lean 源码 · 弱逼近选符号并应用全局范数定理](/?file=src%2FLib%2FClassField%2FGlobal%2FCMNorms.lean&view=source&end=68#L51)
 
-**范数等式限制主元的符号。** 若 $a$ 固定于共轭且 $a_f z\bar z=1$，则 $a\in K^\times$。通过 $K$ 的有限 idèle 群向 $L$ 的包含单射，得到 $a_fN_{L/K}(z)=1$ 在 $K$ 中成立。因此 $f(a_f)=1$，再用符号律得 $\prod_v\Phi_v(a)>0$。 [Lean 源码 · 用有限 idèle 包含的单射将等式拉回 $K$](/?file=src%2FLib%2FClassField%2FGlobal%2FCMNorms.lean&view=source&end=70#L65)
+**范数等式限制主元的符号。** 设 $a\in L^\times$ 固定于共轭且 $a_f z\bar z=1$。于是 $a\in K^\times$。有限 idèle 的包含是单射，所以 $a_fN_{L/K}(z)=1$ 在 $K$ 中成立。范数在 $f$ 的核中，因此 $f(a_f)=1$，再用符号律得 $\prod_v\Phi_v(a)>0$。 [Lean 源码 · 用有限 idèle 包含的单射将等式拉回 $K$](/?file=src%2FLib%2FClassField%2FGlobal%2FCMNorms.lean&view=source&end=70#L65)
 
 **共轭不动位点的分裂特征标。** 设 $w=\bar w$，$v$ 为其下方位点。分裂特征标 $\upsilon$ 在共轭下取逆，且在局部单位上平凡，所以 $\upsilon(\varpi_w)$ 的平方为 $1$。反设它等于 $1$。对集中在 $v$ 的任一 $K$ 的有限 idèle $b$，包含到 $L$ 后只支撑于 $w$，因为该位点在二次扩张中固定于共轭，是 $v$ 上方唯一位点。其 $\upsilon$ 值于是为 $1$。
 

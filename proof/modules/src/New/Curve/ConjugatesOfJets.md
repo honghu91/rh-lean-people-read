@@ -16,17 +16,17 @@
 
 ### L55 Parameters.norm_jetSeries_le
 
-设线性泛函 $L$ 在尺度绝对值为 $|\iota_p(c\,\mathrm{periodFactor})|$ 的全部 theta 乘积上都满足 $|\iota_p L|\le r$。要将界传到以 $c\,\mathrm{per}$ 缩放的标准 datum 的 jet。由于赋值环系数的范数至多一，满足界的集合是子模，故只需处理一个允许的平移真空。[Lean 源码 · 先按标准模的生成元归约](/?file=src%2FNew%2FCurve%2FConjugatesOfJets.lean&view=source&end=67#L52)
+设 $L$ 是 Taylor 级数上的复线性泛函。假设对每个 $p$ 进像属于尺度 $|\iota_p(c\,\mathrm{periodFactor})|$ 的 theta 乘积族的级数 $\Theta$，有 $|\iota_p L(\Theta)|\le r$。要把这个界传到尺度 $c\,\mathrm{per}$ 的标准数据。由超度量三角不等式及赋值环系数的范数至多一，满足界的所有数据构成子模，故只需处理一个允许的平移真空。 [Lean 源码 · 先按标准模的生成元归约](/?file=src%2FNew%2FCurve%2FConjugatesOfJets.lean&view=source&end=67#L52)
 
-取 $M=p(dN_1)^6+1$，它与 $p$ 互素，且 $M^2$ 达到紧框架所需大小。紧框架构造给数据 $F$，其平移后的 Taylor 级数是 CM 曲线的 theta 乘积，并有有限真空展开。将此展开反向用于归一化真空，系数的 $p$ 进界由真空整性及 $|M|_p=1$ 控制。再平移到给定的 $x$，即可用保持有限数据值的有理点近似各个平移参数。[框架的有限数据](/proof/notes?file=src%2FNew%2FCurve%2FFrameSections.lean#l89-parametersexists_finitepart_of_istightframe) · [Lean 源码 · 用展开反换归一化真空](/?file=src%2FNew%2FCurve%2FConjugatesOfJets.lean&view=source&end=72#L59)
+取 $M=p(dN_1)^6+1$，它与 $p$ 互素，且 $M^2$ 达到构造紧框架的大小要求。以 $M$ 作框架公式的曲线尺度，得到有限数据 $F$，其有理平移的 Taylor 级数是 CM theta 乘积，且未平移时的常数项为一。真空展开把归一化真空写为平移后的 $F$ 之和。分母是平移集合的基数 $|K|=(M^2)^{2fn}$，其中 $f$ 为无穷位点数、$n$ 为秩。由 $|M|_p=1$、真空取值的整性及整重数，展开系数的模至多为一。再施加所给平移 $x$。Heisenberg 相位模一，且对各个所得平移可选保持 $F$ 的平移像不变的有理近似。 [任意充分大长度的紧框架](/proof/notes?file=src%2FNew%2FCurve%2FTightFrameExists.lean#l90-parametersexists_istightframe) · [平移和真空展开](/proof/notes?file=src%2FLib%2FWeil%2FConstruction%2FConjugateJetDefs.lean#l30-spacevacuumexpansion) · [框架的有限数据](/proof/notes?file=src%2FNew%2FCurve%2FFrameSections.lean#l89-parametersexists_finitepart_of_istightframe) · [Lean 源码 · 用展开反换归一化真空](/?file=src%2FNew%2FCurve%2FConjugatesOfJets.lean&view=source&end=72#L59)
 
-在 $p$ 上方，有理近似保留 $\delta x$ 的整性；其余位点可乘一个与 $p$ 互素的整数清除分母。因此各项由与 $p$ 互素的尺度、满足格条件的平移参数给出，恰落在所假设的 theta 乘积族中。逐项应用 $H$ 并用非阿基米德三角不等式，得标准数据的 jet 界。[Lean 源码 · 清除其他位点分母并检查乘积族条件](/?file=src%2FNew%2FCurve%2FConjugatesOfJets.lean&view=source&end=84#L72)
+对展开中的移量 $x-y_j$，取有理近似 $\gamma$，使差为整向量，同时保持其对 $F$ 的作用。因 $My_j$ 整且 $\delta x$ 在 $p$ 上方整，$M\delta\gamma$ 在 $p$ 上方整。可用与 $p$ 互素的整数 $m$ 清掉其余位点的分母。用 Hermitian 和的整性，将 $mM\delta\gamma$ 代入框架公式，得各曲线移量 $y_{ik}$ 满足 $mM^2\delta y_{ik}$ 在曲线格中。Taylor 代入的共同系数为 $c\,\mathrm{periodFactor}/M$，其范数仍为所需尺度。因此每一项属于假设的 theta 乘积族，应用 $H$ 和超度量三角不等式即得界。 [保持有限向量的有理近似](/proof/notes?file=src%2FLib%2FWeil%2FConstruction%2FFockThetaFunctions.lean#l32-exists_finiteimage_approx) · [Hermitian 和的整性](/proof/notes?file=src%2FNew%2FCurve%2FTightFrameExists.lean#l15-parametersherm_mem_quadint) · [Lean 源码 · 清除其他位点分母并检查乘积族条件](/?file=src%2FNew%2FCurve%2FConjugatesOfJets.lean&view=source&end=84#L72)
 
 [Lean 源码](/?file=src%2FNew%2FCurve%2FConjugatesOfJets.lean&view=source&end=84#L55)
 
 ### L89 Parameters.norm_jet_jetSeries_le_one
 
-设 $\delta\ne0$，测试多项式 $Q'$ 在 $\iota_p$ 下系数整。取尺度 $c=\bar\delta\,d$。L55 将估计化为 theta 乘积族上的估计。对该族，平移参数的倍数进入 CM 格，框架的系数乘 $\bar\delta\,d$ 后满足 theta 乘积整性引理所需的局部界。jet 与系数环映射交换，故可对映到赋值环的测试多项式直接应用整性引理。于是
+设 $\delta\ne0$，测试多项式 $Q'$ 在 $\iota_p$ 下的系数整。取 $c=\bar\delta\,d$。应用标准数据的估计，把问题归约到 theta 乘积。对该族有与 $p$ 互素的整数 $m$，使各移量乘 $m\delta$ 后属于曲线格。归一化的框架坐标范数至多一，而 $|m|_p=1$，所以除以 $\iota_p(\overline{m\delta}d)$ 后的线性系数仍整。jet 与系数环映射交换，故可对已映入赋值环的测试多项式使用 theta 整性引理，得到 [从 theta 乘积传到标准数据](/proof/notes?file=src%2FNew%2FCurve%2FConjugatesOfJets.lean#l55-parametersnorm_jetseries_le) · [周期归一化的坐标界](/proof/notes?file=src%2FNew%2FCurve%2FTightFrameExists.lean#l45-parametersnorm_periodfactor_mul_conj_le_one)
 
 $$
 \left|\iota_p\,\operatorname{jet}\!\left(Q',
@@ -51,7 +51,7 @@ $$
 
 考虑由 $xdy$ 给出的额外目标位移，其中 $x,y$ 在 $p$ 上方整，$d$ 在各权嵌入下为对角矩阵 $\operatorname{diag}(u_\tau)$。假设标准 datum 的每个 Schur jet 矩阵元乘相应行列式权及表权的对角因子后，范数至多 $B$。要证带这个位移的核将规范至多乘 $\max(B,0)$。
 
-先用有理左平移把两点放进 $p$ 进整数紧群或相应的对角陪集。核有理等变，Weyl 规范定义把有理作用移到向量中；紧群移位保持规范。剩下的 Weil 作用由整点给出，L112 保证 datum 仍属标准模。此时只需估计对角矩阵作用后的 jet 矩阵。Schur 对角公式逐坐标给出假设中的表权乘积，另乘行列式权，故矩阵每项的范数至多 $B$。最大坐标范数下，对任意 $\xi$ 用非阿基米德三角不等式即可得到所求规范界。[Lean 源码 · 移点、核等变及对角系数](/?file=src%2FNew%2FCurve%2FConjugatesOfJets.lean&view=source&end=133#L118)
+用有理左乘，将源点 $g$ 移到局部紧群，并将目标侧 $hxd$ 移到同时属于该紧群与其 $d$ 共轭的交中。若目标左乘为 $\epsilon$，则 $\epsilon hxd$ 及 $d(\epsilon hxd)d^{-1}$ 均整，故 $\epsilon hxd y$ 与 $d\epsilon h$ 均整。核的有理等变与规范的变换公式允许在这些新点计算。去掉规范中右侧的整因子后，源规范在单位处读取，目标规范在 $d^{-1}$ 处读取，因此在输出端施加 $d$ 的权表示。剩余的 Weil 作用来自整点，标准数据模对它稳定。Schur 对角公式给出表权，并乘以行列式权，故每个矩阵元范数至多为 $B$。对最大坐标范数，用超度量不等式作用于任意 $\xi$，即得所求界。 [有理左平移与局部整性](/proof/notes?file=src%2FLib%2FAdelic%2FCuspForms%2FClassReps.lean#l21-exists_mul_mem_integralabove) · [双 Weil 作用保持标准数据](/proof/notes?file=src%2FNew%2FCurve%2FConjugatesOfJets.lean#l112-parameterspairweil_mem_standarddata) · [Lean 源码 · 移点、核等变及对角系数](/?file=src%2FNew%2FCurve%2FConjugatesOfJets.lean&view=source&end=133#L118)
 
 ### L137 Parameters.mem_raises_of_standardData
 
@@ -63,7 +63,9 @@ $$
 
 ### L164 Parameters.exists_semilinear_isJetConjugate
 
-设 $V$ 为标准空间，$R$ 与共轭支撑不交，$\sigma$ 固定虚二次基域 $K$。CM 互反律给一个有限向量 $F$，其 Heisenberg 平移生成有限部分，在共轭下对应 $F'$ 的平移，平移参数乘固定有限阿代尔 $B_\sigma$。复端新尺度为 $t$，满足 $|t|^2=\Omega^{-1}$。Taylor jet 映射在有限部分上单射。因而将原 jet 取 $\sigma$、重排无穷位，并在新尺度用该单射的左逆，得到唯一的半线性映射 $L$。先在生成元上验证，再线性扩张，得到所有有限数据的 jet 共轭恒等式及
+设 $V$ 标准，$R$ 与其共轭不交，且 $\sigma$ 固定虚二次基域 $K$。CM 互反律给有限生成向量 $F$ 及其共轭数据 $F'$，两者的 jet 常数项均为一。记 $\pi_\sigma$ 为诱导的位点置换。生成元 $\rho(x)F$ 的 jet 取 $\sigma$ 后，等于 $\rho(B_\sigma x)F'$ 在新尺度 $t$ 的 jet 按 $\pi_\sigma^{-1}$ 重排所得，其中 $|t|^2=\Omega^{-1}$。因 $t\ne0$，新尺度的 Taylor jet 加重排在有限部分单射。对取共轭后的原 jet 应用该复合映射的线性左逆，得到 $\sigma$ 半线性映射 $L$，其在生成元上由上述对应确定。
+
+为确定中心相位，先在秩一上用平移的局部常值性，选正整数 $a$，使 $\rho(a)F=F$、$\rho(B_\sigma a)F'=F'$。给定有限阿代尔 $z$，写 $z=ax$。比较先平移 $a$ 再平移 $2x$ 的乘法公式与共轭侧对应的公式，提出非零生成向量，得到 $\sigma\psi_0(z)=\psi_0(B_\sigma\overline{B_\sigma}z)$。故在任意秩上，Heisenberg 乘法公式的相位也相容。在生成元验证后用张成，得到 jet 共轭及平移恒等式 [非零尺度下的 jet 单射性](/proof/notes?file=src%2FNew%2FCurve%2FFrameSections.lean#l42-spaceeq_zero_of_jetseries_eq_zero)
 
 $$
 L\rho(x)=\rho(B_\sigma x)L .
@@ -71,8 +73,12 @@ $$
 
 [CM 共轭生成元](/proof/notes?file=src%2FNew%2FCurve%2FConjugateGenerator.lean#l26-parametersexists_isjetconjugate_generator) · [Lean 源码 · 构造左逆并核对 Heisenberg 作用](/?file=src%2FNew%2FCurve%2FConjugatesOfJets.lean&view=source&end=195#L157)
 
-在 Heisenberg 乘法的中心角色上比较上述等式，得到 $\sigma\psi_0(z)=\psi_0(B_\sigma\overline{B_\sigma}z)$。由此可用有限 Weil 的半线性交织定理。它将 $L\omega(g)$ 化为 $\omega(g)L$ 乘乘子比值 $\sigma(\Delta(g))/\Delta(g)$，并给出一个范数一的标量阿代尔 $z$，使支撑于 $R$ 的命名数据变为 $\sigma$ 作用后的数据，再施加 $\omega(z)$ 及固定标量 $c_0$。若 $c_0=0$，归一化真空的所有有限平移经 $L$ 后的常数 Taylor 项都为零。jet 共轭恒等式把这些常数项识别为原真空值的共轭，与真空有非零取值矛盾。因此 $c_0\ne0$。[有限 Weil 的半线性交织](/proof/notes?file=src%2FLib%2FCM%2FReciprocity%2FSemilinearWeilLaw.lean#l37-spacesemilinear_intertwines_weil) · [Lean 源码 · 用真空层的常数项排除零标量](/?file=src%2FNew%2FCurve%2FConjugatesOfJets.lean&view=source&end=193#L179)
+由中心相位恒等式及平移交织，可以应用有限 Weil 的半线性交织定理。它给出 $B_\sigma$ 可逆，并将 $L\omega(g)$ 化为 $\omega(g)L$ 乘比值 $\sigma(\Delta(g))/\Delta(g)$。同时存在酉标量阿代尔 $z$，即 $z\bar z=1$，使真空和支撑于 $R$ 的命名数据在共轭后由 $\omega(z)$ 作用，再乘固定标量 $c_0$。若 $c_0=0$，则由真空公式及平移交织，归一化真空所有有限平移经 $L$ 后均为零。jet 共轭恒等式把其常数项识别为原真空值的共轭，和真空有非零有限取值矛盾。因此 $c_0\ne0$。 [缩放真空有非零有限取值](/proof/notes?file=src%2FNew%2FCurve%2FIntegralVacuum.lean#l97-parametersexists_intvacuum_ne_zero) · [有限 Weil 的半线性交织](/proof/notes?file=src%2FLib%2FCM%2FReciprocity%2FSemilinearWeilLaw.lean#l37-spacesemilinear_intertwines_weil) · [Lean 源码 · 用真空层的常数项排除零标量](/?file=src%2FNew%2FCurve%2FConjugatesOfJets.lean&view=source&end=193#L179)
 
-最后估计共轭后 $\rho(x)\omega(g)$ 作用于归一化真空的值。Heisenberg 平移只改变求值点和单位模因子，有限 Weil 乘子比值的模平方也是一。用 $L$ 的真空内积恒等式，先将归一化常数用已有真空的共轭估计控制。对单位真空的 Weil 平移，将范数平方写成 theta 内积的格点和。有限真空条件保证支撑格点之差乘 $N_1$ 后属于标准格，故在适当尺度下彼此至少距离一。实部的高斯函数由可求和的指数衰减控制。用分离点计数再开平方，并以无穷位数界合并常数，得到统一上界 $\exp(C(N_1 n+1)^2)$，其中 $C$ 取数据中的常数。[Lean 源码 · 真空内积、分离点与高斯估计](/?file=src%2FNew%2FCurve%2FConjugatesOfJets.lean&view=source&end=225#L196)
+最后估计 $L\rho(x)\omega(g)\theta^\circ$ 的点值。平移交织只移求值点，Weil 乘子比值的模由其平方公式为一。因 $B_\sigma$ 可逆，常数项恒等式把 $L\theta^\circ$ 在全部有限向量的取值控制为原真空的共轭界 $e^{C_1N_1^2 n}$，其中 $C_1$ 是生成元定理的常数。由内积估计，其 Hilbert 范数也在同一界内。用真空的 Weil 平移公式，这控制了剩余标量的范数。
+
+对单位真空的 Weil 平移，用 theta 内积求和公式写点值的模平方，有理位移的矩阵系数在有限支撑外为零，支撑内的模为 $\exp(-\pi r_\gamma^2/\sqrt d)$，其中 $r_\gamma$ 是移过空间中有理位移的无穷坐标范数。支撑上两点之差乘 $N_1$ 后落入基格，第一极小值至少为一。因此放大 $N_1$ 倍的无穷坐标两两相距至少一。设实维数 $m=2fn$，取 $A=m+1$，用平方配方将每项控制为 $\exp(\sqrt d\,A^2)\exp(-A r_\gamma)$。分离点求和引理取 $u_\gamma=e^{r_\gamma}$，给衰减因子的总和至多 $(1+2N_1)^m e^m$。
+
+开平方，并用 $f\le N_1$，有 $A\le 2(N_1n+1)$。再用 $\log(1+2N_1)\le2N_1$，把点值界与前述标量界合并，得到 $\exp(C(N_1n+1)^2)$，其中数据常数 $C\ge C_1+2d+6$。 [Weil 乘子比值的平方](/proof/notes?file=src%2FLib%2FCM%2FReciprocity%2FSemilinearWeilLaw.lean#l28-multiplierratio_sq) · [theta 内积的有理位移求和](/proof/notes?file=src%2FLib%2FWeil%2FConstruction%2FPairDefs.lean#l224-spacehassum_datainner) · [分离点的求和界](/proof/notes?file=src%2FLib%2FAdelic%2FQuotientMeasure%2FPacking.lean#l130-tsum_le_of_separated) · [Lean 源码 · 真空内积、分离点与高斯估计](/?file=src%2FNew%2FCurve%2FConjugatesOfJets.lean&view=source&end=225#L196)
 
 [Lean 源码](/?file=src%2FNew%2FCurve%2FConjugatesOfJets.lean&view=source&end=225#L164)

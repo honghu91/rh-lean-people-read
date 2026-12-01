@@ -18,7 +18,7 @@ $x\in\mathcal O_K$ 对 $\mathbb Z$ 整，故其在 $\Omega$ 中的像对包含�
 
 ### L29 isUniformiser_iff_of_isEquiv
 
-用赋值等价把一致化元判据改写为对所有 $x$ 有 $w(x)<1$ 当且仅当 $w(x)\le w(\pi)$。离散值群中，严格小于 $1$ 等价于小于等于 $\exp(-1)$。因此 $w(\pi)=\exp(-1)$ 时判据成立。反之，将判据分别应用于 $\pi$ 和一个满足 $w(x)=\exp(-1)$ 的元素，得到 $w(\pi)\le\exp(-1)$ 和 $\exp(-1)\le w(\pi)$。 [Lean 源码](/?file=src%2FLib%2FClassField%2FPlaces%2FPlaces.lean&view=source&end=32#L29)
+设 $w$ 与限制赋值等价，且存在元素的 $w$ 值为 $\exp(-1)$。统一化元判据由赋值等价改写成对所有 $x$ 都有 $w(x)<1$ 当且仅当 $w(x)\le w(\pi)$。在离散值群中，严格小于 $1$ 等价于小于等于 $\exp(-1)$，故 $w(\pi)=\exp(-1)$ 给出该判据。反之，将判据用于 $\pi$，得 $w(\pi)\le\exp(-1)$。再对取到该离散值的元素应用判据，得 $\exp(-1)\le w(\pi)$。 [Lean 源码](/?file=src%2FLib%2FClassField%2FPlaces%2FPlaces.lean&view=source&end=32#L29)
 
 ### L35 类型类实例 L35
 
@@ -86,7 +86,7 @@ $\mathcal O_\Omega$ 是 $\mathcal O_K$ 在代数扩张 $\Omega$ 中的整闭包�
 
 ### L114 exists_isPlaceOver_of_val_ne_one
 
-若 $\operatorname{centrePrime}(K,A)=0$，每个非零 $\mathcal O_K$ 元素的赋值都为 $1$，取商可知 $K^\times$ 上赋值平凡。平凡赋值在代数扩张上仍然平凡。具体地，若非零代数元的赋值大于 $1$，它的最小多项式在该元素处的最高次项赋值严格大于其他项。若赋值小于 $1$，则非零常数项赋值严格大于其他项。超度量性在两种情形下都禁止各项之和为零。这与给定 $A(x)\ne1$ 矛盾。故中心是非零素理想，给出 $\mathcal O_K$ 的一个有限处，L42 说明 $A$ 在它上方。 [Lean 源码](/?file=src%2FLib%2FClassField%2FPlaces%2FPlaces.lean&view=source&end=117#L114)
+设 $x\in\Omega$ 非零且 $A(x)\ne1$。若 $\operatorname{centrePrime}(K,A)=0$，每个非零 $\mathcal O_K$ 元素的赋值都为 $1$，取商可知 $K^\times$ 上赋值平凡。平凡赋值在代数扩张上仍然平凡。具体地，若非零代数元的赋值大于 $1$，它的最小多项式在该元素处的最高次项赋值严格大于其他项。若赋值小于 $1$，则非零常数项赋值严格大于其他项。超度量性在两种情形下都禁止各项之和为零。这与给定 $A(x)\ne1$ 矛盾。故中心是非零素理想，给出 $\mathcal O_K$ 的一个有限处，L42 说明 $A$ 在它上方。 [Lean 源码](/?file=src%2FLib%2FClassField%2FPlaces%2FPlaces.lean&view=source&end=117#L114)
 
 ### L123 finite_ramified
 

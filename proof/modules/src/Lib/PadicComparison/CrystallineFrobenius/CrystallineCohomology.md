@@ -2,7 +2,7 @@
 
 ### L51 finite_padic_cohomology
 
-选 $\Omega\to\mathbb C_p$ 的代数嵌入。finite_and_primitive_comparison 配合 isAcyclicAt_almostCoeff，给此处常系数模 $p$ 上同调的有限性。用 finite_H_ellAdicCoeff 将有限生成性提升到 $\mathbb Z_p$ 系数。 [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FCrystallineFrobenius%2FCrystallineCohomology.lean&view=source&end=54#L51)
+选 $\Omega\to\mathbb C_p$ 的代数嵌入。原始比较的有限性结论配合几乎系数的无环性，给这里常系数模 $p$ 上同调的有限性。再用整系数有限性引理得到 $\mathbb Z_p$ 系数上同调有限生成。 [原始比较与有限性](/proof/notes?file=src%2FLib%2FPadicComparison%2FPrimitive%2FPrimitiveComparison.lean#l58-finite_and_primitive_comparison) · [整系数上同调的有限性](/proof/notes?file=src%2FLib%2FCohomology%2FEtale%2FEllAdicCohomology.lean#l81-finite_h_elladiccoeff) · [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FCrystallineFrobenius%2FCrystallineCohomology.lean&view=source&end=54#L51)
 
 ### L56 类型类实例 L56
 
@@ -22,7 +22,7 @@
 
 ### L106 exists_period_map
 
-先用标量作用相容与 cancelBaseChange，把定义域辨认为 $K$ 基变换后的整系数上同调。由 exists_primitive_period_comparison 取周期比较的系数映射。$J_Y$ 依次作上同调基变换和该比较映射的拉回。在纯张量 $a\otimes x$ 上，这就是以 $a$ 乘系数之后作比较。故沿 $W\to Y$ 的自然性由拉回与系数映射交换得到。对 Galois 扭转，先在自由生成元上用 toTwistAlg 及 $j(g)e=eg$ 比较几何点的两种映射。系数比较把常系数送到各分量在 $p$ 次幂下固定的 Witt 向量，因为分量取值于 $\mathbb F_p$。于是 $\beta$ 的假设正给纯张量上所需的系数变换，张量加法把等式推广。若 $Y$ 真且有坐标，原始比较给模 $p$ 的双射；测试点可仿射覆盖，整上同调由 L51 有限生成，且 $K$ 平坦。应用周期比较的平坦基变换结论，得到 $J_Y$ 双射。 [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FCrystallineFrobenius%2FCrystallineCohomology.lean&view=source&end=134#L106)
+先用标量作用相容及 cancelBaseChange，把定义域识别为整系数上同调沿 $K$ 的基变换。原始周期比较给出系数映射。$J_Y$ 依次作上同调基变换和沿该比较映射的拉回。在纯张量 $a\otimes x$ 上，它先在系数处乘 $a$，再作比较。沿 $W\to Y$ 的自然性来自拉回与系数映射交换。对 Galois 扭转，在自由生成元上用 toTwistAlg 和 $j(g)e=eg$ 核对两种几何点映射。比较将常系数送到 Witt 向量，各分量取值于 $\mathbb F_p$，所以在 $p$ 次幂下固定。$\beta$ 的假设遂给纯张量上所需的系数等式，由张量的加法推广到全部元素。若 $Y$ 真且有坐标，原始比较给模 $p$ 双射，测试点可仿射覆盖，整系数上同调由 L51 有限生成，且 $K$ 平坦。周期比较的平坦基变换结论给 $J_Y$ 双射。 [原始周期比较](/proof/notes?file=src%2FLib%2FPadicComparison%2FPrimitive%2FPrimitivePeriods.lean#l25-exists_primitive_period_comparison) · [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FCrystallineFrobenius%2FCrystallineCohomology.lean&view=source&end=134#L106)
 
 ### L148 ellAdicCohom.frobEnd
 
@@ -42,8 +42,8 @@ $U(B)$ 有点时，由假设 $p=0$ 于 $B$，对该点施行环自同态 $b\maps
 
 ### L218 ellAdicCohom.isCrystalline_and_linearFrob_rel
 
-借 Kummer 图表选取位置嵌入，把 $R$ 映入 $\mathcal O_{\mathbb C_p}$，记闭点的逆像为 $\mathfrak p$。Weil 对 $(\gamma,a)$ 的条件使 $R/\mathfrak p$ 上 $p^a$ 次幂为恒等。Kummer 图表给一个正指数的此类等式，故 $R/\mathfrak p$ 中每个元素都是同一个非零多项式 $X^{p^f}-X$ 的根；这个整域有限，因而是特征 $p$ 的域 $k$。exists_cancels_frobPow_locally 给指数界 $M$。$R$ Noether，故 $\mathfrak p\mathcal O_{\mathbb C_p}$ 有限生成并在赋值环中主生成。取其生成元的 $(M+1)$ 次根 $x$，使 $x^{M+1}$ 整除 $\mathfrak p$ 的像，某幂又被 $p$ 整除。由 exists_crysPeriodAlgebra 取相应周期代数，其中 $x$ 在 PD 商中消失。Witt 提升的唯一性给 $W(k)$ 的结构映射。对每个在 $k$ 上为恒等的 Frobenius 幂，构造到晶体点函子的映射 $v_a$，它在 PD 商上施加 $p^a$ 次幂，且因该幂固定 $k$ 而保结构映射。
+由 Kummer 图表选定位置嵌入，将 $R$ 映入 $\mathcal O_{\mathbb C_p}$，记闭点的逆像为 $\mathfrak p$。Weil 对 $(\gamma,a)$ 的条件使 $p^a$ 次幂在 $R/\mathfrak p$ 上为恒等。取图表给出的一个正指数 $f$，则 $R/\mathfrak p$ 中每个元素都是同一个非零多项式 $X^{p^f}-X$ 的根。因此这个整域有限，是特征 $p$ 的域 $k$。局部 Frobenius 消去引理给出指数界 $M$。因 $R$ Noether，$\mathfrak p\mathcal O_{\mathbb C_p}$ 有限生成，故在赋值环中主生成。取其生成元的 $(M+1)$ 次根 $x$，则 $x^{M+1}$ 整除 $\mathfrak p$ 的像，且 $x$ 的某幂被 $p$ 整除。取相应晶体周期代数，其中 $x$ 在 PD 商中为零。Witt 提升的唯一性给出 $W(k)$ 的结构映射。对每个在 $k$ 上为恒等的 Frobenius 幂，构造到晶体点函子的映射 $v_a$。它在 PD 商上施加 $p^a$ 次幂，且该幂固定 $k$，所以保持结构映射。 [Frobenius 形式和的局部消去](/proof/notes?file=src%2FLib%2FPadicComparison%2FCrystallineFrobenius%2FDenseRelation.lean#l44-exists_cancels_frobpow_locally) · [晶体周期代数的构造](/proof/notes?file=src%2FLib%2FPadicComparison%2FCrystalline%2FCrystallineEtale.lean#l44-exists_crysperiodalgebra)
 
-在 $Y$ 的有坐标子函子 $V$ 上，L106 的周期比较和 Zariski 稠密性组成线性同构 $E$。记 $P_a$ 为沿 $v_a$ 拉回晶体比较的映射，选 $C(z)$ 使 $E(C(z))=P_0(z)$。关键相容式是 $E((\varphi^a,\gamma)C(z))=P_a(z)$，左侧同时用表示的 Galois 作用。为此在测试周期环上将系数施以 $(a,\gamma)$ 的作用，把倾斜 Witt 向量施 Frobenius 幂，再延至完备化与 $B_{\rm cris}$。纯张量公式给 L106 的扭转相容条件，Witt 提升唯一性保证该作用固定 $W(k)$ 的像。将晶体比较沿这个变换拉回，用 Teichmüller 元的像与 untilt 的满射性在 PD 商上辨认所得点映射，正是 $v_a$。这就给出相容式。由 span_range_crysComparison_pull_eq_top，$P_0(z)$ 张成比较目标，所以 $C(z)$ 张成周期张量积。取 $a=0$，相容式和 $E$ 的单射性使所有 $C(z)$ 固定，由此得到晶体性。
+在 $Y$ 的有坐标子函子 $V$ 上，周期比较和 Zariski 稠密性给线性同构 $E$。记 $P_a$ 为沿 $v_a$ 拉回晶体比较所得的映射，取 $C(z)$ 使 $E(C(z))=P_0(z)$。需核对 $E((\varphi^a,\gamma)C(z))=P_a(z)$，左侧的作用同时包含表示的 Galois 作用。在测试周期环上，系数施 $(a,\gamma)$ 的作用，倾斜 Witt 向量施 Frobenius 幂，再延到完备化及 $B_{\rm cris}$。纯张量公式给周期比较所需的扭转相容性。Witt 提升的唯一性保证这一作用固定 $W(k)$ 的像。沿它拉回晶体比较，用 Teichmüller 元的像及 untilt 的满射性在 PD 商中识别点映射为 $v_a$，故得相容式。晶体比较拉回的像张成目标，故 $P_0(z)$ 张成比较目标，$C(z)$ 张成周期张量积。取 $a=0$，由相容式和 $E$ 的单射性，所有 $C(z)$ 固定，得到晶体性。 [周期比较的同构与自然性](/proof/notes?file=src%2FLib%2FPadicComparison%2FCrystallineFrobenius%2FCrystallineCohomology.lean#l106-exists_period_map) · [晶体比较拉回的张成性](/proof/notes?file=src%2FLib%2FPadicComparison%2FCrystalline%2FCrystallineClasses.lean#l124-span_range_cryscomparison_pull_eq_top)
 
 算子和为零只需在这些张成向量上验证。将周期像限制到 $W$ 上全部 $u_i^{-1}(V)$ 的交；该交仍上同调稠密，且 $W$ 的周期比较单射。在 $C(z)$ 上用 linearFrob_apply 和相容式，把每项变成沿 $u_i$ 与 $v_{a_i}$ 的复合拉回。在测试环局部化使上述局部消去引理所给的元素可逆，PD 商杀掉 $x$，引理的两项重合关系即适用。Zariski 下降使该关系所在子函子上同调稠密，由 H.sum_map_eq_zero_of_relationLocus 得拉回和为零。依次用稠密限制与周期比较的单射性，即得原算子等式。 [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FCrystallineFrobenius%2FCrystallineCohomology.lean&view=source&end=325#L218)

@@ -1,0 +1,7 @@
+# Open stabilizers of finite Weil vectors
+
+### L12 exists_level_pairWeil
+
+Let $f$ belong to the finite part of the Weil data space for $\operatorname{Hom}(S,T)$. The two finite adelic unitary groups act on the matrix space through the continuous homomorphism $(k,k')\mapsto(h\mapsto k'hk^{-1})$. The Weil operator also includes the determinant character $b(\det k)^{-1}a(\det k')$. [Lean source · Finite adelic action and determinant factor](/?file=src%2FLib%2FWeil%2FDualPair%2FDatumLevel.lean&view=source&end=19#L12)
+
+The finite model's operators fix $f$ on a neighborhood of the identity. Pulling back that neighborhood along the continuous homomorphism gives a neighborhood on which those operators fix the vector. The determinant character equals $1$ on another identity neighborhood. On the intersection the whole Weil action fixes $f$. Products of open subgroups form a neighborhood basis at the identity of this nonarchimedean product group. Choose such subgroups $K,K'$ so that every $(k,k')\in K\times K'$ fixes $f$. [Local fixedness in the finite part](/proof/notes?file=src%2FLib%2FWeil%2FConstruction%2FFinitePart.lean#l65-spaceeventually_omega_eq_self) · [The character is $1$ near the identity](/proof/notes?file=src%2FLib%2FAdelic%2FUnitary%2FCongruenceLevel.lean#l358-char_eventually_eq_one) · [Lean source · Pull back the neighborhoods and choose a product of open subgroups](/?file=src%2FLib%2FWeil%2FDualPair%2FDatumLevel.lean&view=source&end=19#L15)

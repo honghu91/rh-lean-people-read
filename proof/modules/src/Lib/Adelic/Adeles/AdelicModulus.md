@@ -2,7 +2,7 @@
 
 记 $R=\widehat{\mathcal O}_E$ 为有限整阿代尔，$q_w$ 为有限位 $w$ 的剩余域阶。$[a]$ 表示广义指数，对可逆标量等于 Haar 测度被 $x\mapsto ax$ 推前时的乘数。 [数学证明 · 伊代尔模和共轭不变性](/proof/notes?file=src%2FLib%2FAdelic%2FAdeles%2FAdelicAbs.lean)
 
-矩阵换元中的 Haar 测度采用使有理点对角格共体积为一的归一化。 [数学证明 · 有理点的基本域及有限整部体积](/proof/notes?file=src%2FLib%2FAdelic%2FAdeles%2FRationalPoints.lean)
+有限阿代尔上的换元公式适用于任意加性 Haar 测度。全虚数域上采用的全阿代尔 Haar 测度使数域对角格共体积为一。 [数学证明 · 有理点的基本域及有限整部体积](/proof/notes?file=src%2FLib%2FAdelic%2FAdeles%2FRationalPoints.lean)
 
 ### L17 v_uniformizer_inv_mul_le_one_iff
 
@@ -18,7 +18,7 @@
 
 ### L27 isValuationPair_Ohat
 
-任取两个有限阿代尔 $a,b$。按每个有限位比较 $v(a_w)$ 与 $v(b_w)$，令 $e$ 是 $v(a_w)\le v(b_w)$ 的位点集合的指示幂等元。定 $c=(1-e)a+eb$，它逐位选择赋值较大的那个分量。因此 $a_w,b_w$ 都是 $c_w$ 的整倍数。如果 $c_w=0$，则两者都为零，此处的系数可取零。所得两组系数在每个位都整，因而属于 $R$，使 $Ra+Rb\subseteq Rc$。这正是 $R$ 与有限阿代尔构成赋值环对的条件。 [Lean 源码 · 选逐位幂等元并用局部赋值判定整除](/?file=src%2FLib%2FAdelic%2FAdeles%2FAdelicModulus.lean&view=source&end=28#L27)
+任取有限阿代尔 $a,b$。逐位比较 $v(a_w)$ 与 $v(b_w)$，以 $e$ 表示 $v(a_w)\le v(b_w)$ 的位点集合的幂等元。令 $c=(1-e)a+eb$，逐位选取赋值较大的分量。因此 $a_w,b_w$ 都是 $c_w$ 的整倍数。若 $c_w=0$，两个分量均为零，整系数可取零。将各位点的整系数拼成 $R$ 的元素，得到 $Ra+Rb\subseteq Rc$。反向包含由 $c\in Ra+Rb$ 得到。这正是赋值环对所需的生成元。 [Lean 源码 · 选逐位幂等元并用局部赋值判定整除](/?file=src%2FLib%2FAdelic%2FAdeles%2FAdelicModulus.lean&view=source&end=28#L27)
 
 ### L30 有限整阿代尔的共轭稳定性
 

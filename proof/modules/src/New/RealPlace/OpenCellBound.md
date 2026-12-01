@@ -12,7 +12,7 @@
 
 ### L16 BesselSystem.open_cell
 
-设 $Z=Z(\gamma)$ 在开胞腔，两点 $y_0,\gamma^{-1}y_0$ 均在框架盒 $\operatorname{Box}(\rho)$，且 $\rho$ 至少为 Bessel 系统的基准尺度 $B$。令 $g_0=\mathfrak g(Z)$、$M=\rho^{9n}/g_0$。两端的框架范数给出 $|Z_{ab}|\le\rho^2$，故 $g_0\le|\det Z|^2\le\rho^{8n}$，最后用了 $n\le\rho$。因此 $M\ge\rho\ge B\ge8r$，且 $M^{-1}\le g_0$。令
+设 $Z=Z(\gamma)$ 在开胞腔，且 $y_0,\gamma^{-1}y_0$ 都在框架盒 $\operatorname{Box}(\rho)$ 内。设 $\rho$ 至少为 Bessel 系统的基准尺度 $B$。令 $g_0=\mathfrak g(Z)$ 与 $M=\rho^{9n}/g_0$。两端的框架范数给出 $|Z_{ab}|\le\rho^2$，因而算子范数至多 $n\rho^2$。由行列式的算子范数界及 $n\le\rho$，有 $g_0\le|\det Z|^2\le\rho^{8n}$。因此 $M\ge\rho\ge B\ge8r$，且 $M^{-1}\le g_0$。令
 
 $$
 P_0=M^{9n},\qquad T=P_0^5,\qquad P=T^n.
@@ -54,7 +54,7 @@ $$
 \int_A\|W\|^2\le T\nu_0(\Omega)(2P^{40})^{2n^2}|I|.
 $$
 
-代入密度，$\nu_0(\Omega)$ 消去。由于 $P=M^{45n^2}$、$T=M^{45n}$、$M\ge2$，有 $P^{2000n^2}T(2P^{40})^{2n^2}\le M^{10^5 n^4}$。因而 $\lambda$ 有限，总质量至多
+代入密度后 $\nu_0(\Omega)$ 消去。由 $P=M^{45n^2}$、$T=M^{45n}$ 及 $M\ge2$，有 $P^{2000n^2}T(2P^{40})^{2n^2}\le M^{93600n^4+45n+2n^2}\le M^{10^5 n^4}$。因此 $\lambda$ 是有限测度，总质量至多
 
 $$
 M^{10^5 n^4}\frac{|I|^2}{\deg\,c_G(g_0/2)^{k-1}}=\mathrm{cellMass}(\gamma).
@@ -64,7 +64,7 @@ $$
 
 **证明紧域包含所需的支撑。** 固定 $u\in\Omega$ 和 $h\in\mathcal H$。设 $y\in\operatorname{Box}(\rho)$ 且 $\mathrm{besselSize}(\gamma t(h,u)y)\le\rho$。令 $z=(uh)^{-1}y$。因为 $uh$ 固定框架，$z$ 仍在框架盒中；又 Bessel 大小在 $\mathcal S$ 的左作用下不变，所以 $\mathrm{besselSize}(\gamma_Z z)\le\rho$。取 $w\in\mathcal U$ 使 $\|w\gamma_Z z\|\le\rho$，并设 $Z'=Z(w\gamma_Z)$。由两套框架的范数界，$|Z'_{ab}|\le\rho^2$。左幺幂作用保持判别量，故 $Z'$ 仍有判别量 $g_0$，可用同一尺度得 $\|(Z')^{-1}\|\le P_0$。 [数学证明 · 在幺幂轨道取到大小的界](/proof/notes?file=src%2FNew%2FRealPlace%2FFrameNorm.lean#l38-exists_norm_le_of_besselsize_le) · [Lean 源码 · 用两套有界框架控制移动后的 Gram 矩阵](/?file=src%2FNew%2FRealPlace%2FOpenCellBound.lean&view=source&end=87#L76)
 
-令 $F'$ 为对偶补框架，其前 $o$ 列是 $e_a^*$。令 $Y'=\mathrm{sectionCoeff}(Z^*,Z)$，$D_s=\operatorname{diag}(1,\ldots,1,\sqrt{\mathfrak d(Z)})$。按截面的显式列公式，
+令 $F$ 为原框架的列矩阵，$F'$ 为对偶补框架的列矩阵，后者的前 $o$ 列是 $e_a^*$。置 $Y'=\mathrm{sectionCoeff}(Z^*,Z)$ 及 $D_s=\operatorname{diag}(1,\ldots,1,\sqrt{\mathfrak d(Z)})$。截面的显式列公式给出
 
 $$
 z^{-1}F'=\bigl(z^{-1}(w\gamma_Z)^{-1}F(Z')^{-*}-z^{-1}F Y'\bigr)D_s^{-1}.

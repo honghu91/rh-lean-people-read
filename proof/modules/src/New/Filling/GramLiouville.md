@@ -34,7 +34,7 @@ $$
 
 ### L49 Filling.sublatticeBasis
 
-设 $H$ 有左逆，$V$ 是 $s$ 维有理子空间。取有理基矩阵 $Y$。因为 $Y_f$ 与 $H$ 都有左逆，$HY_f$ 也有左逆。阿代尔整格的原像引理给出可逆矩阵 $a$，使
+设底域稳定不分歧，$H$ 有左逆，且 $V$ 是 $s$ 维有理子空间。取有理基矩阵 $Y$。因为 $Y_f$ 与 $H$ 都有左逆，$HY_f$ 也有左逆。阿代尔整格的原像引理给出可逆矩阵 $a$，使
 
 $$
 \{b:HY_f b\text{ 整}\}=a\widehat{\mathcal O}^{\,s},
@@ -57,6 +57,6 @@ $$
 
 由 $D\ne0$，$A$ 的行列式是伊代尔，且 $d>0$。 [引用引理 · 共轭换基的 Gram 行列式指数](/proof/notes?file=src%2FLib%2FGeneral%2FAlgebra%2FLatticeComplement.lean#l49-genindex_det_conj) · [Lean 源码 · 重写为同一格基乘系数矩阵](/?file=src%2FNew%2FFilling%2FGramLiouville.lean&view=source&end=75#L64)
 
-整性假设为 $HmA$ 整。用 $Hm$ 的整左逆相乘，推出 $A$ 整，所以 $[\widehat{\mathcal O}^{\,s}:A\widehat{\mathcal O}^{\,s}]=[\det A]$。设 $W$ 是 $Y_0 Hm$ 的整列格，其中 $Y_0$ 是题设用于取值的矩阵。若 $Y_0 HmA$ 的所有列落在 $K$，则 $\widehat{\mathcal O}^{\,s}\to W/(K\cap W)$ 的满射经过模 $A\widehat{\mathcal O}^{\,s}$ 的商。故 $i=[W:K\cap W]$ 有限，且 $1\le i\le[\det A]$。代入上式得到 $(di)^2\le D$。 [Lean 源码 · 用列格指数控制目标相对指数](/?file=src%2FNew%2FFilling%2FGramLiouville.lean&view=source&end=79#L74)
+整性假设给 $HmA$ 整。左乘 $Hm$ 的整左逆得 $A$ 整，所以 $[\widehat{\mathcal O}^{\,s}:A\widehat{\mathcal O}^{\,s}]=[\det A]$。设 $W$ 为 $Y_0 Hm$ 的整列格，其中 $Y_0$ 是题设用于取值的矩阵。由于 $Y_0 HmA$ 的列都在子模 $K$ 中，由 $Y_0 Hm$ 诱导的满射 $\widehat{\mathcal O}^{\,s}\to W/(K\cap W)$ 消去 $A\widehat{\mathcal O}^{\,s}$，因此经过模它的商。故 $i=[W:K\cap W]$ 有限，且 $1\le i\le[\det A]$。代回 Gram 指数等式得 $(di)^2\le D$。 [整列格的指数等于行列式指数](/proof/notes?file=src%2FLib%2FGeneral%2FAlgebra%2FGeneralisedIndex.lean#l38-submoduleindex_collattice_intvectors) · [Lean 源码 · 用列格指数控制目标相对指数](/?file=src%2FNew%2FFilling%2FGramLiouville.lean&view=source&end=79#L74)
 
 [Lean 源码](/?file=src%2FNew%2FFilling%2FGramLiouville.lean&view=source&end=79#L64)

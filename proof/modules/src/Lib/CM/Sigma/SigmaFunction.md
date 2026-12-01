@@ -112,4 +112,4 @@ exists_sigma 的奇性条件在 $z$ 处给出 $\sigma(-z)=-\sigma(z)$。 [Lean �
 
 ### L177 sigma_add_mul_sigma_sub
 
-固定 $v\notin\Lambda$。函数 $F(z)=\sigma(z+v)\sigma(z-v)$ 整且满足次数二的变换律，因为两个 sigma 变换的指数中与 $v$ 有关的项抵消。由 thetaSpace_two_eq_span，$F=AQ+B\sigma^2$，其中 $Q$ 在格外是 $\wp\sigma^2$、在格点是 $\sigma'^2$。在 $0$ 处，$Q(0)=1,\sigma(0)=0$，且 $F(0)=-\sigma(v)^2$，故 $A=-\sigma(v)^2$。在 $v$ 处，$F(v)=0$ 而 $\sigma(v)\ne0$，于是 $B=\wp(v)\sigma(v)^2$。在 $u\notin\Lambda$ 处代回这两个系数即得所给公式。 [Lean 源码](/?file=src%2FLib%2FCM%2FSigma%2FSigmaFunction.lean&view=source&end=183#L177)
+固定 $v\notin\Lambda$。函数 $F(z)=\sigma(z+v)\sigma(z-v)$ 是整函数，且两个 sigma 变换的指数中与 $v$ 有关的项抵消，故它满足次数二的变换律。由 thetaSpace_two_eq_span，$F=AQ+B\sigma^2$，其中 $Q$ 在格外为 $\wp\sigma^2$、在格点为 $\sigma'^2$。在 $0$ 处，$Q(0)=1,\sigma(0)=0$，且 $F(0)=-\sigma(v)^2$，故 $A=-\sigma(v)^2$。在 $v$ 处，$F(v)=0$ 且 $\sigma(v)\ne0$，故 $B=\wp(v)\sigma(v)^2$。在 $u\notin\Lambda$ 处代入这两个系数，得到 $\sigma(u+v)\sigma(u-v)=\sigma(u)^2\sigma(v)^2(\wp(v)-\wp(u))$。 [次数二的 theta 空间由这两个函数张成](/proof/notes?file=src%2FLib%2FCM%2FSigma%2FSigmaFunction.lean#l112-isappellhumbertthetaspace_two_eq_span) · [Lean 源码](/?file=src%2FLib%2FCM%2FSigma%2FSigmaFunction.lean&view=source&end=183#L177)

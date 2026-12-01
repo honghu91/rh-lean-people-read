@@ -6,7 +6,7 @@
 
 ### L23 prime_tPeriod
 
-`prime_xi` 给 $\xi$ 为素元，`associated_xi_tPeriod` 给 $t$ 与 $\xi$ 相伴。相伴元素传递素性，得到 $t$ 为素元。 [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FTateSen%2FDeRhamFiltration.lean&view=source#L23)
+$\xi$ 为素元，而 $t$ 与 $\xi$ 相伴。相伴关系传递素性，故 $t$ 为素元。 [ξ 在 de Rham 正周期环中为素元](/proof/notes?file=src%2FLib%2FPadicHodge%2FPeriodRings%2FBdRPlus.lean#l133-bdrplusprime_xi) · [t 与 ξ 相伴](/proof/notes?file=src%2FLib%2FPadicHodge%2FPeriodRings%2FBdR.lean#l185-bdrplusassociated_xi_tperiod) · [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FTateSen%2FDeRhamFiltration.lean&view=source#L23)
 
 ### L27 tUnit
 
@@ -50,10 +50,10 @@ $t$ 的定义给出 $g(t)=\chi_p(g)t$。对非负整数次幂用环作用保持�
 
 ### L60 BdR.exists_sub_mem_of_smul_sub_mem
 
-反设对所有 $a\in K=\operatorname{localFieldOf}(\Gamma)$，都有 $x-a\notin S$。特别地 $x-a\ne0$，故离散赋值环的分式域分解给 $x-a=u t^n$，其中 $u$ 是 $B_{\mathrm{dR}}^+$ 的单位，$n\in\mathbb Z$。由于 $a$ 固定，L55 和假设给出
+设 $j:\Gamma\to G_p$ 的像开，$S$ 是 $B_{\mathrm{dR}}^+$ 子模，且对每个 $g$ 有 $j(g)x-x\in S$。反设对所有 $a\in K=\operatorname{localFieldOf}(\Gamma)$ 都有 $x-a\notin S$。特别地 $x-a\ne0$，故离散赋值环的分式域分解给出 $x-a=u t^n$，其中 $u$ 是 $B_{\mathrm{dR}}^+$ 的单位，$n\in\mathbb Z$。由于 $a$ 固定，L55 和假设给出
 $$
 (\chi_p(j(g))^n j(g)(u)-u)t^n\in S
 $$
 对每个 $g$ 成立。括号中的系数如果是单位，就能先乘其逆再乘 $u$，推出 $x-a\in S$。因此每个系数都在极大理想中。应用 $\theta_{\mathrm{dR}}$，得非零残值 $\bar u$ 满足 $\chi_p(j(g))^n j(g)(\bar u)=\bar u$。
 
-由开像把此等式送到 $G_p$ 的单位元邻域。若 $n\ne0$，`tate_eq_zero_of_chi_twist` 强制 $\bar u=0$，矛盾。因此每个这样的分解都有 $n=0$，而 L16 又说明 $\bar u$ 来自 $K$。先对 $a=0$ 用此结论，得到 $x=u$ 及 $a_0\in K$ 使 $\theta_{\mathrm{dR}}(u)=a_0$。于是 $x-a_0$ 在极大理想中。对 $a=a_0$ 再用上面的结论，却得到 $x-a_0$ 是单位，矛盾。 [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FTateSen%2FDeRhamFiltration.lean&view=source&end=71#L60)
+因为像开，此等式在 $G_p$ 的某个单位元邻域成立。若 $n\ne0$，Tate 的非平凡扭转不变量消失定理迫使 $\bar u=0$，矛盾。因此每个这样的分解都有 $n=0$，而 L16 说明 $\bar u$ 来自 $K$。先对 $a=0$ 用此结论，得到 $x=u$ 且有 $a_0\in K$ 满足 $\theta_{\mathrm{dR}}(u)=a_0$，故 $x-a_0$ 在极大理想中。再对 $a=a_0$ 用同一结论，却得到 $x-a_0$ 是单位，矛盾。 [Tate 的非平凡扭转不变量消失定理](/proof/notes?file=src%2FLib%2FPadicHodge%2FTateSen%2FNearOne.lean#l57-tate_eq_zero_of_chi_twist) · [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FTateSen%2FDeRhamFiltration.lean&view=source&end=71#L60)

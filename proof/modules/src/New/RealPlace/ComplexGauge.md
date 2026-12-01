@@ -18,7 +18,7 @@
 
 ### L50 RealPlaceSizes.haarRatio_spec
 
-逐层展开 $\theta_\varrho*\cdots*\theta_0$。对前 $l$ 个双曲层，单层 Weyl 分布收到左边，Heisenberg 测度收到右边，留下尚未展开的层测度在中间。归纳使用比这些层更高的子群与相应 Weyl 元的交换律，以及 $\operatorname{md}(c)=|c|^2$。当 $l=\varrho$ 时，右边的 Heisenberg 卷积等于 Bessel 幺幂群 $\mathcal U$ 的 Haar 测度。另一方面 $\mathbb M$ 是这份幺幂 Haar 测度与 $\theta_{\rm all}=\theta_{\varrho+1}*\cdots*\theta_0$ 的卷积。因此由商测度的展开公式，对可测的左 $\mathcal U$ 不变函数 $f\ge0$，
+逐层展开 $\theta_\varrho*\cdots*\theta_0$。移出前 $l$ 个双曲层后，已展开的 Weyl 分布按层递增排列在左，Heisenberg 测度在右，未展开的层留在中间。归纳时用到较高层子群与较早 Weyl 元交换，以及复数位模数 $\operatorname{md}(c)=|c|^2$ 与胞腔密度的关系。达到 $l=\varrho$ 后，右侧的 Heisenberg 卷积是 Bessel 幺幂群 $\mathcal U$ 的 Haar 测度。另一方面，完整的 $\mathbb M$ 是这一幺幂 Haar 测度与 $\theta_{\rm all}=\theta_{\varrho+1}*\cdots*\theta_0$ 的卷积，其中前一个因子在左。由轨道测度的展开公式以及 $\mathbb M=\lambda\,dy$，对可测的左 $\mathcal U$ 不变函数 $f\ge0$ 有 [完整堆叠中 Heisenberg 测度的拆分](/proof/notes?file=src%2FNew%2FRealPlace%2FLevelGauge.lean#l193-levelstackmeasure_zero_eq) · [由展开识别商积分](/proof/notes?file=src%2FLib%2FAdelic%2FQuotientMeasure%2FPacking.lean#l21-identdistrib_orbitmeasure_of_unfold)
 
 $$
 \int f\,d\theta_{\rm all}=\lambda\int_{\mathcal U\backslash G_1} f .
@@ -39,9 +39,9 @@ $$
 \prod_{a<\varrho}|c_a|^2\,(|c_\varrho|^2-1).
 $$
 
-在几乎处处非零的 $c_a$ 上，开条件恰为 $|c_\varrho|>1$。因此胞腔测度的密度 $c_G\mathfrak g(Z)^{k-1}$ 乘 Jacobian，正是各层胞腔坐标密度的乘积再乘 $V_k/V_r$，其中 $V_j=\operatorname{vol}U(j)$。 [Bruhat 坐标的 Jacobian](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FBessel%2FUnipotentCoords.lean#l116-lintegral_bruhat_coords) · [开胞腔的积分下界](/proof/notes?file=src%2FNew%2FRealPlace%2FSobolevCell.lean#l19-le_lintegral_of_gramsection) · [Lean 源码 · 按坐标比较两个密度](/?file=src%2FNew%2FRealPlace%2FComplexGauge.lean&view=source&end=102#L69)
+在各 $c_a$ 非零的全测度集合上，开胞腔条件正是 $|c_\varrho|>1$。将 $c_G\mathfrak g(Z)^{k-1}$ 乘上 Jacobian，得到各层胞腔密度的乘积再乘 $V_k/V_r$，其中 $V_j=\operatorname{vol}U(j)$。在较早各层，指数为 $2(k-1)+4(\varrho-a)$。最后一层的密度来自 $c_G$ 中的球面积因子，且在 $|c_\varrho|\le1$ 时为零，因为 $k>1$。 [各层胞腔密度](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FBruhat%2FComplexPlace.lean#l90-celldensity) · [Bruhat 坐标的 Jacobian](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FBessel%2FUnipotentCoords.lean#l116-lintegral_bruhat_coords) · [开胞腔的积分下界](/proof/notes?file=src%2FNew%2FRealPlace%2FSobolevCell.lean#l19-le_lintegral_of_gramsection) · [Lean 源码 · 按坐标比较两个密度](/?file=src%2FNew%2FRealPlace%2FComplexGauge.lean&view=source&end=102#L69)
 
-胞腔坐标给的群元与 Gram 截面具有同一 $Z$。它们只差左右的标架稳定子，可分解为固定标架的幺幂元与紧酉元。在固定标架幺幂积分中，用共轭、平移和取逆换元，吸收这两个稳定子。余下紧酉因子由测试函数的不变性吸收。由 Gram 截面积分的下界即得 $(V_k/V_r)\int f\,d\mathbb M\le\int f\,dy$。代入 $\mathbb M=\lambda\,dy$ 并除以测试函数的正有限积分，得 $\lambda V_k/V_r\le1$。于是 $\lambda$ 有限，又因 $\mathbb M\ne0$ 得 $\lambda>0$。 [同一 Gram 矩阵下的左右稳定子](/proof/notes?file=src%2FNew%2FRealPlace%2FGramSection.lean#l66-exists_eq_mul_gramsection_mul) · [Lean 源码 · 换元吸收稳定子](/?file=src%2FNew%2FRealPlace%2FComplexGauge.lean&view=source&end=111#L103)
+前述分解将 $\mathbb M$ 写成胞腔分布两侧各带一份紧酉测度和一份幺幂 Haar 测度的卷积。把两份幺幂 Haar 测度都拆成框架固定幺幂坐标与上三角框架坐标，经取逆与共轭换元后，后者给出 Bruhat 参数 $X,Y$。留下的胞腔代表与 $\gamma_Z$ 有同一 $Z$，故只差左右框架稳定子。对固定 $X,Y$，用保持 Haar 测度的共轭、平移与取逆，把稳定子的幺幂部分并入两份框架固定幺幂变量。紧酉部分可移到被积函数外侧并由 $f$ 的不变性去掉。这样对每个左侧紧酉元，开胞腔坐标积分都至少为 $(V_k/V_r)\int f\,d\mathbb M$。由开胞腔的积分下界，这个量不超过 $\int f\,dy$。代入 $\mathbb M=\lambda\,dy$ 并除以测试函数的正有限积分，得 $\lambda V_k/V_r\le1$。体积常数为正，故 $\lambda$ 有限。完整堆叠的测度 $\mathbb M\ne0$，所以 $\lambda>0$。 [幺幂 Haar 测度的坐标分解](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FBessel%2FUnipotentCoords.lean#l239-shapebesselhaar) · [Bessel 子群的共轭保持 Haar 测度](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FBessel%2FRealMeasures.lean#l54-measurepreserving_conj_bessel) · [整组层测度的卷积非零](/proof/notes?file=src%2FNew%2FRealPlace%2FLevelGauge.lean#l200-levelstackmeasure_ne_zero) · [同一 Gram 矩阵下的左右稳定子](/proof/notes?file=src%2FNew%2FRealPlace%2FGramSection.lean#l66-exists_eq_mul_gramsection_mul) · [Lean 源码 · 换元吸收稳定子](/?file=src%2FNew%2FRealPlace%2FComplexGauge.lean&view=source&end=111#L103)
 
 [Lean 源码](/?file=src%2FNew%2FRealPlace%2FComplexGauge.lean&view=source&end=111#L50)
 
@@ -53,7 +53,7 @@ $$
 
 设 $C$ 有 $D=s+1+3n$ 列、秩至多 $3n$，且 $4\le L$、$D\le L$。取 $C^*C$ 的酉特征基 $Q$。因 $\ker(C^*C)=\ker C$，可在零特征空间选 $s+1$ 个正交归一列，组成 $O$，于是 $CO=0$、$O^*O=I$。 [Lean 源码 · 从零特征空间选择所需的列](/?file=src%2FNew%2FRealPlace%2FComplexGauge.lean&view=source&end=135#L123)
 
-对每个坐标满足 $|u_i|\le L^j$ 的 $u$，$Q^*u$ 的每个坐标至多 $R=L^{j+1}$，因为酉矩阵的各项绝对值至多 $1$。这个变换保 Lebesgue 测度。分离对应 $O$ 的 $s+1$ 个坐标和其余 $3n$ 个坐标。令 $t=\|O^*u\|^2$，在选中部分的径向测度为 $\pi^{s+1}t^s\,dt/s!$，且 $t\le LR^2$。故被积函数 $(36/t)^s$ 与径向密度的 $t^s$ 抵消，留下常数 $\pi(36\pi)^s/s!\le4\exp(144)<4\cdot3^{144}$。积分区间长度至多 $LR^2$，其余坐标的体积至多 $(\pi R^2)^{3n}$。由 $L\ge4$，乘积至多 $L^{198n(j+1)}$，即 $(L^2)^{99n(j+1)}$。 [平方半径的测度公式](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FBruhat%2FComplexPlace.lean#l53-measurepreserving_normsq_spheredensity) · [Lean 源码 · 酉换元与径向积分](/?file=src%2FNew%2FRealPlace%2FComplexGauge.lean&view=source&end=152#L135)
+当 $u$ 的每个坐标满足 $|u_i|\le L^j$，$Q^*u$ 的每个坐标至多 $D L^j\le R=L^{j+1}$，因为酉矩阵各项的模至多一。这个变换保持 Lebesgue 测度。分离对应于 $O$ 的 $s+1$ 个坐标和另外 $3n$ 个坐标。令 $t=\|O^*u\|^2$。选中部分的径向测度为 $\pi^{s+1}t^s\,dt/s!$，且 $t\le LR^2$。忽略零测的 $t=0$ 后，被积函数 $(36/t)^s$ 与径向密度的 $t^s$ 抵消，留下 $\pi(36\pi)^s/s!\le4\exp(144)<4\cdot3^{144}$。积分区间长度至多 $LR^2$，其余坐标的体积至多 $(\pi R^2)^{3n}$。用 $L\ge4$，乘积至多 $L^{145+(3n+1)(2j+3)}\le L^{198n(j+1)}=(L^2)^{99n(j+1)}$。 [平方半径的测度公式](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FBruhat%2FComplexPlace.lean#l53-measurepreserving_normsq_spheredensity) · [Lean 源码 · 酉换元与径向积分](/?file=src%2FNew%2FRealPlace%2FComplexGauge.lean&view=source&end=152#L135)
 
 [Lean 源码](/?file=src%2FNew%2FRealPlace%2FComplexGauge.lean&view=source&end=152#L126)
 
@@ -65,9 +65,9 @@ $$
 
 给定 $L\ge\rho$，取 $B_j=\{z\in\mathbb C:|z|\le L^j\}$、$\Lambda=L^2$。标量乘法、取负、取共轭和有限坐标和的大小控制来自绝对值及三角不等式。$J_1$ 和复双曲基的系数满足大小 $1$ 的界，盒中各项的绝对值至多其算子范数 $\rho$，球中坐标至多 $1/4$。又 $\operatorname{md}(z)=|z|^2$，$\operatorname{vol}(B_j)=\pi L^{2j}\le\Lambda^{j+1}$。这些给出尺度的紧性、模数和盒条件。 [Lean 源码 · 复数绝对值给尺度及体积界](/?file=src%2FNew%2FRealPlace%2FComplexGauge.lean&view=source&end=172#L157)
 
-估计纯双曲零曲面的质量时，用平坦坐标 $(t,w,\mathrm i a)$，其中 $t$ 是一对双曲坐标的第二项、$w$ 是其他双曲坐标、$a$ 为实数。第一项除以 $t$ 后，其虚部是 $a$，因为其余项由实的 Hermitian 二次值除以 $2|t|^2$ 给出。若所有输出坐标绝对值至多 $R=L^j$，则 $|t|\le R$、$|a t|\le R$，从而 $|t|\le 2R/\sqrt{1+a^2}$。因此固定 $a$ 时的 $t$ 质量至多 $4\pi R^2/(1+a^2)$，$w$ 在至多 $2\varrho$ 个半径 $R$ 的复圆盘中。对 $a$ 利用 Cauchy 密度的总积分为 $1$，所得质量至多 $\Lambda^{99n(j+1)}$。 [平坦坐标的公式](/proof/notes?file=src%2FLib%2FGeneral%2FMeasure%2FPlace.lean#l118-placeflatchart) · [Lean 源码 · 由虚部约束得到 Cauchy 积分](/?file=src%2FNew%2FRealPlace%2FComplexGauge.lean&view=source&end=184#L173)
+估计纯双曲零曲面的质量时，取平坦坐标 $(t,w,\mathrm i a)$，其中 $t$ 为双曲对的第二坐标，$w$ 是其余坐标，$a$ 为实数。第一坐标除以 $t$ 后，虚部为 $a$，因为另一项是实的 Hermitian 二次值除以 $2|t|^2$。若所有输出坐标的模至多 $R=L^j$，则 $|t|\le R$ 且 $|a t|\le R$，故 $|t|\le 2R/\sqrt{1+a^2}$。固定 $a$ 时，$t$ 的质量至多 $4\pi R^2/(1+a^2)$。对实数 $a$ 积分，由 Cauchy 密度的总积分为 $1$，得到 $4\pi^2R^2$。$w$ 至多有 $2\varrho$ 个复坐标，各在半径 $R$ 的圆盘内。将体积相乘并用 $L\ge4$，总质量至多 $\Lambda^{99n(j+1)}$。 [平坦坐标的公式](/proof/notes?file=src%2FLib%2FGeneral%2FMeasure%2FPlace.lean#l118-placeflatchart) · [Lean 源码 · 由虚部约束得到 Cauchy 积分](/?file=src%2FNew%2FRealPlace%2FComplexGauge.lean&view=source&end=184#L173)
 
-最后构造 gauge 所要求的共同体积控制函数。给定盒中 $x$、位置 $y$ 和附加线性约束 $v$，设 $e$ 为正交归一部分的列矩阵。把 $v$ 与 $Nx^{-1}e,N(xy)^{-1}e$ 叠成矩阵 $C$，其中 $N$ 选出 $J_1$ 的负方向。这两组约束各至多 $n$ 行，加上 $\varrho$ 行的 $v$，秩至多 $3n$。对 $C$ 取上条的 $O$。记 $r_u=\|O^*u\|^2$，令 $\phi(u)=36/r_u$，在 $r_u=0$ 时取 $+\infty$。上条已给 $\phi^s$ 的积分界。 [Lean 源码 · 构造同时满足三组线性条件的子空间](/?file=src%2FNew%2FRealPlace%2FComplexGauge.lean&view=source&end=193#L185)
+构造两个体积条件共用的控制函数。给定盒中 $x$、位置 $y$ 和附加线性约束 $v$，令 $e$ 为正交归一部分的列矩阵。将 $v$、$Nx^{-1}e$、$N(xy)^{-1}e$ 叠成矩阵 $C$，其中 $\ker N$ 是 $J_1$ 的正一特征空间。这两组约束各至多 $n$ 行，再加上 $v$ 的 $\varrho$ 行，因此 $C$ 的秩至多 $3n$。取上条给出的 $O$，令 $r_u=\|O^*u\|^2$、$\phi(u)=36/r_u$。若 $r_u=0$，取 $\phi(u)=+\infty$，两个体积上界均自动成立。前一条已给出 $\phi^s$ 的积分界。 [核中的正交归一列及其径向积分界](/proof/notes?file=src%2FNew%2FRealPlace%2FComplexGauge.lean#l126-exists_orthonormal_ker_lintegral_le) · [Lean 源码 · 构造同时满足三组线性条件的子空间](/?file=src%2FNew%2FRealPlace%2FComplexGauge.lean&view=source&end=193#L185)
 
 当 $r_u>0$，给定 $|t|\le\sqrt{r_u}/9$，取 $w=O(t O^*u/r_u)$。于是 $\bar u\cdot w=t$，且 $\|w\|\le1/9$。$x^{-1}ew,(xy)^{-1}ew$ 都没有负方向，且酉变换保持 Hermitian 配对，所以两者的 Euclidean 范数也至多 $1/9$。它们的差范数至多 $2/9<1/4$，故 $w$ 满足 gauge 的容许条件。于是内积像至少包含半径 $\sqrt{r_u}/9$ 的复圆盘，体积倒数至多 $81/(\pi r_u)\le36/r_u$。 [Lean 源码 · 构造达到指定内积的容许向量](/?file=src%2FNew%2FRealPlace%2FComplexGauge.lean&view=source&end=205#L194)
 

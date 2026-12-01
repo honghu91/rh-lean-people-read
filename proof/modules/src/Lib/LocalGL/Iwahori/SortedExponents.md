@@ -28,7 +28,7 @@ $$
 q\,L A_w z=\xi(w\circ s)Lz+(q-1)C .
 $$
 
-特别地，$\ell(z)=0$ 时 $\ell A_w z=0$，再用指数在单位对角上的公式知 $C=0$。此时 $LA_wz=\xi'(w)Lz$。对任意占优 $t$，若 $r(t)>0$，$t/w$ 仍占优且 $r(t/w)=r(t)-1$。对 $A_wz$ 作归纳，利用占优算子乘法及 $\ell A_w z=0$，得到 $LA_tz=\xi'(t)Lz$ 对所有 $z\in\ker\ell$ 成立。 [相邻换位的二次关系](/proof/notes?file=src%2FLib%2FLocalGL%2FIwahori%2FIwahoriInjective.lean#l66-quadratic_relation) · [Lean 源码 · 按相邻赋值差归纳](/?file=src%2FLib%2FLocalGL%2FIwahori%2FSortedExponents.lean&view=source&end=67#L56)
+若 $\ell(z)=0$，指数公式给 $\ell A_w z=0$，且单位对角公式使 $C=0$。此时 $LA_wz=\xi'(w)Lz$，因为 $|w_i/w_j|=q^{-1}$。对任意占优 $t$，若 $r(t)>0$，则 $t/w$ 仍占优且 $r(t/w)=r(t)-1$。由于 $L$ 含左平均，占优算子的乘法公式给 $LA_tz=LA_{t/w}A_wz$。对 $r(t)$ 归纳，用 $A_wz\in\ker\ell$ 和 $\xi'$ 的乘法性，得 $LA_tz=\xi'(t)Lz$ 对所有 $z\in\ker\ell$ 成立。 [相邻换位的二次关系](/proof/notes?file=src%2FLib%2FLocalGL%2FIwahori%2FIwahoriInjective.lean#l66-quadratic_relation) · [Lean 源码 · 按相邻赋值差归纳](/?file=src%2FLib%2FLocalGL%2FIwahori%2FSortedExponents.lean&view=source&end=67#L56)
 
 定义 $\ell'=L(A_w-\xi(w))$。$A_w-\xi(w)$ 将所有向量送入 $\ker\ell$。在 $L$ 中已经有左侧平均，可以用占优幺半群乘法交换 $A_w$ 和任意占优 $A_t$。因此 $\ell'A_t=\xi'(t)\ell'$，给出交换后的指数。 [Lean 源码 · 用一个算子差把输入送入旧指数的核](/?file=src%2FLib%2FLocalGL%2FIwahori%2FSortedExponents.lean&view=source&end=69#L68)
 
@@ -38,7 +38,7 @@ $$
 
 若该换位保持单位特征，它按非零标量作用在 $x$ 上。于是 $y$ 与 $\rho(P_{\sigma^{-1}})x$ 成比例，合用两个相反次序的固定条件，得 $y$ 同时被上下整相邻变换固定。因此 $Ly=\lambda y\ne0$。对单位 $u$，把交换矩阵乘上相邻上方变换，再用两个方向的固定性和二次分解，得到 $\ell(\rho(D_{ij}(-u^{-1},u))y)=\lambda y$。将指数公式用于 $A_w$ 可把二次关系中的 $C$ 取为 $\xi(w)\lambda y$。若 $\ell'(y)=0$，则 $LA_wy=\xi(w)Ly$，代入二次关系得 $\xi(w\circ s)=\xi(w)$。这要求 $\eta_j/\eta_i=q^{-1}$，依然与严格上升矛盾。 [Lean 源码 · 由保持 $\tau$ 的换位得到两个方向的固定性及非零性](/?file=src%2FLib%2FLocalGL%2FIwahori%2FSortedExponents.lean&view=source&end=84#L79)
 
-从恒等置换出发，逐个交换绝对值严格上升的相邻对。每次交换都保留新向量上的非零指数。有限排序引理给最终的非增排列及所需指数。 [Lean 源码 · 对可行置换使用相邻交换排序](/?file=src%2FLib%2FLocalGL%2FIwahori%2FSortedExponents.lean&view=source&end=33#L30)
+从恒等置换出发，逐次交换绝对值严格上升的相邻对。每次都得到在新移动向量上非零的指数。有限排序引理给出非增排列及所需指数。 [相邻交换排序](/proof/notes?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FCommonEigenvectors.lean#l88-exists_antitone_of_swap) · [Lean 源码 · 对可行置换使用相邻交换排序](/?file=src%2FLib%2FLocalGL%2FIwahori%2FSortedExponents.lean&view=source&end=33#L30)
 
 [Lean 源码](/?file=src%2FLib%2FLocalGL%2FIwahori%2FSortedExponents.lean&view=source&end=84#L30)
 
@@ -52,9 +52,9 @@ $$
 
 ### L108 exists_sorted_of_type
 
-设 $x\ne0$ 且满足 L30 的固定、单位特征和置换条件，表示酉，循环空间的 $I$ 固定部分有限维。取严格占优且 $U_s$ 注入的 $s$。在 $I$ 固定的循环空间中再要求各单坐标单位对角具有 $x$ 的单位特征。这个子空间含 $x$，且各占优算子对易，故保持这些条件。有限维共同特征引理给非零共同特征向量与占优幺半群特征 $\chi$。注入性使 $\chi(s)\ne0$。任意对角 $t$ 都可乘足够大的 $s^m$ 变成占优，故 $\chi$ 以 $\chi(t)=\chi(s^mt)/\chi(s)^m$ 延拓为全对角特征，再写为 $\operatorname{torusChar}(\theta)$。由于单位上的模因子为 $1$，各 $\theta_i$ 在单位上正是要求的 $\tau_i$。 [严格占优算子的注入性](/proof/notes?file=src%2FLib%2FLocalGL%2FIwahori%2FIwahoriInjective.lean#l85-exists_iwahoriheckehom_injective) · [Lean 源码 · 保持单位特征并延拓占优特征标](/?file=src%2FLib%2FLocalGL%2FIwahori%2FSortedExponents.lean&view=source&end=123#L108)
+设 $x\ne0$，满足前述固定性、单位特征和置换条件，且表示酉、循环空间的 $I$ 固定部分有限维。取严格占优且 $U_s$ 注入的 $s$。在循环空间的 $I$ 固定部分取各单坐标单位对角具有 $x$ 的单位特征的子空间。它含 $x$，并因占优算子对易而稳定。取非零共同特征向量，记占优幺半群特征为 $\chi$。注入性使 $\chi(s)\ne0$。任意对角 $t$ 乘足够大的 $s^m$ 后占优，故可定义 $\chi(t)=\chi(s^mt)/\chi(s)^m$。若再增大 $m$，分子与分母乘上同一幂，故定义与选择无关。对两个对角同时选充分大的幂，乘法性也从占优幺半群传递，故这是全对角群的特征，写成 $\operatorname{torusChar}(\theta)$。由于单位上的模因子为 $1$，各 $\theta_i$ 在单位上正是 $\tau_i$。 [严格占优算子的注入性](/proof/notes?file=src%2FLib%2FLocalGL%2FIwahori%2FIwahoriInjective.lean#l85-exists_iwahoriheckehom_injective) · [Lean 源码 · 保持单位特征并延拓占优特征标](/?file=src%2FLib%2FLocalGL%2FIwahori%2FSortedExponents.lean&view=source&end=123#L108)
 
-由 L92 得指数 $\ell=B(w,\cdot)$，其中 $w$ 在循环空间，$B(w,w)\ne0$。若 $\ell(x)=0$，则对任一置换 $\pi$，$\ell(\rho(P_\pi)x)=0$。否则比较单位对角作用与指数公式，迫使 $\pi$ 保持坐标单位特征，便可用它在 $x$ 上的标量性得到矛盾。再对每个 $g$ 作 Iwasawa–Bruhat 分解 $g=uD_tP_\pi k$。当 $m$ 足够大，$D_{s^m}uD_{s^m}^{-1}\in I$，且 $s^mt$ 占优。消去这两个 $I$ 作用后，单项式平移公式给
+由特征向量得到指数 $\ell=B(w,\cdot)$，其中 $w$ 在循环空间且 $B(w,w)\ne0$。假设 $\ell(x)=0$。若对某置换 $\pi$ 有 $\ell(\rho(P_\pi)x)\ne0$，比较单位对角作用和指数公式。由于两者的单位特征已经相同，比较迫使 $\pi$ 保持坐标单位特征，故它在 $x$ 上按标量作用，与假设矛盾。所以每个这样的置换值都为零。对每个 $g$，用 Iwasawa–Bruhat 分解 $g=uD_tP_\pi k$，其中 $u$ 上三角幺元，$k\in I$。当 $m$ 充分大时，$D_{s^m}uD_{s^m}^{-1}\in I$ 且 $s^mt$ 占优。去掉左右两端的 $I$ 作用，单项式平移公式给出
 
 $$
 \ell(\rho(D_{s^m}g)x)=\xi(s^mt)\ell(\rho(P_\pi)x)=0.
@@ -62,6 +62,6 @@ $$
 
 因此对循环空间中的每个向量，该左式最终为零，因为每个元素是有限个平移的线性组合。对其中的 $P w$，指数公式却给出 $\ell(\rho(D_{s^m})Pw)=\xi(s)^mB(w,w)\ne0$，矛盾。所以 $\ell(x)\ne0$。 [Lean 源码 · 以 Iwasawa 分解和严格占优幂排除在 $x$ 上消失](/?file=src%2FLib%2FLocalGL%2FIwahori%2FSortedExponents.lean&view=source&end=144#L131)
 
-现在用 L30 排序，得到 $\sigma$ 和新指数 $\ell'$，在移动后的 $\rho(P_{\sigma^{-1}})x$ 上非零。平均这一向量仍在循环空间内，且因 $\ell'P=\ell'$，非零性保持。限制 $\ell'$ 到循环空间的 $I$ 固定部分，得到对偶共同特征泛函。用共同特征向量引理取原空间中的非零同系统向量，完成排序后的 $\operatorname{torusChar}(\theta\circ\sigma)$ 特征向量构造。 [Lean 源码 · 从非零的排序后指数取得循环空间内的特征向量](/?file=src%2FLib%2FLocalGL%2FIwahori%2FSortedExponents.lean&view=source&end=130#L124)
+按相邻交换排序得到 $\sigma$ 和新指数 $\ell'$，在 $\rho(P_{\sigma^{-1}})x$ 上非零。对该向量取平均仍在循环空间内，而且 $\ell'P=\ell'$ 保持其非零取值。把 $\ell'$ 限制到循环空间的 $I$ 固定部分，得非零的共同特征泛函。用共同特征向量引理在原空间取得非零同系统向量，其特征系统为排序后的 $\operatorname{torusChar}(\theta\circ\sigma)$。 [相邻交换构造排序后的指数](/proof/notes?file=src%2FLib%2FLocalGL%2FIwahori%2FSortedExponents.lean#l30-isexponentexists_sorted) · [由共同特征泛函取得共同特征向量](/proof/notes?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FCommonEigenvectors.lean#l106-exists_eigenvector_of_functional) · [Lean 源码 · 从非零的排序后指数取得循环空间内的特征向量](/?file=src%2FLib%2FLocalGL%2FIwahori%2FSortedExponents.lean&view=source&end=130#L124)
 
 [Lean 源码](/?file=src%2FLib%2FLocalGL%2FIwahori%2FSortedExponents.lean&view=source&end=144#L108)

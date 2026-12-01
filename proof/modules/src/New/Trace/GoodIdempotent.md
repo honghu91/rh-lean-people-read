@@ -46,7 +46,7 @@
 
 ### L64 Data.piIdele_spec
 
-主 idèle 保乘法和共轭，故 $N=\pi_{\mathrm{idele}}\overline{\pi_{\mathrm{idele}}}$。由整数 $\pi$ 的逐位点重数公式，它在 $\pi$ 位点上重数为 $1$，其余位点为 $0$。所以在前者的乘法赋值为 $\exp(-1)$，在后者为 $1$。选位点集合与其共轭不交，合起来正是分裂无平方因子条件。[乘积等式](/proof/notes?file=src%2FNew%2FSeesaw%2FIndexTypes.lean#l182-dataπ_mul_star) · [Lean 源码 · 证明](/?file=src%2FNew%2FTrace%2FGoodIdempotent.lean&view=source&end=66#L64)
+主 idèle 保持乘法与共轭，故 $N=\pi_{\mathrm{idele}}\overline{\pi_{\mathrm{idele}}}$。在 $\pi$ 位点，$N$ 的加法赋值为 $1$。$\pi$ 的正赋值与 $\bar\pi$ 的非负赋值之和为此值，所以 $\pi$ 的赋值恰为 $1$。在其余位点 $\pi$ 是单位。因此乘法赋值分别为 $\exp(-1)$ 和 $1$。再用 $\pi$ 位点与其共轭不交，即得分裂无平方因子条件。 [层素数在分裂位点的条件](/proof/notes?file=src%2FNew%2FColumns%2FColumnDefs.lean#l30-dataissplitlevel_piplaces) · [乘积等式](/proof/notes?file=src%2FNew%2FSeesaw%2FIndexTypes.lean#l182-dataπ_mul_star) · [Lean 源码 · 证明](/?file=src%2FNew%2FTrace%2FGoodIdempotent.lean&view=source&end=66#L64)
 
 ### L70 Data.latticeScale
 
@@ -140,4 +140,4 @@ $e_0$ 是好标签族所对应的张量幂等元之和。各张量幂等元都�
 
 ### L171 Data.reflectionSum_mul_e₀
 
-设局部特征标满足 $\chi^{M_\omega}=1$，且行线性形式 $l$ 非零。好标签的定义保证 $\chi$ 对应的根不会出现在该位点的标签多项式中。局部反射和消去引理遂给 $\mathrm{reflectionSum}(\chi,l)e_c=0$。对任一好标签族，张量乘积在指定的这一因子上为零，故整张量为零。把 $e_0$ 展开成这些项的有限和，逐项相乘得到零。[局部消去引理](/proof/notes?file=src%2FLib%2FLocalGL%2FGreen%2FLabelIdempotents.lean#l77-reflectionsum_mul_labelidem) · [Lean 源码 · 逐项消去](/?file=src%2FNew%2FTrace%2FGoodIdempotent.lean&view=source&end=174#L168)
+设 $\chi^{M_\omega}=1$ 且线性形式 $l\ne0$。其有限域标签根满足同一个幂条件，故好元组在该位点的标签多项式没有这个根。局部反射引理给 $\mathrm{reflectionSum}(\chi,l)e_c=0$。在任一好元组的纯张量中，指定因子的乘积为零，故整个张量的乘积为零。将 $e_0$ 写成这些项之和，即得所需消去。 [好标签元组排除的根](/proof/notes?file=src%2FNew%2FTrace%2FBadShare.lean#l55-goodtuples) · [局部消去引理](/proof/notes?file=src%2FLib%2FLocalGL%2FGreen%2FLabelIdempotents.lean#l77-reflectionsum_mul_labelidem) · [Lean 源码 · 逐项消去](/?file=src%2FNew%2FTrace%2FGoodIdempotent.lean&view=source&end=174#L168)

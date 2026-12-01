@@ -6,7 +6,7 @@
 
 ### L38 exists_faithfullyFlat_padicTest
 
-记 $\pi=p^\flat$。先从 $W(V)$ 的常数系数到 $V$ 的剩余域构造 $\mathcal O_C\otimes_{A_{\inf}}W(V)\to k(V)$：$\theta$ 的核由 $\xi$ 生成，而它的像在剩余域中为零，因为 $\pi$ 在 $V$ 中为非单位。此映射的核是包含 $p$ 的素理想。由 isSMulRegular_tensor_witt 和 $\pi$ 在 $V$ 上正则，基变换后的 Witt 环中乘 $p$ 仍单射。对该素理想应用 exists_cell_over，得到到某个胞环 $W$ 的同态，将核中的元素送为非单位。
+写 $\pi=p^\flat$。取 $W(V)$ 的常数系数，再映到 $V$ 的剩余域。$\theta$ 的核由 $\xi$ 生成，而其在剩余域中的像为零，因为 $\pi$ 在 $V$ 中是非单位。因此该映射与 $A_{\inf}\to\mathcal O_C$ 相容，给出 $\mathcal O_C\otimes_{A_{\inf}}W(V)\to k(V)$，其核是含 $p$ 的素理想。由 $\pi$ 在 $V$ 上正则，Witt 环的基变换中乘 $p$ 仍单射。对该素理想应用胞环引理，得到到一个胞环 $W$ 的映射，将核中的元素都送为非单位。 [Witt 环基变换后乘法正则](/proof/notes?file=src%2FLib%2FCohomology%2FProperBaseChange%2FValuativeDensity.lean#l494-issmulregular_tensor_witt) · [素理想上的胞环](/proof/notes?file=src%2FLib%2FPadicComparison%2FDescent%2FTestCover.lean#l23-exists_cell_over)
 
 取以这个胞环映射为唯一分量的试验对象 $c$。由 homTiltIso 和该点的满射性，得到 $\mathcal O^\flat$ 代数同态 $\phi:V\to c^\flat$ 及 Witt 基变换上的兼容式。$V/\ker\phi$ 是赋值环，且因核为素理想而是整环。它到 $c^\flat$ 的诱导映射单射，故目标作为该赋值环上的模无挠，从而平坦。若某个 $v$ 在 $V$ 中为非单位，而它的 $\phi$ 像为单位，则取 $1\otimes[v]$，其中 $[v]$ 是 Teichmüller 提升。此元素属于到 $k(V)$ 的映射之核，但由上述兼容式及 thetaIso，它在胞环中的像是单位，矛盾。因此诱导映射局部，由平坦局部同态的判据忠实平坦。最后，若 $\phi(y)=0$，在 $V$ 中比较 $\pi$ 与 $y$ 的整除性；若 $y\mid\pi$，则 $\phi(\pi)=0$，与试验对象倾斜环中 $\pi$ 正则矛盾。因此 $\pi\mid y$。 [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FDescent%2FVDescent.lean&view=source&end=60#L38)
 
@@ -36,7 +36,7 @@
 
 ### L98 one_tmul_eq_zero_of_tensorPush
 
-对 $Q=\operatorname{relFreeAbOfHom}(\phi)$ 使用 Ten.devissage 的基变换定理。自由可表部分用 Ten.freeAb_reprBy，像函子沿 Čech 分辨率由 exists_repr_cech 的可表层处理，再用 relFreeAb.shortExact 和消解类的封闭性把结果传给 $Q$。因此平坦扩张 $V\to A$ 的张量与此上同调的比较映射为同构。逐对象用 cancelBaseChange，将 $v\otimes m\mapsto1\otimes(v\otimes m)$ 识别为先由 $V\to A$ 推送、再施自然基变换同构。由 push_comp，$1\otimes x$ 在比较映射下的像是题设零类的推送，故为零。比较映射单射，遂得 $1\otimes x=0$。 [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FDescent%2FVDescent.lean&view=source&end=108#L98)
+令 $Q=\operatorname{relFreeAbOfHom}(\phi)$。自由可表部分满足平坦基变换；像函子的 Čech 分辨率逐层可表，由上一引理得到同一结论；相对自由群的短正合列再将结论传给 $Q$。因此对平坦扩张 $V\to A$，张量与此上同调的比较映射为同构。逐对象用 cancelBaseChange 把 $v\otimes m\mapsto1\otimes(v\otimes m)$ 识别为先沿 $V\to A$ 推送，再取自然的基变换同构。由推送的复合律，$1\otimes x$ 在比较映射下的像是题设零类的推送，故为零。由比较映射单射得 $1\otimes x=0$。 [张量上同调的平坦基变换](/proof/notes?file=src%2FLib%2FGeneral%2FAlgebra%2FTensorCohomology.lean#l45-tendevissage) · [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FDescent%2FVDescent.lean&view=source&end=108#L98)
 
 ### L110 类型类实例 L110
 
@@ -78,6 +78,6 @@
 
 **换基。** 在完美 $b$ 代数中令 $i:b\to b'$ 为结构映射。对任一带 $b$ 点的完美 $\mathcal O^\flat$ 代数，沿该点给它 $b$ 代数结构，原来的 $b$ 点通过忘却函子恢复；与这个 $b$ 点相容的代数映射唯一提升。张量单位同构识别更换基环前后的系数，且能逐测试代数双向对应 $y$ 的像与 $i$ 的像。于是由 HasUnivPoints.isCohomEquiv_incl_iff 和 relFreeAb.isCohomEquiv_iff_subsingleton，只须证明对任意完美 $b$ 代数 $E$，以 $E\otimes_b$ 扩充系数的相对上同调在每个次数都为零。
 
-**极大整除关系。** 对次数 $n$ 作强归纳，设有非零类 $z$。由 exists_maximal_tensorPush_ne_zero 选保持 $z$ 非零的极大整除关系及其实现 $\psi:E\to B$。给定 $f,g$，对 $\psi(f),\psi(g)$ 用 exists_perfect_blowup_charts，得到两个完美仿射图，使两种整除方向分别成立。两图的直积与交图给出正合差映射；对任意完美 $D$，张量 $D$ 后左端单射。再张量 $\mathfrak m$，因平坦仍正合；张量 $N$ 后所需单射由 lTensor_injective_of_exact_of_flat 保持，此处右端 $B_0\otimes_b D$ 完美约化，故 $\mathfrak m\otimes_{\mathcal O^\flat}(B_0\otimes_b D)$ 由 L28 无挠平坦。用低于 $n$ 的归纳假设和 eq_of_tensorPush_eq，推到两图的像若都为零，则在 $B$ 上的类也为零。故至少一图保持非零，而其整除关系包含原关系，由极大性推出原来就有某一整除方向。
+**极大整除关系。** 对次数 $n$ 作强归纳，假设有非零类 $z$。选一个使 $z$ 的像仍非零的极大整除关系，由 $\psi:E\to B$ 实现。对给定的 $f,g$，在 $\psi(f),\psi(g)$ 上取两个完美仿射吹起图，使两种整除方向分别成立。两图的直积与交图给出短正合列，且对任意完美 $D$ 张量后左端仍单射。再张量 $\mathfrak m$，由平坦性保持正合。随后张量 $N$，左端仍单射，因为右端 $B_0\otimes_b D$ 完美约化，$\mathfrak m\otimes_{\mathcal O^\flat}(B_0\otimes_b D)$ 由 L28 无挠，故平坦。由低于 $n$ 的归纳假设和 L74，若两图上的像都为零，则 $B$ 上的类为零。故至少一图保持非零，其整除关系扩张原关系。由极大性，原关系中已有一个整除方向。 [保持基变换正合性的两个完美仿射图](/proof/notes?file=src%2FLib%2FCohomology%2FProperBaseChange%2FValuativeDensity.lean#l451-exists_perfect_blowup_charts)
 
 **赋值环和试验。** 对 $B$ 上的非零像再选一次这样的极大关系，得到 $k:B\to B'$。因为复合后的类仍非零，$k$ 的线性映射非零。两条映射的像各自满足整除全序，故由 exists_perfect_valuationRing_factor 将复合线性地分解过一个完美赋值整环 $V$，推到 $V$ 的类仍非零。tensorPush_quotient_ne_zero 说明只要 $\pi=p^\flat$ 在 $V$ 中生成根式理想，就连取零商也会保留非零类，故此情形不可能。特别地 $\pi$ 非零且非单位。由 exists_faithfullyFlat_padicTest 取 $V\to c^\flat$，核包含在 $\pi V$ 中，核商到目标忠实平坦。先取核商，类仍非零。由 hy 将原来的 $b$ 点在 $c^\flat$ 上沿 $y$ 提升为 $b'$ 点，于是对核商到 $c^\flat$ 应用 faithfullyFlat_descent，得到同一个类为零。矛盾完成归纳，并由换基判据得到 v 覆盖结论。 [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FDescent%2FVDescent.lean&view=source&end=253#L210)

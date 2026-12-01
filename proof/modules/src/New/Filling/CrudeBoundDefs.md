@@ -72,13 +72,13 @@
 
 ### L102 Filling.termDiscNorm
 
-对框架判别量 $\mathrm{termDisc}(\gamma)$ 在每个无穷位取复绝对值，再相乘，得到 $\mathrm{termDiscNorm}(\gamma)$。 [Lean 源码 · 取判别量的无穷位绝对值乘积](/?file=src%2FNew%2FFilling%2FCrudeBoundDefs.lean&view=source&end=102#L100)
+对框架判别量 $\mathrm{termDisc}(\gamma)$ 在每个无穷位取复绝对值，再相乘，得 $\mathrm{termDiscNorm}(\gamma)$。 [框架判别量的定义](/proof/notes?file=src%2FNew%2FFilling%2FSetup.lean#l167-fillingtermdisc) · [Lean 源码 · 取判别量的无穷位绝对值乘积](/?file=src%2FNew%2FFilling%2FCrudeBoundDefs.lean&view=source&end=102#L100)
 
 ## 无穷位盒与相位
 
 ### L106 Filling.boxedPoints
 
-取所有无穷点 $y$，要求每个分量 $y_v$ 同时落在给定尺度的框架盒和 Bessel 截断区域内。这样既控制框架向量的大小，也控制所用截断函数的支撑。 [Lean 源码 · 在每个无穷位取框架盒和截断区域的交](/?file=src%2FNew%2FFilling%2FCrudeBoundDefs.lean&view=source&end=107#L104)
+取每个分量 $y_v$ 同时落在给定尺度的框架盒与 Bessel 截断区域的无穷点 $y$。这样同时控制框架向量大小和截断函数的支撑。 [Bessel 截断区域](/proof/notes?file=src%2FNew%2FFilling%2FBesselSystem.lean#l33-incut) · [Lean 源码 · 在每个无穷位取框架盒和截断区域的交](/?file=src%2FNew%2FFilling%2FCrudeBoundDefs.lean&view=source&end=107#L104)
 
 ### L111 Filling.IsNear
 

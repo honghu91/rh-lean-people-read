@@ -14,7 +14,7 @@
 
 ### L34 exists_nsmul_adelicTorsion_eq_zero
 
-由 L29 取向量代表 $x$。用 `exists_forall_mul_mem_Ô` 取同一个非零自然数 $m$，使有限多个坐标的 $mx_i$ 都成为整数阿代尔。商映射保持自然数倍，再用 L26，得到 $m$ 倍的类为零。 [Lean 源码](/?file=src%2FLib%2FShimura%2FUniformisation%2FModuliPoint.lean&view=source&end=35#L34)
+由 L29 取向量代表 $x$。用 `exists_forall_mul_mem_Ô` 取同一非零自然数 $m$，使有限多个坐标的 $mx_i$ 均为整阿代尔。商映射保持自然数倍，再用 L26 得到 $m$ 倍的类为零。 [有限多个阿代尔坐标可同时清除分母](/proof/notes?file=src%2FLib%2FAdelic%2FAdeles%2FAdeleTopology.lean#l99-exists_forall_mul_mem_%C3%B4) · [Lean 源码](/?file=src%2FLib%2FShimura%2FUniformisation%2FModuliPoint.lean&view=source&end=35#L34)
 
 ### L37 isOpen_preimage_torsionClass
 
@@ -22,7 +22,7 @@
 
 ### L40 torsionClass_mulVec_eq_zero
 
-由 L26，各 $x_i$ 都是整数阿代尔。每一坐标 $(hx)_i=\sum_j h_{ij}x_j$，乘积和有限和仍在整数阿代尔环内。再应用 L26。 [Lean 源码](/?file=src%2FLib%2FShimura%2FUniformisation%2FModuliPoint.lean&view=source&end=41#L40)
+假设 $h$ 的各项整。零类条件由 L26 给出各 $x_i$ 都整。整阿代尔环在乘法和有限加法下封闭，因此各坐标 $(hx)_i=\sum_j h_{ij}x_j$ 都整。再用 L26，乘后的挠类仍为零。 [Lean 源码](/?file=src%2FLib%2FShimura%2FUniformisation%2FModuliPoint.lean&view=source&end=41#L40)
 
 ### L45 RealVectors
 
@@ -70,4 +70,4 @@
 
 ### L105 ModuliPoint.IsLevelIso
 
-一个有理矩阵 $z$ 给出从 $a$ 到 $b$ 的水平同构，需要 $b.x^{-1}\iota(z)a.x\in K$，以及 $z$ 经指定复嵌入共轭 $a$ 的反射得到 $b$ 的反射。对每个标记点，还要求 $z$ 作用于 $a.P_i$ 后与 $b.P_i$ 之差落在 $b.x$ 的格中。 [Lean 源码](/?file=src%2FLib%2FShimura%2FUniformisation%2FModuliPoint.lean&view=source&end=109#L105)
+令 $z$ 为有理可逆矩阵。它给出从 $a$ 到 $b$ 的层同构，要求 $b.x^{-1}\iota(z)a.x\in K$，且在指定无穷位 $v_0$，$z$ 的像将 $a$ 的反射共轭到 $b$ 的反射。对每个标记点，$z$ 作用于 $a.P_i$ 后与 $b.P_i$ 之差必须落在由 $b.x$ 定义的格中。 [Lean 源码](/?file=src%2FLib%2FShimura%2FUniformisation%2FModuliPoint.lean&view=source&end=109#L105)

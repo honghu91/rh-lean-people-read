@@ -10,7 +10,7 @@
 
 ### L40 Data.liftKernel
 
-使用 L28 的提升权、列空间的层和第 $j+1$ 级的链角色。将角色按源、目标的秩扭转后，其权与对应指数相符。以 $\bar\pi_G\,\mathrm{per}$ 为 jet 尺度，构造第 $j+1$ 次 theta 提升的核。[Lean 源码 · 权实例及尺度](/?file=src%2FNew%2FExchange%2FCrudeModularData.lean&view=source&end=44#L37)
+使用 L28 的提升权、列空间的层和第 $j+1$ 级经驯特征标扭转的链特征标。按源秩与目标秩作两次秩扭转，所得权分别匹配核的两侧指数。以 $\bar\pi_G\,\mathrm{per}$ 为 jet 尺度，构造第 $j+1$ 次 theta 提升的核。 [Lean 源码 · 权实例及尺度](/?file=src%2FNew%2FExchange%2FCrudeModularData.lean&view=source&end=44#L37)
 
 ### L48 Data.Translations
 

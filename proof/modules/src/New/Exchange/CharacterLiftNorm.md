@@ -76,7 +76,7 @@ $$
 
 ### L147 Data.auxLift_injective
 
-本条只取 `auxLift_injective_and_hasSum_inner` 的单射结论。其公用常数的存在性与扭转选择均已在该引理中处理，所以可直接代入指定的 $\vartheta$。 [Lean 源码 · 提取单射结论](/?file=src%2FNew%2FExchange%2FCharacterLiftNorm.lean&view=source&end=148#L145)
+本条只取 `auxLift_injective_and_hasSum_inner` 的单射结论。其公用常数的存在性与扭转选择均已在该引理中处理，所以可直接代入指定的 $\vartheta$。 [引用引理 · 辅助提升的单射性与内积公式](/proof/notes?file=src%2FNew%2FExchange%2FCharacterLiftNorm.lean#l113-dataauxlift_injective_and_hassum_inner) · [Lean 源码 · 提取单射结论](/?file=src%2FNew%2FExchange%2FCharacterLiftNorm.lean&view=source&end=148#L145)
 
 ### L152 Data.auxLift_principalRep
 
@@ -118,6 +118,6 @@ $$
 
 **在收敛范围识别各有限位点。** 对秩一常量形式施加 Rallis 内积公式。源形式是自守快速衰减函数，层指标满足上文的 sharp 条件。因 $k>1$ 且两类 Euler 系数的绝对值至多为 $1$，由 $\mu^{-1}$ 得到的部分 Euler 乘积和 $Z_{\rm real}$ 都在此绝对收敛。令 $R$ 遍历有限位点集，用 $S\cup\bar S\cup R\cup\bar R$ 截断。用部分 $L$ 函数的截断积除以 $Z_{\rm real}$ 的截断积，对 Rallis 部分积分作归一化。逐个加入截断之外的 $w,\bar w$ 时，真空局部积分恰由新增的 Euler 因子比抵消；若共轭位点相同，集合只包含一次。归一化后的表达式因而等于最初在 $S\cup\bar S$ 的固定项。令截断扩大到所有位点，就把全局内积归结为 $L^S(k,\mu^{-1})/Z_{\rm real}(k)$ 与所选、扭转位点处的有限归一化。 [Lean 源码 · 选 sharp datum、Euler 收敛及对截断归纳](/?file=src%2FNew%2FExchange%2FCharacterLiftNorm.lean&view=source&end=230#L196)
 
-**核对所选位点、扭转位点和复端的归一化。** 在所选位点，稳定一条线的指数为 $(q_w^n-1)/(q_w-1)$，稳定其给定非零向量的指数为 $q_w^n-1$。展开层指标及类和时，二者的比给出 $q_w-1$。在扭转位点，已指定一行的指标还有 $n-1$ 个自由坐标，给出 $q_w^{n-1}$；单位群的计数因子与辅助 datum 转为指标 datum 的归一化相消。复端的最高权 Fock 配对给 hook 常数，从 Petersson 内积转回类和内积时乘权空间维数。核的自守积分本身换成选择层的类和，正好是 $u$ 的定义。最后两个商体积为正，$Z_{\rm real}(k)$ 非零，所以 $C\ne0$。合并即得所列公式。 [Lean 源码 · 线与向量稳定子的指数](/?file=src%2FNew%2FExchange%2FCharacterLiftNorm.lean&view=source&end=201#L196) · [Lean 源码 · Fock 配对、类和和层归一化](/?file=src%2FNew%2FExchange%2FCharacterLiftNorm.lean&view=source&end=252#L231)
+**核对所选位点、扭转位点和复端的归一化。** 在所选位点，稳定一条线的指数为 $(q_w^n-1)/(q_w-1)$，稳定其给定非零向量的指数为 $q_w^n-1$。展开层指标及类和时，二者的比给出 $q_w-1$。在扭转位点，已指定一行的指标还有 $n-1$ 个自由坐标，给出 $q_w^{n-1}$；单位群的计数因子与辅助 datum 转为指标 datum 的归一化相消。复端的最高权 Fock 配对给 hook 常数，从 Petersson 内积转回类和内积时乘权空间维数。核的自守积分本身换成选择层的类和，正好是 $u$ 的定义。最后两个商体积为正。$Z_{\rm real}(k)$ 可写成收敛对数级数的指数，因而非零，所以 $C\ne0$。合并即得所列公式。 [Lean 源码 · 线与向量稳定子的指数](/?file=src%2FNew%2FExchange%2FCharacterLiftNorm.lean&view=source&end=201#L196) · [Lean 源码 · Fock 配对、类和和层归一化](/?file=src%2FNew%2FExchange%2FCharacterLiftNorm.lean&view=source&end=252#L231)
 
 [Lean 源码](/?file=src%2FNew%2FExchange%2FCharacterLiftNorm.lean&view=source&end=252#L191)

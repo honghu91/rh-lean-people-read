@@ -8,7 +8,7 @@
 
 ### L22 exists_branching_pairing
 
-设两个秩为 $m$、$m+1$，小秩 $m>0$。大秩 Harish–Chandra 参数为 $l'$、配对小秩参数为 $-l$。块嵌入的符号和等于全正的大秩符号，故小块与附加线均正定。假定对每个位点和每个阈值 $x$，大秩中大于 $x$ 的条数减去小秩中大于 $x$ 的条数介于 $0$ 和 $1$ 之间。
+设两个秩为 $m$、$m+1$，小秩 $m>0$。大秩 Harish–Chandra 参数为 $l'$，所配对的小秩参数为 $-l$。块嵌入的符号和等于全正的大秩符号，故小块与附加线均正定。交错条件比较的是 $l'$ 与 $l$。在每个位点和每个阈值 $x$，$l'$ 中大于阈值的条数减去 $l$ 中大于阈值的条数须介于 $0$ 和 $1$。
 
 **从交错读出列数。** 由 $-l$ 有给定的 Harish–Chandra 权，$l$ 也对应一组权 $(\kappa_0,e_0)$。固定个位点，把 $l'$ 降序写成 $p_0,\ldots,p_m$，把 $l$ 降序写成 $q_0,\ldots,q_{m-1}$。若 $q_i>p_i$，在阈值 $p_i$ 处条数差为负。若 $q_i<p_{i+1}$，在阈值 $q_i$ 处条数差至少为 $2$。故 $p_i\ge q_i\ge p_{i+1}$。两秩的参数奇偶性相反，所以两处不等式都是严格的。记
 
@@ -21,7 +21,7 @@ $$
 
 **构造整数配对及其界。** 取分支矩阵 $b:\Delta_\kappa\to\Delta_{\kappa_0}$ 和相反参数的整数配对矩阵 $A$，令 $B=Ab$。在 $\operatorname{diag}(g,u)$ 下，$b$ 把大秩作用变成小秩作用和 $\prod_\tau\det(u_\tau)^{N_\tau}$，其中 $N_\tau=e_\tau+\sum_{0<h\le m}\gamma_\tau(h)$。小秩作用由 $A$ 的不变性消掉，便得到 $B$ 的配对变换式。它在任何特征零域成立，因而也适用于对原环矩阵逐位点作系数映射后的情形。由 $\gamma\le\kappa$，有 $|N_\tau|\le |e_\tau|+\operatorname{boxes}(\kappa)$。[Lean 源码 · 配对与指数界](/?file=src%2FNew%2FSeesaw%2FPairTensorData.lean&view=source&end=52#L42)
 
-为应用分支矩阵的范数界，记 $\lambda_\kappa(i)=\sum_{i<h\le m}\kappa(h)$。小形状的相应行长为 $\lambda_{\kappa_0}(i)=\sum_{i+1<h\le m}\kappa(h)+d_i-d_{m-1}$，所以 $\lambda_{\kappa_0}(i)\le\lambda_\kappa(i)$。逐位点把行长相加，得到小形状的盒数至多为大形状盒数。若后者至多为 $M$，分支矩阵在 Gram 范数中的算子范数至多为 $(M^M)^3$。对偶配对把与 $b(v)$ 的配对化成与同范数向量的 Gram 配对。因此 Cauchy–Schwarz 给出
+为应用分支矩阵的范数界，记 $\lambda_\kappa(i)=\sum_{i<h\le m}\kappa(h)$。小形状的相应行长为 $\lambda_{\kappa_0}(i)=\sum_{i+1<h\le m}\kappa(h)+d_i-d_{m-1}$。由 $d_i\le\kappa(i+1)$ 和 $d_{m-1}\ge0$，得到 $\lambda_{\kappa_0}(i)\le\lambda_\kappa(i)$。逐位点求和，得到小形状的盒数至多为大形状的盒数。若后者至多为 $M$，分支矩阵在 Gram 范数中的算子范数至多为 $(M^M)^3$。对偶配对把与 $b(v)$ 的配对化成与同范数向量的 Gram 配对。由 Cauchy–Schwarz 得
 
 $$
 |v'^{\mathsf T}Bv|\le (M^M)^3\|v'\|_{\kappa'}\|v\|_\kappa .
@@ -69,7 +69,7 @@ $$
 
 ### L103 Data.nodeLevel
 
-把网格模数写成 $\mathfrak b Q$。$V$ 网格首行取平凡子群。其他节点取从该模数上的一般线性群约化到 $\mathfrak b$ 上的一般线性群的核，即与单位阵模 $\mathfrak b$ 同余的矩阵子群。[Lean 源码 · 定义](/?file=src%2FNew%2FSeesaw%2FPairTensorData.lean&view=source&end=104#L101)
+把网格模数写成 $\mathfrak b Q$。$V$ 网格中第一坐标为零的节点取平凡子群。其余节点取一般线性群从网格模数约化到模 $\mathfrak b$ 的核，即与单位阵模 $\mathfrak b$ 同余的矩阵子群。 [Lean 源码 · 定义](/?file=src%2FNew%2FSeesaw%2FPairTensorData.lean&view=source&end=104#L101)
 
 ### L108 Data.levelIndex
 

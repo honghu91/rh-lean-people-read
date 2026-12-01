@@ -25,7 +25,7 @@ $$
 
 ### L40 HeckeChar.isHeckeOfType_finPart
 
-设 Hecke 特征标 $\chi$ 的无穷部分在 $z$ 上等于 $\prod_w(z_w/|z_w|)^{n_w}$。连续的有限 idèle 特征标在单位元的某个开邻域上等于 $1$，故有限部分的核开。对 $x\in E^\times$，Hecke 特征标在主 idèle 上取 $1$，而该 idèle 由其有限与无穷部分相乘得到。所以有限部分的取值是无穷部分取值的逆。这两个条件正是型 $n$。 [Lean 源码 · 局部平凡性和主 idèle 等式](/?file=src%2FLib%2FClassField%2FHeckeL%2FAutCharLFunction.lean&view=source&end=44#L38)
+设 Hecke 特征标 $\chi$ 的无穷部分在 $z$ 上等于 $\prod_w(z_w/|z_w|)^{n_w}$。有限 idèle 群在单位元处有开子群邻域基，单位圆在单位元附近有不含非平凡子群的弧。由连续性，可取一个开子群，使有限部分的像落在该弧内，因而其像为 $1$。所以有限部分的核开。对 $x\in E^\times$，Hecke 特征标在主 idèle 上取 $1$。主 idèle 为有限部分和无穷部分的乘积，故有限取值是无穷取值的逆。这两个性质就是型 $n$ 的条件。 [Lean 源码 · 局部平凡性和主 idèle 等式](/?file=src%2FLib%2FClassField%2FHeckeL%2FAutCharLFunction.lean&view=source&end=44#L38)
 
 ### L46 WeilData.charUnramifiedAt_upsilon
 
@@ -43,11 +43,11 @@ $$
 
 ### L68 AutChar.HasWeight.L_ne_zero
 
-若 $e\ne0$，基变换的有限部分的平方具有型 $4e\ne0$，因此该平方非平凡。可以应用 Hecke Euler 乘积的非零判据。集合 $S$ 有限且其共轭闭包仍有限，删去这些因子后所得的 $L$ 函数在实数 $s\ge1$ 非零。 [Lean 源码 · 用非零型排除平方平凡并调用非零判据](/?file=src%2FLib%2FClassField%2FHeckeL%2FAutCharLFunction.lean&view=source&end=69#L66)
+若 $e\ne0$，基变换有限部分的平方具有型 $4e\ne0$，因此该平方为非平凡特征标。集合 $S$ 有限，故其共轭闭包仍有限。于是可应用 Hecke Euler 乘积的非零判据，得删去这些因子后所得的 $L$ 函数在每个实数 $s\ge1$ 处非零。 [非零型排除平凡特征标](/proof/notes?file=src%2FLib%2FClassField%2FHeckeL%2FHeckeContinuation.lean#l49-isheckeoftypene_one) · [Hecke Euler 乘积的非零判据](/proof/notes?file=src%2FLib%2FClassField%2FHeckeL%2FHeckeContinuation.lean#l184-isheckeoftypeeulerprod_ne_zero) · [Lean 源码 · 用非零型排除平方平凡并调用非零判据](/?file=src%2FLib%2FClassField%2FHeckeL%2FAutCharLFunction.lean&view=source&end=69#L66)
 
 ### L73 AutChar.HasWeight.charUnramifiedAt
 
-设 $\psi_w$ 和 $\psi_{\bar w}$ 都平凡。对在 $w$ 处为局部单位的 idèle，基变换中的商 $x/\bar x$ 只涉及 $w,\bar w$ 处的单位。$\nu$ 在该商上的值是相应 tame 特征标值的商，二者均为 $1$，所以基变换在 $w$ 不分歧。 [Lean 源码 · 对局部单位展开 tame 取值](/?file=src%2FLib%2FClassField%2FHeckeL%2FAutCharLFunction.lean&view=source&end=74#L71)
+设 $\psi_w$ 和 $\psi_{\bar w}$ 都平凡。把一个局部单位放在 $w$ 处，所得 idèle 记为 $x$。商 $x/\bar x$ 在 $w,\bar w$ 外分量为单位元，在这两处也整可逆。基变换的局部公式将 $\nu$ 在该商上的取值化为相应驯特征标的取值，均为 $1$。所以基变换在 $w$ 处不分歧。 [局部单位上的基变换公式](/proof/notes?file=src%2FLib%2FClassField%2FHeckeCharacter%2FSplittingCharOnU1.lean#l21-autcharhasweightexists_basechange_finpart_locidele) · [Lean 源码 · 对局部单位展开 tame 取值](/?file=src%2FLib%2FClassField%2FHeckeL%2FAutCharLFunction.lean&view=source&end=74#L71)
 
 ### L78 AutChar.HasWeight.atUnif_star
 
@@ -67,4 +67,4 @@ $$
 
 ### L51 AutChar.L
 
-先把 $\nu$ 基变换为 $x\mapsto\nu(x/\bar x)$ 的 Hecke 特征，再取其有限部分。对该部分构造删去 $S\cup\bar S$ 上因子的 Hecke 系数，代入 `eulerProd`。 [Lean 源码](/?file=src%2FLib%2FClassField%2FHeckeL%2FAutCharLFunction.lean&view=source#L51)
+将 $\nu$ 基变换为 $x\mapsto\nu(x/\bar x)$ 的 Hecke 特征标，再取它的有限部分。用该有限部分构造删去 $S\cup\bar S$ 处因子的 Hecke 系数，再代入 `eulerProd`。 [删去指定因子的 Hecke 系数](/proof/notes?file=src%2FLib%2FClassField%2FHeckeL%2FEulerProduct.lean#l120-heckecoeff) · [Euler 乘积的定义](/proof/notes?file=src%2FLib%2FClassField%2FHeckeL%2FEulerProduct.lean#l124-eulerprod) · [Lean 源码](/?file=src%2FLib%2FClassField%2FHeckeL%2FAutCharLFunction.lean&view=source#L51)

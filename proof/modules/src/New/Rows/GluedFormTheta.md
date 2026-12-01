@@ -13,7 +13,7 @@ $$
 
 同时任一共轭的 $|t|$ 不超过 $\exp(fmb/k)$。固定标准 Hom 空间中归一化真空的一个非零有限值 $t_0$，取 $t=g_{\rm prod}^{24f}(\prod_\sigma D_\sigma)t_0$。真空的共轭界和上升阶乘的界连同 $m_\sigma$ 的范围给出对 $t$ 的要求。[Lean 源码 · 选择独立于素数的缩放](/?file=src%2FNew%2FRows%2FGluedFormTheta.lean&view=source&end=48#L27)
 
-**把一个次数向量分到十二份。** 固定 $p$ 与嵌入。选 Hermitian 紧框架，把 CM 曲线的 theta Taylor 级数代入框架的线性变量并取幂积，得到 $\Theta$。对每个指数 $\alpha$，以若干平移后的 $\wp'$ 级数幂乘 $\Theta$，选择使第 $\alpha$ 系数模最大的单项式，记范数为 $N(\alpha)$。因此在这类整级数 $H$ 中，$H\Theta$ 的系数由单份 $N$ 控制。还需要 $\Theta^{-1}$ 的系数。取四个 $p$ 进整数，其平方和为 $-2$，存在性由自然数四平方和与 $p$ 进紧性给出。对 $\Theta$ 用这四个数作变量缩放。Euler 加法公式把它们的乘积与 $\Theta^{-1}$ 联系起来，剩余因子是平移后的 $\wp'$ 生成的整级数中的单位，可吸收入 $H$。故 $\Theta^{-1}$ 的每个系数由五份指标拆分后的 $N$ 值乘积控制。乘上 $H\Theta$，得 $H$ 可用六份控制。[Lean 源码 · 紧框架、最大系数与逆级数](/?file=src%2FNew%2FRows%2FGluedFormTheta.lean&view=source&end=77#L49)
+**把次数分到十二块。** 固定 $p$ 和嵌入。选 Hermitian 紧框架，将 CM 曲线的 theta 级数代入框架的线性变量，再取幂积，记为 $\Theta$。对指数 $\alpha$，以平移后的 $\wp'$ 级数构成单项式乘 $\Theta$，选使第 $\alpha$ 系数范数最大的单项式，记范数为 $N(\alpha)$。于是由这些级数生成的整级数 $H$ 满足 $H\Theta$ 的各系数都由单份 $N$ 控制。为处理 $\Theta^{-1}$，在 $p$ 进整数中取四个平方和为 $-2$ 的数，存在性由四平方和定理、自然数的稠密性及紧性推出。按这四个数缩放变量。加法公式表明，四个缩放后的 $\Theta$ 的乘积等于 $\Theta^{-2}$ 乘一个属于上述整级数环的单位。再乘 $\Theta$ 并吸收单位的逆，得到 $\Theta^{-1}$ 的五份系数界。将其与 $H\Theta$ 相乘，得到 $H$ 的六份系数界。 [单项式取到最大系数范数](/proof/notes?file=src%2FLib%2FGeneral%2FAlgebra%2FDepthBounds.lean#l37-exists_monomial_max_norm_coeff) · [指数代入的有限和公式](/proof/notes?file=src%2FLib%2FCM%2FLocalHeight%2FIntegralParameter.lean#l42-expsubst_sum) · [Lean 源码 · 紧框架、最大系数与逆级数](/?file=src%2FNew%2FRows%2FGluedFormTheta.lean&view=source&end=77#L49)
 
 Katz 导数界提供整级数中一个系数的范数下界。若 $p$ 分裂，$F(p)=0$，Katz 下界和零次数的一份可用指数 $(m_\sigma)_\sigma$ 直接给十二份拆分。若 $p$ 不分裂，Frobenius 配对把部分次数成对分配，在六份中给出局部改进项。剩余次数用另一组六份处理。一种配对估计使用紧框架重建生成元的最低单项式，另一种使用 Katz 下界；后一种将阶乘估值以 $n/(p-1)$ 及其显式误差比较。两种选择都使改进项及 $D_\sigma$ 吸收估值损失。精确地，存在十二个指数 $\alpha_b$，逐位和为 $m_\sigma$，且
 
@@ -86,19 +86,19 @@ G=\begin{pmatrix}D&-DEZ^{\mathsf T}\\0&\Lambda\end{pmatrix},
 C=\begin{pmatrix}U_{22}&EZ^{\mathsf T}\\0&\Lambda'\end{pmatrix}.
 $$
 
-对角矩阵 $\Lambda$ 在 $Z$ 的指标上取 $\varpi$、其余取 $1$，$\Lambda'$ 取相反选择。则 $CG=\varpi I$，因为非对角项 $-\varpi EZ^{\mathsf T}+EZ^{\mathsf T}\Lambda=0$。用 L194 构造 $L$，其约化逆为 $\bar G$。[Lean 源码 · Hermite 分解与构造两个块矩阵](/?file=src%2FNew%2FRows%2FGluedFormTheta.lean&view=source&end=272#L258)
+对角矩阵 $\Lambda$ 在 $Z$ 的指标上取 $\varpi$，其余取 $1$，$\Lambda'$ 则取相反选择。于是 $CG=\varpi I$，其中非对角项由 $-\varpi EZ^{\mathsf T}+EZ^{\mathsf T}\Lambda=0$ 消去。用 L194 构造 $L$，其约化逆为 $\bar G$。 [整矩阵的 Hermite 分解](/proof/notes?file=src%2FLib%2FAdelic%2FWitt%2FFrameAction.lean#l58-isvaluationpairhermite) · [实现指定的约化逆矩阵](/proof/notes?file=src%2FNew%2FRows%2FGluedFormTheta.lean#l194-dividedlatticeexists_reducedinverse_eq) · [Lean 源码 · Hermite 分解与构造两个块矩阵](/?file=src%2FNew%2FRows%2FGluedFormTheta.lean&view=source&end=272#L258)
 
-**验证指示函数和消列。** 整体方程的下块表明小块指定行模 $M$ 为单位矩阵、补行模 $M^2$ 为零。因而存在唯一 $Y$ 在 L226 的群中，使乘上 $Y$ 后小块恰为 $Z$。又 $\bar\varpi Y=\bar\varpi I$，所以可在乘 $Y$ 后检验整体方程。此时上块成为 $\bar D((XY)_N-E)=0$。Hermite 分解与 $U$ 的可逆性给出这等价于 $S_0((XY)_N-E)=0$。反过来，若两条块条件成立，代回 $\bar G$ 给出 $(\bar G X)Y=\bar\varpi\operatorname{inc}(O.\mathrm{incl})$，乘 $Y^{-1}$ 恢复原整体方程。因此指示函数之和恰计一次整体方程成立的情形。最后选可逆 $K$ 清除 $sK$ 在指定划分列之外的全部列。由于 $\bar\varpi^2=0$，$\bar\varpi\,\bar T K$ 在这些列上为零。左乘 $U^{-1}$ 并取末尾行即得 $\bar\varpi\,\bar D K$ 的同样结论，给出第二个粘合条件。[Lean 源码 · 唯一的群元素、指示函数及清列](/?file=src%2FNew%2FRows%2FGluedFormTheta.lean&view=source&end=294#L273)
+**验证指示函数和消列。** 整体方程的下块给出小块的指定方阵模 $M$ 是单位矩阵，其余行模 $M^2$ 为零。这个方阵可逆，其逆是 L226 的群中唯一使小块右乘后等于 $Z$ 的 $Y$。因为 $\bar\varpi Y=\bar\varpi I$，整体方程在右乘 $Y$ 后保持。此时上块方程成为 $\bar D((XY)_N-E)=0$。Hermite 分解及 $U$ 的可逆性使它等价于 $S_0((XY)_N-E)=0$。反之，若两条块条件成立，代回 $\bar G$ 得 $(\bar G X)Y=\bar\varpi\operatorname{inc}(O.\mathrm{incl})$。右乘 $Y^{-1}$ 时右端不变，因为 $Y^{-1}$ 也模 $M$ 同余于单位。这样得到原整体方程，并证明群求和恰计它一次。最后取可逆 $K$，使 $sK$ 在所选列之外为零。由 $\bar\varpi^2=0$，$\bar\varpi\,\bar T K$ 在这些列上为零。左乘 $U^{-1}$ 再取末尾行，便有 $\bar\varpi\,\bar D K$ 的相同消列性质，给出第二个粘合条件。 [模平方下的同余群](/proof/notes?file=src%2FNew%2FRows%2FGluedFormTheta.lean#l226-dividedsplittingcongruencegroup) · [可逆换基消去非指定列](/proof/notes?file=src%2FLib%2FAdelic%2FWitt%2FFrameAction.lean#l85-isvaluationpairexists_mul_clear_cols) · [Lean 源码 · 唯一的群元素、指示函数及清列](/?file=src%2FNew%2FRows%2FGluedFormTheta.lean&view=source&end=294#L273)
 
 [Lean 源码](/?file=src%2FNew%2FRows%2FGluedFormTheta.lean&view=source&end=294#L259)
 
 ### L308 DividedSplitting.theta_pointForm
 
-从点形式的核求值公式出发，把有限点 $h\gamma$ 中的 $\gamma$ 移进核的有限数据。局部 Weil 变换给 L164 的标量，并在基本位点将矩阵 $S$ 改为 $\gamma^{-1}S$。在这些位点，原标准包含条件等价于 $G_L(S\bmod M^2)=\bar\varpi\operatorname{inc}(O.\mathrm{incl})$，因为可乘生成元，将模 $M$ 的等式提到模 $M^2$。在共轭支撑，用 $\gamma$ 的酉性与分母条件核对整性；在扭转位点 $\gamma$ 为单位，原来的行列式角色数据保留。因此下降等于这个修改后的核乘 Weil 标量再取共轭。[点形式的核求值](/proof/notes?file=src%2FNew%2FRows%2FMemberKernels.lean#l194-theta_pointform) · [Lean 源码 · 有限 Weil 变换和约化检查](/?file=src%2FNew%2FRows%2FGluedFormTheta.lean&view=source&end=336#L303)
+用点形式的核求值公式，将有限点 $h\gamma$ 中的 $\gamma$ 移入有限核数据。局部 Weil 作用给出 L164 的标量，并在基本位点将 $S$ 替换为 $\gamma^{-1}S$。乘模数生成元后，原来模 $M$ 的标准包含条件等价于模 $M^2$ 的 $G_L(S\bmod M^2)=\bar\varpi\operatorname{inc}(O.\mathrm{incl})$。在共轭支撑，用 $\gamma$ 的酉性与分母条件验证整性。在扭转位点 $\gamma$ 是单位矩阵，原行列式角色数据保留。下降因此等于修改后的核乘 Weil 标量再取共轭。 [乘生成元比较模数与模数平方](/proof/notes?file=src%2FNew%2FRows%2FStackedDeterminants.lean#l258-dividedsplittinggenresidue_smul_eq_iff) · [点形式的核求值](/proof/notes?file=src%2FNew%2FRows%2FMemberKernels.lean#l194-theta_pointform) · [Lean 源码 · 有限 Weil 变换和约化检查](/?file=src%2FNew%2FRows%2FGluedFormTheta.lean&view=source&end=336#L303)
 
 ### L343 DividedSplitting.theta_productForm
 
-假设 $L$ 对 $s$ 粘合，且大角色分解为 $bb'=O.b$。将粘合指示函数代入 L308，展开为对 $Y$ 的有限和。将右乘 $Y$ 移为在小侧实参 $g$ 的有限平移 $g\tilde Y$。因为 $\tilde Y$ 模各基本位点为单位，并在扭转位点平凡，所以额外的行列式角色为一。每项的有限块数据是大块的列数据与小块标准包含的指示函数的乘积。Cartan 乘积的调和多项式同样分成正、负 Fock 多项式。把核在目标端作直和分解，得到
+假设 $L$ 对 $s$ 粘合且目标角色分解为 $bb'=O.b$。把粘合指示函数代入 L308，展开成对 $Y$ 的有限和。数据中右乘 $Y$ 对应源侧自变量 $g$ 的有限平移 $g\tilde Y$。因 $\tilde Y$ 模各基本位点为单位且在扭转位点平凡，新增的行列式角色为一。每项的有限数据分成大块列数据和小块标准包含的指示函数的乘积。Cartan 乘积的调和多项式也分成两个块的 Fock 多项式。将目标端的核按直和分解，得到
 
 $$
 O.\theta(\mathrm{productForm}(y,\eta))(g)

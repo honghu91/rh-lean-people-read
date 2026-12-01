@@ -10,7 +10,7 @@
 
 ### L29 exists_mul_add_mul_eq
 
-对 $x$ 取广义逆线性映射并以 $b$ 为其矩阵，所以 $xbx=x$。矩阵 $1-bx$ 的每一列都在 $\ker x$ 中，因 $x(1-bx)=0$。由假设，这些列都在 $\operatorname{im}y$。用 L24 取 $e$ 使 $ye=1-bx$，移项即得 $ye+bx=1$。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FAdelicRingDefs.lean&view=source&end=32#L29)
+取 $x$ 的线性映射的广义逆，以 $b$ 为其矩阵，则 $xbx=x$。因为 $x(1-bx)=0$，矩阵 $1-bx$ 的各列在 $\ker x$ 中。由假设，它们均在 $\operatorname{im}y$ 中。逐列取原像得到 $e$ 满足 $ye=1-bx$，故 $ye+bx=1$。 [线性映射的广义逆](/proof/notes?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FAdelicRingDefs.lean#l18-exists_generalized_inverse) · [逐列选取原像](/proof/notes?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FAdelicRingDefs.lean#l24-fillingexists_mul_eq_of_col_mem_range) · [Lean 源码](/?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FAdelicRingDefs.lean&view=source&end=32#L29)
 
 ### L37 exists_mulVec_eq_of_annihilator
 
@@ -82,7 +82,7 @@
 
 ### L104 unitaryLevel
 
-在 $U(J)$ 中取主同余子群与之相交所得的子群，再用等价的载集表达式定义同一个子群。条件为矩阵属于 $\mathrm{GL}_n(R')$，且 $g^{-1}(k-1)$ 的每个矩阵元都在 $R'$。载集等价逐项由 L71。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FAdelicRingDefs.lean&view=source&end=106#L104)
+将关于 $R'\cdot g$ 的同余子群限制到 $U(J)$。其中的元素 $k$ 必须属于 $\mathrm{GL}_n(R')$，而 L71 逐项说明 $k-1$ 在 $R'\cdot g$ 中的同余条件等价于 $g^{-1}(k-1)$ 的全部矩阵元属于 $R'$。 [同余子群的定义](/proof/notes?file=src%2FLib%2FGeneral%2FGroups%2FValuationPair.lean#l168-congruencegl) · [Lean 源码](/?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FAdelicRingDefs.lean&view=source&end=106#L104)
 
 ### L109 IsUnimodular
 

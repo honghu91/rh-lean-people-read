@@ -8,7 +8,7 @@
 
 ### L36 thetaChar_apply_pow
 
-设 $N=(Q-1)m>0$，且 $T(z)=\exp(2\pi ia/N)$。则 $T(z^m)=\zeta^a$。用 L29 的 $T(x)=\zeta^e$ 和 $\theta_x=T^e$ 得
+设 $Q\ge2$、$x^{Q-1}=1$，且 $N=(Q-1)m>0$、$T(z)=\exp(2\pi ia/N)$。则 $T(z^m)=\zeta^a$。由上条的 $T(x)=\zeta^e$ 和 $\theta_x=T^e$ 得 [命名字符的指数](/proof/notes?file=src%2FLib%2FLocalGL%2FGreen%2FCuspidalInnerProduct.lean#l29-thetachar_spec)
 
 $$
 \theta_x(z^m)=(\zeta^a)^e=(\zeta^e)^a=T(x)^a.
@@ -18,11 +18,11 @@ $$
 
 ### L43 thetaChar_mul
 
-设 $x,y,z$ 都在 $(Q-1)$ 次单位根群中。写 $T(z)=\zeta^a$。用 L36 的 $m=1$ 情形计算 $\theta_{xy}(z)=T(xy)^a=T(x)^aT(y)^a$，再将两因子分别写回 $\theta_x(z),\theta_y(z)$。[Lean 源码 · 证明](/?file=src%2FLib%2FLocalGL%2FGreen%2FCuspidalInnerProduct.lean&view=source&end=45#L42)
+设 $x,y,z$ 都是 $(Q-1)$ 次单位根，且 $Q\ge2$。写 $T(z)=\zeta^a$。用幂公式中 $m=1$ 的情形得 $\theta_{xy}(z)=T(xy)^a=T(x)^aT(y)^a$，再把两因子分别写回 $\theta_x(z),\theta_y(z)$。 [命名字符的幂公式](/proof/notes?file=src%2FLib%2FLocalGL%2FGreen%2FCuspidalInnerProduct.lean#l36-thetachar_apply_pow) · [Lean 源码 · 证明](/?file=src%2FLib%2FLocalGL%2FGreen%2FCuspidalInnerProduct.lean&view=source&end=45#L42)
 
 ### L48 thetaChar_eq_apply_norm_pow
 
-设 $m=Q^r\ge2$、$y=x^a$，并令 $D=\sum_{j=0}^{r-1}Q^j$。于是 $m-1=(Q-1)D$。若 $z^{m-1}=1$，可写 $T(z)=\exp(2\pi ib/(m-1))$。以 $m$ 为命名规模，用 L36 得 $\theta_{y,m}(z)=T(y)^b$。以 $Q$ 为规模再用 L36，得到 $\theta_{x,Q}(z^D)=T(x)^b$。因为 $T(y)=T(x)^a$，前者等于后者的 $a$ 次幂。$D$ 正是有限域范数的指数。[Lean 源码 · 证明](/?file=src%2FLib%2FLocalGL%2FGreen%2FCuspidalInnerProduct.lean&view=source&end=51#L47)
+设 $Q\ge2$、$x^{Q-1}=1$、$m=Q^r\ge2$、$y=x^a$，令 $D=\sum_{j=0}^{r-1}Q^j$。于是 $m-1=(Q-1)D$，且 $y^{m-1}=1$。若 $z^{m-1}=1$，可写 $T(z)=\exp(2\pi ib/(m-1))$。用规模 $m$ 的幂公式得 $\theta_{y,m}(z)=T(y)^b$，用规模 $Q$ 的幂公式得 $\theta_{x,Q}(z^D)=T(x)^b$。因 $T(y)=T(x)^a$，前者是后者的 $a$ 次幂。$D$ 是相应有限域范数的指数。 [命名字符的幂公式](/proof/notes?file=src%2FLib%2FLocalGL%2FGreen%2FCuspidalInnerProduct.lean#l36-thetachar_apply_pow) · [Lean 源码 · 证明](/?file=src%2FLib%2FLocalGL%2FGreen%2FCuspidalInnerProduct.lean&view=source&end=51#L47)
 
 ### L55 charName
 

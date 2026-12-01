@@ -1,0 +1,19 @@
+# Bounding the index of the Hecke image at a marked prime
+
+### L15 Data.IsMarked.hasType_markOperator
+
+Let $\Lambda$ be the marked family for $p$ and let $l\in\Lambda$. Choose a top place $\tau_0$ inducing $l$. Write $\alpha=\operatorname{place}(-p)$, let $d_0=o_0$ be its order modulo $N_0$, and set $c=\alpha^{d_0}$ and $L=\operatorname{ord}(c)$. Since $d_0$ divides $\operatorname{ord}(\alpha)$, we have $\operatorname{ord}(\alpha)=d_0L$. Index the places by $t_s=c^s\tau_0$ for $s\in\mathbb Z/L$. The definition of order gives injectivity. By the Frobenius orbit criterion, the places inducing $l$ or $\bar l$ lie precisely in the $\alpha$-orbit, and the powers that stay at the top are the multiples of $d_0$. Thus the $t_s$ enumerate exactly the top places to be twisted. [Proof · The Frobenius orbit criterion for marked places](/proof/notes?file=src%2FNew%2FColumns%2FJetExponentBound.lean#l66-datainducedplace_eq_or_star_iff) · [Lean source · Enumerate the orbit and compare the two orders](/?file=src%2FNew%2FColumns%2FMarkedPrimeType.lean&view=source&end=34#L19)
+
+**Construct the twisting data.** Let $W$ be the valuation ring at $l$. If $l(t_s)=l$, take $\iota_s$ to be the restriction of $\Phi_{t_s}$ to $W$. If $l(t_s)=\bar l$, first conjugate and then apply $\Phi_{t_s}$ so that the induced place is $l$. Both maps send $W$ into the embedded valuation ring. Since the step $d_0$ is odd, moving by $s\mapsto s+1$ swaps the two types. After reduction modulo $p$, consecutive maps differ by the $p^{d_0}$-power Frobenius. Verify this first on integers using the Frobenius formulas in the cyclotomic and quadratic fields, then extend to $W$. Choose a square root of $p$, which belongs to the embedded valuation ring. Since $m\mid\operatorname{ord}(\alpha)$ and $m$ is even, the residue field at $l$ has $p^{d_0L}$ elements. The embeddings, alternating types, and square root therefore meet all conditions on the abstract twisting data. [Lean source · Local embeddings, alternating types, Frobenius congruence, and residue-field size](/?file=src%2FNew%2FColumns%2FMarkedPrimeType.lean&view=source&end=51#L35)
+
+**Give the exponent bound.** Put $\ell=L/2$. Translation by $s\mapsto s+1$ gives a bijection between the types, so each has $\ell$ elements and the marked scaling exponent is $A_l=a\ell$. Substitute $P_0=p^{d_0}$ and $r=\lceil\log_p m\rceil$ in the abstract Hecke size conditions. Bound the terms using $m\mid d_0L$, $d_0\le r$, $p<x_1$, and $p^r\ge m$. In particular, the nonsplit range gives $p\ge13$, and the order bound for $L$ makes $P_0^\ell$ large enough to control the polynomial term in the dimension calculation. The upper bound on $P_0^{3r}$ is absorbed by $p<x_1$ and the prescribed logarithmic scale. The remaining depth cost $La(P_0^{-2r}+r^2/(kP_0))$ is bounded by $128 A_l\log b/(mp)$. [Lean source · Count both types and compare the scales](/?file=src%2FNew%2FColumns%2FMarkedPrimeType.lean&view=source&end=67#L52) · [Abstract size conditions](/proof/notes?file=src%2FNew%2FTwistedHecke%2FCounting.lean#l163-heckesizes)
+
+Apply the abstract Hecke estimate on columns. It shows that $Y_l=p^{A_l}T_{l,r}$ preserves the integral column module $\mathcal A$. For every cutoff $s$, there is a nonnegative integer $c_s$ such that the index of $Y_l\mathcal A+p^s\mathcal A$ in $\mathcal A$ divides $p^{c_s}$ in the determinant-witness sense and satisfies the bound
+
+$$
+c_s\le\left(\frac{128 A_l\log b}{mp}+\frac{s}{x^{14}}+x^{40}\right)\dim_{\mathbb C}\mathcal C.
+$$
+
+This index divisibility is witnessed by the determinant of a finite family of vectors. [Proof · Apply the abstract Hecke estimate to the column space](/proof/notes?file=src%2FNew%2FColumns%2FTwistedHeckeType.lean#l146-columnshastype_markoperator) · [Lean source · Statement and application](/?file=src%2FNew%2FColumns%2FMarkedPrimeType.lean&view=source&end=18#L12)
+
+[Lean source](/?file=src%2FNew%2FColumns%2FMarkedPrimeType.lean&view=source&end=67#L15)

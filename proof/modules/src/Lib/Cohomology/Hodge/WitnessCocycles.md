@@ -98,7 +98,7 @@ freeAb.map 是在生成元上由 $y\mapsto u_A(y)$ 诱导的同态，所以生�
 
 ### L126 witnessed.shortExact_cokerBoundary
 
-记 $Q_j=C_j/\operatorname{im}\partial_j$，其中 $\partial_j\colon C_{j+1}\to C_j$。固定对象 $A$，对每个有见证的底点 $x$ 选一个见证 $\ell(x)$。定义 $h_j\colon C_j(A)\to C_{j+1}(A)$，在见证列表前添 $\ell(x)$，无见证时送零，并按自由群线性延拓。对 $C_{m+1}(A)$ 的生成元，底点已有见证。展开交错边界，删去新增首项得到原生成元，其余项和 $h_m\partial_m$ 的相应项异号，故 $\partial_{m+1}h_{m+1}+h_m\partial_m=1$。于是 $h_m$ 后接投影至 $Q_{m+1}$ 是下降边界 $Q_{m+1}\to C_m$ 的逐对象左逆，故下降边界单射。
+记 $Q_j=C_j/\operatorname{im}\partial_j$，其中 $\partial_j\colon C_{j+1}\to C_j$。固定对象 $A$，对每个有见证的底点 $x$ 选一个见证 $\ell(x)$。定义 $h_j\colon C_j(A)\to C_{j+1}(A)$，在见证列表前添 $\ell(x)$，无见证时送零，并按自由群线性延拓。对 $C_{m+1}(A)$ 的生成元，底点已有见证。展开交错边界，删去新增首项得到原生成元，其余项和 $h_m\partial_m$ 的相应项异号，故 $\partial_{m+1}h_{m+1}+h_m\partial_m=1$ 在整个链群上成立。于是 $h_m$ 后接投影至 $Q_{m+1}$ 是下降边界 $Q_{m+1}\to C_m$ 的逐对象左逆，故下降边界单射。
 
 $C_m\to Q_m$ 的核正是 $\operatorname{im}\partial_m$，也就是下降边界的像，因为 $C_{m+1}\to Q_{m+1}$ 满。$C_m\to Q_m$ 本身满。逐对象应用 shortExact_of_app 得短正合。 [Lean 源码](/?file=src%2FLib%2FCohomology%2FHodge%2FWitnessCocycles.lean&view=source&end=136#L126)
 

@@ -1,0 +1,7 @@
+# A faithful complex multiplicative character of the algebraic closure of a finite field
+
+### L9 faithfulChar_injective
+
+Let $k$ be a finite field of prime characteristic $p$. In the Witt vector ring of $\bar k$, the Teichmüller lift $x\mapsto[x]$ is multiplicative and has first Witt coordinate $x$, so it is injective. The Witt vector ring is a domain and contains the $p$-adic integers, so it has characteristic zero. Each $x\in\bar k$ belongs to a finite extension of the base field. If $x\ne0$, it has finite multiplicative order and $[x]$ is a root of unity, hence satisfies a monic polynomial with integer coefficients. The image of $x=0$ is also integral. The lift therefore takes values in the integral closure of $\mathbb Z$ in this characteristic-zero ring.
+
+Embed this integral algebra in $\mathbb C$. Algebraic closedness gives a homomorphism extending the inclusion of the integers. It is injective because every nonzero integral element has a minimal polynomial over the rationals with nonzero constant term. Clearing denominators gives an integer relation with nonzero constant term, so the element cannot map to zero. Composing the Teichmüller lift with this embedding gives an injective multiplicative character. This supplies the witness in the definition of $\mathrm{faithfulChar}$, so the chosen character is faithful. [Lean source · Construction with Witt vectors](/?file=src%2FLib%2FGeneral%2FAlgebra%2FFaithfulChar.lean&view=source&end=19#L9)

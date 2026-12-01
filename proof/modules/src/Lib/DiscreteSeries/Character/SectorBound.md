@@ -40,7 +40,7 @@ $$
 
 ### L115 weyl_dimension_formula
 
-全正符号下，令 $\delta_i=\#\{j:l_j<l_i\}$，则 $\rho_i=\delta_i-(N-1)/2$，最低权为 $\Lambda=\lambda-\rho$。在 Weyl 公式中沿 $x_i(t)=e^{2\pi\mathrm i t\delta_i}$ 取值。分子的指数为 $\eta_i=\Lambda_i+\delta_i=\lambda_i+(N-1)/2$。将分子的行列式转置，按 $\delta_i=0,1,\ldots,N-1$ 排序，化为 $e^{2\pi\mathrm i t\eta_i}$ 的 Vandermonde 行列式。分母则是 $e^{2\pi\mathrm i t\delta_i}$ 的 Vandermonde 行列式。 [紧群的 Weyl 特征标公式](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FCharacter%2FKTypeMultiplicity.lean#l43-orbitalweyl_character_ktypechar) · [Lean 源码 · 用环面曲线交换两个指数序列](/?file=src%2FLib%2FDiscreteSeries%2FCharacter%2FSectorBound.lean&view=source&end=123#L113)
+在全正符号下，设 $l=2\lambda$ 为满足间距条件的参数，$N$ 为指标数。令 $\delta_i=\#\{j:l_j<l_i\}$，则 $\rho_i=\delta_i-(N-1)/2$，最低权为 $\Lambda=\lambda-\rho$。在 Weyl 公式中沿 $x_i(t)=e^{2\pi\mathrm i t\delta_i}$ 取值。分子指数是 $\eta_i=\Lambda_i+\delta_i=\lambda_i+(N-1)/2$。将分子行列式转置，再按 $\delta_i=0,1,\ldots,N-1$ 排序，得到 $e^{2\pi\mathrm i t\eta_i}$ 的 Vandermonde 行列式。分母则是 $e^{2\pi\mathrm i t\delta_i}$ 的 Vandermonde 行列式。 [紧群的 Weyl 特征标公式](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FCharacter%2FKTypeMultiplicity.lean#l43-orbitalweyl_character_ktypechar) · [Lean 源码 · 用环面曲线交换两个指数序列](/?file=src%2FLib%2FDiscreteSeries%2FCharacter%2FSectorBound.lean&view=source&end=123#L113)
 
 让 $t\to0$。每对坐标的差除以 $2\pi\mathrm i t$，分别趋于 $\eta_i-\eta_j$ 与 $\delta_i-\delta_j$。两边同时除以同阶的 $t$，再用 $\chi_\Lambda(1)=c_\Lambda^{-1}$，得到
 

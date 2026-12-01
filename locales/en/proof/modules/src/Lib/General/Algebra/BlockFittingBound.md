@@ -1,0 +1,9 @@
+# Bounding a block determinant through a matrix ring quotient
+
+### L14 exists_rows_addVal_det_le
+
+Let $O$ be the discrete valuation ring and $\psi$ the surjection. Flatten the pair of indices $(j,\ell)$. For $t\in N$ define the row vector $\lambda(t)_{j,\ell}=\sum_c\psi(t_j)_{c,\ell}$, and put $L=pO^{\iota\times d}+\lambda(N)$. Apply `exists_matrix_addVal_det_le_length` to $L$ to obtain a square matrix $M$ with rows in $L$ and a submodule $S$ modulo $p$ such that $\operatorname{val}(\det M)\le\operatorname{length}(S)$ and every vector in $S$ is orthogonal to $L$.
+
+Write a vector in $S$ as a tuple of $w_j\in(O/p)^d$. Fix $t\in N$ and a row index $c$. By surjectivity of $\psi$, lift the diagonal projection onto row $c$ from $M_d(O)$ to $A$. Left multiplying $t$ by that lift keeps it in $N$. Pairing its image under $\lambda$ with the given vector yields exactly coordinate $c$ of $\sum_j\psi(t_j)w_j$, so the coordinate vanishes. Unflattening therefore embeds $S$ in the submodule $Z$ of the hypothesis. Monotonicity of length gives $\operatorname{val}(\det M)\le b$.
+
+For each row $(i,c)$ of $M$, membership in the relation module gives $t_{i,c}\in N$ for which the row is equal to $\lambda(t_{i,c})$ modulo $p$. Lift to $A$ the matrix with ones in row $c$ and zeros elsewhere. Left multiply $t_{i,c}$ by this lift, then sum over $c$ to define row $i$ of $B$. All rows remain in $N$, and the flattened block matrix $\psi(B)$ is congruent entrywise to $M$ modulo $p$. Hence their determinants are congruent modulo $p$, and $\operatorname{val}(\det M)\le b<\operatorname{val}(p)$ forces the two valuations to be equal. [Choosing a square matrix of relations](/proof/notes?file=src%2FLib%2FGeneral%2FAlgebra%2FFittingDuality.lean#l160-exists_matrix_addval_det_le_length) · [Lean source](/?file=src%2FLib%2FGeneral%2FAlgebra%2FBlockFittingBound.lean&view=source&end=30#L14)

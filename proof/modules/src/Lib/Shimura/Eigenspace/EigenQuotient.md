@@ -16,7 +16,7 @@ $$
 
 ### L51 IsEigenQuotient.isCrystalline
 
-由 `isAdmissible_of_one_tmul_mem_span`，只需证明对每个目标向量 $y$，$1\otimes y$ 在不动周期的张成中。满足此条件的向量包含零且对加法封闭。由特征商的张成条件，可归约到 $y=cF_i(x)$。交织条件说明 $cF_i$ 等变。对晶体表示 $\rho_i$ 应用 `baseChange_mem_span_fixedPeriods`，其作用在 $1\otimes x$ 的像即 $1\otimes cF_i(x)$，并在目标不动周期的张成中。由此完成张成归纳。 [Lean 源码](/?file=src%2FLib%2FShimura%2FEigenspace%2FEigenQuotient.lean&view=source&end=54#L51)
+由 `isAdmissible_of_one_tmul_mem_span`，只须对每个目标向量 $y$ 证明 $1\otimes y$ 属于不动周期的张成。满足此条件的向量含零且对加法封闭。由特征商的张成性，归约到 $y=cF_i(x)$。交织性给出 $cF_i$ 等变。对晶体表示 $\rho_i$ 用 `baseChange_mem_span_fixedPeriods`，把 $1\otimes x$ 沿延拓映到 $1\otimes cF_i(x)$，即得该向量属于目标不动周期的张成。对任意 $y$ 由张成归纳得结论。 [等变映射保不动周期的张成](/proof/notes?file=src%2FLib%2FPadicHodge%2FCrystalline%2FHodgeTateFrame.lean#l100-isadmissiblebasechange_mem_span_fixedperiods) · [Lean 源码](/?file=src%2FLib%2FShimura%2FEigenspace%2FEigenQuotient.lean&view=source&end=54#L51)
 
 ### L57 IsEigenQuotient.isKilledBy
 
@@ -28,7 +28,7 @@ $$
 
 写 $K=\overline{\mathbb Q}_\ell$，$\eta=a\circ\theta$。对整数 $v$，令 $W_v$ 是各 $V_i$ 的权 $v$ Hodge–Tate 形式空间的乘积。对字 $L$，令 $\Phi_v(L)$ 在第 $i$ 项以前合成 $\prod_{s\in L}T_{i,s}$ 作用。算子与 $\rho_i$ 交换，故前合成保持权空间。前合成反转算子的乘法顺序，因此 $\Phi_v([s])\Phi_v(L)=\Phi_v(L\mathbin{+\!\!+}[s])$，其中右边表示把 $s$ 接到字末尾。单字算子也因 $T_{i,s}$ 两两交换而交换。
 
-若 $f\in W_u$ 满足 $\Phi_u([s])f=\eta(s)f$ 对每个 $s$ 成立，则把 $\mathbb C_\ell$ 的 $K$ 标量作用改由 $\gamma$ 给出。因 $\gamma(x)=a(x)$，此特征值关系变为 $f_i(T_{i,s}x)=\gamma(\theta(s))f_i(x)$。各 $f_i$ 的 $\mathbb Q_\ell$ 线性由沿 $\mathbb Z_\ell\to\mathbb Q_\ell$ 局部化延伸。用特征商泛性质，得到 $\gamma$ 半线性形式 $\varphi$，满足 $\varphi F_i=f_i$。$f_i$ 的权关系和 $F_i$ 的等变性给出 $\varphi$ 在生成向量上的权 $u$ 关系。由 `mem_hodgeTateMaps_of_span`，$\varphi$ 本身在该权空间中。跳跃数为零，由 `jump_eq_zero_iff` 得 $\varphi=0$，因而 $f=0$。应用 `exists_words_comb_eq_zero` 于有限维 $W_u$，得有限支撑系数 $c_L$，使 $\sum_L c_L\prod_{s\in L}\eta(s)=1$ 且 $\sum_Lc_L\Phi_u(L)=0$。
+若 $f\in W_u$ 满足每个 $s$ 的 $\Phi_u([s])f=\eta(s)f$，将 $\mathbb C_\ell$ 的 $K$ 标量结构改由 $\gamma$ 给出。由 $\gamma(x)=a(x)$，该关系成为 $f_i(T_{i,s}x)=\gamma(\theta(s))f_i(x)$。沿 $\mathbb Z_\ell\to\mathbb Q_\ell$ 的局部化延拓得到各 $f_i$ 的 $\mathbb Q_\ell$ 线性。特征商泛性质给出 $\gamma$ 半线性形式 $\varphi$ 满足 $\varphi F_i=f_i$。由 $f_i$ 的权条件和 $F_i$ 的等变性，$\varphi$ 在生成向量上有权 $u$，再用 `mem_hodgeTateMaps_of_span` 将条件延及全空间。由跳跃数为零及 `jump_eq_zero_iff` 得 $\varphi=0$，所以 $f=0$。对有限维 $W_u$ 用 `exists_words_comb_eq_zero`，得有限支撑的 $c_L$，使 $\sum_L c_L\prod_{s\in L}\eta(s)=1$ 且 $\sum_Lc_L\Phi_u(L)=0$。 [权条件由生成向量延到全空间](/proof/notes?file=src%2FLib%2FPadicHodge%2FWachKisin%2FHodgeFrame.lean#l39-mem_hodgetatemaps_of_span) · [共同特征空间为零时的算子消去式](/proof/notes?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FCommonEigenvectors.lean#l116-exists_words_comb_eq_zero)
 
 固定 $i$，用 `exists_isHodgeTateFrame` 取半线性形式的 $\mathbb C_\ell$ 基 $b_j$，其权为 $w_j$。在 $\mathbb C_\ell\otimes_{\mathbb Z_\ell}V_i$ 上，配对在纯张量由 $\langle e\otimes x,b_j\rangle=e\,b_j(x)$ 给出。记 $c(T_i)$ 为题述算子。把它从向量一侧移到形式一侧，则
 $$

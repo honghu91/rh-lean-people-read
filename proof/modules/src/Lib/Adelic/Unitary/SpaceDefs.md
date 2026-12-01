@@ -136,7 +136,7 @@ $\operatorname{GL}_n(\mathcal O)$ 要求矩阵和逆的所有分量都在 $\math
 
 ### L152 atSplit
 
-设 $w\ne\bar w$。将局部矩阵 $g$ 放在 $w$，将其逆的共轭转置放在 $\bar w$，其余取单位。在全有限阿代尔上写成 $\operatorname{locGL}_w(g)\operatorname{locGL}_w(g^{-1})^*$。这两因子支撑不交，乘积与其共轭转置互为逆。每个位的赋值保持乘法，在共轭位用到逆和转置各反一次乘法顺序。由逐位判等得到有限酉群同态。 [数学证明 · 有限可逆矩阵的逐位判等](#l40-gl_ext_evalat) · [Lean 源码 · 组装互为共轭的两个位置并检查保型](/?file=src%2FLib%2FAdelic%2FUnitary%2FSpaceDefs.lean&view=source&end=154#L150)
+设 $w\ne\bar w$。将局部矩阵 $g$ 放在 $w$，将其逆的共轭转置放在 $\bar w$，其余位取单位。在全有限阿代尔上写成 $\operatorname{locGL}_w(g)\operatorname{locGL}_w(g^{-1})^*$。两因子支撑不交。在这对共轭位上，一个分量是另一个分量的逆的共轭转置，因此保型。逐位求值保持乘法，其中共轭位的取逆和转置各反转一次因子的顺序。由逐位判等得到到有限酉群的同态。 [数学证明 · 有限可逆矩阵的逐位判等](#l40-gl_ext_evalat) · [Lean 源码 · 组装互为共轭的两个位置并检查保型](/?file=src%2FLib%2FAdelic%2FUnitary%2FSpaceDefs.lean&view=source&end=154#L150)
 
 ### L158 atPlace_atSplit
 
@@ -244,7 +244,7 @@ $K_f$ 既紧且开，并有非空内部。以它作为归一化紧邻域构造�
 
 ### L252 有限酉群测度的 Haar 性质
 
-上一条选择的测度由 Haar 构造给出，在全有限群上左平移不变，并具有 Haar 测度的局部有限性与开集正测度性质。 [Lean 源码 · 读取所构造测度的 Haar 实例](/?file=src%2FLib%2FAdelic%2FUnitary%2FSpaceDefs.lean&view=source&end=252#L252)
+上一条选定的测度由 Haar 构造给出，在整个有限阿代尔酉群上左平移不变，并具有 Haar 测度的局部有限性和非空开集的正测度性质。 [Lean 源码 · 读取所构造测度的 Haar 实例](/?file=src%2FLib%2FAdelic%2FUnitary%2FSpaceDefs.lean&view=source&end=252#L252)
 
 ### L256 volume_Kf
 

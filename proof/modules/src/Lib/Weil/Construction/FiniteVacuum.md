@@ -46,7 +46,7 @@ $$
 
 ### L55 stdLattice.finVac_add
 
-设 $y$ 在 $K$ 内。若 $x$ 在外，则 $x+y$ 也在外，真空加法式两边皆零。若 $x$ 在内，则 $y^*x$ 整，所以半字符加法中的额外项 $\psi_0(\bar\tau\,y^*x)=1$。故 $\mathrm{finVac}(x)\mathrm{finVac}(y)\beta(x,y)=\mathrm{finVac}(x+y)$。 [Lean 源码 · 用整格平移保持支撑并消去整字符](/?file=src%2FLib%2FWeil%2FConstruction%2FFiniteVacuum.lean&view=source&end=57#L55)
+设 $y\in K$。若 $x\notin K$，则 $x+y\notin K$，等式两侧均为零。若 $x\in K$，则 $y^*x$ 整，而 $\bar\tau$ 也是整元，半字符加法式中的相位为 $\psi_0(\bar\tau\,y^*x)=1$。于是 $\mathrm{finVac}(x)\mathrm{finVac}(y)\beta(x,y)=\mathrm{finVac}(x+y)$。 [半字符加法式](/proof/notes?file=src%2FLib%2FWeil%2FConstruction%2FFiniteVacuum.lean#l51-stdlatticesemichar_add) · [Lean 源码 · 用整格平移保持支撑并消去整字符](/?file=src%2FLib%2FWeil%2FConstruction%2FFiniteVacuum.lean&view=source&end=57#L55)
 
 ### L59 stdLattice.semichar_mul_self
 
@@ -54,11 +54,11 @@ $$
 
 ### L62 stdLattice.mem_stdLattice_iff_psi₀
 
-若 $x\in K$，则对所有 $y\in K$，$y^*x$ 整，故 $\psi_0(y^*x)=1$。反过来，固定一个坐标 $i$，选 $y$ 只在该坐标取任意整元的共轭，其余处为零。便有 $\psi_0(a x_i)=1$ 对所有 $a\in\widehat{\mathcal O}_E$ 成立。归一化字符下整环的对偶仍为整环，故 $x_i$ 整。逐坐标得到 $x\in K$。 [Lean 源码 · 逐坐标用字符对偶推出整性](/?file=src%2FLib%2FWeil%2FConstruction%2FFiniteVacuum.lean&view=source&end=64#L62)
+若 $x\in K$，则所有 $y\in K$ 均使 $y^*x$ 为整元，故 $\psi_0(y^*x)=1$。反过来，固定坐标 $i$，令 $y$ 仅在此处取任意整元 $a$ 的共轭，其余坐标为零。于是 $\psi_0(a x_i)=1$ 对所有 $a\in\widehat{\mathcal O}_E$ 成立。归一化字符下整阿代尔环的零化子就是它自身，故 $x_i$ 整。逐坐标得到 $x\in K$。 [归一化字符下整阿代尔环的自对偶性](/proof/notes?file=src%2FLib%2FWeil%2FConstruction%2FFiniteHeisenberg.lean#l43-forall_psi%E2%82%80_mul_eq_one_iff) · [Lean 源码 · 逐坐标用字符对偶推出整性](/?file=src%2FLib%2FWeil%2FConstruction%2FFiniteVacuum.lean&view=source&end=64#L62)
 
 ### L66 integral_psi₀_stdLattice
 
-在 $K$ 上对字符 $y\mapsto\psi_0(x^*y)$ 积分。若它平凡，积分为 $\operatorname{vol}(K)=1$。若非平凡，选一个字符值不为 $1$ 的整位移，换元后积分乘该值却保持不变，故积分为零。上一条的自对偶性及字符的共轭关系说明平凡性等价于 $x\in K$。 [Lean 源码 · 用开子群上的字符积分公式和自对偶性](/?file=src%2FLib%2FWeil%2FConstruction%2FFiniteVacuum.lean&view=source&end=68#L66)
+在 $K$ 上积分字符 $y\mapsto\psi_0(x^*y)$。若它平凡，积分为 $\operatorname{vol}(K)=1$。否则取它在其上不等于 $1$ 的格向量。沿该向量的平移保持 Haar 测度和 $K$，又使积分乘上该字符值，故积分为零。交换配对的两变量使字符值变为其逆，由整格的自对偶性，平凡性等价于 $x\in K$。 [整格的自对偶性](/proof/notes?file=src%2FLib%2FWeil%2FConstruction%2FFiniteVacuum.lean#l62-stdlatticemem_stdlattice_iff_psi%E2%82%80) · [开子群上的字符积分](/proof/notes?file=src%2FLib%2FGeneral%2FMeasure%2FSubgroupIntegral.lean#l60-setintegral_char) · [Lean 源码 · 用开子群上的字符积分公式和自对偶性](/?file=src%2FLib%2FWeil%2FConstruction%2FFiniteVacuum.lean&view=source&end=68#L66)
 
 ### L70 stdLattice.isVacuum_finVac
 
@@ -74,4 +74,4 @@ $$
 \frac{e(x-y)}{\beta(x,y)}\psi_0(x^*z).
 $$
 
-在 $K$ 上对此积分，按字符平均等式乘上 $1_K(x)$。若 $x\notin K$，结果与 $e(x)e(y)$ 都为零。若 $x\in K$，则 $x-y$ 整恰好要求 $y$ 整。在 $x,y$ 都整时，真空加法式和 $e(y)^2=1$ 给出 $e(x-y)/\beta(x,y)=e(x)e(y)$。这样得到完整的真空再生式。 [Lean 源码 · 验证连续实偶性并把扭卷积化成整格字符平均](/?file=src%2FLib%2FWeil%2FConstruction%2FFiniteVacuum.lean&view=source&end=80#L70)
+在 $K$ 上积分，字符平均公式给出上式的常数因子乘 $1_K(x)$。若 $x\notin K$，积分和 $e(x)e(y)$ 均为零。若 $x\in K$ 但 $y\notin K$，则 $x-y\notin K$，两者仍为零。若 $x,y\in K$，对 $y,x-y$ 应用真空加法式。双字符的交替性给出 $\beta(y,x-y)=\beta(x,y)^{-1}$，且 $e(y)^2=1$，故 $e(x-y)/\beta(x,y)=e(x)e(y)$。这就证明了真空再生等式。 [整格上的字符平均](/proof/notes?file=src%2FLib%2FWeil%2FConstruction%2FFiniteVacuum.lean#l66-integral_psi%E2%82%80_stdlattice) · [真空函数的加法式](/proof/notes?file=src%2FLib%2FWeil%2FConstruction%2FFiniteVacuum.lean#l55-stdlatticefinvac_add) · [Lean 源码 · 验证连续实偶性并把扭卷积化成整格字符平均](/?file=src%2FLib%2FWeil%2FConstruction%2FFiniteVacuum.lean&view=source&end=80#L70)

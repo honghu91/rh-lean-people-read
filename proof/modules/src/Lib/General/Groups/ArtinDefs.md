@@ -2,7 +2,7 @@
 
 ### L18 QZChar.ofZModCocycle
 
-对平凡作用的连续一上闭链 $G\to\mathbb Z/n$，与 `ofZMod` 的整数线性映射 $\bar a\mapsto a/n+\mathbb Z$ 复合。用 `pairMapZ1` 得保持加法的 $\mathbb Q/\mathbb Z$ 值特征映射。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FGroups%2FArtinDefs.lean&view=source&end=19#L18)
+设 $n\ne0$。将平凡作用下的连续一上闭链 $G\to\mathbb Z/n$ 与整数线性映射 $\bar a\mapsto a/n+\mathbb Z$ 复合。系数作用平凡，上闭链条件就是加法同态条件，复合后得到连续的 $\mathbb Q/\mathbb Z$ 值特征。此构造对上闭链也保加法。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FGroups%2FArtinDefs.lean&view=source&end=19#L18)
 
 ### L23 QZChar.类型类实例 L23
 
@@ -60,8 +60,8 @@
 
 ### L100 artinAt
 
-先取选在 $v$ 上方的位的局部 Artin 同态，值在分解群的拓扑阿贝尔化。分解群的包含把其交换子映入全群的交换子，连续性也把闭包映入闭包，故诱导两个拓扑阿贝尔化之间的同态。与局部 Artin 同态复合。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FGroups%2FArtinDefs.lean&view=source&end=103#L100)
+取所选的 $v$ 上方位点的局部 Artin 同态，值在分解群的拓扑阿贝尔化。分解群的包含将交换子映入全群的交换子。由连续性，交换子子群的闭包也映入相应闭包，故包含诱导两个拓扑阿贝尔化之间的同态。将此同态与局部 Artin 同态复合。 [局部 Artin 同态的定义](/proof/notes?file=src%2FLib%2FClassField%2FPlaces%2FLocalDefs.lean#l92-localartin) · [Lean 源码](/?file=src%2FLib%2FGeneral%2FGroups%2FArtinDefs.lean&view=source&end=103#L100)
 
 ### L107 artinMap
 
-以经典选择从有限 idèle 群到 $\Gamma^{\mathrm{ab}}$ 的同态中选一个，选择谓词要求对每个 $\chi,a$，提升特征在 $f(a)$ 的值等于各有限位局部 Artin 值经其取特征后的有限支撑积（加法记号即和）。此定义采用该谓词的选择算子，谓词的可实现性需要相应存在性引理。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FGroups%2FArtinDefs.lean&view=source&end=108#L107)
+用经典选择取得从有限 idèle 群到 $\Gamma^{\mathrm{ab}}$ 的同态。定义的选择条件是，对每个 $\chi,a$，提升特征在 $f(a)$ 的取值等于各局部 Artin 值经该特征求值所得的有限支撑乘积。用加法记号时该乘积写成有限支撑和。所引存在性证明说明这一条件确有同态实现。 [满足局部乘积公式的全局同态存在](/proof/notes?file=src%2FLib%2FClassField%2FGlobal%2FAlbertBrauerHasseNoether.lean#l147-abelianlift_artinmap_eq_finprod) · [Lean 源码](/?file=src%2FLib%2FGeneral%2FGroups%2FArtinDefs.lean&view=source&end=108#L107)

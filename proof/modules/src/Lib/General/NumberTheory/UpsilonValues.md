@@ -1,6 +1,6 @@
 # Weil 数据中的整结构与分裂特征标值
 
-设 $\upsilon$ 为 CM 域 $E$ 的分裂特征标。它在主 idèle 上平凡，且 $\upsilon(\bar x)=\upsilon(x)^{-1}$。在有限部分为整单位的全 idèle $x$ 上，其值为无穷相位乘积 $\prod_v x_v/|x_v|$。 [分裂特征标条件](#l22-splittingchar) · [数学证明 · 分裂特征标的存在](/proof/notes?file=src%2FLib%2FClassField%2FHeckeCharacter%2FSplittingCharExists.lean)
+设 $\upsilon$ 为 CM 域 $E$ 的分裂特征标。它在主 idèle 上平凡，且 $\upsilon(\bar x)=\upsilon(x)^{-1}$。对有限部分为整单位的全 idèle $x$，其值为无穷相位乘积 $\prod_v x_v/|x_v|$。 [分裂特征标条件](/proof/notes?file=src%2FLib%2FGeneral%2FNumberTheory%2FUpsilonValues.lean#l22-splittingchar) · [分裂特征标的存在证明](/proof/notes?file=src%2FLib%2FClassField%2FHeckeCharacter%2FSplittingCharExists.lean#l19-nonempty_splittingchar)
 
 ## 整元素与有限阿代尔约化
 
@@ -10,7 +10,7 @@
 
 ### L30 WeilData
 
-Weil 数据包含 `StablyUnram` 与上述分裂特征标，再给出 $j\in E$ 和有限伊代尔 $\alpha\in\mathbb A_{E,f}^{\times}$。要求 $\bar j=-j$、各指定复嵌入下 $\operatorname{Im}\Phi_w(j)>0$、$(1-j^{-1})/2$ 在 $\mathbb Z$ 上整。对每个有限位，要求 $j\alpha\bar\alpha$ 的乘法赋值等于由该位在异理想中的重数按源码 `exp` 换算的值。对共轭固定的位，还要求分裂特征标在指定素元上的值为 $-1$。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FNumberTheory%2FUpsilonValues.lean&view=source&end=37#L30)
+Weil 数据包含稳定无分歧条件 `StablyUnram` 和上述分裂特征标，另给 $j\in E$ 和有限 idèle $\alpha\in\mathbb A_{E,f}^{\times}$。要求 $\bar j=-j$、在指定复嵌入下 $\operatorname{Im}\Phi_w(j)>0$，且 $(1-j^{-1})/2$ 在 $\mathbb Z$ 上整。若 $e_w$ 为位点 $w$ 在不同理想中的重数，则要求 $v_w((j\alpha\bar\alpha)_w)=\exp(e_w)$。对共轭固定的位点，分裂特征标在所选均匀化元处取值 $-1$。 [稳定无分歧条件](/proof/notes?file=src%2FLib%2FAdelic%2FAdeles%2FCoprimeValuation.lean#l231-stablyunram) · [Lean 源码](/?file=src%2FLib%2FGeneral%2FNumberTheory%2FUpsilonValues.lean&view=source&end=37#L30)
 
 ### L49 WeilData.scaleIdele
 
@@ -34,7 +34,7 @@ I\widehat{\mathcal O}_E
 =t\widehat{\mathcal O}_E .
 $$
 
-有限支撑保证右侧的条件在 $I$ 的素因子之外只要求整。若从逐位点条件推出第一个等号，也可取 $I$ 的有限生成元。在每个 $\mathcal O_w$ 上把坐标写成这些生成元的线性组合，各位点的整系数拼成有限整阿代尔，于是得到全局的线性组合。 [Lean 源码 · 选取均匀化元各次幂并识别其生成理想](/?file=src%2FLib%2FGeneral%2FNumberTheory%2FUpsilonValues.lean&view=source&end=78#L64)
+由于指数有有限支撑，在 $I$ 的素因子之外，右侧只要求整。为证明第一个等号，固定 $I$ 的有限生成元。在每个 $\mathcal O_w$ 上把坐标写成这些生成元的线性组合。对每个生成元，将各位点的整系数拼成一个整有限阿代尔。所得组合给出全局的理想元素。 [用均匀化元构造有限 idèle](/proof/notes?file=src%2FLib%2FAdelic%2FAdeles%2FAdeleIdempotent.lean#l46-exists_idele_eq_uniformizer_zpow) · [Lean 源码 · 选取均匀化元各次幂并识别其生成理想](/?file=src%2FLib%2FGeneral%2FNumberTheory%2FUpsilonValues.lean&view=source&end=78#L64)
 
 中国剩余定理把 $\mathcal O_E/I$ 识别为 $\prod_{w:e_w>0}\mathcal O_E/\mathfrak p_w^{e_w}$。每个因子等于 $\mathcal O_w/\varpi_w^{e_w}\mathcal O_w$，因为取有限位点完备化不改变这个有限商。因此可逐位点约化并用中国剩余定理的逆映射，得到延拓原约化的环同态
 
@@ -43,7 +43,7 @@ $$
 \ker\rho=I\widehat{\mathcal O}_E .
 $$
 
-由核为 $t\widehat{\mathcal O}_E$，$\rho(x)=0$ 等价于 $t^{-1}x$ 整。最后，对任意有限阿代尔 $y$，若 $cy$ 对所有 $c\in I$ 均整，则任何 $I$ 元素的有限整线性组合乘 $y$ 也整，特别地 $ty$ 整。反之，$ty$ 整时，对每个 $c\in I$ 有 $t^{-1}c$ 整，故 $cy=(t^{-1}c)(ty)$ 整。 [Lean 源码 · 延拓约化并用生成元描述核与整性](/?file=src%2FLib%2FGeneral%2FNumberTheory%2FUpsilonValues.lean&view=source&end=84#L78)
+因核为 $t\widehat{\mathcal O}_E$，$\rho(x)=0$ 当且仅当 $t^{-1}x$ 整。对任意有限阿代尔 $y$，若所有 $c\in I$ 都使 $cy$ 整，由于 $t$ 是这些理想元素的有限整阿代尔线性组合，$ty$ 也整。反之，若 $ty$ 整，则对每个 $c\in I$ 有 $t^{-1}c$ 整，从而 $cy=(t^{-1}c)(ty)$ 整。 [整有限阿代尔的理想商](/proof/notes?file=src%2FLib%2FAdelic%2FUnitary%2FCongruenceLevel.lean#l381-bijective_quot_%C3%B4) · [Lean 源码 · 延拓约化并用生成元描述核与整性](/?file=src%2FLib%2FGeneral%2FNumberTheory%2FUpsilonValues.lean&view=source&end=84#L78)
 
 [Lean 源码](/?file=src%2FLib%2FGeneral%2FNumberTheory%2FUpsilonValues.lean&view=source&end=84#L67)
 

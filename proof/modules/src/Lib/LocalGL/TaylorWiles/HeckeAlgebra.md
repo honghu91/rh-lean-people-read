@@ -2,15 +2,15 @@
 
 ### L16 BaseLevel.类型类实例 L16
 
-由基准层数据选开子群 $K$ 和特征标 $\chi$，使 $D.Y$ 中的形式在 $S$ 分量的平移下具有这个特征标。将 $\chi$ 限制到 $K\cap\operatorname{levelOf}(L,\bot)$。此交是开子群。对交中的 $k$，按 $S$ 一侧与共轭闭包之外分解 $k$。在 $D.\mathrm{formsOfLevel}(L)$ 上，后一因子平移不动形式，前一因子按 $\chi(k)$ 乘标量。因此该空间包含于这个交及其限制特征标的层空间。由 `finite_formTranslation_levelSpace`，后者有限维，其子空间也有限维。 [Lean 源码](/?file=src%2FLib%2FLocalGL%2FTaylorWiles%2FHeckeAlgebra.lean&view=source&end=20#L16)
+由基准层数据取开子群 $K$ 和特征标 $\chi$，使 $D.Y$ 中的形式在 $S$ 分量的平移下按该特征标变换。将 $\chi$ 限制到开子群 $K\cap\operatorname{levelOf}(L,\bot)$。其中每个 $k$ 分解为 $S$ 一侧和其共轭闭包之外的分量。对 $D.\mathrm{formsOfLevel}(L)$ 中的形式，后一因子作用平凡，前一因子按 $\chi(k)$ 乘标量。因此所求空间包含于这个开子群按限制特征标变换的空间，后者有限维。 [开层级的形式空间有限维](/proof/notes?file=src%2FLib%2FAdelic%2FCuspForms%2FFormRepresentation.lean#l29-spacefinite_formtranslation_levelspace) · [Lean 源码](/?file=src%2FLib%2FLocalGL%2FTaylorWiles%2FHeckeAlgebra.lean&view=source&end=20#L16)
 
 ### L22 BaseLevel.类型类实例 L22
 
-对每个特征值系统 $x$ 选一个非零形式 $f_x$，同时属于其同型空间和 $D.\mathrm{formsOfLevel}(L)$。`Isotypic.iSupIndep_val` 使这些非零向量在整个形式空间中线性无关。它们在层空间中的像经包含映射就是原向量，因而在层空间中也线性无关。由 L16 的有限维性，指标集有限，由此取其有限类型结构。 [Lean 源码](/?file=src%2FLib%2FLocalGL%2FTaylorWiles%2FHeckeAlgebra.lean&view=source&end=24#L22)
+对每个特征值系统 $x$，取其同型空间与 $D.\mathrm{formsOfLevel}(L)$ 交中的非零形式 $f_x$。同型空间独立，故这些非零向量在全形式空间中线性无关。层空间经包含映射给出同一族向量，所以它们在层空间中也线性无关。层空间有限维，故系统的指标集有限。 [同型空间的独立性](/proof/notes?file=src%2FLib%2FAdelic%2FCuspForms%2FBaseLevel.lean#l107-isotypicisupindep_val) · [层空间有限维](/proof/notes?file=src%2FLib%2FLocalGL%2FTaylorWiles%2FHeckeAlgebra.lean#l16-baselevel%E7%B1%BB%E5%9E%8B%E7%B1%BB%E5%AE%9E%E4%BE%8B-l16) · [Lean 源码](/?file=src%2FLib%2FLocalGL%2FTaylorWiles%2FHeckeAlgebra.lean&view=source&end=24#L22)
 
 ### L30 BaseLevel.eventually_isOffLevel
 
-由 `eventually_notMem_star_notMem`，除了有限多个 $w$，有 $w,\bar w\notin S$ 且 $w\nmid\ell$。给定系统 $x$，它的同型空间与层空间的交由有限多个向量生成，因为层空间有限维。由 `Isotypic.mem_iff_eventually`，每个生成元的球形性与指定特征值等式在余有限多个 $w$ 成立。取有限个生成元的共同余有限集，利用各局部特征空间是子空间，等式延及整个交。再对 L22 的有限多个系统取共同余有限集，得到 `IsOffLevel`。 [Lean 源码](/?file=src%2FLib%2FLocalGL%2FTaylorWiles%2FHeckeAlgebra.lean&view=source&end=34#L30)
+去掉有限多个位，便有 $w,\bar w\notin S$ 且 $w\nmid\ell$。每个系统 $x$ 的同型空间与层空间的交有限维，取有限个生成元。对每个生成元，由同型空间的余有限刻画，除有限多个 $w$ 外它具有要求的球面不变性和特征值。在生成元的公共余有限集上，各局部特征空间为子空间，故条件延及整个交。再对有限多个系统取共同余有限集，得到 IsOffLevel。 [余有限地避开坏位](/proof/notes?file=src%2FLib%2FGaloisRep%2FMain%2FSplitPlaceCount.lean#l16-eventually_notmem_star_notmem) · [同型空间的余有限刻画](/proof/notes?file=src%2FLib%2FAdelic%2FCuspForms%2FBaseLevel.lean#l84-isotypicmem_iff_eventually) · [离层条件](/proof/notes?file=src%2FLib%2FAdelic%2FCuspForms%2FBaseLevel.lean#l178-baselevelisofflevel) · [Lean 源码](/?file=src%2FLib%2FLocalGL%2FTaylorWiles%2FHeckeAlgebra.lean&view=source&end=34#L30)
 
 ### L36 BaseLevel.formsOfLevel_le_levelSpace
 
@@ -26,9 +26,9 @@
 
 ### L52 BaseLevel.formsOfLevel_le_of_eigensystem
 
-L36 把层空间置于在 $L$ 的值域和 $S$ 外的球形层空间内。给定避开这些处及其共轭的分裂处，局部球形 Hecke 算子与集中在 $S$ 的平移交换，故由 $D.\mathrm{map\_mem\_Y}$ 保持 $D.Y$。它与辅助层的平移在该处的分量也交换，因为形式在那里球形，且层元素的该分量属于最大紧子群。于是这些算子保持原层空间。
+由层空间的不变性，它在 $L$ 的值域、$S$ 及其共轭之外球面。给定这样的分裂位，局部球面 Hecke 算子与 $S$ 一侧的平移交换，故由 $D.\mathrm{map\_mem\_Y}$ 保持 $D.Y$。它也与辅助层平移交换，因为这些平移在该位的分量属于最大紧子群，而形式在那里球面不变。因此算子保持层空间。 [球面算子与最大紧分量的平移交换](/proof/notes?file=src%2FLib%2FWeil%2FUnramified%2FSphericalHecke.lean#l72-heckesplit_comm_of_atplace_mem)
 
-应用 `le_span_isSphericalOff`，该空间由同时球形特征形式张成。每个生成元非零，由 `exists_isotypic_of_isSphericalOff` 落在一个同型空间里。它本身也在给定层空间中，因而见证该同型空间是一个 $D.\mathrm{Eigensystem}(L)$。假设将每个这样的交包含于 $N$，所以张成空间也在 $N$ 中。 [Lean 源码](/?file=src%2FLib%2FLocalGL%2FTaylorWiles%2FHeckeAlgebra.lean&view=source&end=57#L52)
+右平移的酉性及层空间的球面谱分解表明，此空间由在相应分裂位同时球面且为本征向量的非零形式张成。每个这样的生成元落在一个同型空间中，且它本身在层空间，故给出一个 $D.\mathrm{Eigensystem}(L)$ 的见证。假设每个这样的交都包含于 $N$，所以张成空间也包含于 $N$。 [层空间由球面特征形式张成](/proof/notes?file=src%2FLib%2FGaloisRep%2FLocalGlobal%2FLocalTranslates.lean#l46-le_span_issphericaloff) · [球面特征形式所属的同型空间](/proof/notes?file=src%2FLib%2FAdelic%2FCuspForms%2FBaseLevel.lean#l100-exists_isotypic_of_issphericaloff) · [Lean 源码](/?file=src%2FLib%2FLocalGL%2FTaylorWiles%2FHeckeAlgebra.lean&view=source&end=57#L52)
 
 ### L59 BaseLevel.formEnd_ext
 

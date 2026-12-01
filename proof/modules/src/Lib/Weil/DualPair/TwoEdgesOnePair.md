@@ -124,7 +124,7 @@ $$
 z\sum_i f_i(x)f_i'(y).
 $$
 
-因合并数据为零且 $z\ne0$，这个和对所有 $x,y$ 都为零。对每个 $x$，先用第二份数据的所有评价分离向量，得到 $\sum_i f_i(x)f_i'=0$。再用第一份数据的评价分离张量的有限维第一因子，推出 $t=0$。因此张量映射单射，所选左逆复合它为恒等。 [Lean 源码 · 用分离向量的 Heisenberg 评价检验张量核为零](/?file=src%2FLib%2FWeil%2FDualPair%2FTwoEdgesOnePair.lean&view=source&end=143#L137)
+因合并数据为零且 $z\ne0$，这个和对所有 $x,y$ 都为零。固定 $x$，由第二因子的逐点求值分离向量，得 $\sum_i f_i(x)f_i'=0$。将张量按第二因子有限维张成空间的一组基重新展开。每个基向量的第一因子系数在所有 $x$ 处都为零，故系数全为零，从而 $t=0$。因此张量映射单射，所选左逆与它复合为恒等。 [分离族检测张量为零](/proof/notes?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FSubmersionZero.lean#l11-tensor_eq_zero_of_separating) · [Lean 源码 · 用分离向量的 Heisenberg 评价检验张量核为零](/?file=src%2FLib%2FWeil%2FDualPair%2FTwoEdgesOnePair.lean&view=source&end=143#L137)
 
 ### L145 range_arrowTensor
 

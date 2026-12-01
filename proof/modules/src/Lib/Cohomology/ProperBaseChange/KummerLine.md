@@ -28,10 +28,10 @@ $$
 $$
 两个因子分别在 $B,C$ 中，在相应商环均等于 $1$，可取 $W=w$。
 
-若 $A$ 为题设局部环，则 $\varpi$ 属于其极大理想。用 L35 取包含 $1,G$ 的模 $N$，再取包含 $N^{\ell+1}$ 和 $PQ$ 的有限生成模，生成元写作 $a_i+b_i+y_i$，分别来自 $P,Q,N$。选择 $a_i,b_i$ 在 $B,C$ 中的提升。记 $L_a,L_b,L_y$ 为用变量 $X_i$ 对相应三组元素取的线性和，且令 $c=-(G+L_y)/\ell$。二项展开给出
+若 $A$ 为题设局部环，则 $\varpi$ 属于其极大理想，因为 $\varpi$ 若在 $A$ 中可逆，其像在 $D$ 中也可逆。用 L35 取包含 $1,G$ 的模 $N$，再取包含 $N^{\ell+1}$ 和 $PQ$ 的有限生成模，生成元写作 $a_i+b_i+y_i$，其中三项分别在 $P,Q,N$ 中。选择 $a_i,b_i$ 在 $B,C$ 中的提升。记 $L_a,L_b,L_y$ 为用变量 $X_i$ 对相应三组元素取的线性和，且令 $c=-(G+L_y)/\ell$。二项展开给出
 $$
 (1+\varpi c)^\ell(1+\varpi G)=1+\varpi(G+\ell c+\varpi\Phi),
 $$
-其中 $\Phi$ 落在 $N^{\ell+1}$ 的多项式系数张成中。$L_aL_b$ 落在 $PQ$ 的张成中，故可写 $\Phi-L_aL_b=\sum_i p_i(X)(a_i+b_i+y_i)$，$p_i$ 的系数在 $A$ 中。由 IsAICLocal.multivariate_hensel，系统 $X_i=\varpi p_i(X)$ 有解 $x$，因为右侧的系数都在极大理想。代入即得 $\varpi(\Phi-L_aL_b)(x)=(L_a+L_b+L_y)(x)$，所以 $(w(1+\varpi c(x)))^\ell=(1+\varpi L_a(x))(1+\varpi L_b(x))$。这给出同一剩余类的 $W$ 及所需两个因子。
+其中 $\Phi$ 落在 $N^{\ell+1}$ 的多项式系数张成中。$L_aL_b$ 落在 $PQ$ 的张成中，故可写 $\Phi-L_aL_b=\sum_i p_i(X)(a_i+b_i+y_i)$，$p_i$ 的系数在 $A$ 中。多变量 Hensel 引理给出系统 $X_i=\varpi p_i(X)$ 的解 $x$，因为右侧的系数都在极大理想。代入得 $\varpi(\Phi-L_aL_b)(x)=(L_a+L_b+L_y)(x)$，所以 $(w(1+\varpi c(x)))^\ell=(1+\varpi L_a(x))(1+\varpi L_b(x))$。两个因子在相应商环中仍为 $1$，而修正的 $W=w(1+\varpi c(x))$ 与 $w$ 在 $D/K$ 中同余。 [多变量 Hensel 引理](/proof/notes?file=src%2FLib%2FGeneral%2FAlgebra%2FMultivariateHensel.lean#l11-isaiclocalmultivariate_hensel)
 
-最后取 $\ell$ 次分圆多项式在 $A$ 中的根 $\zeta$。由于 $\ell$ 可逆，isRoot_cyclotomic_iff 保证其在各处整环像中的阶为 $\ell$。对给定局部常值 $v$，由 exists_ringHom_of_locallyConstant 实现逐点的 $\zeta^{v}$ 为 $D/K$ 中的单位根。取上述分解，并在 $B,C$ 中分别取 $a_B,a_C$ 的 $\ell$ 次根 $x_0,y_0$。由 $D$ 为整环及原始单位根的 nthRoots_eq，有 $W=\zeta^i x_0y_0$。在两商环的每个素理想处，$x_0,y_0$ 模该素理想是唯一的 $\zeta$ 的指数 $0\le j<\ell$。这些指数是局部常值的，因为排除任何一组指数的集合等于对应 $D(x_0-\zeta^j)$ 或 $D(y_0-\zeta^j)$ 的有限交。分别记指数函数为 $e_B,e_C$。在交叠谱的各剩余域中读出 $W$ 的指数，得到 $v=i+e_B+e_C$，其中后两项沿两张图拉回，等式在 $\mathbb Z/\ell$ 中成立。故取 $i+e_B$ 和 $-e_C$ 即得所需差。 [Lean 源码](/?file=src%2FLib%2FCohomology%2FProperBaseChange%2FKummerLine.lean&view=source&end=161#L64)
+最后取 $\ell$ 次分圆多项式在 $A$ 中的根 $\zeta$。由于 $\ell$ 可逆，其在各处整环像中的阶为 $\ell$。对给定局部常值 $v$，由 exists_ringHom_of_locallyConstant 实现逐点的 $\zeta^{v}$ 为 $D/K$ 中的单位根。取上述分解，再在 $B,C$ 中分别取 $a_B,a_C$ 的 $\ell$ 次根 $x_0,y_0$。若 $x_0y_0=0$，由 $D$ 为整环得 $W=0$；否则在分式域中除以 $x_0y_0$ 后所得单位根是 $\zeta$ 的幂。两种情形都可写 $W=\zeta^i x_0y_0$。在两商环的每个素理想处，$x_0,y_0$ 模该素理想是唯一的 $\zeta$ 的指数 $0\le j<\ell$。这些指数是局部常值的，因为排除任意一组指数的集合等于对应主开集 $D(x_0-\zeta^j)$ 或 $D(y_0-\zeta^j)$ 的有限交。分别记指数函数为 $e_B,e_C$。在交叠谱的每个剩余域中读出 $W$ 的指数，在 $\mathbb Z/\ell$ 中得到 $v=i+e_B+e_C$，后两项沿两张图拉回。故 $i+e_B$ 与 $-e_C$ 之差给出所需原像。 [Lean 源码](/?file=src%2FLib%2FCohomology%2FProperBaseChange%2FKummerLine.lean&view=source&end=161#L64)

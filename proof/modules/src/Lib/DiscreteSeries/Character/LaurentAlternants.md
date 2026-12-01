@@ -88,4 +88,4 @@
 
 ### L127 Orbital.exists_sign_isKDominant
 
-若 $\gamma$ 在同号块上有两个相等坐标，交换二者不改变 $\gamma$，却使反对称函数变号。因此每个这种函数在 $\gamma$ 处都为零，取系数 $s=0$ 即可。否则选保持符号的置换 $w$，将 $\gamma$ 在每个同号块中按 $l$ 递增顺序排为严格递增。坐标值是整数，故连续差至少为 $1$。减去同号秩 $\delta$ 后得到优势权 $\nu=\gamma\circ w-\delta$。由 $t(\gamma\circ w)=\operatorname{sgn}(w)t(\gamma)$，且符号平方为 $1$，得到 $t(\gamma)=\operatorname{sgn}(w)t(\nu+\delta)$。 [Lean 源码 · 重复坐标时取零，否则排序并减去同号秩](/?file=src%2FLib%2FDiscreteSeries%2FCharacter%2FLaurentAlternants.lean&view=source&end=139#L127)
+若 $\gamma$ 在同号块上有两个相等坐标，交换二者固定 $\gamma$，却使反对称函数变号。因此每个这种函数在 $\gamma$ 处为零，可取 $s=0$ 和优势权 $\nu=0$。否则选保持符号的置换 $w$，将 $\gamma$ 在每个同号块中按 $l$ 递增顺序排为严格递增。坐标是整数，故相邻差至少为 $1$。减去同号秩 $\delta$，得到优势权 $\nu=\gamma\circ w-\delta$。由 $t(\gamma\circ w)=\operatorname{sgn}(w)t(\gamma)$ 及符号平方为 $1$，得到 $t(\gamma)=\operatorname{sgn}(w)t(\nu+\delta)$。 [Lean 源码 · 重复坐标时取零，否则排序并减去同号秩](/?file=src%2FLib%2FDiscreteSeries%2FCharacter%2FLaurentAlternants.lean&view=source&end=139#L127)

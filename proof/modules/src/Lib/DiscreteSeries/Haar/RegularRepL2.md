@@ -46,7 +46,7 @@ $$
 
 ### L66 integral_decay_le
 
-设 $N\ge1$，$j$ proper，$\nu$ 右不变且在紧集上有限。令 $u(s)=\|j(s)y\|\ge1$，$V=\nu(B_1)<\infty$。L39 取 $D=1$，给出 $\nu\{u\le R\}\le (3R^2)^{2N^2}V$。对整数 $c>8N^2$，有 $c>4N^2$ 且 $c\le3(c-4N^2)$。因此分层积分给出
+设 $N\ge1$、$j$ 为 proper 映射，$\nu$ 右不变并在紧集上有限。令 $u(s)=\|j(s)y\|\ge1$、$V=\nu(B_1)<\infty$。在覆盖界中取 $D=1$，得 $\nu\{u\le R\}\le (3R^2)^{2N^2}V$。对整数 $c>8N^2$，增长指数 $4N^2$ 小于 $c$，且 $c/(c-4N^2)\le3$。分层积分给出 [范数球的右平移覆盖界](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FHaar%2FRegularRepL2.lean#l39-measure_ball_le_covering)
 
 $$
 \int_S \left(\frac{2}{u(s)}\right)^c d\nu(s)
@@ -66,4 +66,4 @@ L66 的被积函数非负且可积，所以它的普通积分转成扩展非负�
 
 ### L89 isUnitaryRep_rightRegularL2
 
-右平移保持 Haar 测度，因此保持 $L^2$ 内积。内积自身共轭对称，且在非零向量上有正平方范数。每个右平移的算子范数至多一，所以增长指数可取零。为验证强连续性，先对连续紧支撑 $f$ 使用平移的逐点连续性。$g$ 局部变动时，这些函数的支撑包含在一个紧集中，由支配收敛得 $L^2$ 连续性。再用连续紧支撑函数在 $L^2$ 中稠密及全部右平移等距，把连续性延伸到任意 $L^2$ 向量。 [Lean 源码 · 验证强连续性、内积保持和零次增长](/?file=src%2FLib%2FDiscreteSeries%2FHaar%2FRegularRepL2.lean&view=source&end=92#L89)
+右平移保持 Haar 测度，故保持 $L^2$ 内积。内积共轭对称，且非零向量的平方范数为正。每个右平移的算子范数至多一，所以增长指数可取零。为证强连续性，先取连续紧支撑的 $f$。当 $g$ 在一个紧邻域 $K$ 内变化，若 $\operatorname{supp}f\subseteq C$ 且 $C$ 紧，则平移后的支撑包含在紧集 $CK^{-1}$ 中。函数还一致有界，故逐点连续性和支配收敛给出 $L^2$ 连续性。再由连续紧支撑函数在 $L^2$ 中稠密、所有右平移等距，将连续性延伸到任意 $L^2$ 向量。 [Lean 源码 · 验证强连续性、内积保持和零次增长](/?file=src%2FLib%2FDiscreteSeries%2FHaar%2FRegularRepL2.lean&view=source&end=92#L89)

@@ -42,7 +42,7 @@ $$
 
 对偶和圆分扭转保持潜在晶体性。非 $\ell$ 位点的惯性上圆分角色为 $1$，所以有限惯性条件也保持。由对偶配对，跳跃 $u$ 变成 $j_{\rm pred}-u$；权 $\kappa$ 的跳跃公式在交换一对共轭嵌入时正作同样互补。以共轭局部域传输后，仍是相同权与秩所指定的多重集。 [Lean 源码 · 局部有限型及权跳跃](/?file=src%2FNew%2FSelmer%2FHeckeStableSubspaces.lean&view=source&end=106#L93) · [对偶配对的跳跃公式](/proof/notes?file=src%2FLib%2FPadicHodge%2FCrystalline%2FJumps.lean#l119-jump_eq_of_pairing)
 
-若 $Q$ 消去共轭位点的惯性作用 $R(s)$，先用逆元，再转置消去等式，对应到 $R'(s^{-1})$。在非 $\ell$ 处圆分因子为 $1$。在 $\ell$ 处，惯性元的 Weil 对指数为零，局部配对给同一个传递结论。经固定换基和位点共轭，$Q$ 就消去原位点的 $R((s^{-1})^c)$。 [Lean 源码 · 两种局部消去式的传输](/?file=src%2FNew%2FSelmer%2FHeckeStableSubspaces.lean&view=source&end=110#L100)
+设 $Q$ 满足共轭位点上惯性元 $s$ 的局部消去条件。在非 $\ell$ 位点，$R'(s^{-1})$ 为 $R(s)$ 的转置，因为惯性上的圆分因子为 $1$，故转置消去等式即可。在 $\ell$ 位点，惯性元及其逆元的 Weil 指数都为零，晶体周期的对偶配对将消去等式从 $s$ 传给对偶表示的 $s^{-1}$。由固定换基及共轭局部域的传输，$Q$ 满足原位点上 $(s^{-1})^c$ 的局部消去条件。 [Lean 源码 · 两种局部消去式的传输](/?file=src%2FNew%2FSelmer%2FHeckeStableSubspaces.lean&view=source&end=110#L100)
 
 [Lean 源码](/?file=src%2FNew%2FSelmer%2FHeckeStableSubspaces.lean&view=source&end=110#L83)
 
@@ -52,6 +52,6 @@ $$
 
 ### L119 le_of_isotypic_mem
 
-把 $Z$ 忠实地实现为光滑形式的子空间。层群固定这些形式。对任意层外位点，题设给每个参数 $X$ 的多项式算子保持该空间。逐项提取 Hecke 多项式算子的系数，得到每个基本 Hecke 算子也保持该空间。 [Lean 源码 · 光滑实现及提取系数](/?file=src%2FNew%2FSelmer%2FHeckeStableSubspaces.lean&view=source&end=125#L117)
+将 $Z$ 单射实现为光滑形式子空间，层群固定其中的形式。对每个层外位点，题设给所有参数 $X$ 的 Hecke 多项式算子都保持该空间。选取个数比次数多一的互异复数作参数，Vandermonde 矩阵可逆，故各系数算子都是这些取值算子的线性组合，也保持该空间。各基本 Hecke 算子由相应系数得到。 [Lean 源码 · 光滑实现及提取系数](/?file=src%2FNew%2FSelmer%2FHeckeStableSubspaces.lean&view=source&end=125#L117)
 
 球形谱分解将这个空间写成层外球形本征向量的张成。每个这样的非零向量属于相应的同型空间，于是按假设其原形式在 $N$ 中。取线性张成并用光滑实现的单射性，得 $Z\subseteq N$。 [Lean 源码 · 用同型向量张成](/?file=src%2FNew%2FSelmer%2FHeckeStableSubspaces.lean&view=source&end=126#L119) · [球形本征向量的张成引理](/proof/notes?file=src%2FLib%2FGaloisRep%2FLocalGlobal%2FLocalTranslates.lean#l46-le_span_issphericaloff) · [本征向量进入同型空间](/proof/notes?file=src%2FLib%2FAdelic%2FCuspForms%2FBaseLevel.lean#l100-exists_isotypic_of_issphericaloff)

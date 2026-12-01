@@ -62,7 +62,7 @@
 
 设新行是 $x$，其颜色的权为 $\lambda$，并给定交错指数 $\gamma$。由 L58，高度 $i+1$ 的同色列数等于 $\lambda_i-\lambda_{i+1}$。因此可选 $\gamma_i$ 个这样的列，各缩短一格。不同高度的选择互不重叠。缩短一列只去掉其最后一个权坐标，故缩短后的列权等于原权减去颜色 $c(x)$ 上的 $\gamma$。 [Lean 源码 · 按高度选择要缩短的列并计算权差](/?file=src%2FLib%2FGLn%2FSchurModule%2FBordering.lean&view=source&end=99#L84)
 
-对已缩短的列，给出一个不使用 $x$ 的填表。恢复原高度时，在各被缩短列末端添上 $x$。对该列的行列式沿最后一行展开。若缩短后的高度为 $i$，该展开只含 $X_0,\ldots,X_i$，最高允许项 $X_i$ 的余子式正是缩短后的原子式，因删除末行与末列的符号为正。未改动的列不含 $x$ 的变量。用 L37 合并全部列，首指数为 $\gamma$，指定系数为原填表的子式乘积。逐填表条目看，权单项式新乘的因子是 $y_x^{|\gamma|}$，因为增加了 $\sum_i\gamma_i$ 个新行指标。 [Lean 源码 · 沿添入的行展开并乘合所有首项](/?file=src%2FLib%2FGLn%2FSchurModule%2FBordering.lean&view=source&end=104#L98)
+给定缩短后的一个填表，且不使用 $x$。在每个被缩短的列末端添 $x$，恢复原高度，沿其行列式的末行展开。若缩短后的高度为 $i$，展开只含 $X_0,\ldots,X_i$。最高允许项 $X_i$ 的系数是缩短后的子式，因为删除末行与末列的符号为正。未改动的列不含 $x$ 的变量。由 L37，整个子式乘积在新行变量中的指数不超过 $\gamma$，在该指数的系数恰为原填表的子式乘积，即使该系数为零也成立。逐填表条目看，权单项式新乘的因子为 $y_x^{|\gamma|}$，因为新增了 $\sum_i\gamma_i$ 个新行指标。 [Lean 源码 · 沿添入的行展开并乘合所有首项](/?file=src%2FLib%2FGLn%2FSchurModule%2FBordering.lean&view=source&end=104#L98)
 
 [Lean 源码](/?file=src%2FLib%2FGLn%2FSchurModule%2FBordering.lean&view=source&end=104#L87)
 

@@ -6,7 +6,7 @@
 
 ### L26 isCuspidal_greenTau
 
-块平均保持总维数。在总维数不等于 $\deg P$ 时，$\tau_P$ 因取秩分量而为零。在相等时，$\tau_P$ 只是 $C_{\theta_x}$ 的常数倍，两个正维对角块上的平均由 Green 尖型性为零。故 $\tau_P$ 尖型。[Lean 源码 · 证明](/?file=src%2FLib%2FLocalGL%2FGreen%2FGreenTau.lean&view=source&end=27#L23)
+块平均保持总维数。总维数不等于 $\deg P$ 时，$\tau_P$ 由秩分量的定义为零。总维数相等时，$\tau_P$ 是 $C_{\theta_x}$ 的常数倍，而 Green 尖型性使两个正维对角块上的平均为零。故 $\tau_P$ 尖型。 [Green 函数的尖型性](/proof/notes?file=src%2FLib%2FLocalGL%2FGreen%2FCuspidalFunction.lean#l107-halliscuspidal_greencuspidal) · [Lean 源码 · 证明](/?file=src%2FLib%2FLocalGL%2FGreen%2FGreenTau.lean&view=source&end=27#L23)
 
 ### L29 greenTau_eq_zero_of_dim_ne
 
@@ -26,13 +26,13 @@ $\tau_P$ 的定义只保留 Green 尖型函数的秩 $\deg P$ 部分。在其他
 
 ### L58 greenTau_eq
 
-在不可约 $P$ 的根中，定义所选根是任意给定根 $x$ 的某个 Frobenius 幂 $x^{q^i}$。由 L47，可把根上的该幂转到命名字符的输入上。因为每个用于计算 Brauer 提升的特征多项式系数在 $k$ 内，其特征根多重集在 Frobenius 下保持。故对根求和时，字符输入的 $q^i$ 次幂仅置换求和项。相应 Green 函数的秩分量相同，乘回 $(-1)^d$ 后即得使用任一根 $x$ 的公式。[Lean 源码 · 根的独立性](/?file=src%2FLib%2FLocalGL%2FGreen%2FGreenTau.lean&view=source&end=63#L55)
+设 $K$ 代数闭且 $T$ 单射，$P$ 不可约且常数项非零。定义所选的根是任意给定根 $x$ 的某个 Frobenius 幂 $x^{q^i}$。由命名字符的幂公式，可把根上的该幂移到字符的输入。Brauer 提升使用的特征多项式系数在 $k$ 中，故其特征根多重集在 Frobenius 下不变。对特征根求和时，输入的 $q^i$ 次幂仅置换求和项。相应 Green 函数的秩分量相同，乘回 $(-1)^d$ 后就得到使用任意根 $x$ 的公式。 [不可约多项式的根在同一 Frobenius 轨道](/proof/notes?file=src%2FLib%2FLocalGL%2FGreen%2FFrobeniusOrbits.lean#l95-exists_pow_card_pow_eq_of_root) · [将命名根的幂移到字符输入](/proof/notes?file=src%2FLib%2FLocalGL%2FGreen%2FGreenTau.lean#l47-rankpart_greencuspidal_pow) · [Frobenius 保持根的重数](/proof/notes?file=src%2FLib%2FLocalGL%2FGreen%2FGreenTau.lean#l35-aroots_map_frobenius_pow) · [Lean 源码 · 根的独立性](/?file=src%2FLib%2FLocalGL%2FGreen%2FGreenTau.lean&view=source&end=63#L55)
 
 ### L71 rankInner_greenTau
 
 设 $P,S$ 为首一不可约多项式且常数项非零。若次数不同，由秩支撑，内积为零。设共同次数为 $d$，在 $L=\mathbb F_{q^d}$ 中取两多项式的根 $\alpha,\beta$。令 $\chi,\psi$ 是相应的命名字符。L58 允许使用这些根计算两尖型函数。
 
-设 $B_\psi$ 为把 $\psi$ 对特征根求和所得的 Brauer 类函数。Green 函数 $C_\psi$ 是 $B_\psi\mu$ 与常数函数 $1$ 的 Hall 乘积。由于 $B_\psi$ 的秩零部分为零，而 $C_\chi$ 尖型，和此 Hall 乘积取内积时，只有 $B_\psi\mu$ 占据全秩的项保留。于是可用环面平均公式。在环面元 $z\in L^\times$ 上，$B_\psi(m_z)=\sum_{i=0}^{d-1}\psi(z^{q^i})$，因为特征根是 Frobenius 轨道按重数列到长度 $d$。故两个 $(-1)^d$ 因子相消后，
+设 $B_\psi$ 为把 $\psi$ 对特征根求和所得的 Brauer 类函数。Green 函数 $C_\psi$ 是逐点积 $B_\psi\mu$ 与常数函数 $1$ 的 Hall 乘积。由于 $B_\psi$ 的秩零部分为零，而 $C_\chi$ 尖型，内积中只保留 $B_\psi\mu$ 占据全秩的项。对它使用环面平均公式。在环面元 $z\in L^\times$ 上，$B_\psi(m_z)=\sum_{i=0}^{d-1}\psi(z^{q^i})$，因为乘法算子 $m_z$ 的特征根是 Frobenius 轨道按重数列到长度 $d$。两个 $(-1)^d$ 因子相消后得到 [尖型性约化 Hall 乘积的内积](/proof/notes?file=src%2FLib%2FLocalGL%2FGreen%2FCuspidalFunction.lean#l33-hallrankinner_mul_of_iscuspidal)
 
 $$
 \langle\tau_P,\tau_S\rangle_d

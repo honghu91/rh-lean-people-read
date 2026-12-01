@@ -20,7 +20,7 @@ $\mathcal P_N$ 按定义是非零主理想 $(\pi)$ 的有限素理想因子集�
 
 ### L30 Data.isSplitLevel_piPlaces
 
-若 $w\in\mathcal P_N$，则 $\pi\in w$，所以 $N=\pi\bar\pi\in w$。已知 $N\equiv1\bmod N_1d$，从而 $w$ 的剩余域大小为 $N$，且 $N$ 在 $w$ 的加法阶数为 $1$。因此 $\pi,\bar\pi$ 在 $w$ 处不会同时属于 $w$，也就是说 $w$ 与其共轭不会同时在 $\mathcal P_N$ 中。反过来，若 $N\in w$，由素理想性质，$\pi$ 或 $\bar\pi$ 至少有一个属于 $w$。这恰表示 $w\in\mathcal P_N$ 或 $\bar w\in\mathcal P_N$，给出了完整的分裂层条件。 [数学证明 · 导子同余下的剩余域大小](/proof/notes?file=src%2FNew%2FData%2FWeilDataOfE.lean#l158-parametersq_eq_of_modeq_one) · [分裂层的四个条件](/proof/notes?file=src%2FNew%2FSeesaw%2FNamesAtSplitLevel.lean#l25-issplitlevel) · [Lean 源码 · 从 $\pi\bar\pi=N$ 验证这些条件](/?file=src%2FNew%2FColumns%2FColumnDefs.lean&view=source&end=32#L30)
+若 $w\in\mathcal P_N$，则 $\pi\in w$，故 $N=\pi\bar\pi\in w$。同余 $N\equiv1\bmod N_1d$ 保证 $w$ 的剩余域大小为 $N$，且 $N$ 在 $w$ 的加法赋值为 $1$。若 $\pi,\bar\pi$ 都属于 $w$，则乘积赋值至少为 $2$，矛盾。因此 $w,\bar w$ 不会同时属于 $\mathcal P_N$。反过来，若 $N\in w$，由素理想性质，$\pi$ 或 $\bar\pi$ 在 $w$ 中，等价于 $w\in\mathcal P_N$ 或 $\bar w\in\mathcal P_N$。这验证了分裂层的四个条件。 [层素数的局部赋值](/proof/notes?file=src%2FNew%2FData%2FChosenPlaceLevels.lean#l26-datav_n_eq_exp_neg_one) · [数学证明 · 导子同余下的剩余域大小](/proof/notes?file=src%2FNew%2FData%2FWeilDataOfE.lean#l158-parametersq_eq_of_modeq_one) · [分裂层的四个条件](/proof/notes?file=src%2FNew%2FSeesaw%2FNamesAtSplitLevel.lean#l25-issplitlevel) · [Lean 源码 · 从 $\pi\bar\pi=N$ 验证这些条件](/?file=src%2FNew%2FColumns%2FColumnDefs.lean&view=source&end=32#L30)
 
 ### L35 Data.card_piPlaces
 

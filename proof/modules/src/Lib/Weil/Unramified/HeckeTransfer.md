@@ -23,7 +23,7 @@ $q_w$ 是非负整数。在实数中有 $(\sqrt{q_w})^2=q_w$，将等式嵌入�
 
 ### L28 CharUnramifiedAt.apply_locFullIdele
 
-对在 $w$ 不分歧的 Hecke 特征标，局部单位取值为 $1$。将非零的 $x$ 写成 $\pi_w^{v_w(x)}u$，得到它在局部 idèle 上的取值为均匀化元取值的 $v_w(x)$ 次幂。源码的乘法赋值满足 $v(x)=\exp(-v_w(x))$，因此指数写成 $-(v(x)).\log$。 [Lean 源码 · 代入有限部分的局部公式](/?file=src%2FLib%2FWeil%2FUnramified%2FHeckeTransfer.lean&view=source&end=30#L28)
+在 $w$ 不分歧的 Hecke 特征标在局部单位上取值为 $1$。将非零的 $x$ 写成 $\pi_w^{v_w(x)}u$，则局部 idèle 取值为均匀化元取值的 $v_w(x)$ 次幂。由于乘法赋值为 $v(x)=\exp(-v_w(x))$，指数等于 $-(v(x)).\log$。 [不分歧特征在局部 idèle 上的取值](/proof/notes?file=src%2FLib%2FClassField%2FHeckeL%2FHeckeContinuation.lean#l23-charunramifiedatapply_locidele_eq_zpow) · [Lean 源码 · 代入有限部分的局部公式](/?file=src%2FLib%2FWeil%2FUnramified%2FHeckeTransfer.lean&view=source&end=30#L28)
 
 ### L32 heckePolyOp_eq_sum
 
@@ -45,7 +45,7 @@ $g$ 若在 $w$ 对应的局部最大紧子群，其行列式 idèle 可用 $w$ �
 
 ### L61 sum_heckePolyCoeff_smul_pairWeil
 
-设 datum $f$ 在 $w$ 处是真空，字符 $a,b$ 不分歧。令 $\alpha=a.\mathrm{frobValue}(n,w)$、$\beta=b.\mathrm{frobValue}(m,w)$。记 $A$ 为局部整矩阵的剩余类。
+设 datum $f$ 在 $w$ 处是真空，两特征标 $a,b$ 的基变换在该位点不分歧。令 $\alpha=a.\mathrm{frobValue}(n,w)$、$\beta=b.\mathrm{frobValue}(m,w)$。这些数是单位圆上的值乘非零的剩余域因子，所以 $\alpha,\beta\ne0$。记 $A$ 为局部整矩阵的剩余类。 [均匀化元因子的定义](/proof/notes?file=src%2FLib%2FWeil%2FUnramified%2FUniformiserScalar.lean#l10-autcharfrobvalue)
 
 在分裂坐标下，真空部分给整矩阵的指标。对一个基本陪集代表施加 Weil 作用时，先检查变换后的矩阵是否仍为整。按基本代表的格描述，目标侧的检查等价于 $U\subseteq\ker(A^{\mathsf T})$，源的逆代表侧等价于 $U\subseteq\ker A$；两侧在源码中分别通过转置与共轭坐标得到这一条件。行列式的角色经不分歧公式给出 $\alpha^{\dim U}$ 或 $\beta^{\dim U}$，其中包含相应秩的范数平方根因子。乘原系数 $c_X(U)$ 后，恰为 $c_{\alpha X}(U)$ 或 $c_{\beta X}(U)$。 [Lean 源码 · 在分裂坐标计算整性指标与行列式因子](/?file=src%2FLib%2FWeil%2FUnramified%2FHeckeTransfer.lean&view=source&end=75#L66)
 
@@ -78,7 +78,7 @@ $$
 
 把双线性映射 $B$ 看成将 datum 送到线性映射 $W\to Z$。先在向量空间里把 $B$ 从其子空间作线性延拓。对任何实际出现的 Weil 平移，假设已有属于原子空间的见证，所以延拓在这些取值处仍给出同一式子。源群在 $\operatorname{Hom}(W,Z)$ 上用 $\pi(g)^{-1}$ 在右侧预复合，目标群在左侧用 $\rho(h)$ 后复合。给定的 $B$ 等变式恰成为 $\Lambda$ 的等变式，可用上一条。
 
-将所得映射作用于球面向量 $v$。目标球面性保留。源侧算子因预复合取逆，会将共轭位点的逆陪集代表换回 $w$ 侧的 Hecke 代表；源码用 Hecke 的伴随恒等式完成此换算。于是得到
+将所得映射作用到球面向量 $v$。目标球面性因求值而保留。源侧作用取逆作预复合，故依 Hecke 伴随恒等式，源在共轭位点的算子变为在 $w$ 处作用于输入向量的 Hecke 算子。因此 [球面 Hecke 算子的伴随恒等式](/proof/notes?file=src%2FLib%2FWeil%2FUnramified%2FSphericalHecke.lean#l232-heckepolyop_adjoint)
 
 $$
 P_w^\rho(X)\,B(f,v)

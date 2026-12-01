@@ -1,6 +1,6 @@
 # 从范数一向量计数得到相邻秩质量比
 
-设 $E$ 为带有源码所需 Weil 数据的 CM 域，$f$ 是无穷位数，$d_E$ 是根判别式，记 $M_j=\operatorname{mass}(E,j)$。下面把 $M_{j+1}/M_j$ 化为一个有限 Gaussian 积分的倒数，再估计它偏离主项的程度。 [相邻秩质量比的精确陈述](#l21-abs_log_mass_ratio_sub_le)
+设 $E$ 为带有所需 Weil 数据的 CM 域，$f$ 为无穷位点数，$d_E$ 为根判别式，记 $M_j=\operatorname{mass}(E,j)$。下文用一个有限阿代尔上的 Gauss 和积分表示 $M_{j+1}/M_j$，再估计它与主项的误差。 [相邻秩质量比的精确陈述](#l21-abs_log_mass_ratio_sub_le)
 
 范数一向量计数的类和恒等式来自对基向量的轨道和稳定子的比较。 [数学证明 · 范数一向量的类和等于低一秩质量](/proof/notes?file=src%2FLib%2FAdelic%2FTransference%2FMassBasic.lean#l192-classsum_card_norm_one_eq_mass)
 
@@ -10,7 +10,7 @@
 
 ### L21 abs_log_mass_ratio_sub_le
 
-设 $8f\le2^u$、$j\ge4u+12$，令 $n=j+1$、$\mathcal O=\widehat{\mathcal O}_E$、$V=\operatorname{vol}(\mathcal O)$。对自共轭的有限阿代尔 $z$，记
+设自然数满足 $8f\le2^u$、$j\ge4u+12$，令 $n=j+1$、$\mathcal O=\widehat{\mathcal O}_E$、$V=\operatorname{vol}(\mathcal O)$。对自共轭的有限阿代尔 $z$，记
 
 $$
 F(z)=\int_{\mathcal O^n}

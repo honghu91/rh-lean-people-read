@@ -18,7 +18,7 @@
 
 ### L55 BaseLevel.localOps.commute_heckeAction
 
-选 $b$ 为局部群代数中的见证算子。由 `Isotypic.map_mem`，$b$ 保持各同型空间，因此 $a$ 也保持同型空间与层空间的交。Hecke 作用在该交上按 L46 乘以复标量，与复线性的 $a$ 交换。由 `formEnd_ext`，两个复合在整个层空间相同，故在整层端同态代数中也交换。 [Lean 源码](/?file=src%2FLib%2FLocalGL%2FTaylorWiles%2FAuxPlaceOperators.lean&view=source&end=57#L55)
+取见证局部群代数算子 $b$，它保持每个同型空间，所以所给整算子 $a$ 保持同型空间与层空间的交。Hecke 作用在该交上按复标量相乘，与复线性的 $a$ 交换。由于这些交张成层空间，两个复合在整个层空间相等，故也在整层端同态代数中相等。 [局部群代数保持同型空间](/proof/notes?file=src%2FLib%2FAdelic%2FCuspForms%2FBaseLevel.lean#l87-isotypicmap_mem) · [同型分量上的标量作用](/proof/notes?file=src%2FLib%2FLocalGL%2FTaylorWiles%2FHeckeAlgebra.lean#l46-baseleveldiagop_apply) · [在同型分量上判别算子相等](/proof/notes?file=src%2FLib%2FLocalGL%2FTaylorWiles%2FHeckeAlgebra.lean#l59-baselevelformend_ext) · [Lean 源码](/?file=src%2FLib%2FLocalGL%2FTaylorWiles%2FAuxPlaceOperators.lean&view=source&end=57#L55)
 
 ### L61 BaseLevel.residueRep_mulSingle
 
@@ -26,17 +26,17 @@
 
 ### L67 BaseLevel.residueRep_mem_localOps
 
-给定剩余域矩阵 $g$，由 `reduceGL_surjective` 取局部整矩阵提升 $k$。L61 将该单分量作用认作由分裂处嵌入的局部平移，它是局部群代数的生成元，因而是 L33 所需的见证。 [Lean 源码](/?file=src%2FLib%2FLocalGL%2FTaylorWiles%2FAuxPlaceOperators.lean&view=source&end=68#L67)
+给定剩余域矩阵 $g$，由约化满射取局部整矩阵提升 $k$。单分量作用就是在该分裂位嵌入的局部平移，它是局部群代数的生成元，故给出局部算子条件的见证。 [整矩阵约化的满射性](/proof/notes?file=src%2FLib%2FAdelic%2FUnitary%2FCongruenceLevel.lean#l41-reducegl_surjective) · [单分量作用的局部公式](/proof/notes?file=src%2FLib%2FLocalGL%2FTaylorWiles%2FAuxPlaceOperators.lean#l61-baselevelresiduerep_mulsingle) · [Lean 源码](/?file=src%2FLib%2FLocalGL%2FTaylorWiles%2FAuxPlaceOperators.lean&view=source&end=68#L67)
 
 ### L73 BaseLevel.exists_localOps_aeval_hecke
 
-记 $I$ 为 pro-Iwahori 子群，$T$ 为 $G$ 在双陪集 $IgI$ 的 Hecke 算子上的求值。由 `heckeFun_mem_localGroupAlgebra`，该 Hecke 算子在局部群代数中。双陪集指示函数的双 $I$ 不变性又使算子保持 $I$-不变空间。局部群代数与 $I$-不变空间的保持代数之交是子代数，故同样含有 $T$。
+设 $a$ 是局部算子，其在每个层形式上的输出均受 pro-Iwahori 子群 $I$ 固定。令 $T$ 为整系数多项式 $G$ 在双陪集 $IgI$ 的 Hecke 算子上的求值。该 Hecke 算子在局部群代数中，且指标函数的双 $I$ 不变性使其保持 $I$ 不动空间。这两个保持条件组成一个子代数，故也含 $T$。 [Hecke 算子属于局部群代数](/proof/notes?file=src%2FLib%2FAdelic%2FCuspForms%2FBaseLevel.lean#l76-heckefun_mem_localgroupalgebra)
 
-令 $b(y)=T(a(y))$。$T$ 与集中在 $S$ 的平移交换，所以保持 $D.Y$。对主层中的 $k$，将其离 $S\cup\bar S$ 的分量写成 $w_j$ 的局部因子乘以在 $w_j,\bar w_j$ 平凡的因子。前一个因子的约化为 $1$，所以属于 $I$。它固定 $a(y)$，也固定 $T(a(y))$，因为假设给出 $a(y)$ 的 $I$-不变性，而 $T$ 保持此空间。后一个因子与 $T$ 交换，由 $a(y)$ 原有的主层不变性得其固定 $T(a(y))$。因此 $b(y)$ 仍为主层形式。$w_j\nmid\ell$，故 `localGroupAlgebra_le_endPreserving` 保证 $T$ 保持整性。于是 $b$ 是整层端同态。若 $b_0$ 见证 $a$ 属于局部算子代数，则 $Tb_0$ 见证 $b$ 属于同一代数。 [Lean 源码](/?file=src%2FLib%2FLocalGL%2FTaylorWiles%2FAuxPlaceOperators.lean&view=source&end=94#L73)
+令 $b(y)=T(a(y))$。$T$ 与 $S$ 一侧的平移交换，故保持 $D.Y$。对主层元素 $k$，将其在 $S\cup\bar S$ 外的分量写成 $w_j$ 的局部因子乘以在 $w_j,\bar w_j$ 平凡的因子。前者的约化为一，故在 $I$ 内，固定 $a(y)$ 并由 $T$ 保持 $I$ 不动空间而固定 $T(a(y))$。后者与 $T$ 交换，而 $a(y)$ 受 $k$ 的外部分量和前者固定，所以也受后者固定。故两个因子都固定 $T(a(y))$，它仍为主层形式。$w_j\nmid\ell$ 保证局部群代数保持整性。若 $b_0$ 见证 $a$ 为局部算子，则 $Tb_0$ 见证 $b$ 也为局部算子。 [互补支撑的局部算子交换](/proof/notes?file=src%2FLib%2FAdelic%2FCuspForms%2FBaseLevel.lean#l72-commute_of_mem_localgroupalgebra) · [辅助位的局部群代数保持整性](/proof/notes?file=src%2FLib%2FAdelic%2FCuspForms%2FBaseLevel.lean#l160-baselevellocalgroupalgebra_le_endpreserving) · [Lean 源码](/?file=src%2FLib%2FLocalGL%2FTaylorWiles%2FAuxPlaceOperators.lean&view=source&end=94#L73)
 
 ### L101 BaseLevel.exists_higman_operator
 
-令 $\pi$ 是所有辅助处的约化，$\psi$ 是 $\varphi$ 经 L26 重编号后的同态。在 $G_f/\Gamma_f$ 上取 $\pi^{-1}(\psi(\Delta))$ 的轨道，每一轨道选代表 $o(q)$。对代表的完整 $K_f$-稳定子，先取其 $\pi$ 像，再沿 $\psi$ 取原像。所得有限子群的阶数整除原稳定子的阶数，前者因 $\psi$ 单射而可以视为像的子群，像的阶数由群同态的阶数公式整除原群的阶数。原稳定子嵌入共轭的层自同构群且阶数整除 $c$，由 $D.\mathrm{card\_aut\_dvd}$。取 $w$ 为 $c$ 除以所得子群阶数。
+记 $K_f$ 为最大紧子群，$\pi$ 为它在各辅助位的联合约化，$\psi$ 为有限群的单射 $\varphi$ 经重编号后的同态。在 $G_f/\Gamma_f$ 中取 $\pi^{-1}(\psi(\Delta))$ 的轨道，每轨道选代表 $o(q)$。令 $J(o(q))$ 为该代表的 $K_f$ 稳定子在 $\pi$ 下的像经 $\psi$ 的逆像。因 $\psi$ 单射，$|J(o(q))|$ 整除约化像的阶，进而整除原稳定子的阶。若 $o(q)=g\Gamma_f$，原稳定子是 $K_f\cap g\Gamma_f g^{-1}$，共轭于 $g^{-1}K_f g\cap\Gamma_f$，其阶按基准层假设整除 $c$。故可置整数权 $w(o(q))=c/|J(o(q))|$。
 
 令 $u(q,d)=w(o(q))$，若存在 $k\in K_f$ 使 $kq=o(q)$ 且 $\pi(k)=\psi(d)$，否则令 $u(q,d)=0$。送 $q$ 到 $o(q)$ 的元素组成稳定子的陪集，这些约化在 $\Delta$ 中恰给出前述子群的一个陪集，故 $\sum_d u(q,d)=c$。若 $\pi(y)=\psi(d^{-1})$，改变见证 $k$ 为 $ky$ 并使用 $o(y^{-1}q)=o(q)$，得到 $u(y^{-1}q,1)=u(q,d)$。
 

@@ -44,7 +44,7 @@ $$
 \le\left(\frac{b B^2}{1+|\Phi_v(y)|^2}\right)^3.
 $$
 
-当 $|\Phi_v(y)|\le B$ 时用 $1+|\Phi_v(y)|^2\le2B^2$。当它大于 $B$ 时用 $1+|\Phi_v(y)|^2\le2|\Phi_v(y)|^2$。两处都用 $b\ge2$。合并分母指数的六次倒幂，利用分母指数至少一，得到每项至多 $(\prod_v |x_v|^h(bB^2)^3)d(L_y)^{-3}$。 [引用引理 · 广义指数的乘积公式界](/proof/notes?file=src%2FLib%2FAdelic%2FAdeles%2FFinitePlaceDensity.lean#l134-sqrt_genindex_le_prod_norm) · [Lean 源码 · 在两种大小情形下界住阻尼因子](/?file=src%2FNew%2FFilling%2FGlobalSieve.lean&view=source&end=75#L68)
+当 $|\Phi_v(y)|\le B$ 时用 $1+|\Phi_v(y)|^2\le2B^2$。当它大于 $B$ 时用 $1+|\Phi_v(y)|^2\le2|\Phi_v(y)|^2$。两处都用 $b\ge2$。合并分母指数的六次倒幂，利用分母指数至少一，得到每项至多 $\bigl(\prod_v (|x_v|^h(bB^2)^3)\bigr)d(L_y)^{-3}$。 [引用引理 · 广义指数的乘积公式界](/proof/notes?file=src%2FLib%2FAdelic%2FAdeles%2FFinitePlaceDensity.lean#l134-sqrt_genindex_le_prod_norm) · [Lean 源码 · 在两种大小情形下界住阻尼因子](/?file=src%2FNew%2FFilling%2FGlobalSieve.lean&view=source&end=75#L68)
 
 将有限和扩大到所有 $E^2$ 中直线的判别式倒数三次方之和。对秩二、余维一应用 Siegel 引理后的子空间和界，得 $(400f\,\mathrm{rd}_E)^{3f}$。因 $f\le b/1000$，这个因子至多 $(b\,\mathrm{rd}_E)^{3f}$，所以获得所需频率和上界。 [数学证明 · 余维一子格判别式倒数和](/proof/notes?file=src%2FNew%2FFilling%2FNearTerms.lean#l65-fillingtsum_sublatticedisc_inv_le) · [Lean 源码 · 从有理元素注入直线并使用判别式和](/?file=src%2FNew%2FFilling%2FGlobalSieve.lean&view=source&end=59#L49)
 
@@ -95,9 +95,9 @@ $$
 
 ### L172 Filling.sieve
 
-将各无穷位 Bessel 频带系统与有限位筛系统相乘，得到上条使用的系统。记 $d=k-n^7$、$K=n^6$、$\mathrm{Deg}=\prod_v\deg_v$。底层界为 $e\prod_v(1+b^{-10})/\deg_v$，其中 $e$ 是有限位的底层界。剩下验证非零频率和 $\varepsilon$ 与前缀权平方的 $\Gamma$ 界。 [数学证明 · 各局部筛系统的乘积](/proof/notes?file=src%2FNew%2FFilling%2FEichlerFlag.lean#l96-sievesystempi) · [实位频带系统的频率权](/proof/notes?file=src%2FNew%2FFilling%2FBesselSystem.lean#l74-hasbandlimits) · [Lean 源码 · 把乘积系统送入 Poisson 筛](/?file=src%2FNew%2FFilling%2FGlobalSieve.lean&view=source&end=190#L172)
+将无穷位的 Bessel 频带系统与有限位筛系统相乘。记 $d=k-n^7$、$K=n^6$、$\mathrm{Deg}=\prod_v\deg_v$。底层界为 $e\prod_v\bigl((1+b^{-10})/\deg_v\bigr)$，其中 $e$ 是有限位的底层界。还需验证非零频率和的 $\varepsilon$ 界，以及前缀权重和平方的 $\Gamma$ 界。 [数学证明 · 各局部筛系统的乘积](/proof/notes?file=src%2FNew%2FFilling%2FEichlerFlag.lean#l96-sievesystempi) · [实位频带系统的频率权](/proof/notes?file=src%2FNew%2FFilling%2FBesselSystem.lean#l74-hasbandlimits) · [Lean 源码 · 把乘积系统送入 Poisson 筛](/?file=src%2FNew%2FFilling%2FGlobalSieve.lean&view=source&end=190#L172)
 
-对任意满足上条条件的实位频率尺度 $c_v$，$\ell_{v,a}/|c_v|\le|\kappa_v|^{2o+1}/(gN)$。取 $X_v=|\kappa_v|^{2o+1}/(gN)$、$B=b^{46n}$，满足 $|X_v|\le B$。用频率和引理，得到 $(\prod_v X_v^d)(bB^2)^{3f}(b\,\mathrm{rd}_E)^{3f}$。再乘实位频率常数 $\prod_v\mathrm{bandConst}\, b^{2000n^9}$ 与有限位的 $b^{n^9 f}$。可容许性给出 $\prod_v(\mathrm{bandConst}\,b^{7k}X_v^d)\le \mathrm{Deg}^{-1}$。用 $\mathrm{rd}_E\le b$，可取
+对任何满足上条条件的实位频率尺度 $c_v$，$\ell_{v,a}/|c_v|\le|\kappa_v|^{2o+1}/(gN)$。取 $X_v=|\kappa_v|^{2o+1}/(gN)$、$B=b^{46n}$，满足 $|X_v|\le B$。用频率和引理，得到 $(\prod_v X_v^d)(bB^2)^{3f}(b\,\mathrm{rd}_E)^{3f}$。再乘各无穷位频率常数的乘积 $\prod_v(\mathrm{bandConst}\, b^{2000n^9})$ 与有限位的 $b^{n^9 f}$。可容许性给出 $\prod_v(\mathrm{bandConst}\,b^{7k}X_v^d)\le \mathrm{Deg}^{-1}$。用 $\mathrm{rd}_E\le b$，可取
 
 $$
 \varepsilon=\mathrm{Deg}^{-1}b^{f(-7k+2001n^9+276n+9)}.

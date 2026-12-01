@@ -38,7 +38,7 @@ $$
 
 ### L63 heckeFun_eq_sum_pullback
 
-设映射 $\theta:G'\to G$ 满足 $\theta(a)^{-1}\theta(b)\in K$ 当且仅当 $a^{-1}b\in J$。因此它在陪集上给出单射 $G'/J\to G/K$。若 $f$ 的非零陪集都在该像内，而且 $f(\theta(r_q))$ 在有限集 $S\subseteq G'/J$ 外为零，则 $\theta(r_q)$ 对 $q\in S$ 满足 L54 的覆盖及互异条件。由此得 $T_fv=\sum_{q\in S}f(\theta(r_q))\pi(\theta(r_q))v$。 [Lean 源码 · 用陪集相等判据引回有限和](/?file=src%2FLib%2FAdelic%2FHecke%2FHeckeBasic.lean&view=source&end=67#L60)
+仍设 $f$ 右 $K$ 不变，$v$ 被 $K$ 固定。若 $\theta:G'\to G$ 满足 $\theta(a)^{-1}\theta(b)\in K$ 当且仅当 $a^{-1}b\in J$，则它诱导单射 $G'/J\to G/K$。若 $f$ 的非零陪集都在该像内，且 $f(\theta(r_q))$ 在有限集 $S\subseteq G'/J$ 外为零，则 $\theta(r_q)$ 对 $q\in S$ 满足有限陪集求和的覆盖与互异条件，得到 $T_fv=\sum_{q\in S}f(\theta(r_q))\pi(\theta(r_q))v$。 [用任意有限陪集代表求和](/proof/notes?file=src%2FLib%2FAdelic%2FHecke%2FHeckeBasic.lean#l54-heckefun_eq_sum) · [Lean 源码 · 用陪集相等判据引回有限和](/?file=src%2FLib%2FAdelic%2FHecke%2FHeckeBasic.lean&view=source&end=67#L60)
 
 ### L72 heckeFun_comp
 
@@ -50,7 +50,7 @@ $$
 
 ### L87 heckeFun_heckeFun
 
-对 $T_{f'}$ 用其选定代表上的有限和，再对每项使用 L78。设 $S_{f'}$ 为这些非零陪集，则 $T_{f'}T_fv$ 等于
+设 $f$ 右 $K$ 不变，$v$ 被 $K$ 固定。函数 $f$ 与 $f'$ 各在选定代表上只有有限多个非零值。先对 $T_{f'}$ 用有限和，再对每项应用左平移公式。设 $S_{f'}$ 为 $f'$ 对应的非零陪集，则 $T_{f'}T_fv$ 等于 [左平移与 Hecke 作用](/proof/notes?file=src%2FLib%2FAdelic%2FHecke%2FHeckeBasic.lean#l78-apply_heckefun)
 
 $$
 \sum_{q\in S_{f'}} f'(r_q)\,T_{g\mapsto f(r_q^{-1}g)}v

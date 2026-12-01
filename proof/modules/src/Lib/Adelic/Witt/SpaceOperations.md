@@ -56,7 +56,7 @@ $$
 
 ### L91 exists_norm_eq_Ô
 
-若有限阿代尔 $u$ 自共轭且每个位置都是单位，它与逐位逆都整，故是有限整数阿代尔环的固定单位。L34 的共轭差单位给出该共轭作用的温和条件。有限整数阿代尔环是 profinite，故其固定单位满足相应的范数满射，引理给 $\bar x x=u$ 的整单位 $x$。 [引用引理 · 温和自同构的单位范数](/proof/notes?file=src%2FLib%2FGaloisRep%2FHilbert90%2FTameDescent.lean#l170-istameatlevelexists_norm) · [Lean 源码 · 验证整单位与共轭固定后应用范数引理](/?file=src%2FLib%2FAdelic%2FWitt%2FSpaceOperations.lean&view=source&end=94#L89)
+若有限阿代尔 $u$ 自共轭，且在每一处的分量都是该处整数环的单位，则它与逐位逆均整，故它是有限整阿代尔环中被共轭固定的单位。L34 的共轭差单位给出共轭作用的温和条件。有限整阿代尔环是 profinite 环，故可用单位范数满射引理，得到满足 $\bar x x=u$ 的整单位 $x$。 [引用引理 · 温和自同构的单位范数](/proof/notes?file=src%2FLib%2FGaloisRep%2FHilbert90%2FTameDescent.lean#l170-istameatlevelexists_norm) · [Lean 源码 · 验证整单位与共轭固定后应用范数引理](/?file=src%2FLib%2FAdelic%2FWitt%2FSpaceOperations.lean&view=source&end=94#L89)
 
 ### L110 blockGL
 

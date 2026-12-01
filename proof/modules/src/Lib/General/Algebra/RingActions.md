@@ -30,7 +30,7 @@
 
 ### L47 类型类实例 L47
 
-对每个作用自映射 $m:R\to R$ 应用 `WittVector.map`。Witt 向量映射保持恒等与复合，故这些映射满足 L31 的条件，给出 Witt 向量环上的作用。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FAlgebra%2FRingActions.lean&view=source&end=48#L47)
+设 $p$ 为素数。对每个 $m\in M$ 的作用自同态 $R\to R$ 应用 `WittVector.map`。Witt 向量映射保持恒等与复合，故满足 L31 的条件，在 $p$ 典型 Witt 向量环上给出作用。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FAlgebra%2FRingActions.lean&view=source&end=48#L47)
 
 ### L52 类型类实例 L52
 

@@ -1,6 +1,6 @@
 # 双曲分层计算中的矩阵尺度
 
-记 $\varrho$ 为双曲平面数，$n=\varrho+1$。以 $e_a,e_a^*$ 表示第 $a$ 对双曲基向量。
+记 $\varrho$ 为双曲平面数，$n=\varrho+1$，$k=\dim X_0$。用 $e_a,e_a^*$ 表示第 $a$ 对双曲基向量。层数对这对向量同为 $a$，级数则按从原各向同性方向到对偶方向的顺序排列。 [双曲层数的定义](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FBruhat%2FFloorGroups.lean#l17-floorof)
 
 ### L15 Size
 
@@ -20,7 +20,7 @@
 
 ### L41 card_succ_le_floorOf
 
-层号至少为 $a+1$ 的指标保留中间块的 $k+1$ 个基方向，并保留尚未移去的 $\varrho-(a+1)$ 个双曲对，每对两个。相加得到 $k+1+2(\varrho-a-1)$。 [Lean 源码 · 从中间块和剩余双曲对计数](/?file=src%2FNew%2FRealPlace%2FSize.lean&view=source&end=42#L38)
+设 $a<\varrho$。层数至少为 $a+1$ 的指标保留中间块的 $k+1$ 个基方向，以及尚未移去的 $\varrho-(a+1)$ 个双曲对，每对两个方向。因此总数为 $k+1+2(\varrho-a-1)$。 [Lean 源码 · 从中间块和剩余双曲对计数](/?file=src%2FNew%2FRealPlace%2FSize.lean&view=source&end=42#L38)
 
 ### L47 Size.vecsOfSize
 
@@ -72,7 +72,7 @@
 
 ### L85 Size.det_mem_ofSize
 
-对阶数 $j\le\varrho$ 归纳。空矩阵行列式为 $1$。沿第一行展开，每项由一个大小为 $7$ 的元素与大小为 $8(j-1)$ 的子式相乘，符号不增加大小。求和再升一层，得行列式有大小 $8j$。 [Lean 源码 · 第一行展开及归纳](/?file=src%2FNew%2FRealPlace%2FSize.lean&view=source&end=88#L85)
+设阶数 $j\le\varrho$，矩阵有大小 $7$。对 $j$ 归纳。空矩阵行列式为 $1$，有大小 $0$。正阶时沿首行展开，每项是大小 $7$ 的矩阵项与大小 $8(j-1)$ 的子式的积，取负不增加大小。求和再升一层，得到行列式的大小 $8j$。 [Lean 源码 · 第一行展开及归纳](/?file=src%2FNew%2FRealPlace%2FSize.lean&view=source&end=88#L85)
 
 ### L92 Size.adjoint_apply_mem_ofSize
 
@@ -84,7 +84,7 @@
 
 ### L103 Size.row_mem_ofSize_of_dual_frame
 
-固定一行。初始已知层号至少 $j$ 的列和题设的非低层对偶列大小为 $d$。设完成 $i$ 次后，已有界的各项大小为 $D_i=d+(c+3)i$。下一未控制项对应 $k=e_a^*$，取题设的向量 $w$，它在 $e_b^*$、$b\le a$ 上只有目标坐标 $1$。因此 $w-e_k$ 只在已有界的列上可能非零。 [Lean 源码 · 按倒序选择下一对偶列](/?file=src%2FNew%2FRealPlace%2FSize.lean&view=source&end=110#L103)
+固定矩阵 $X$ 的一行。初始已有大小 $d$ 的列是层数至少为 $j$ 的列及所有非对偶列。对每个编号 $a<j$ 的对偶列，题设给出大小 $c$ 的向量 $w$，其中 $Xw$ 有大小 $d$，且 $w$ 在 $e_b^*$、$b\le a$ 上除 $e_a^*$ 坐标为 $1$ 外全为零。设已从大到小回代 $i$ 步，已有界的各项大小为 $D_i=d+(c+3)i$。下一列 $k=e_a^*$ 对应的 $w-e_k$ 只可能在已有界的列上非零。 [Lean 源码 · 按倒序选择下一对偶列](/?file=src%2FNew%2FRealPlace%2FSize.lean&view=source&end=110#L103)
 
 $w-e_k$ 的大小为 $c+1$。该行与它的点积大小为 $D_i+c+2$。用
 
@@ -96,13 +96,13 @@ $$
 
 ### L115 Size.hasMatSize_one_sub_inv
 
-写 $Z=r^{-1}(I-u)$、$Y=r^{-1}(I-u^{-1})$。$r$ 自共轭，酉条件给 $JY=Z^*J$。对需要作为起点的 $Y$ 列，幺幂三角条件保证其 Gram 配对所用的各行 $Z$ 在初始列上为零。对这些行使用原向量 $w$ 的逐行回代，整行大小至多 $c+(c+3)j$。再用伴随界，得到所需的 $Y$ 起点列大小至多 $c+4+(c+3)j$。 [Lean 源码 · 三角零项、逐行回代和 Gram 伴随](/?file=src%2FNew%2FRealPlace%2FSize.lean&view=source&end=125#L119)
+设 $u\in\mathcal N_{<j}$，$r$ 是大小为 $1$ 的自共轭单位。写 $Z=r^{-1}(I-u)$、$Y=r^{-1}(I-u^{-1})$，酉条件给 $JY=Z^*J$。假设对每个编号 $a<j$ 的对偶列，有满足上一条坐标条件的 $w$，且 $w,Zw$ 均有大小 $c$。将层数至少为 $j$ 的指标的级数压到 $\varrho$。回代的起点列 $k$ 的压缩级数至多为 $\varrho$。若 $J_{tk}\ne0$，则行 $t$ 的压缩级数至少为 $\varrho$，因为 Gram 矩阵配对双曲对偶方向，或在压缩后的中间块内配对。幺幂三角条件使 $Z$ 的这些行在起点列上为零。用逐行回代得这些整行有大小 $c+(c+3)j$，由 Gram 伴随界得 $Y$ 的起点列有大小 $c+4+(c+3)j$。 [压缩分级的幺幂三角条件](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FBruhat%2FFloorGroups.lean#l93-mem_unipotentbelow) · [Lean 源码 · 三角零项、逐行回代和 Gram 伴随](/?file=src%2FNew%2FRealPlace%2FSize.lean&view=source&end=125#L119)
 
-其次改用 $w'=uw=w-rZw$。由于 $r$ 大小为 $1$，这个向量大小至多 $c+2$。幺幂对偶行的结构保住所需的首坐标，而 $Yw'=-Zw$ 大小至多 $c$。对 $Y$ 再回代 $j$ 步，每步增加 $(c+2)+3$，最终给 $c+4+(2c+8)j$。 [Lean 源码 · 用 $uw$ 回代逆元差](/?file=src%2FNew%2FRealPlace%2FSize.lean&view=source&end=125#L112) · [幺幂作用保留对偶行的首项](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FBruhat%2FFloorGroups.lean#l235-unitrigroup_dual_row "从这组定义或引理的第一条中文小节开始")
+改用 $w'=uw=w-rZw$。由于 $r$ 有大小 $1$，这个向量有大小 $c+2$。幺幂对偶行三角形状保留所需的首坐标，且 $Yw'=-Zw$ 有大小 $c$。对 $Y$ 再回代 $j$ 步，每步增加 $(c+2)+3$，得到大小 $c+4+(2c+8)j$。 [幺幂作用保留首个非零对偶坐标](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FBruhat%2FFloorGroups.lean#l240-unitrigroup_mulvec_dual) · [Lean 源码 · 用 $uw$ 回代逆元差](/?file=src%2FNew%2FRealPlace%2FSize.lean&view=source&end=125#L112)
 
 ### L133 Size.minor_mul_dual_mem_ofSize
 
-取 $K_1=sg$ 及 $K_2=\eta w_p^{-1}g$，两者大小为 $1$。则 $K_1K_2^{-1}=s w_p\eta^{-1}$ 的大小至多 $1+(1+4)+1=7$。取前 $a+1$ 个原双曲列，行取前 $a$ 个对偶行及题设的行 $i$。$\eta^{-1}$ 在这些原列上限制为行列式 $1$ 的三角矩阵，所以可从该子式移去。 [Lean 源码 · 用两个大小为一的点构造子式](/?file=src%2FNew%2FRealPlace%2FSize.lean&view=source&end=143#L131)
+设 $a<j\le\varrho$，且 $s,\eta$ 同属第 $j$ 层的上三角群。取大小为 $1$ 的 $K_1=sg$ 和 $K_2=\eta w_p^{-1}g$。则 $K_1K_2^{-1}=s w_p\eta^{-1}$ 有大小 $1+(1+4)+1=7$。取前 $a+1$ 个原双曲列，行取前 $a$ 个对偶行及给定的行 $i$。$\eta^{-1}$ 在这些原列张成的子模上是行列式一的三角变换，因而可从所取行列式中去掉。 [Lean 源码 · 用两个大小为一的点构造子式](/?file=src%2FNew%2FRealPlace%2FSize.lean&view=source&end=143#L131)
 
 $w_p$ 把原列 $e_b$ 送到 $p_be_b^*$。在 $s$ 的前 $a$ 个对偶行上，由幺幂行结构所得子矩阵三角且对角为 $1$，最后一项给 $s_{i,e_a^*}$。因此所取子式等于 $D_{a+1}s_{i,e_a^*}$。用行列式尺度界得 $8(a+1)\le9n$。 [Lean 源码 · 三角行列式和对偶列](/?file=src%2FNew%2FRealPlace%2FSize.lean&view=source&end=146#L140)
 
@@ -118,6 +118,6 @@ $D_0=1$ 已有界。对 $D_l$ 且 $l>0$，取 $a=l-1$ 和 $i=e_a^*$。该对偶�
 
 ### L168 Size.hasMatSize_of_isHead
 
-在幺幂回代引理中取 $r=1$、$w=e_a^*$。上一条控制 $sw$，故 $w$ 与 $(I-s)w$ 都可取大小 $c=10n+1$。回代给 $I-s^{-1}$ 大小 $c+4+(2c+8)j$，与单位矩阵作差再乘大小为 $1$ 的 $sg$，即得 $g=s^{-1}(sg)$ 的大小。用 $j\le\varrho=n-1$，这个上界至多 $60n^2$。 [Lean 源码 · 回代去掉左侧幺幂元](/?file=src%2FNew%2FRealPlace%2FSize.lean&view=source&end=174#L166)
+进一步设 $s\in\mathcal N_{<j}$ 且参数组满足首段条件。在逆元差的回代引理中取 $r=1$、$w=e_a^*$。由对偶列上界，$sw$ 有大小 $10n$，故 $w$ 与 $(I-s)w$ 都可取大小 $c=10n+1$。回代给 $I-s^{-1}$ 大小 $c+4+(2c+8)j$。与单位矩阵作差后再乘大小为 $1$ 的 $sg$，得到 $g=s^{-1}(sg)$ 的大小至多 $c+7+(2c+8)j\le60n^2$，这里用到 $j\le\varrho=n-1$。 [Lean 源码 · 回代去掉左侧幺幂元](/?file=src%2FNew%2FRealPlace%2FSize.lean&view=source&end=174#L166)
 
 $w_p^{-1}$ 的非平凡项是 $p_a$ 或 $p_a^{-1}$ 及其共轭，大小至多 $10n$。再乘 $g$，大小至多 $60n^2+10n+1\le99n^2$。 [Lean 源码 · 将 Weyl 元再乘到 $g$ 上](/?file=src%2FNew%2FRealPlace%2FSize.lean&view=source&end=174#L168)

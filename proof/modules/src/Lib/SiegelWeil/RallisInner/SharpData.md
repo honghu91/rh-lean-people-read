@@ -40,7 +40,7 @@ $$
 
 对 $\delta\in U(S)(E)$，记 $L_\delta=\{(\delta u,-u):u\in S\}$。它是拉格朗日子空间，因为 $\delta$ 保持 Hermitian 形式，两块的自配对相消，且它有倍增空间的一半维数。沿 $L_\delta$ 的零项是倍增 datum 在该图方向上的归一化商平均。另一方面，$\langle f',\omega_{1,b}(\delta^{-1},1)f\rangle$ 是两函数乘积的归一化商平均。对后者，用 $x_{\operatorname{Hom}(S,T)}^{-1}(J_T^{-1}\otimes J_S^{\mathsf t})$ 拉回积分变量，其中 $x_{\operatorname{Hom}(S,T)}$ 是该空间的坐标框架。它将对角有理格同构到该内积所用的有理格，因而保持两边的归一化商平均。 [图的完全分裂](#l65-graphsplitting) · [Lean 源码 · 零项与内积改写为商平均](/?file=src%2FLib%2FSiegelWeil%2FRallisInner%2FSharpData.lean&view=source&end=103#L95)
 
-在零项一侧，$\operatorname{Hom}$ 的分裂由图标架的配对矩阵 $k^*J_D=(\delta^*J_S,J_S)$ 给出。由于 $\delta^*J_S=J_S\delta^{-1}$，第一块在共同矩阵变量右边多乘一个 $\delta^{-1}$。按有理点的 Weil 作用公式，这正是 $\omega_{1,b}(\delta^{-1},1)f$ 的取值。第二块用负空间共轭公式，外积中的归一化标量把相应取值还原成 $\overline{f'}$。坐标中用于改变符号的范数 $-1$ 单位与它的逆相消。于是所得被积函数与前一商平均相同，故
+在零项一侧，$\operatorname{Hom}$ 的分裂由图标架的配对矩阵 $k^*J_D=(\delta^*J_S,J_S)$ 给出。由于 $\delta^*J_S=J_S\delta^{-1}$，第一块在共同矩阵变量右边多乘一个 $\delta^{-1}$。按有理点的 Weil 作用公式，这正是 $\omega_{1,b}(\delta^{-1},1)f$ 的取值。第二块用负空间共轭公式，外积中的归一化标量把相应取值还原成 $\overline{f'}$。坐标中用于改变符号的单位在有限部分的范数为 $-1$，它与其逆相消。于是所得被积函数与前一商平均相同，故
 
 $$
 \operatorname{ev}_{L_\delta}(\operatorname{double}(f',f))
@@ -55,7 +55,7 @@ $$
 
 设 $f$ 是 clean datum，即 $S$ 定号，或者 $f$ 来自一个有限 Schwartz–Bruhat 函数 $\Psi$，其支集矩阵在某处 $w$ 有左逆，且位点集合 $A$ 与其共轭不交。设 $\operatorname{ev}_L(\operatorname{double}(f',\omega_{a,b}(g,1)f))\ne0$。给 $L$ 取完全分裂，写其基矩阵为 $\binom{K}{K'}$。因为 $L$ 是半维全各向同性子空间，$K,K'$ 都是 $n\times n$ 矩阵，且 $K^*J_SK=(K')^*J_SK'$。为证 $K'$ 可逆，取满足 $K'C=0$ 的列矩阵 $C$。 [clean 条件与分裂的两块](#l81-isclean) · [Lean 源码 · 约化到证明第二块的核为零](/?file=src%2FLib%2FSiegelWeil%2FRallisInner%2FSharpData.lean&view=source&end=124#L113)
 
-若 $S$ 定号，则 $(KC)^*J_S(KC)=0$ 使 $KC$ 的每一列都为零。否则，假设 $KC\ne0$。零项作为 $f$ 的连续线性泛函，对来自 $(KC,0)\subset L$ 的 Heisenberg 平移不变。把平移经表示的协变性带回输入侧，右侧的坐标矩阵为 $g^{-1}x_S^{-1}KC$。其在 $w$ 处非零，因为 $KC$ 有理且非零，两个坐标变换在那里可逆。当 $\Psi(y)\ne0$ 时，左乘 $y$ 后仍非零，因为 $y$ 在该处有左逆。加上目标框架的可逆性，这验证了「平移不变性迫使支集项为零」引理的非零条件。因此原零项为零，矛盾。两种情形都得到 $KC=0$，而 $\binom{K}{K'}$ 是基矩阵，故 $C=0$。 [引用引理 · 沿各向同性方向平移保持零项](/proof/notes?file=src%2FLib%2FWeil%2FMixedModel%2FZeroTerm.lean#l563-spacesplittingzeroterm_rho_kadelic) · [引用引理 · 用支集与平移不变性消去零项](/proof/notes?file=src%2FLib%2FWeil%2FDualPair%2FKernelDecay.lean#l60-name_eq_zero_of_invariant) · [Lean 源码 · 定号及 Schwartz–Bruhat 两种情形](/?file=src%2FLib%2FSiegelWeil%2FRallisInner%2FSharpData.lean&view=source&end=136#L121)
+若 $S$ 定号，则 $(KC)^*J_S(KC)=0$ 使 $KC$ 的每一列都为零。否则，假设 $KC\ne0$。由 Weil 作用、倍增和零项复合所得的关于 $f$ 的连续线性泛函，对该拉格朗日方向中由 $(KC,0)$ 的列给出的 Heisenberg 平移不变。把平移经表示的协变性带回输入侧，源侧的坐标矩阵为 $g^{-1}x_S^{-1}KC$。其在 $w$ 处非零，因为 $KC$ 有理且非零，两个坐标变换在那里可逆。当 $\Psi(y)\ne0$ 时，左乘 $y$ 后仍非零，因为 $y$ 在该处有左逆。加上目标侧对偶标架的可逆性，这验证了「平移不变性迫使支集项为零」引理的非零条件。因此原零项为零，矛盾。两种情形都得到 $KC=0$，而 $\binom{K}{K'}$ 是基矩阵，故 $C=0$。 [引用引理 · 沿各向同性方向平移保持零项](/proof/notes?file=src%2FLib%2FWeil%2FMixedModel%2FZeroTerm.lean#l563-spacesplittingzeroterm_rho_kadelic) · [引用引理 · 用支集与平移不变性消去零项](/proof/notes?file=src%2FLib%2FWeil%2FDualPair%2FKernelDecay.lean#l60-name_eq_zero_of_invariant) · [Lean 源码 · 定号及 Schwartz–Bruhat 两种情形](/?file=src%2FLib%2FSiegelWeil%2FRallisInner%2FSharpData.lean&view=source&end=136#L121)
 
 令 $B=(K')^{-1}$。由两块的 Gram 等式，$U_0=-KB$ 满足 $U_0^*J_SU_0=J_S$，所以是有理等距变换。写 $v=-K'u$，有 $(Ku,K'u)=(U_0v,-v)$。故 $L=L_{U_0}$，取 $\delta=U_0^{-1}$ 即得源码的表述。 [Lean 源码 · 用第二块的逆将 $L$ 写成有理等距变换的图](/?file=src%2FLib%2FSiegelWeil%2FRallisInner%2FSharpData.lean&view=source&end=139#L137)
 
@@ -287,7 +287,7 @@ $$
 
 ### L451 isSharp_modDatum
 
-令 $R=\mathcal O_E/\mathfrak m$，$A$ 为模的位点，$S_0=A\cup\bar A$。设 $F$ 是 $m\times n$ 剩余环矩阵上的函数，$\sum_Y |F(Y)|^2\ne0$，并存在固定的 $L$ 使 $F(Y)\ne0$ 时 $LY=I_n$。设 $b$ 的 tame 部分在 $A$ 之外平凡。记 $f$ 为将 $F$ 提升后与有限真空组成的 datum，$J$ 为 $\mathfrak m$ 的主同余子群。
+令 $R=\mathcal O_E/\mathfrak m$，$A$ 为模的位点，$S_0=A\cup\bar A$。假设 $S$ 定号或 $A$ 非空。设 $F$ 是 $m\times n$ 剩余环矩阵上的函数，$\sum_Y |F(Y)|^2\ne0$，并存在固定的 $L$ 使 $F(Y)\ne0$ 时 $LY=I_n$。设 $b$ 的 tame 部分在 $A$ 之外平凡。记 $f$ 为将 $F$ 提升后与有限真空组成的 datum，$J$ 为模 $\mathfrak m$ 的主同余子群。
 
 **范数、质量与 clean 条件。** 有限内积把每个剩余类赋予质量 $|R|^{-mn}$，因此 $\langle f,f\rangle=|R|^{-mn}\sum_Y|F(Y)|^2\ne0$。$f$ 属于有限部分，且在 $S_0$ 外保持真空。$J$ 在标准整子群中的指数是 $|\mathrm{GL}_n(R)|$，故 sharp 质量为
 

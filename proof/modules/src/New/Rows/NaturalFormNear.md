@@ -2,7 +2,7 @@
 
 ### L23 carrierForm_spec
 
-设 $m>0$ 为偶数，且有权零的驯角色。用共同载体的类和恒等式，将载体写成有限多个定号 theta 核的线性组合。核的有限数据为 $\chi(\det X)$，非零时 $X$ 可逆，故有快速衰减。有限右平移在数据中引入逆行列式角色，与 Weil 角色相消，所以核被最大紧层固定，也就在每个主同余层上有型。最后使用负块行列式幂的全纯数据公式。取正指标在前的序，正块权为零、负块权为 $3m$。有限线性组合保持这两项性质。[共同载体的类和](/proof/notes?file=src%2FNew%2FRows%2FCarrier.lean#l178-stdclasssum_carrierxi_eq_carrierform) · [Lean 源码 · 检查层、衰减及全纯权](/?file=src%2FNew%2FRows%2FNaturalFormNear.lean&view=source&end=35#L18)
+设 $m>0$ 为偶数，且有权零驯角色。共同载体的类和恒等式把载体写成有限个定号 theta 核的线性组合。有限数据 $\chi(\det X)$ 非零时 $X$ 可逆，故核快速衰减。有限右平移在数据中引入逆行列式角色，正好与 Weil 角色相消，所以核被最大紧层固定，在每个主同余层都有型。再用负块行列式幂的全纯数据公式，取正指标在前的序，得到正块权零、负块权 $3m$。有限线性组合保持层、快速衰减及全纯权。 [由有限数据的支撑推出快速衰减](/proof/notes?file=src%2FNew%2FRows%2FCarrier.lean#l42-israpid_modkernel) · [共同载体的类和](/proof/notes?file=src%2FNew%2FRows%2FCarrier.lean#l178-stdclasssum_carrierxi_eq_carrierform) · [Lean 源码 · 检查层、衰减及全纯权](/?file=src%2FNew%2FRows%2FNaturalFormNear.lean&view=source&end=35#L18)
 
 ### L39 carrierForm_ne_zero
 
@@ -22,7 +22,7 @@ $$
 K_0(y)=\int F_{\rm car}(xu)\, C_v(u,y)\, M_\varsigma(u)\,du.
 $$
 
-实 Weil 表示酉，故 $|C_v(u,y)|\le\|v\|^2$。由全纯子式的积分界，$K_0$ 对 $y$ 一致有界。在 $y=1$，系数公式给 $C_v(u,1)=\|v\|^2 M_a(u)\overline{M_k(u)}$。权的计算给 $F_{\rm car}(xu)M_a(u)M_\varsigma(u)$ 的权为 $k$。全纯再生式于是给 $K_0(1)=F_{\rm car}(x)\|v\|^2 I_k$，其中 $I_k=\int|M_k|^2>0$。由指标单射，行列式多项式非零，故该值非零。[Lean 源码 · 近极大点和矩阵系数](/?file=src%2FNew%2FRows%2FNaturalFormNear.lean&view=source&end=89#L69) · [Lean 源码 · 有界性和单位点的再生式](/?file=src%2FNew%2FRows%2FNaturalFormNear.lean&view=source&end=109#L97)
+实 Weil 表示酉，故 $|C_v(u,y)|\le\|v\|^2$。全纯子式的积分界给出 $K_0$ 关于 $y$ 的一致界。在 $y=1$，系数公式给 $C_v(u,1)=\|v\|^2 M_a(u)\overline{M_k(u)}$。权的计算表明 $F_{\rm car}(xu)M_a(u)M_\varsigma(u)$ 的权为 $k$。全纯再生式给出 $K_0(1)=F_{\rm car}(x)\|v\|^2 I_k$，其中 $I_k=\int|M_k|^2>0$。指标单射保证行列式多项式非零，故 $K_0(1)\ne0$。 [全纯子式的积分界](/proof/notes?file=src%2FNew%2FRows%2FSparseThetaSum.lean#l30-integral_mul_holminorspi_le) · [全纯权的再生积分](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FHolomorphic%2FHolomorphicMinor.lean#l58-isholofweightintegral_mul_conj_holminorspi) · [Lean 源码 · 近极大点和矩阵系数](/?file=src%2FNew%2FRows%2FNaturalFormNear.lean&view=source&end=89#L69) · [Lean 源码 · 有界性和单位点的再生式](/?file=src%2FNew%2FRows%2FNaturalFormNear.lean&view=source&end=109#L97)
 
 **由稀疏核得到近似。** 对给定 $g$，取载体点 $x$ 到添块后的 $g$ 所对应的 Hom 格。附加块在单位点的第一极小值至少一；直和与 Hom 格的极小值界，以及 $|N_1/\bar\pi_G^2|=N_1/g_{\rm prod}$，验证稀疏核引理的假设。取分离尺度 $b^7x_D$ 和衰减参数 $q=2\nu$，这里 $x_D$ 是数据的数值尺度。得到一个有限 datum，其核与 $C_v(u,y)$ 的差可按 $\|u\|^{6\nu}\|y\|^{6\nu}$ 控制。误差常数含 $(100(d+2q)/(b^7x_D)^2)^q$。重复用全纯子式积分界把 $u$ 的多项式增长吸收，对载体积分后的误差仍至多 $\epsilon\|y\|^{6\nu}$。次数和尺度界使括号内至多 $b^{-12}$，所以即使乘再生积分估计的 $B^{7\nu}$ 和隔离所需的 $4B^{7\nu}+1$，误差仍严格小于 $|K_0(1)|$。[稀疏核估计](/proof/notes?file=src%2FNew%2FRows%2FSparseThetaSum.lean#l133-norm_modkernel_sub_realinner_le) · [Lean 源码 · 尺度、非零主项及 Hom 格条件](/?file=src%2FNew%2FRows%2FNaturalFormNear.lean&view=source&end=141#L110)
 

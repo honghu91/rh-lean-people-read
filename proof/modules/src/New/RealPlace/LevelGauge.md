@@ -42,7 +42,7 @@
 
 ### L76 Level.floorValues
 
-取与所有较早 $e_b$ 正交的向量 $w$，要求两份局部坐标 $x^{-1}w,(xy)^{-1}w$ 满足成对接近条件。收集这些向量在 $e_a^*$ 方向的坐标，也就是与 $e_a$ 配对的值。 [Lean 源码 · 第 $a$ 层可取值的集合](/?file=src%2FNew%2FRealPlace%2FLevelGauge.lean&view=source&end=77#L74)
+对 $b<a$，要求 $w$ 与所有早于第 $a$ 层的 $e_b$ 正交。再要求两份局部坐标 $x^{-1}w,(xy)^{-1}w$ 满足成对接近条件。收集这样的 $w$ 在 $e_a^*$ 方向的坐标，亦即它与 $e_a$ 的配对，得到第 $a$ 层可取值集合。 [Lean 源码 · 第 $a$ 层可取值的集合](/?file=src%2FNew%2FRealPlace%2FLevelGauge.lean&view=source&end=77#L74)
 
 ### L81 Level.volumeExponent
 
@@ -62,7 +62,7 @@
 
 在顶层 $b=\varrho$，轨道映射 $x\mapsto x^{-1}f_{b+1}$ 的推前等式就是 $\theta$ 的假设。对 $b=a<\varrho$，用一对双曲向量及其正交补分解该层。平坦坐标的二次曲面测度和层基坐标下的测度都是沿同一 Hermitian 型的体积分解。先由分解的唯一性识别这两种坐标的曲面测度。 [Lean 源码 · 比较两套二次曲面分解](/?file=src%2FNew%2FRealPlace%2FLevelGauge.lean&view=source&end=101#L93) · [平坦坐标的体积分解](/proof/notes?file=src%2FLib%2FGeneral%2FMeasure%2FPlace.lean#l210-placeisdisintegration_quadricmeasure)
 
-再把 $\theta_a$ 写成 Weyl 参数 $t$ 与 Heisenberg 坐标的积积分。几乎处处 $t$ 可逆。对 $x=w_a(t)^{-1}\nu$，轨道点由 $\nu^{-1}$ 作用于 $te_a^*$ 得到。取反 Heisenberg 坐标，并把余空间向量变量乘 $t$，其 Jacobian 恰被 Weyl 分布中的 $\mathrm{md}(t)$ 幂抵消。斜共轭坐标只需平移，测度保持。代入 Heisenberg 作用，轨道点的剩余公式正是二次曲面的平坦坐标公式。因此测试函数的两个积分相等，得到推前等式。 [Lean 源码 · Weyl 与 Heisenberg 坐标的换元](/?file=src%2FNew%2FRealPlace%2FLevelGauge.lean&view=source&end=112#L102)
+将 $\theta_a$ 写为 Weyl 参数 $t$ 与 Heisenberg 坐标的积积分。几乎处处 $t$ 为单位。对 $x=w_a(t)^{-1}\nu$，轨道点是 $\nu^{-1}$ 作用于 $te_a^*$。使用 Heisenberg 逆元坐标，把余空间的向量变量乘 $t$，换元的模因子恰与 Weyl 分布里的 $\mathrm{md}(t)$ 幂抵消。对斜共轭坐标作由向量变量决定的平移，测度不变。代入幺幂作用，所得轨道点恰是二次曲面的平坦坐标，因此任意非负可测测试函数的两份积分相同。 [Heisenberg 元取逆的坐标](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FBruhat%2FBigCell.lean#l211-heisenbergelem_inv) · [Lean 源码 · Weyl 与 Heisenberg 坐标的换元](/?file=src%2FNew%2FRealPlace%2FLevelGauge.lean&view=source&end=112#L102)
 
 [Lean 源码](/?file=src%2FNew%2FRealPlace%2FLevelGauge.lean&view=source&end=112#L95)
 
@@ -92,7 +92,7 @@
 
 ### L144 Level.lintegral_weylRatio_mul
 
-对长度 $j$ 归纳，$j=0$ 的 Weyl 比为恒等。加入第 $a=j$ 个双曲对时，用上一条把单层 Weyl 分布与其余卷积拆开。令 $\lambda=p_a/q_a$，新加入的比在该对上为 $\operatorname{diag}(\lambda,\bar\lambda^{-1})$，乘到 $w_a(t)^{-1}$ 左侧使 Weyl 参数变成 $t/\lambda$。 [Lean 源码 · 拆开最后一个双曲对并计算比的作用](/?file=src%2FNew%2FRealPlace%2FLevelGauge.lean&view=source&end=155#L142) · [Weyl 比的对角形式](/proof/notes?file=src%2FNew%2FRealPlace%2FSize.lean#l31-coe_weylratio)
+设 $j\le\varrho$，被积函数 $\Phi\ge0$ 可测。对 Weyl 比的长度 $j$ 归纳，长度零时为恒等。增加第 $a=j$ 个双曲对时，将其 Weyl 分布从其余卷积中拆开。令 $\lambda=p_a/q_a$，新因子在该对上的矩阵为 $\operatorname{diag}(\lambda,\bar\lambda^{-1})$。左乘 $w_a(t)^{-1}$ 时，将这个逆 Weyl 元的参数由 $t$ 换成 $t/\lambda$。 [Lean 源码 · 拆开最后一个双曲对并计算比的作用](/?file=src%2FNew%2FRealPlace%2FLevelGauge.lean&view=source&end=155#L142) · [Weyl 比的对角形式](/proof/notes?file=src%2FNew%2FRealPlace%2FSize.lean#l31-coe_weylratio)
 
 作 $t=\lambda t'$ 的换元。Weyl 分布的密度贡献 $\mathrm{md}(\lambda)^{k+1+2(\varrho-a-1)}$，参数的测度另贡献 $\mathrm{md}(\lambda)$。所以每一对的倍率为 $\mathrm{md}(\lambda)^{k+2(\varrho-a)}$，由归纳相乘即得所求公式。 [Lean 源码 · 换 Weyl 参数并乘模因子](/?file=src%2FNew%2FRealPlace%2FLevelGauge.lean&view=source&end=155#L149)
 
@@ -130,7 +130,7 @@ $Q_{l+1}\cap H_l$ 中的元素可写成 $h u$，其中 $h\in H_{l+1}$、$u$ 属�
 
 ### L211 Level.lintegral_mul_left_eq_of_factor
 
-设 Haar 测度分解为 $\mathcal M=\rho*\nu$，$\rho$ 集中在 $S$ 且右 $S$ 不变。取逐点正、在 $\mathcal M$ 上积分有限的可测函数 $f$，记 $F_f(x)=\int f(yx)\,d\rho(y)$。它左 $S$ 不变。由卷积公式 $F_f$ 在 $\nu$ 下几乎处处有限。又因 Haar 测度非零，$\rho$ 非零，所以 $F_f$ 严格为正。对左 $S$ 不变的非负 $\Phi$，展开卷积并在内层提出 $\Phi$ 与 $F_f$，得到
+设 Haar 测度分解为 $\mathcal M=\rho*\nu$，两因子都可写成可数个有限测度之和，且 $\rho$ 集中在 $S$ 并右 $S$ 不变。取逐点为正、在 $\mathcal M$ 下积分有限的可测 $f$，令 $F_f(x)=\int f(yx)\,d\rho(y)$。右 $S$ 不变性使 $F_f$ 左 $S$ 不变。由卷积公式，$F_f$ 在 $\nu$ 下几乎处处有限。因 Haar 测度非零，$\rho$ 非零，故 $F_f$ 处处为正。对可测且左 $S$ 不变的 $\Phi\ge0$，展开积分，提出 $\Phi$ 与 $F_f$ 并消去后者，得到
 
 $$
 \int \Phi\,d\nu=\int\frac{\Phi(x)f(x)}{F_f(x)}\,d\mathcal M(x).
@@ -158,7 +158,7 @@ $$
 
 ### L248 Level.IsPairingKernel
 
-要求核可测，且每个上段平均的绝对积分有一项有限的一致上界。扭转元 $w$ 与 $H_j$ 交换。对 $n,n'\in\mathcal N_{<l}$，把两个输入左移后，第 $l+1$ 层平均乘上相位
+要求核联合可测。对每个层数 $l$，要求原核的模对上段测度的积分有一个对两输入一致的有限上界。扭转元 $w$ 与 $H_j$ 交换。若 $n,n'\in\mathcal N_{<l}$，将两个输入分别左移后，第 $l+1$ 层平均乘上相位
 
 $$
 \psi\left(g_{\rm lev}^{-1}
@@ -192,7 +192,7 @@ $$
 
 尺度的各层 $B_j$ 都紧。定一个有限常数 $\Lambda\ge2$，要求层基参数 $m\le9n$，Plancherel 常数至少为 $1$。层单位、基矩阵、斜共轭坐标使用的归一化常数、盒内的群元和球内向量都须落在大小 $1$ 的相应集合。大小为 $j$ 的单位的模函数至多 $\Lambda^j$，$B_j$ 的体积至多 $\Lambda^{j+1}$。对双曲平面数在 $[m,m+\varrho]$ 内的纯双曲空间，零二次曲面截到大小 $j$ 的测度至多 $\Lambda^{99n(j+1)}$。 [Lean 源码 · 紧性、模函数、体积和曲面质量条件](/?file=src%2FNew%2FRealPlace%2FLevelGauge.lean&view=source&end=295#L280)
 
-还有一项用于比较核的条件。固定盒内点 $x$、位移 $y$ 和约束矩阵 $v$。令 $W$ 为满足 $vw=0$，且 $w$ 经归一块嵌入后在 $x,xy$ 两份坐标中成对接近的向量集。要求有一个可测非负函数 $\phi(u)$ 同时控制两种量。第一种是 $\{\langle u,w\rangle:w\in W\}$ 的体积倒数。第二种是下列全体标量 $c$ 的体积。对每个 $w\in W$，可找两对接近向量 $z,z'$，使
+固定盒内点 $x$、位置 $y$、有 $\varrho$ 行的约束矩阵 $v$。令 $W$ 为满足 $vw=0$，且经正交归一块嵌入后在 $x,xy$ 的两份局部坐标中构成接近对的向量集。要求有一个可测非负函数 $\phi(u)$ 同时控制两种量。第一种是 $\{\langle u,w\rangle:w\in W\}$ 的体积倒数。第二种是满足下述条件的全体标量 $c$ 的体积。对每个 $w\in W$，存在两对接近向量 $z,z'$，使
 
 $$
 \langle cu,w\rangle

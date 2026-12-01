@@ -10,7 +10,7 @@
 
 ### L21 Data.unfoldStage
 
-对 $0\le k\le2\varrho+2$ 定义第 $k$ 级函数。级数为零时，用初始列坐标形成有理 Bessel 子群上的 Poincaré 级数。后继级以 $\operatorname{unfoldStage}(k)$ 为原函数，使用该步的秩扭转特征标和 datum，再在 $(\xi_k,y_k)$ 上作单步展开。 [Lean 源码 · 按阶段递归定义](/?file=src%2FNew%2FSeesaw%2FUnfoldingStages.lean&view=source&end=24#L18)
+对 $0\le k\le2\varrho+2$ 定义第 $k$ 层函数。$k=0$ 时，用初始列坐标形成有理 Bessel 子群上的 Poincaré 级数。对后继层，以 $\operatorname{unfoldStage}(k)$ 为原函数，使用本步的秩扭转特征标和数据，在 $(\xi_k,y_k)$ 处作单步展开。 [Lean 源码 · 按阶段递归定义](/?file=src%2FNew%2FSeesaw%2FUnfoldingStages.lean&view=source&end=24#L18)
 
 ### L26 Data.unfoldStage_update
 

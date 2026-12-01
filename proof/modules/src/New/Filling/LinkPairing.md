@@ -94,7 +94,7 @@ $$
 
 ### L193 Filling.minorNorm_sq_le_linkDiscSq_mul
 
-令 $y$ 的 $r$ 列在链接 $\Lambda_\gamma$ 中，且 $Ly$ 满列秩。假设 $w$ 有整提升，并满足 $L_fw=(Ly)_f v$，其中 $v$ 有限位可逆。设 $\Omega_\gamma=\prod_v|\Phi_v(\mathfrak g(\gamma))|$，$B_\gamma=\max(\Omega_\gamma,N^f D)$。还假设当 $i=0$ 时有 $\dim(\Lambda_\gamma\cap\ker L)+r=\dim\Lambda_\gamma$。要证 $r\le1+(j-o)_+$，并对 $x'=x$（当 $j=n$ 且 $i=0$）或 $x'=1$（其余情形）得到
+设 $\gamma$ 是相容约化类的一个项，且固定向量的素数范数积至少为 $x$。令 $y$ 的 $r$ 列在链接 $\Lambda_\gamma$ 中，且 $Ly$ 满列秩。假设 $w$ 有整提升，并满足 $L_fw=(Ly)_f v$，其中 $v$ 有限位可逆。设 $\Omega_\gamma=\prod_v|\Phi_v(\mathfrak g(\gamma))|$，$B_\gamma=\max(\Omega_\gamma,N^f D)$。还假设当 $i=0$ 时有 $\dim(\Lambda_\gamma\cap\ker L)+r=\dim\Lambda_\gamma$。要证 $r\le1+(j-o)_+$，并对 $x'=x$（当 $j=n$ 且 $i=0$）或 $x'=1$（其余情形）得到
 
 $$
 (x' D)^2\le \Delta(y,v)B_\gamma^2.
@@ -107,7 +107,7 @@ $$
 L\epsilon=N\begin{pmatrix}1&-\bar u\\-u&1\end{pmatrix}.
 $$
 
-低层有 $u\bar u=1$，故 $L\epsilon$ 的秩为 $1$。因为 $Q$ 正定，$\epsilon$ 的秩等于 $\epsilon^*Q\epsilon$ 的秩，所以 $\operatorname{rank}(Ly)\le1$。最高层时 $\mathfrak g\ne0$，$L\epsilon$ 可逆，$L$ 在链接上的秩为 $2$。当最高层且 $i=0$，维数假设使 $r=2$。 [Lean 源码 · 构造测试列并算出末坐标配对矩阵](/?file=src%2FNew%2FFilling%2FLinkPairing.lean&view=source&end=215#L193) · [Lean 源码 · 用非零子式和列数检查末坐标的秩](/?file=src%2FNew%2FFilling%2FLinkPairing.lean&view=source&end=229#L216)
+低层有 $u\bar u=1$，故 $L\epsilon$ 的秩为 $1$。因为 $Q$ 正定，$\epsilon$ 的秩等于 $\epsilon^*Q\epsilon=L\epsilon$ 的秩。所以 $Ly=\epsilon^*Qy$ 的秩至多为 $1$。最高层时 $\mathfrak g\ne0$，$L\epsilon$ 可逆，故 $L$ 在链接上的秩为 $2$。当最高层且 $i=0$，维数假设和秩–零化度公式给出 $r=2$。 [Lean 源码 · 构造测试列并算出末坐标配对矩阵](/?file=src%2FNew%2FFilling%2FLinkPairing.lean&view=source&end=215#L193) · [Lean 源码 · 用非零子式和列数检查末坐标的秩](/?file=src%2FNew%2FFilling%2FLinkPairing.lean&view=source&end=229#L216)
 
 在 $Ly$ 选一个非零的 $r$ 行子式，对应选 $\epsilon$ 的列 $\epsilon_J$。则 $(\epsilon_J)^*Qy$ 可逆，有限位加上 $v$ 后的同一子式仍有非零行列式。由整提升，这个阿代尔矩阵是整的，故行列式指数至少为 $1$。若 $j=n$ 且 $i=0$，它正是整提升与 $z,Kz$ 的两行配对，提升与各向同性框架正交。约化相容且固定向量的素数范数积至少 $x$，所以对应的行列式指数至少为 $x$。对 $\epsilon_J,y$ 用 Gram 行列式不等式，得到
 

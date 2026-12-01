@@ -12,7 +12,7 @@
 
 ### L31 conj_monomial_mem_blockParahoric
 
-设 $g\in P_d$，全部对角条目属于集合 $S$。令 $h=P_\sigma D_t$。共轭矩阵的 $(a,b)$ 项为 $t_a^{-1}g_{\sigma(a),\sigma(b)}t_b$。若中间条目非零，块条件给它的整数对数赋值至多 $-[d(\sigma b)<d(\sigma a)]$。题设关于 $t_a,t_b$ 的不等式，使加上 $\log v(t_b)-\log v(t_a)$ 后至多 $-[c(b)<c(a)]$。零条目直接满足目标条件。共轭行列式不变，故得整可逆性。对角条目只被置换，仍属于 $S$。于是 $h^{-1}gh\in P_c$ 且对角满足原条件。 [Lean 源码 · 量化共轭后每个条目的整数赋值](/?file=src%2FLib%2FLocalGL%2FIwahori%2FIwahoriInjective.lean&view=source&end=37#L28)
+设 $g\in P_d$，其各对角元在 $S$ 内。令 $h=P_\sigma D_t$。共轭矩阵的 $(a,b)$ 项为 $t_a^{-1}g_{\sigma(a),\sigma(b)}t_b$。对非零的中间条目，$P_d$ 条件把对数赋值界定为至多 $-[d(\sigma b)<d(\sigma a)]$。假设 $\log v(t_b)+[c(b)<c(a)]\le\log v(t_a)+[d(\sigma b)<d(\sigma a)]$，所以共轭后该项的对数赋值至多 $-[c(b)<c(a)]$。零项自动满足相应赋值条件。行列式在共轭下不变，仍为单位，因此矩阵在整数环上可逆。对角元只被置换，故仍在 $S$，于是 $h^{-1}gh\in P_c$ 且满足指定的对角条件。 [Lean 源码 · 量化共轭后每个条目的整数赋值](/?file=src%2FLib%2FLocalGL%2FIwahori%2FIwahoriInjective.lean&view=source&end=37#L28)
 
 ### L40 transvectionGL_apply_permGL_inv
 
@@ -57,7 +57,7 @@ $$
 
 给每个坐标分割点 $a$ 定义 $s_a$，其第 $i$ 坐标在 $i\ge a$ 时为 $\varpi^{-1}$，否则为 $1$。这些对角都占优，乘积 $t=\prod_a s_a$ 的第 $i$ 项赋值为 $\exp(i+1)$，故严格占优。由于 $U_t$ 对占优对角保持乘法，逐个证明 $U_{s_a}$ 注入即可。 [Lean 源码 · 构造占优阶梯并计算乘积的严格赋值](/?file=src%2FLib%2FLocalGL%2FIwahori%2FIwahoriInjective.lean&view=source&end=91#L83)
 
-设 $x$ 被 $I$ 固定且 $U_{s_a}x=0$。令 $n=P_{\mathrm{cyc}(a)^{-1}}D_{s_a}$，其中 $\mathrm{cyc}(a)$ 是在分割点作循环移位的置换。对 $k\in I$，将 $n^{-1}kn$ 的非零条目代入单项式共轭判据，得到仍在 $I$。所以 $z=\rho(n)x$ 也被 $I$ 固定。以 $\sigma=\mathrm{cyc}(a)^{-1}$ 为起点，有 $P_I\rho(P_{\sigma^{-1}})z=P_I\rho(D_{s_a})x=0$。 [Lean 源码 · 用循环置换和赋值验证新向量仍固定](/?file=src%2FLib%2FLocalGL%2FIwahori%2FIwahoriInjective.lean&view=source&end=98#L91)
+设 $x$ 被 $I$ 固定且 $U_{s_a}x=0$。令 $n=P_{\mathrm{cyc}(a)^{-1}}D_{s_a}$，其中逆循环置换把前 $a$ 个指标移到末尾，并保持两块的内部次序。对 $k\in I$，共轭 $n^{-1}kn$ 在同一块内保持三角和单位对角条件。跨块时，下三角项移到上三角并乘 $\varpi^{-1}$，仍整；上三角项移到下三角并乘 $\varpi$，落在极大理想，故 $n^{-1}kn\in I$。所以 $z=\rho(n)x$ 也被 $I$ 固定。取 $\sigma=\mathrm{cyc}(a)^{-1}$，有 $P_I\rho(P_{\sigma^{-1}})z=P_I\rho(D_{s_a})x=0$。 [Lean 源码 · 用循环置换和赋值验证新向量仍固定](/?file=src%2FLib%2FLocalGL%2FIwahori%2FIwahoriInjective.lean&view=source&end=98#L91)
 
 若某个 $\sigma$ 满足该平均为零，且 $\sigma$ 在相邻 $i<j$ 有逆序，令 $z'=\rho(P_{\sigma^{-1}})z$。整的 $U_{ji}$ 固定 $z'$，因为共轭后的矩阵单位在上三角。单位对角矩阵正规化 $I$，故其作用移过 $P_I$ 后仍为零。在二次关系中取 $\phi=P_I$、$C=0$，由 $P_Iz'=0$ 得 $P_I\rho(P_{(i\,j)})z'=0$。这正把零平均条件传到 $\sigma(i\,j)$。逐步交换逆序可令 $\sigma$ 为恒等，得到 $0=P_Iz=z$。$\rho(n)$ 可逆，故 $x=0$。 [相邻交换的排序引理](/proof/notes?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FCommonEigenvectors.lean#l88-exists_antitone_of_swap) · [Lean 源码 · 以二次关系逐个去掉排列的逆序](/?file=src%2FLib%2FLocalGL%2FIwahori%2FIwahoriInjective.lean&view=source&end=101#L96)
 

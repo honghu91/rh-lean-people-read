@@ -98,7 +98,7 @@ $$
 
 ### L171 exists_partner_kernel
 
-在每个右 $\mathrm{GL}_b(R)$ 轨道选一个代表。令 $d$ 在代表处为 $|\mathrm{GL}_b(R)|$，其余为零。若 $\delta_\chi(x,y)\ne0$，则 $y$ 有左逆，故该轨道的右作用自由。于是 $d(yq)$ 的群平均为 $1$，且每个非零 $d(y)\delta_\chi(x,y)$ 等于某个 $\chi(\det k)$，为单位根。
+设有限交换环满足源码中的 `IsValuationPair` 条件。在每个右 $\mathrm{GL}_b(R)$ 轨道选一个代表。令 $d$ 在代表处为 $|\mathrm{GL}_b(R)|$，其余为零。若 $\delta_\chi(x,y)\ne0$，则 $y$ 有左逆，故该轨道上的右作用自由。于是 $d(yq)$ 的群平均为 $1$，且每个非零 $d(y)\delta_\chi(x,y)$ 等于某个 $\chi(\det k)$，为单位根。
 
 对配对的 $x=x_k,y=y_k$，设 $sy=I$。将 $s$ 与 $x$ 叠成方阵，右乘 $k$ 后得到对角为单位的块三角矩阵，故叠成的方阵可逆。如果 $y$ 的第一个行块有左逆，$s$ 可只使用第一块坐标。查看叠成方阵的逆在另一坐标块上的乘积等式，即得 $x$ 的第二列块有左逆。第二行块的情形交换两块即可。[Lean 源码 · 轨道平均与互补块左逆](/?file=src%2FNew%2FExchange%2FSquareLawFourier.lean&view=source&end=188#L168)
 

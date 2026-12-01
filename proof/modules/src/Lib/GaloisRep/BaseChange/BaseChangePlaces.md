@@ -2,7 +2,7 @@
 
 ### L20 isCMField_of_forall_exists_conj
 
-$L$ 含全虚域 $E$，由 isTotallyComplex_of_algebra 知 $L$ 也全虚。设 $K$ 为 $L$ 的最大实子域。对 $x\in L$ 取题给的 $y$，则对每个复嵌入 $\phi$ 都有 $\phi(xy)=|\phi(x)|^2$，所以 $xy\in K$。对任一无穷处 $v$ 便有 $v(xy)=v(x)^2$。因此若两个无穷处限制到 $K$ 后相等，它们在每个 $x$ 上的值平方相等，值非负使两处相等。无穷处限制又满射（comap_surjective），所以两域的无穷处数相等。由 sum_mult_eq，$L$ 的每处计重数二，$K$ 的每处计重数一，故 $[L:\mathbb Q]=2[K:\mathbb Q]$。由塔公式得 $[L:K]=2$，即 $L$ 是 CM 域。 [Lean 源码](/?file=src%2FLib%2FGaloisRep%2FBaseChange%2FBaseChangePlaces.lean&view=source&end=27#L20)
+设数域 $L$ 含全虚域 $E$，且对每个 $x\in L$ 存在 $y\in L$，使每个复嵌入 $\phi$ 都满足 $\phi(y)=\overline{\phi(x)}$。于是 $L$ 也全虚。设 $K$ 为其最大实子域，则 $\phi(xy)=|\phi(x)|^2$，所以 $xy\in K$。对应的无穷绝对值满足 $v(xy)=v(x)^2$。若两个无穷位限制到 $K$ 后相等，这个等式及非负性使它们在每个 $x$ 上取值相等，因此限制在无穷位集合上单射。无穷位限制也满射，所以两域的无穷位数相同。$L$ 的每处计重数二，$K$ 的每处计重数一，故 $[L:\mathbb Q]=2[K:\mathbb Q]$。塔公式给出 $[L:K]=2$，于是 $L$ 为 CM 域。 [Lean 源码](/?file=src%2FLib%2FGaloisRep%2FBaseChange%2FBaseChangePlaces.lean&view=source&end=27#L20)
 
 ### L31 类型类实例 L31
 
@@ -10,9 +10,9 @@ $L$ 含全虚域 $E$，由 isTotallyComplex_of_algebra 知 $L$ 也全虚。设 $
 
 ### L37 adjoinRoot_cm_presentation
 
-令 $L=E[X]/(P)$，$\theta$ 为 $X$ 的类，$j$ 为 $E$ 到其有限阿代尔的映射。对每个 $\phi:L\to\mathbb C$，$\phi(\theta)$ 是按 $\phi|_E$ 变系数后 $P$ 的根，故 $r\bar r=\nu$。若 $r\ne0$ 则 $\nu/r=\bar r$，若 $r=0$ 则两边也都是零。于是对任意 $q\in E[X]$，把其系数取共轭后在 $\nu/\theta$ 处求值，所得在每个 $\phi$ 下都为 $\phi(q(\theta))$ 的共轭（系数用 map_star_complex）。应用 isCMField_of_forall_exists_conj。此后用复嵌入与共轭的相容性及 canonicalEmbedding_injective 得 $\theta\bar\theta=\nu$。
+设 $P$ 为 CM 域 $E$ 上首一不可约多项式，每个复嵌入下的根 $r$ 都满足 $r\bar r=\nu\in\mathbb Q$。令 $L=E[X]/(P)$，$\theta$ 为 $X$ 的类，$j$ 为 $E$ 到其有限阿代尔的嵌入。对每个 $\phi:L\to\mathbb C$，$r=\phi(\theta)$ 是按 $\phi|_E$ 变系数后 $P$ 的根。若 $r\ne0$，则 $\nu/r=\bar r$。若 $r=0$，则 $\nu=0$，按除零时取零的约定同样成立。对任意 $q\in E[X]$，把系数取共轭后在 $\nu/\theta$ 处求值，所得在每个 $\phi$ 下是 $\phi(q(\theta))$ 的共轭。因此可用 CM 域判据。此后复嵌入与共轭相容，而嵌入单射，故 $\theta\bar\theta=\nu$。 [存在共同复共轭的 CM 域判据](/proof/notes?file=src%2FLib%2FGaloisRep%2FBaseChange%2FBaseChangePlaces.lean#l20-iscmfield_of_forall_exists_conj)
  
-首一多项式的幂基经 adeleBasis 给出有限阿代尔上的幂基，故在 $\theta$ 求值满射。设 $M$ 为此幂基生成元的首一关系多项式。IsAdjoinRootMonic.mem_ker_map 给出求值为零恰当且仅当被 $M$ 整除。对 $E[X]$ 的多项式，展开求值的各项，与先取 $L$ 中的类再嵌入有限阿代尔相同。因此 $P.map\,j$ 在 $\theta$ 处为零，$M$ 整除它。两者都是首一的，次数同为幂基长度，故 $M=P.map\,j$。若 $c$ 表示 $\bar\theta$，则 $c.map\,j$ 在 $\theta$ 的值是 $\bar\theta$。对有限阿代尔系数的 $q$ 按加法与单项式归纳，利用系数映射与共轭相容（adeleMap_star），得到先共轭系数、再以 $c.map\,j$ 代入的求值为 $\overline{\varepsilon(q)}$。用题给的 $\varepsilon,j$ 等式识别这些映射。 [Lean 源码](/?file=src%2FLib%2FGaloisRep%2FBaseChange%2FBaseChangePlaces.lean&view=source&end=52#L37)
+$P$ 的幂基传到有限阿代尔上仍为幂基，故在 $\theta$ 求值满射。设 $M$ 是这个幂基的首一关系多项式，求值为零当且仅当被 $M$ 整除。对 $E[X]$ 的多项式，展开求值可知先取 $L$ 中的类再嵌入有限阿代尔，与先映系数再求值相同。故 $P.map\,j$ 在 $\theta$ 处为零，$M$ 整除它。两者均首一，且次数同为幂基长度，所以 $M=P.map\,j$。若 $c$ 代表 $\bar\theta$，则 $c.map\,j$ 在 $\theta$ 处求值为 $\bar\theta$。对有限阿代尔系数的 $q$ 按加法及单项式归纳，利用共轭与系数映射相容，得先共轭系数再以 $c.map\,j$ 代入的求值为 $\overline{\varepsilon(q)}$。这里 $\varepsilon$ 就是题设的求值映射。 [有限阿代尔上的基](/proof/notes?file=src%2FLib%2FAdelic%2FAdeles%2FIdeleHilbert90.lean#l145-adelebasis) · [阿代尔映射与共轭相容](/proof/notes?file=src%2FLib%2FAdelic%2FAdeles%2FIdeleHilbert90.lean#l104-adelemap_star) · [Lean 源码](/?file=src%2FLib%2FGaloisRep%2FBaseChange%2FBaseChangePlaces.lean&view=source&end=52#L37)
 
 ### L60 IsStep
 
@@ -40,7 +40,7 @@ IsMatched 要求 $\mu$ 在从 $w$ 处嵌入的全部局部乘法群元素上取�
 
 ### L97 baseChangeGf
 
-对矩阵逐项应用 $E$ 到 $E'$ 的有限阿代尔映射。它与复共轭相容（adeleMap_star），故 U.map 将酉关系及群结构一起传到目标，得到 baseChangeGf。 [Lean 源码](/?file=src%2FLib%2FGaloisRep%2FBaseChange%2FBaseChangePlaces.lean&view=source&end=98#L97)
+逐项对矩阵应用 $E$ 到 $E'$ 的有限阿代尔映射。该映射与复共轭相容，故保留共轭转置和酉关系，给出群同态 baseChangeGf。 [阿代尔映射与共轭相容](/proof/notes?file=src%2FLib%2FAdelic%2FAdeles%2FIdeleHilbert90.lean#l104-adelemap_star) · [Lean 源码](/?file=src%2FLib%2FGaloisRep%2FBaseChange%2FBaseChangePlaces.lean&view=source&end=98#L97)
 
 ### L101 galoisGf
 
@@ -56,7 +56,7 @@ placesAbove 先将 $S$ 加上复共轭的有限处，再沿 $E'$ 的有限处到
 
 ### L119 IsMatchingPairAbove
 
-将 IsMatchingPair 用于 $\sigma$ 诱导且与共轭相容的阿代尔映射、次数 $[E':E]$、所取上方有限处集合的指示幂等元、$\mu\circ\operatorname{Nm}$ 的核和 baseChangeGf。 [Lean 源码](/?file=src%2FLib%2FGaloisRep%2FBaseChange%2FBaseChangePlaces.lean&view=source&end=120#L119)
+将 IsMatchingPair 用于 $\sigma$ 诱导且与共轭相容的阿代尔映射、次数 $[E':E]$、上方位点集合的指示幂等元、$\mu\circ\operatorname{Nm}$ 的核及基变换映射 baseChangeGf。 [匹配对的定义](/proof/notes?file=src%2FLib%2FGaloisRep%2FBaseChange%2FOrbitClassSum.lean#l39-ismatchingpair) · [Lean 源码](/?file=src%2FLib%2FGaloisRep%2FBaseChange%2FBaseChangePlaces.lean&view=source&end=120#L119)
 
 ### L122 continuous_baseChangeGf
 
@@ -76,7 +76,7 @@ placesAbove 先将 $S$ 加上复共轭的有限处，再沿 $E'$ 的有限处到
 
 ### L135 locMap_mem_Kw
 
-mem_intGL 将条件展开为矩阵及其逆逐项属于相应整数环。局部域映射保持取逆（map_inv），且 v.mem_integer_iff 给出元素的整性在该映射前后等价。逐项应用此等价即可。 [Lean 源码](/?file=src%2FLib%2FGaloisRep%2FBaseChange%2FBaseChangePlaces.lean&view=source&end=136#L135)
+整数矩阵单位群的条件是矩阵和逆矩阵都逐项整。局部域映射与取逆相容，且拉回赋值与原赋值等价，故逐项整性在映射前后等价。 [整数矩阵单位群的成员判据](/proof/notes?file=src%2FLib%2FGeneral%2FGroups%2FValuationPair.lean#l147-mem_intgl) · [Lean 源码](/?file=src%2FLib%2FGaloisRep%2FBaseChange%2FBaseChangePlaces.lean&view=source&end=136#L135)
 
 ### L138 baseChangeGf_mem_Kf
 

@@ -53,7 +53,7 @@ $$
 
 ### L108 Filling.energy_le_of_level_pairs
 
-设稳定项集 $T$ 的每个项都有同一层 $j$，并已知保留链接集 $R$ 的截断链接能量至多 $w\nu^2$。设所有参与的剩余矩阵都具有固定向量范数积至少 $X$。用 $C$ 表示误差容量，满足 $D_1\le C$，正常形零项出现时 $\tau^{20}D_1\le C$，最高层有遗漏链接时 $\tau^{12}D/X^k\le C$。以下证明总截断能量至多 $w+C/(b^{30}4^{n-j})$。 [Lean 源码 · 层、范数积及误差容量的前提](/?file=src%2FNew%2FFilling%2FCrudeEnergy.lean&view=source&end=111#L94)
+设稳定项集 $T$ 的每个项都有同一层 $j$，且保留链接集 $R$ 的截断链接能量至多 $w\nu^2$。所有参与的剩余矩阵都具有固定向量范数积至少 $X$，其中 $X\ge1$。用 $C$ 表示误差容量，满足 $D_1\le C$，零级正常形出现时 $\tau^{20}D_1\le C$，最高层有遗漏链接时 $\tau^{12}D/X^k\le C$。以下证明总截断能量至多 $w+C/(b^{30}4^{n-j})$。 [Lean 源码 · 层、范数积及误差容量的前提](/?file=src%2FNew%2FFilling%2FCrudeEnergy.lean&view=source&end=111#L94)
 
 将每个类和剩余矩阵的振幅绝对收敛地按链接重编。把范数的平方界为各链接范数两两相乘的和。对角线上保留链接的部分已经由 $w\nu^2$ 控制。其余配对，用每个链接振幅的上界，展开成同一 $(c,s,c')$ 内相容且在框架固定双陪集中的近项代表对 $(\gamma,\gamma')$。每对代表的剩余矩阵与链接都由它们自身决定，因此可将这些非负项扩大到全部同类代表对求和。 [引用引理 · 链接振幅由近项代表的大小量控制](/proof/notes?file=src%2FNew%2FFilling%2FBlockBound.lean#l368-fillingenorm_amplitudesum_le_classsize) · [Lean 源码 · 展开同链接主项与剩余配对](/?file=src%2FNew%2FFilling%2FCrudeEnergy.lean&view=source&end=129#L112)
 

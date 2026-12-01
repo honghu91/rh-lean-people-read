@@ -1,6 +1,6 @@
 # 开胞腔坐标的 Jacobian、单射性与邻域界
 
-写 $n=o+1$、$k=\dim X_0$、$r=k+2o+1$。令 $F=(e_0,\ldots,e_{o-1},z)$，$F'=(e_0^*,\ldots,e_{o-1}^*,x_{k_0})$，$W'$ 为 $X_0$ 中与指定向量 $x_{k_0}$ 正交的部分。框架截面记为 $\gamma_Z$，并写 $\mathfrak g(Z)=|\det Z|^2\delta(Z)$，其中 $\delta(Z)=1-|(Z^{-1})_{oo}|^2$。 [数学证明 · 截面的显式矩阵和胞腔条件](/proof/notes?file=src%2FNew%2FRealPlace%2FGramSectionBounds.lean)
+写 $n=o+1$、$k=\dim X_0$、$r=k+2o+1$。令 $F=(e_0,\ldots,e_{o-1},z)$，$F'=(e_0^*,\ldots,e_{o-1}^*,x_{k_0})$，$W'$ 为 $X_0$ 中与指定向量 $x_{k_0}$ 正交的部分。框架截面记作 $\gamma_Z$。当 $Z$ 可逆时，判别量写成 $\mathfrak g(Z)=|\det Z|^2\delta(Z)$，其中 $\delta(Z)=1-|(Z^{-1})_{oo}|^2$。 [数学证明 · 截面的显式矩阵和胞腔条件](/proof/notes?file=src%2FNew%2FRealPlace%2FGramSectionBounds.lean)
 
 ### L15 openCellChart
 
@@ -70,7 +70,7 @@ $$
 
 由于 $K-I$ 的像在 $F$，有 $K^*\ell(R)K=\ell(R)$。而 $\ell(L)$ 消灭 $F$，所以 $(\gamma_Z K)^*\ell(L)(\gamma_Z K)$ 只保留原先在 $F'\oplus W'$ 上的块，并将它搬到 $F\oplus W'$ 上。 [数学证明 · 截面在原框架和补框架上的作用](/proof/notes?file=src%2FNew%2FRealPlace%2FGramSectionBounds.lean#l48-sectionmatrix) · [Lean 源码 · 选换基 $K$ 并移开两侧稳定子的切向块](/?file=src%2FNew%2FRealPlace%2FCellNeighbourhood.lean&view=source&end=95#L71)
 
-用 $\mathrm{chartCoords}$ 读取变换后的切向矩阵，先读混合块 $(F')^*(\,\cdot\,)F$。两个稳定子都不贡献该块。由 $F^*J_1\gamma_Z F=Z$ 求导，截面一项的该块为
+用 $\mathrm{chartCoords}$ 读取变换后的切向矩阵，先取混合块 $(F')^*(\,\cdot\,)F$。两个稳定子都不贡献此块。对截面部分，块公式给出 $KF=FZ^{-1}\Delta$ 及 $\gamma_Z KF'=F(Z^*)^{-1}\Delta$。因此只需在两侧乘相应系数，并对 $F^*J_1\gamma_Z F=Z$ 求导，得到
 
 $$
 (F')^*K^*\gamma_Z^*J_1(d\gamma_Z)K F
@@ -81,7 +81,7 @@ $$
 
 设 $a=|\det(Z^{-1}\Delta)|=\mathfrak g(Z)^{-1/2}$。混合块上，左、右分别乘以 $\Delta Z^{-1}$、$Z^{-1}\Delta$。在复 $n$ 阶矩阵空间上，这个复线性变换的实行列式绝对值为 $a^{4n}$。在两个稳定子块上，幺幂混合参量只右乘酉矩阵，中心参数只加上依赖混合参量的线性项，故这两部分的行列式模为一。剩下的左侧 Cayley 列和右侧完整 Cayley 导数分别给出 $\mathrm{cayleyDensity}(1,(\theta,0))$ 和 $\mathrm{cayleyDensity}(1,\eta)$，前者用指定列坐标的等价来理解。 [引用引理 · Cayley 列切向 Jacobian](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FHaar%2FHaarColumnChart.lean#l45-abs_det_logderivu_col_eq_cayleydensity) · [引用引理 · 完整 Cayley 切向 Jacobian](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FHaar%2FCompactDualMeasure.lean#l128-abs_det_logderivu_cayleychart) · [Lean 源码 · 分离两个 Cayley 密度和混合块行列式](/?file=src%2FNew%2FRealPlace%2FCellNeighbourhood.lean&view=source&end=104#L96)
 
-最后换基 $S\mapsto(RK)^*S(RK)$ 在反 Hermitian 矩阵空间上有实 Jacobian $|\det(RK)|^{2r}=a^{2r}$，因为 $R$ 是酉元。除去换基的 Jacobian，混合块剩下 $a^{4n-2r}=a^{-2(k-1)}=\mathfrak g(Z)^{k-1}$。于是原坐标图的 Jacobian 正是判别量的 $k-1$ 次幂乘两个 Cayley 密度。 [引用引理 · 反 Hermitian 空间的合同变换 Jacobian](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FHaar%2FLogDerivative.lean#l39-abs_det_skew_congruence) · [Lean 源码 · 消去换基行列式并化简判别量的幂](/?file=src%2FNew%2FRealPlace%2FCellNeighbourhood.lean&view=source&end=104#L89)
+末了，合同变换 $S\mapsto(RK)^*S(RK)$ 在反 Hermitian 矩阵空间上的实 Jacobian 为 $|\det(RK)|^{2r}=a^{2r}$。这里 $R$ 保持非退化 Hermitian 形式，故 $|\det R|=1$，而 $K$ 的行列式模由首个对角块给出。除去合同变换的 Jacobian，混合块剩下 $a^{4n-2r}=a^{-2(k-1)}=\mathfrak g(Z)^{k-1}$。因此原坐标图的 Jacobian 是判别量的 $k-1$ 次幂乘两个 Cayley 密度。 [引用引理 · 反 Hermitian 空间的合同变换 Jacobian](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FHaar%2FLogDerivative.lean#l39-abs_det_skew_congruence) · [Lean 源码 · 消去换基行列式并化简判别量的幂](/?file=src%2FNew%2FRealPlace%2FCellNeighbourhood.lean&view=source&end=104#L89)
 
 [Lean 源码](/?file=src%2FNew%2FRealPlace%2FCellNeighbourhood.lean&view=source&end=114#L67)
 
@@ -93,11 +93,11 @@ $$
 gFZ^{-1}\Delta-FY\Delta=u(q)h_\theta F',
 $$
 
-其中 $Y=Y(Z,Z^*)$。右边的前 $o$ 列是 $u(q)e_a^*$，因为 $h_\theta$ 固定这些列。从它们的 $X_0$ 部分读出幺幂的混合参数，再从首部行的反 Hermitian 部分读出中心参数，故 $q$ 已定。消去 $u(q)$，最后一列给出 $h_\theta x_{k_0}$。Cayley 列的单射性确定 $\theta$。于是可从 $g$ 解出整个右稳定子 $u(q')h_\eta$。其 $X_0$ 到 $X_0$ 的块是 $h_\eta$，由完整 Cayley 图的单射性恢复 $\eta$，最后再恢复 $q'$。故所有参数都由 $g$ 决定。 [引用引理 · 指定 Cayley 列确定其参数](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FHaar%2FHaarColumnChart.lean#l34-cayleychart_col_injective) · [Lean 源码 · 从框架恢复左参数，再消去左因子恢复右参数](/?file=src%2FNew%2FRealPlace%2FCellNeighbourhood.lean&view=source&end=131#L116)
+其中 $Y=Y(Z,Z^*)$。右侧的前 $o$ 列为 $u(q)e_a^*$，因为 $h_\theta$ 固定这些列。从它们的 $X_0$ 部分读出幺幂的混合参数，再从各向同性行块的反 Hermitian 部分读出中心参数，于是 $q$ 确定。消去 $u(q)$，最后一列就是 $h_\theta x_{k_0}$。由 Cayley 列的单射性恢复 $\theta$，再从 $g$ 解出右稳定子 $u(q')h_\eta$。它的 $X_0$ 到 $X_0$ 的块为 $h_\eta$，从完整 Cayley 图的单射性恢复 $\eta$。消去 $h_\eta$ 后，用幺幂元作用在对偶列上的值恢复 $q'$。全部坐标都由 $g$ 唯一确定。 [完整 Cayley 图的单射性](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FHaar%2FCompactDualMeasure.lean#l86-cayleychart_injon) · [引用引理 · 指定 Cayley 列确定其参数](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FHaar%2FHaarColumnChart.lean#l34-cayleychart_col_injective) · [Lean 源码 · 从框架恢复左参数，再消去左因子恢复右参数](/?file=src%2FNew%2FRealPlace%2FCellNeighbourhood.lean&view=source&end=131#L116)
 
 ### L138 mem_openCell_and_bounds_of_near
 
-设 $M\ge8n$，$\mathfrak g(Z)\ge M^{-1}$，各 $|Z_{ab}|\le M^2$。令 $P\ge M^{9n}$，且 $\|Z'-Z\|<P^{-6}$。在 $Z$ 的单位球内，各矩阵元素至多 $M^3$。前 $\ell$ 阶主块的算子范数至多 $\ell^2 M^3\le M^5$，故任一前导子式的模至多 $M^{5n}$。对全纯多项式 $D_\ell^2$ 应用有界全纯函数的局部 Lipschitz 估计，得
+设 $M\ge8n$，$\mathfrak g(Z)\ge M^{-1}$，且各项满足 $|Z_{ab}|\le M^2$。令 $P\ge M^{9n}$，且 $\|Z'-Z\|<P^{-6}$。在 $Z$ 的开单位球内，逐项变化小于一，故各矩阵元素的模至多为 $M^3$。任意 $\ell$ 阶子块的算子范数至多 $\ell^2 M^3\le M^5$，其行列式的模至多 $M^{5\ell}\le M^{5n}$。将全纯函数的局部 Lipschitz 估计用于前导子式的平方 $D_\ell^2$，再用反三角不等式，得到
 
 $$
 \left||D_\ell(Z')|^2-|D_\ell(Z)|^2\right|

@@ -46,7 +46,7 @@ Heisenberg 因子的模为 $1$，所以 $|U(y)v(x)|=|v(x-y)|$。置 $w=x-y$，�
 
 ### L60 weightedNorm_integral_le
 
-设算子值积分中的 $F(t)$ 是 Fock 向量。当 $F$ Bochner 可积，连续点值给出 $(\int F\,d\nu)(y)=\int F(t)(y)\,d\nu(t)$。用积分三角不等式，乘 $(1+\|y\|_\infty)^N$，再由 Tonelli 交换非负积分，得到
+设 $F(t)$ 取值于 Fock 空间，测度 $\nu$ 为 σ 有限。若 $F$ Bochner 可积，由连续点值有 $(\int F\,d\nu)(y)=\int F(t)(y)\,d\nu(t)$。用积分三角不等式，乘 $(1+\|y\|_\infty)^N$，再用 Tonelli 交换非负积分，得到
 
 $$
 M_N\!\left(\int F\,d\nu\right)\le\int M_N(F(t))\,d\nu(t).

@@ -54,7 +54,7 @@ $$
 
 ### L153 Space.inner_formRep
 
-有限群表示在两个形式上都是同一个右平移。由 L148，把第一向量的平移移到第二向量成为逆平移，正好消去第二向量原有的平移。故内积保持。 [Lean 源码 · 同时右平移两形式时消去两个逆因子](/?file=src%2FLib%2FAdelic%2FCuspForms%2FPetersson.lean&view=source&end=154#L153)
+有限阿代尔群在两个形式上都通过同一个右平移作用。由 L148，把第一向量的平移移到第二向量时取逆，正好消去第二向量原有的平移，故内积保持。 [Lean 源码 · 同时右平移两形式时消去两个逆因子](/?file=src%2FLib%2FAdelic%2FCuspForms%2FPetersson.lean&view=source&end=154#L153)
 
 ### L156 Space.conj_petersson
 

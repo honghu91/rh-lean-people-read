@@ -65,7 +65,7 @@ $$
 =\operatorname{Lift}_K(\omega_K(k,l)\phi,y_k)(h).
 $$
 
-[Lean 源码 · 识别核与源函数的共同右平移，再在源商换元](/?file=src%2FLib%2FWeil%2FDualPair%2FLift.lean&view=source&end=75#L73)
+[商测度下的右平移换元](/proof/notes?file=src%2FLib%2FAdelic%2FCuspForms%2FPetersson.lean#l141-spaceintegral_comp_mul_right) · [Lean 源码 · 识别核与源函数的共同右平移，再在源商换元](/?file=src%2FLib%2FWeil%2FDualPair%2FLift.lean&view=source&end=75#L73)
 
 ### L77 ThetaKernel.lift_omega_left
 

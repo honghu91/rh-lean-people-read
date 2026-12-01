@@ -14,7 +14,7 @@ $$
 \|T\varrho(z+\kappa x)u\|=\|g(t(z)+x)\|.
 $$
 
-取 $W_1$ 中零点的紧邻域 $K$。由于 $u(0)\ne0$，连续性使 $\int_K|u(-\kappa h)|\,dh>0$。取正整数 $r$ 使这个积分乘 $r$ 至少为 $1$，并设 $B=K-K$。对任意加法映射 $\phi:I\to W_1$，任一点最多落在 $N=\#\phi^{-1}(B)$ 个平移盒 $\phi(i)+K$ 内。确实，固定一个含该点的盒后，所有其他这种盒的指标与它的差均映入 $B$。 [Lean 源码 · 选有正积分的紧邻域并用差集控制覆盖重数](/?file=src%2FLib%2FWeil%2FConstruction%2FOrthogonalSum.lean&view=source&end=54#L34)
+取 $W_1$ 中零点的紧邻域 $K$。由于 $u(0)\ne0$，连续性及 Haar 测度对非空开集的正性给出 $\int_K|u(-\kappa h)|\,dh>0$。取正整数 $r$，使这项积分乘 $r$ 至少为 $1$，并设 $B=K-K$，它是紧集。对任意加法同态 $\phi:I\to W_1$，一点最多落在 $N=\#\phi^{-1}(B)$ 个平移集 $\phi(i)+K$ 内。固定一个包含该点的平移集后，其余这类平移集的指标减去固定指标，都经 $\phi$ 映到 $B$，且不同指标的差仍互异。 [Lean 源码 · 选有正积分的紧邻域并用差集控制覆盖重数](/?file=src%2FLib%2FWeil%2FConstruction%2FOrthogonalSum.lean&view=source&end=54#L34)
 
 对模型向量 $v$，令 $F(x)=\int_W |v(z)|\,\|T\varrho(z+\kappa x)u\|\,dz$。由假设和 $x$ 的平移换元，Tonelli 给出 $\int_{W_1} F=\|g\|_1\|v\|_1$。另一方面，模型的秩一积分公式说明，以 $v(z)$ 加权积 $\varrho(z)\varrho(\kappa(\phi(i)-x))u$，得到 $u(\kappa(\phi(i)-x))v$。先对此式施加 $T\varrho(\kappa x)$，再取范数。当把 Heisenberg 算子合并时，相位均为单位模，故
 
@@ -30,7 +30,7 @@ $$
 \le rN\|g\|_1\|v\|_1.
 $$
 
-模型范数即系数的 $L^1$ 范数。取 $M=r\|g\|_1+1$，也涵盖 $N$ 无穷时的扩展非负实数界。 [引用引理 · 真空模型的秩一积分](/proof/notes?file=src%2FLib%2FWeil%2FConstruction%2FModel.lean#l213-heisenbergisvacuumintegrated_eq_smul) · [Lean 源码 · 用积分公式控制每盒的系数并相加](/?file=src%2FLib%2FWeil%2FConstruction%2FOrthogonalSum.lean&view=source&end=59#L45)
+模型范数就是系数的 $L^1$ 范数。取 $M=r\|g\|_1+1$。在扩展非负实数中，当 $N$ 无穷且 $v$ 非零时，右侧为无穷。当 $v$ 为零时，和与右侧都是零。因此同一界涵盖所有情形。 [引用引理 · 真空模型的秩一积分](/proof/notes?file=src%2FLib%2FWeil%2FConstruction%2FModel.lean#l213-heisenbergisvacuumintegrated_eq_smul) · [Lean 源码 · 用积分公式控制每盒的系数并相加](/?file=src%2FLib%2FWeil%2FConstruction%2FOrthogonalSum.lean&view=source&end=59#L45)
 
 [Lean 源码](/?file=src%2FLib%2FWeil%2FConstruction%2FOrthogonalSum.lean&view=source&end=59#L37)
 
@@ -52,7 +52,7 @@ $$
 
 ### L82 Heisenberg.OrthogonalSum.measurePreserving_equiv
 
-全空间原 Haar 测度与乘积 Haar 的推进都是真空 $e$ 的归一化测度。真空再生式在零处给出 $\int|e|^2=1$。两种 Haar 测度只差正比例常数，这个非零积分固定了常数为 $1$。因此 $\phi$ 保持相应测度。 [Lean 源码 · 用同一非零真空的平方积分固定 Haar 归一化](/?file=src%2FLib%2FWeil%2FConstruction%2FOrthogonalSum.lean&view=source&end=85#L82)
+全空间原 Haar 测度与乘积 Haar 测度的推进都由真空 $e$ 归一化。真空再生式在零处给出 $\int|e|^2=1$。两测度只差正比例常数，这个积分迫使常数为 $1$，所以 $\phi$ 保持测度。 [真空的平方范数归一化](/proof/notes?file=src%2FLib%2FWeil%2FConstruction%2FSubmoduleNormedSpace.lean#l36-heisenbergisvacuumintegral_norm_sq_eq_one) · [Lean 源码 · 用同一非零真空的平方积分固定 Haar 归一化](/?file=src%2FLib%2FWeil%2FConstruction%2FOrthogonalSum.lean&view=source&end=85#L82)
 
 ### L88 Heisenberg.OrthogonalSum.integral_eq_integral_prod
 

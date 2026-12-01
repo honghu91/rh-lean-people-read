@@ -1,0 +1,9 @@
+# The kernel in Fontaine's fundamental exact sequence
+
+### L14 pow_smul_mem_range_BPlus
+
+Write $\nu=\mu s$. Since $B_{\mathrm{cris}}=B^+[1/\mu]$, there is an $m$ such that $\mu^m\nu^a y$ comes from $B^+$. Decrease $m$ inductively. If $m+1>0$ and $c\in B^+$ represents $\mu^{m+1}\nu^a y$, then for each nonnegative iterate, $\varphi^j(\mu)$ maps to $\mathrm{Fil}^1$ in $B_{\mathrm{dR}}$, and $\varphi^j(s)$ maps to $\mathrm{Fil}^0$. The hypothesis gives $\varphi^j(y)\in\mathrm{Fil}^{-a}$. Thus the image of $\varphi^j(c)$ lies in $\mathrm{Fil}^{m+1}\subseteq\mathrm{Fil}^1$, so $\theta_{B^+}(\varphi^j(c))=0$. The lemmas `mu_dvd_of_theta_frobEnd` and `BPlus.dvd_of_thetaBPlus_frobEnd_eq_zero` show that $c$ is divisible by $\mu$ in $B^+$. Take the quotient and cancel the unit $\mu$ in $B_{\mathrm{cris}}$ to get a witness with exponent lowered by one. This reduces to $m=0$. [Lean source](/?file=src%2FLib%2FPadicHodge%2FPeriodRings%2FFundamentalKernel.lean&view=source&end=23#L14)
+
+### L29 Bcris.exists_padic_eq_of_frobEnd_fixed
+
+Frobenius invariance makes the image of every $\varphi^j(y)$ equal to the given $x\in B_{\mathrm{dR}}^+$. Apply L14 with pole order $a=0$ to obtain $c\in B^+$ representing $y$. Injectivity of the inclusion implies that $c$ is Frobenius-fixed. Choose $m$ such that $p^mc$ lies in the image of $A_{\max}$. Apply `exists_Ainf_eq_of_contraction` to the singleton $\{p^mc\}$ with $n=0,u=1$, since Frobenius invariance gives the closure condition. There is then $a\in A_{\inf}$ mapping to $p^{m+1}c$. Injectivity of the inclusion of $A_{\inf}$ implies that the Witt Frobenius fixes it. By `exists_algebraMap_eq_of_frobenius_eq`, $a$ is the image of some $b\in\mathbb Z_p$. Thus $y$ comes from $b/p^{m+1}\in\mathbb Q_p$. [Lean source](/?file=src%2FLib%2FPadicHodge%2FPeriodRings%2FFundamentalKernel.lean&view=source&end=38#L29)

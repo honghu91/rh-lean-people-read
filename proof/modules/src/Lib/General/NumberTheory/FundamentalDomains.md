@@ -28,7 +28,7 @@ $$
 
 ### L42 Filling.existsUnique_mul_mem_box
 
-设 $c_i:G\to V_i$ 是组合起来能区分群元素的坐标，每个坐标有整数级别 $\deg i$。子群 $\Gamma$ 中，若 $\gamma$ 在更低级别的坐标均与单位元相同，则右乘 $\gamma$ 在第 $i$ 坐标只加上 $c_i(\gamma)\in L_i$。应用于单位元可知 $c_i(1)=0$。还假设每个 $L_i$ 中的平移可由某个 $\gamma$ 实现，且其余同级或更低级坐标为零。给定各 $L_i$ 的严格基本域 $F_i$。 [Lean 源码 · 分层坐标与可实现平移的假设](/?file=src%2FLib%2FGeneral%2FNumberTheory%2FFundamentalDomains.lean&view=source&end=46#L39)
+设有限族坐标 $c_i:G\to V_i$ 合起来能区分群元素，每个坐标有自然数级别 $\deg i$。对子群 $\Gamma$ 中的 $\gamma$，如果它在更低级别的坐标等于单位元的坐标，则右乘它会把第 $i$ 个坐标加上 $c_i(\gamma)\in L_i$。对 $\gamma=1$ 用这一条件，得 $c_i(1)=0$。还假设 $L_i$ 中每个平移可由某个 $\gamma$ 实现，且其余同级或更低级坐标为零。给定各 $L_i$ 的严格基本域 $F_i$。 [Lean 源码 · 分层坐标与可实现平移的假设](/?file=src%2FLib%2FGeneral%2FNumberTheory%2FFundamentalDomains.lean&view=source&end=46#L39)
 
 按级别从低到高处理坐标。对当前坐标，先选唯一的 $L_i$ 平移使其进入 $F_i$，再用实现该平移的子群元素右乘。其余已处理坐标不变，因为该元素在相应所有更低以及同级坐标上为零。有限次处理后，得到 $x\gamma$ 的所有坐标均在目标盒内。 [Lean 源码 · 按级别依次将各坐标移入基本域](/?file=src%2FLib%2FGeneral%2FNumberTheory%2FFundamentalDomains.lean&view=source&end=51#L49)
 
@@ -40,7 +40,7 @@ $$
 
 ### L56 Filling.exists_fundamental_domain_im_skew
 
-假设 $E$ 满足源码中的稳定不分歧条件。取整数单位 $\epsilon$ 满足 $\epsilon^2=-1$、$\bar\epsilon=-\epsilon$。反自伴整数恰是 $\epsilon\mathcal O_{E^+}$，因为除以单位 $\epsilon$ 后仍整，而且共轭固定。在每个复嵌入下 $\Phi_v(\epsilon)=\pm i$，所以映射 $s\mapsto(t_v\operatorname{Im}\Phi_v(s))_v$ 是实子域整数格的嵌入，再乘以绝对值为 $|t_v|$ 的对角矩阵。 [Lean 源码 · 用平方为负一的整单位识别反自伴整格](/?file=src%2FLib%2FGeneral%2FNumberTheory%2FFundamentalDomains.lean&view=source&end=68#L53)
+设 $E$ 稳定不分歧，即含有本原 $5040$ 次单位根。由此取整单位 $\epsilon$ 满足 $\epsilon^2=-1$、$\bar\epsilon=-\epsilon$。反自伴整数恰是 $\epsilon\mathcal O_{E^+}$，因为除以单位 $\epsilon$ 后仍整，而且共轭固定。在每个选定复嵌入下 $\Phi_v(\epsilon)=\pm i$。所以 $s\mapsto(t_v\operatorname{Im}\Phi_v(s))_v$ 相当于嵌入实子域的整数格，再作对角缩放，每个缩放因子的绝对值为 $|t_v|$。 [由稳定不分歧条件构造整单位](/proof/notes?file=src%2FLib%2FAdelic%2FAdeles%2FCoprimeValuation.lean#l235-stablyunramexists_i_c%E2%82%80) · [Lean 源码 · 用平方为负一的整单位识别反自伴整格](/?file=src%2FLib%2FGeneral%2FNumberTheory%2FFundamentalDomains.lean&view=source&end=68#L53)
 
 实子域的整数格有共体积 $\sqrt{|D_{E^+}|}$，且 $|D_E|=|D_{E^+}|^2$。因此缩放后基本域的体积为 $(\prod_v|t_v|)|D_E|^{1/4}$。因为每个 $t_v$ 非零，缩放是可逆线性变换，严格基本域的平移存在性与唯一性一并传递。 [Lean 源码 · 用判别式体积及对角换元计算基本域](/?file=src%2FLib%2FGeneral%2FNumberTheory%2FFundamentalDomains.lean&view=source&end=74#L69)
 

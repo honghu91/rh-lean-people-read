@@ -60,7 +60,7 @@
 
 ### L116 exists_words_comb_eq_zero
 
-令字 $L$ 取值为算子 $\Phi(L)$，且对字母 $a$ 有 $\Phi([a])\Phi(L)=\Phi(L[a])$。假定单字算子交换，并且不存在具有给定特征值 $\eta_a$ 的共同非零特征向量。写 $\eta(L)=\prod_{a\in L}\eta_a$。
+设 $W$ 是代数闭域 $k$ 上的有限维向量空间。令字 $L$ 取值为算子 $\Phi(L)$，且对字母 $a$ 有 $\Phi([a])\Phi(L)=\Phi(L[a])$。假定单字算子交换，并且不存在具有给定特征值 $\eta_a$ 的共同非零特征向量。写 $\eta(L)=\prod_{a\in L}\eta_a$。
 
 在 $k\times\operatorname{End}(W)$ 中，令 $S$ 为 $(\eta(L),\Phi(L))$ 的张成。左乘 $(\eta_a,\Phi([a]))$ 保持 $S$，因为它将生成元送到附加一个字母后的生成元。这些左乘算子交换。第一坐标是特征值为 $\eta_a$ 的公共特征泛函，且在空字对应的向量上取 $1$。上一条给出 $S$ 中的共同非零特征向量 $(z,T)$。于是 $\Phi([a])T=\eta_a T$ 对每个 $a$ 成立。对任意 $w\in W$，$Tw$ 是满足所有指定特征值方程的向量，假设迫使 $Tw=0$，所以 $T=0$。由 $(z,T)\ne0$，可除以 $z$。将 $(1,0)\in S$ 写成有限线性组合，便得到所需的有限支撑系数 $c_L$，使
 
@@ -73,4 +73,4 @@ $$
 
 ### L129 exists_eigencharacter
 
-设 $\rho$ 是交换幺半群在 $W$ 上的表示，$S\ne0$ 是有限维不变子空间。各 $\rho(m)$ 交换，因此存在共同非零特征向量 $x\in S$，设对应特征值为 $\chi(m)$。由 $\rho(1)x=x$，得 $\chi(1)=1$。由 $\rho(ab)x=\rho(a)\rho(b)x$，得 $\chi(ab)x=\chi(a)\chi(b)x$。因 $x\ne0$ 可消去 $x$，故 $\chi$ 是乘法特征标。 [Lean 源码 · 从特征向量推出乘法性](/?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FCommonEigenvectors.lean&view=source&end=133#L127)
+设 $W$ 是代数闭域上的向量空间，$\rho$ 是交换幺半群在 $W$ 上的表示，$S\ne0$ 是有限维不变子空间。各 $\rho(m)$ 交换，因此存在共同非零特征向量 $x\in S$，记特征值为 $\chi(m)$。由 $\rho(1)x=x$，得 $\chi(1)=1$。由 $\rho(ab)x=\rho(a)\rho(b)x$，得 $\chi(ab)x=\chi(a)\chi(b)x$。因 $x\ne0$ 可消去 $x$，故 $\chi$ 是乘法特征标。 [Lean 源码 · 从特征向量推出乘法性](/?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FCommonEigenvectors.lean&view=source&end=133#L127)

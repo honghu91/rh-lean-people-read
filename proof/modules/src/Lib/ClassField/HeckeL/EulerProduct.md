@@ -78,7 +78,7 @@
 
 ### L84 mem_of_locIdele_mem
 
-设 $a\notin H$。令 $U=a^{-1}H^{\mathrm c}$，其中左乘表示平移。这个集合开且含 $1$。用 `exists_finset_cover_mulSupport_ideleAt`，取有限集 $T$，使 $J\setminus U$ 中每个伊代尔至少在一个 $v\in T$ 分量不等于 $1$。令 $T'$ 为 $T$ 与 $a_v$ 不为整单位的有限处集之并。把 $a$ 在 $T'$ 的单处分量伊代尔相乘得 $b$，由假设 $b\in H$。因而 $a^{-1}b\notin U$。这个伊代尔在 $T'$ 上分量为 $1$，在其余各处分量为整单位，故属于 $J\setminus U$，却在 $T$ 上的分量全为 $1$。这与选取 $T$ 的性质矛盾。 [Lean 源码](/?file=src%2FLib%2FClassField%2FHeckeL%2FEulerProduct.lean&view=source&end=89#L84)
+设 $H$ 为闭子群，且 $a$ 的每个单处分量 idèle 都属于 $H$。假设 $a\notin H$，令 $U=a^{-1}H^{\mathrm c}$ 为开邻域，其中左乘表示平移。它包含 $1$。由有限覆盖引理，取有限集 $T$，使 $J\setminus U$ 中每个 idèle 至少在一个 $v\in T$ 处的分量不等于 $1$。将 $T$ 与 $a_v$ 不为整单位的有限处集合并为 $T'$。把 $a$ 在 $T'$ 的单处 idèle 相乘得 $b$，由假设 $b\in H$，所以 $a^{-1}b\notin U$。这个 idèle 在 $T'$ 上分量为 $1$，其余分量为整单位，故属于 $J\setminus U$。但它在 $T$ 上的分量全为 $1$，与覆盖性质矛盾。 [紧集的有限分量覆盖](/proof/notes?file=src%2FLib%2FClassField%2FHeckeL%2FEulerProduct.lean#l76-exists_finset_cover_mulsupport_ideleat) · [Lean 源码](/?file=src%2FLib%2FClassField%2FHeckeL%2FEulerProduct.lean&view=source&end=89#L84)
 
 ### L91 locIdele_mem_idelesUnitOff
 
@@ -141,11 +141,11 @@ s\longmapsto
 
 ### L196 eulerProd_erase
 
-各个复变量函数 $s\mapsto q_w^{-s}=\exp(-s\log q_w)$ 解析，因为 $q_w>0$。有限乘积 $P$ 也解析，限制到实轴即得 $1$ 处的实解析性。由 `log_euler_factor_bounds` 在 $s=1$ 的割线条件，每个 $1-a_w/q_w$ 都非零，所以 $P(1)\ne0$。对 $s>1$，改系数只会把 $Q$ 内的逆因子换成 $1$。用 `hasProd_eulerProd` 和有限处修改乘积的公式 `HasProd.congr_cofinite₀`，新乘积等于旧乘积乘 $P(s)$。 [Lean 源码](/?file=src%2FLib%2FClassField%2FHeckeL%2FEulerProduct.lean&view=source&end=202#L196)
+对有限集 $Q$，记 $P(s)=\prod_{w\in Q}(1-a_w q_w^{-s})$。每个局部幂 $q_w^{-s}=\exp(-s\log q_w)$ 关于复变量解析，因为 $q_w>0$。故有限乘积解析，限制到实轴后在 $1$ 实解析。局部对数界表明，在 $s=1$ 每个因子 $1-a_w/q_w$ 位于主对数的割线域，因而非零，故 $P(1)\ne0$。对 $s>1$，将 $Q$ 上的系数置零，恰把这些处的逆因子换成 $1$。由绝对收敛的乘积公式，新乘积等于旧乘积乘 $P(s)$。 [绝对收敛的欧拉乘积](/proof/notes?file=src%2FLib%2FClassField%2FHeckeL%2FEulerProduct.lean#l189-hasprod_eulerprod) · [Lean 源码](/?file=src%2FLib%2FClassField%2FHeckeL%2FEulerProduct.lean&view=source&end=202#L196)
 
 ### L206 hasPrimeDensity_of_tendsto
 
-对 $s>1$，令 $L(s)=\sum_v \log(1-a_vq_v^{-s})$、$Q(s)=\ell\log(s-1)-L(s)$。由 `eulerProd_eq_exp`，假设给出 $\exp(Q(s))/c\to1$，而 $Q$ 在 $s>1$ 连续。取右区间 $(1,b]$，其中 $\exp(Q(s))/c$ 均在主对数的割线域内。函数
+假设 $c\ne0$，且 $(s-1)^\ell\operatorname{eulerProd}(a,s)\to c$，其中 $s$ 从右趋于 $1$。对 $s>1$ 写 $L(s)=\sum_v \log(1-a_vq_v^{-s})$、$Q(s)=\ell\log(s-1)-L(s)$。由欧拉乘积的指数表示，有 $\exp(Q(s))/c\to1$，而 $Q$ 在 $s>1$ 连续。选右区间 $(1,b]$，使 $\exp(Q(s))/c$ 始终落在主对数的割线域内。于是函数
 \[
 Q(s)-\log(\exp(Q(s))/c)
 \]
@@ -155,7 +155,7 @@ Q(s)-\log(\exp(Q(s))/c)
 
 ### L225 abs_log_norm_eulerProd_le
 
-由 `eulerProd_eq_exp`，乘积是指数，因而非零。其模的实对数为负对数级数和的实部，绝对值至多各项模之和。对每个 $v$，`log_euler_factor_bounds` 把该项模控制为 $2q_v^{-\sigma}$。因 $q_v\ge p_v$ 且 $q_v\ge2$，有 $q_v^{-\sigma}\le p_v^{-2}2^{2-\sigma}$。对有限部分和应用 `sum_inv_minFac_sq_le_finrank` 后取极限，得到 $2[K:\mathbb Q]\,2^{2-\sigma}$ 的上界。 [Lean 源码](/?file=src%2FLib%2FClassField%2FHeckeL%2FEulerProduct.lean&view=source&end=231#L225)
+设 $s\ge\sigma\ge2$，且各处系数的模至多一。由欧拉乘积的指数表示，乘积非零，模长的实对数等于负对数级数和的实部。它的绝对值至多各项模之和，每项由局部对数界控制为 $2q_v^{-\sigma}$。因 $q_v\ge p_v$、$q_v\ge2$ 且 $2-\sigma\le0$，有 $q_v^{-\sigma}=q_v^{-2}q_v^{2-\sigma}\le p_v^{-2}2^{2-\sigma}$。对有限部分和应用 L136 后取极限，得到上界 $2[K:\mathbb Q]\,2^{2-\sigma}$。 [Lean 源码](/?file=src%2FLib%2FClassField%2FHeckeL%2FEulerProduct.lean&view=source&end=231#L225)
 
 ### L237 hasSum_eulerProd
 

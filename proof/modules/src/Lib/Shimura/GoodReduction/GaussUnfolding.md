@@ -36,7 +36,7 @@ $$
 \int_V g_c\,d\mu=\frac1{\det A}
 =\frac1{\overline{\det M(\kappa)}\,\overline{\det F(c^\ast)}} .
 $$
-积分非零保证 $g_c$ 可积，任一平移及常数倍亦可积。
+$A$ 的 Hermitian 部分正定，其二次型有一个下界，为某个正常数乘以坐标向量的欧氏范数平方。因此 $g_c$ 的绝对值由可积的实高斯函数控制，$g_c$ 的任意平移及常数倍也可积。 [严格增生矩阵的复高斯积分](/proof/notes?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FHaarUnique.lean#l54-integral_gauss)
 
 先证明 $g_\alpha$ 在 $\kappa^{-1}L$ 上只依赖模 $L$ 的类。对 $x\in\kappa^{-1}L$ 与 $y$ 之差 $l=x-y\in L$，令 $T=F(\kappa\alpha)$，$t=Tx-TF(\beta)l$。由 $F(\kappa)x\in L$ 和各作用保格，$t\in L$。关系 $\beta+\beta^\ast=1$、$c-c^\ast=\kappa$ 给出 $\alpha^\ast=\alpha$，故 $T^\ast=-T$。将 $x=y+l$ 代入并用 $F(\beta)+F(\beta^\ast)=1$ 得
 $$
@@ -59,4 +59,4 @@ $$
 \frac{\sum_{z\in H}g_\alpha(z_0)}
 {\operatorname{covol}_{\mu}(L)\,\overline{\det M(\kappa)}} .
 $$
-满格的余体积是正实数。分子的四次幂由 `gauss_sum_pow_four_real` 为实数，所用二次相位是 $v\mapsto B(v,F(\kappa\alpha)v)$，已证其可下沉到 $H$。又 $M(\kappa)^\ast=-M(\kappa)$，取四次幂后两边矩阵相同，再取行列式可知 $\det M(\kappa)$ 的四次幂等于其共轭。故整个表达式的四次幂等于其共轭。 [Lean 源码](/?file=src%2FLib%2FShimura%2FGoodReduction%2FGaussUnfolding.lean&view=source&end=91#L56)
+满格的余体积是正实数。分子的四次幂由 `gauss_sum_pow_four_real` 为实数，因为二次相位 $v\mapsto B(v,F(\kappa\alpha)v)$ 的指数已证可下沉到 $H$。又 $M(\kappa)^\ast=-M(\kappa)$，取四次幂后两边相同，再取行列式，得 $\det M(\kappa)$ 的四次幂等于其共轭。故整个表达式的四次幂等于其共轭。 [把周期平均展开成整空间积分](/proof/notes?file=src%2FLib%2FGeneral%2FAnalysis%2FFundamentalDomain.lean#l111-quotmean_tsum_eq_integral) · [Gauss 和的四次幂为实数](/proof/notes?file=src%2FLib%2FShimura%2FGoodReduction%2FGaussUnfolding.lean#l18-ishermitianactiongauss_sum_pow_four_real) · [Lean 源码](/?file=src%2FLib%2FShimura%2FGoodReduction%2FGaussUnfolding.lean&view=source&end=91#L56)

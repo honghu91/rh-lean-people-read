@@ -2,7 +2,7 @@
 
 ### L26 Lift.Chart.IsChartOf.dvd_extendToBPlus
 
-记 $T$ 为图的双交换子。保持 $A_{\max}$ 像的 $S$-线性映射在 $B^+$ 上自动是 $\mathbb Q_p$-线性的，这是 linearMap_compatibleSMul 对 $\mathbb Z_p$ 局部化的应用，故 $T$ 是 $\mathbb Q_p$-子代数。若 $g$ 固定所有落入 $\theta(T)$ 的 $\theta\varphi^{-n}(S)$ 元素，取 $n=0$ 即知它固定 $\theta(S)$，因为 $S$ 的像包含在双交换子中。特别地它固定 Witt 常数和 $\theta(z)$，所以由图的假设 $g\in j(\Gamma)$，进而固定每个 $a_l$。由 mem_of_fixed_thetaPhiInvS，$a_l$ 在 $\theta(T)$ 内。
+令 $T$ 为图的双交换子。保持 $A_{\max}$ 像的 $S$-线性映射延拓到 $B^+$ 后自动为 $\mathbb Q_p$-线性，由 linearMap_compatibleSMul 用于 $\mathbb Z_p$ 的局部化即得。因此 $T$ 为 $\mathbb Q_p$-子代数。若 $g$ 固定所有落入 $\theta(T)$ 的 $\theta\varphi^{-n}(S)$ 元素，取 $n=0$ 知 $g$ 固定 $\theta(S)$，因为 $S$ 的像在双交换子中。于是 $g$ 固定 Witt 常数和 $\theta(z)$，由图的适配条件得 $g\in j(\Gamma)$，从而固定每个 $a_l$。不动元素引理于是给出 $a_l\in\theta(T)$。 [由不动性质判定像的成员关系](/proof/notes?file=src%2FLib%2FPadicHodge%2FWachKisin%2FChartScalars.lean#l47-liftchartmem_of_fixed_thetaphiinvs)
 
 取 $t\in T$ 使 $\xi\mid t-a_l$。设 $P$ 为 $a_l$ 的最小多项式，取 Bézout 系数 $g$ 使 $gP'\equiv1\bmod P$。则 $F=X-gP$ 满足 $F(a_l)=a_l$、$F'(a_l)=0$。二项展开给出 $F(t)-a_l$ 为 $(t-a_l)^2$ 的倍数。反复在 $T$ 内求值，得到模 $\xi^{2^r}$ 的近似，因此对每个自然数 $m$ 可取 $t_{m,l}\in T$，使 $\xi^m\mid t_{m,l}-a_l$。
 
@@ -18,7 +18,7 @@
 
 ### L87 Bcris.exists_witt_ratio
 
-由 NonarchimedeanGroup.is_nonarchimedean，从单位元附近成立的交叉相乘式选出一个处处满足该式的开子群 $U$。以开嵌入 $U\hookrightarrow G_p$ 作群结构映射，由 exists_kummer_chart 选图，再用 exists_witt_coeff_of_isChartOf。所需 $f$ 是该图的 Witt 常数域次数。 [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FWachKisin%2FKummerChart.lean&view=source&end=91#L87)
+交叉相乘式在单位元的某邻域成立。由非阿基米德群的性质，取一个包含在该邻域中的开子群 $U$，以 $U\hookrightarrow G_p$ 作群结构映射。取与之适配的 Kummer 图，再用 exists_witt_coeff_of_isChartOf。所求 $f$ 取该图的 Witt 常数域次数。 [适配开像的 Kummer 图存在](/proof/notes?file=src%2FLib%2FPadicHodge%2FWachKisin%2FKummerChartExists.lean#l173-liftexists_kummer_chart) · [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FWachKisin%2FKummerChart.lean&view=source&end=91#L87)
 
 ### L102 Lift.KummerChart.galMonoid
 

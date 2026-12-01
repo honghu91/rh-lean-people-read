@@ -22,11 +22,11 @@ coefEnd 是将 $T$ 上的乘 $a$ 映射换基到 $B_{\mathrm{cris}}$，在纯张
 
 ### L61 fontaine_regularity
 
-逐坐标将题设的交叉相乘等式限制到 $G_p$ 的单位元邻域，应用 exists_witt_ratio，使 $p^n w_i=b c_i$，其中 $c_i$ 来自有限域上的 Witt 向量。$p$ 在周期环中为单位，故 $b\mid w_i$。对各坐标取商，非零坐标仍只落在原支撑内，由 range_mapRange 得 $w=ba$。代回交叉相乘等式，逐坐标消去非零的 $b$ 和 $g b$，得 $ga=a$ 沿 $F$ 成立。 [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FCrystalline%2FRegularityFrobenius.lean&view=source&end=66#L61)
+逐坐标把交叉相乘等式限制到 $G_p$ 的单位元邻域。Witt 商引理给 $p^n w_i=b c_i$，其中 $c_i$ 来自有限域上的 Witt 向量。由于 $p$ 在周期环中为单位，$b\mid w_i$。逐坐标取商，零坐标仍取零，所以商有有限支撑，得到 $w=ba$。代回最初的交叉相乘式，逐坐标消去非零的 $b$ 和 $g b$，得 $ga=a$ 沿 $F$ 最终成立。 [近单位不动商的 Witt 系数](/proof/notes?file=src%2FLib%2FPadicHodge%2FWachKisin%2FKummerChart.lean#l87-bcrisexists_witt_ratio) · [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FCrystalline%2FRegularityFrobenius.lean&view=source&end=66#L61)
 
 ### L71 le_of_fixed_mem_of_saturated
 
-用 le_of_echelon。对消元中出现的非零 $v\in W$，假设支撑含在 $v$ 支撑内的向量都与它成比例，取 $v_k\ne0$。几乎处处 $gv\in W$，因其支撑不扩大，比例条件给 $v_k gv=(gv_k)v$。由 fontaine_regularity 写 $v=v_k u$，其中 $u$ 固定。饱和性使 $u\in W$，故按假设 $u\in W'$。消去 $v_k$ 得 $u_k=1$ 且 $u$ 的支撑在 $v$ 的支撑内，满足消元引理，故 $W\subseteq W'$。 [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FCrystalline%2FRegularityFrobenius.lean&view=source&end=75#L71)
+用阶梯消元引理。对于其中的非零 $v\in W$，假设支撑包含于 $v$ 的支撑的向量均与它成比例。取 $v_k\ne0$。沿 $F$ 最终有 $gv\in W$。作用不扩大支撑，故比例条件给 $v_k gv=(gv_k)v$。由 Fontaine 正则性写 $v=v_k u$，其中 $u$ 沿 $F$ 最终固定。饱和性给 $u\in W$，于是依题设 $u\in W'$。消去 $v_k$ 可得 $u_k=1$ 且 $u$ 的支撑包含在 $v$ 的支撑中。这正是消元所需的向量，故 $W\subseteq W'$。 [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FCrystalline%2FRegularityFrobenius.lean&view=source&end=75#L71)
 
 ### L80 IsAdmissible.exists_basis
 

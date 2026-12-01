@@ -2,7 +2,7 @@
 
 ### L23 IsValuationPair.smith_normal_form
 
-按矩阵指标数归纳。空指标时矩阵等式逐项成立。否则选主元指标 $p$。对 $c=(c_0,c_1)\in\mathrm{GL}_n(R)^2$，记 $B(c)=c_0yc_1$。各主理想 $R B(c)_{pp}$ 构成向上有向族。事实上，对 $a=B(c)_{pp}$、$b=B(d)_{pp}$，IsValuationPair 给出幂等元 $e\in R$，使 $Ra+Rb\subseteq R((1-e)a+eb)$。分别将两边的变换矩阵用 cutGL 在 $1-e$ 上取 $c_i$、在 $e$ 上取 $d_i$，即 $c_i\operatorname{cut}_e(c_i^{-1}d_i)$。由于 $e(1-e)=0$，结果矩阵的主元正是 $(1-e)a+eb$，故所得主理想包含两者。
+按矩阵指标数归纳。空指标时矩阵等式逐项成立。否则选主元指标 $p$。对 $c=(c_0,c_1)\in\mathrm{GL}_n(R)^2$，记 $B(c)=c_0yc_1$。各循环子模 $R B(c)_{pp}$ 构成向上有向族。事实上，对 $a=B(c)_{pp}$、$b=B(d)_{pp}$，IsValuationPair 给出幂等元 $e\in R$，使 $Ra+Rb\subseteq R((1-e)a+eb)$。分别将两边的变换矩阵用 cutGL 在 $1-e$ 上取 $c_i$、在 $e$ 上取 $d_i$，即 $c_i\operatorname{cut}_e(c_i^{-1}d_i)$。由于 $e(1-e)=0$，结果矩阵的主元正是 $(1-e)a+eb$，故所得循环子模包含两者。 [用幂等元拼接可逆矩阵](/proof/notes?file=src%2FLib%2FGeneral%2FGroups%2FValuationPair.lean#l393-cutgl)
 
 对有限多个行列置换取这样的共同上界，一个主元 $a=B(c)_{pp}$ 因而整除 $y$ 的每个项，进而在 $R$ 线性组合下整除 $B(c)$ 的每个项。写 $B=B(c)$，取 $w_{ij}\in R$ 使 $B_{ij}=w_{ij}a$。将指标分为 $p$ 与其补集 $I$。对右下块 $B_{II}-(w_{ip})_{i\in I}B_{pI}$ 使用归纳假设，得其为 $KDL$，其中 $K,L$ 在 $\mathrm{GL}_I(R)$、$D$ 对角。于是逐块相乘得到
 \[
@@ -14,7 +14,7 @@
 
 ### L52 Membership.mem.isIntMatrix
 
-由 mem_intGL，成员条件要求矩阵及其逆的各项都在 $R$。取矩阵的整性条件。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FColumnLattices.lean&view=source#L52)
+由 mem_intGL，成员条件要求矩阵及其逆的各项都在 $R$。取矩阵的整性条件。 [整可逆矩阵的成员判据](/proof/notes?file=src%2FLib%2FGeneral%2FGroups%2FValuationPair.lean#l147-mem_intgl) · [Lean 源码](/?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FColumnLattices.lean&view=source#L52)
 
 ### L54 Membership.mem.isIntMatrix_inv
 
@@ -86,7 +86,7 @@ splitGram 把给定的 Gram 块与固定的双曲块放在分块对角中。双�
 
 ### L147 IsBiInvariant.heckeFun_comm
 
-令 $\alpha(g)=(g^{-1})^{\mathsf T}$。由 exists_invTransposeGL_inv_eq，对每个 $x$ 取 $b(x)\in K$ 使 $x^{\mathsf T}=\alpha(b(x))x b(x)$。特别地，任意 $K$ 双不变函数在 $g$ 和 $g^{\mathsf T}$ 取同值。由 heckeFun_heckeFun，复合的卷积系数为对 $uK$ 的和 $\sum f(u)f'(u^{-1}x)$，可用有限和或等价的 finsum。
+令 $\alpha(g)=(g^{-1})^{\mathsf T}$。由 exists_invTransposeGL_inv_eq，对每个 $x$ 取 $b(x)\in K$ 使 $x^{\mathsf T}=\alpha(b(x))x b(x)$。特别地，任意 $K$ 双不变函数在 $g$ 和 $g^{\mathsf T}$ 取同值。由 heckeFun_heckeFun，复合的卷积系数为对 $uK$ 的和 $\sum f(u)f'(u^{-1}x)$，可用有限和或等价的 finsum。 [Hecke 算子复合的卷积公式](/proof/notes?file=src%2FLib%2FAdelic%2FHecke%2FHeckeBasic.lean#l87-heckefun_heckefun)
 
 固定 $x$。因 $\alpha(K)=K$，$uK\mapsto xb(x)\alpha(u)K$ 是陪集双射。令 $u'=xb(x)\alpha(u)$，则 $\alpha(b(x))u'=(u^{-1}x)^{\mathsf T}$，而 $(u')^{-1}x=u^{\mathsf T}b(x)^{-1}$。由双不变性和转置不变性，有 $f(u')=f(u^{-1}x)$，且 $f'((u')^{-1}x)=f'(u)$。所选陪集代表与 $u'$ 的差是右侧 $K$ 因子，也由双不变性消去。重编号后每项为 $f'(u)f(u^{-1}x)$，故两卷积的系数相同，在 $K$ 不动向量上的算子复合也相同。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FColumnLattices.lean&view=source&end=156#L147)
 

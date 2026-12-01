@@ -14,21 +14,21 @@
 
 ### L37 IsCompleteTorsionFree.monoidHom_lift_bijective
 
-若 $S$ 为零环，两边各有一个幺半群同态。其余情形可由完备性知 $p$ 非单位。把约化分为 $S\to S/pS$ 和 $S/pS\to S/\mathfrak d(S)$，后者由 `p_mem_pdIdeal` 定义。对第一个约化，用 `liftMonoidHom` 将来自完美幺半群 $M$ 的映射识别为到乘法完美化的映射，再用 `quotientMulEquiv` 识别 $S$ 与 $S/pS$ 的乘法完美化，得到同态集合的双射。对第二个约化，其逆把 $f:M\to S/\mathfrak d(S)$ 送到 $m\mapsto\mathrm{frobModPd}(f(m^{1/p}))$。在商代表元上，`frobModPd` 与两商之间的约化按任一次序复合都给出 $p$ 次幂，所以由 $f(m^{1/p})^p=f(m)$ 检验两个逆律。两步复合即所求。 [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FCrystalline%2FTestGenericFibre.lean&view=source&end=45#L37)
+设 $S$ 无 $p$ 挠且 $p$-进完备，$M$ 是交换幺半群，且取 $p$ 次幂是双射。若 $S$ 为零环，两边各有一个幺半群同态。其余情形由完备性知 $p$ 非单位。将约化分为 $S\to S/pS$ 与 $S/pS\to S/\mathfrak d(S)$，后者因为 $p\in\mathfrak d(S)$ 而有定义。乘法完美化是沿反复取 $p$ 次幂的逆极限。由于 $M$ 上该幂映射为双射，从 $M$ 到一个幺半群的同态唯一提升到其乘法完美化。完备性给出 $S$ 与 $S/pS$ 的乘法完美化之间的同构，因此第一个约化诱导同态集合之间的双射。第二个约化的逆把 $f:M\to S/\mathfrak d(S)$ 送到 $m\mapsto\mathrm{frobModPd}(f(m^{1/p}))$。在商的代表元上，Frobenius 映射与两商之间的约化按任一次序复合都给出 $p$ 次幂，因此 $f(m^{1/p})^p=f(m)$ 验证了两个逆律。复合这两个双射即得结论。 [除幂商上的 Frobenius 映射](/proof/notes?file=src%2FLib%2FPadicComparison%2FCrystalline%2FTestGenericFibre.lean#l18-frobmodpd) · [除幂理想包含 p](/proof/notes?file=src%2FLib%2FPadicComparison%2FCrystalline%2FTestGenericFibre.lean#l25-iscompletetorsionfreep_mem_pdideal) · [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FCrystalline%2FTestGenericFibre.lean&view=source&end=45#L37)
 
 ### L50 IsCompleteTorsionFree.existsUnique_witt_lift
 
-零环 $S$ 的情形由唯一的常值环同态解决。否则 $S/pS$ 非零，$b\to S/\mathfrak d(S)\to S/pS$ 迫使 $b$ 非零，且 $p=0$ 给出特征 $p$。将 $\mathrm{frobModPd}\circ f$ 由 `Perfection.lift` 提升到 $S/pS$ 的完美化，再施加其中的 $p$ 次根自同构，得到 $\tau:b\to S^\flat$。定义
+设 $b$ 是满足 $p=0$ 的完美环，且给定环映射 $f:b\to S/\mathfrak d(S)$。当 $S$ 是零环时，所求提升是唯一的环映射。否则由 $p$-进完备性知 $S/pS$ 非零，因此复合 $b\to S/\mathfrak d(S)\to S/pS$ 也迫使 $b$ 非零，故 $b$ 的特征为 $p$。由 $b$ 完美，$\mathrm{frobModPd}\circ f$ 通过完美化的泛性质提升到 $S/pS$ 的完美化 $S^\flat$，再在该完美化中取 $p$ 次根，得到 $\tau:b\to S^\flat$。定义提升为
 $$
 g=\theta\circ W(\tau)
 $$
-，其中 $\theta$ 是 `fontaineTheta`。由 `mk_fontaineTheta`，模 $p$ 时 $\theta$ 读出第零 Witt 坐标的完美化第零分量。因此若 $r^p=x_0$，则 $g(x)$ 模 $p$ 等于 $\mathrm{frobModPd}(f(r))$，进而模 $\mathfrak d(S)$ 等于 $f(r)^p=f(x_0)$。
+其中 $\theta$ 是 Fontaine 映射。模 $p$ 时，$\theta$ 读出第零 Witt 坐标的完美化第零分量。因此若 $r^p=x_0$，则 $g(x)$ 模 $p$ 为 $\mathrm{frobModPd}(f(r))$，进一步模 $\mathfrak d(S)$ 为 $f(r)^p=f(x_0)$。
 
-若两环映射都满足此条件，则在 Teichmüller 代表元上限制得到的两个乘法幺半群同态有相同的模 $\mathfrak d(S)$ 约化。由 `monoidHom_lift_bijective` 的单射性，它们相同。由 $p$ 进分离性，Witt 向量环到 $S$ 的环映射由其 Teichmüller 值确定，故两提升相同。 [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FCrystalline%2FTestGenericFibre.lean&view=source&end=60#L50)
+若两个环映射都满足约化条件，则在 Teichmüller 代表元上限制得到的两个乘法幺半群同态有相同的模 $\mathfrak d(S)$ 约化。由幺半群提升的唯一性，这两个同态相同。Witt 向量到 $S$ 的环映射由 Teichmüller 代表元上的值确定，因为这些值决定各有限 Teichmüller 展开式上的值，且 $S$ 为 $p$-进分离的。因此两提升相同。 [幺半群同态的唯一提升](/proof/notes?file=src%2FLib%2FPadicComparison%2FCrystalline%2FTestGenericFibre.lean#l37-iscompletetorsionfreemonoidhom_lift_bijective) · [Witt 环同态的外延性](/proof/notes?file=src%2FLib%2FPadicHodge%2FPeriodRings%2FCpIntegers.lean#l33-witt_hom_ext) · [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FCrystalline%2FTestGenericFibre.lean&view=source&end=60#L50)
 
 ### L67 IsBijOnCompletion.comp_bijective
 
-把 $X$ 的完备性沿 $S\to X$ 读作其 $S$ 模的 $p$ 进完备性。`IsBijOnCompletion.linearMap_comp_bijective` 给出沿 $\kappa$ 预合成的 $S$ 线性映射双射。它的单射性已经给出代数映射的唯一性。给定 $S$ 代数映射 $f:C\to X$，取线性延拓 $G:W\to X$。由 $\kappa(1)=1$ 得 $G(1)=1$。对固定 $t\in C$，线性映射 $y\mapsto G(\kappa(t)y)$ 和 $y\mapsto G(\kappa(t))G(y)$ 在 $\kappa(C)$ 上相等，因为 $f$ 保乘法。由线性延拓的唯一性，它们在 $W$ 上相等。再固定任意 $x\in W$，利用交换律得到 $G(x\kappa(t))=G(x)G(\kappa(t))$ 对每个 $t$ 成立。对 $G(xy)$ 与 $G(x)G(y)$ 再用同一唯一性，得所有 $y$ 上相等。故 $G$ 是所需代数映射。 [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FCrystalline%2FTestGenericFibre.lean&view=source&end=74#L67)
+设 $\kappa:C\to W$ 是在每个 $p$ 幂模下都诱导双射的 $S$-代数映射，且 $X$ 为 $p$-进完备的 $S$-代数。将 $X$ 的完备性沿 $S\to X$ 读作其 $S$-模的完备性。线性延拓定理给出沿 $\kappa$ 前合的 $S$-线性映射双射，特别给出代数映射的唯一性。对 $S$-代数映射 $f:C\to X$，取其线性延拓 $G:W\to X$。由 $\kappa(1)=1$ 得 $G(1)=1$。对固定 $t\in C$，映射 $y\mapsto G(\kappa(t)y)$ 与 $y\mapsto G(\kappa(t))G(y)$ 在 $\kappa(C)$ 上相等，因为 $f$ 保乘法。线性延拓的唯一性使二者在 $W$ 上相等。再固定任意 $x\in W$，利用交换律得到 $G(x\kappa(t))=G(x)G(\kappa(t))$ 对每个 $t$ 成立。对 $G(xy)$ 与 $G(x)G(y)$ 再用同一唯一性，得对所有 $y$ 相等。故 $G$ 是所求代数映射。 [完备目标的线性延拓定理](/proof/notes?file=src%2FLib%2FPadicComparison%2FCompletion%2FRootSystems.lean#l152-isbijoncompletionlinearmap_comp_bijective) · [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FCrystalline%2FTestGenericFibre.lean&view=source&end=74#L67)
 
 ### L76 类型类实例 L76
 

@@ -4,7 +4,7 @@
 
 ### L23 Space.exists_norm_mul_height_pow_le
 
-由尖点核的假设，取连续紧支撑函数 $\alpha$，使 $\alpha*e=e$。形式满足 $R(e)F=F$，故卷积复合公式给出 $R(\alpha)F=R(\alpha)R(e)F=R(\alpha*e)F=F$。由 $K$ 开，选非零整数层 $M$ 使 $K(M)\subseteq K$。另取 $N$ 为不同理想中的一个非零正整数，例如该理想的绝对范数。  [卷积复合公式](/proof/notes?file=src%2FLib%2FAdelic%2FCuspForms%2FRealConvolution.lean#l124-realconv_realconv)
+由尖点核的假设，取连续紧支撑函数 $\alpha$，使 $\alpha*e=e$。形式满足 $R(e)F=F$，故卷积复合公式给出 $R(\alpha)F=R(\alpha)R(e)F=R(\alpha*e)F=F$。由 $K$ 开，选非零自然数层 $M$ 使 $K(M)\subseteq K$。另取 $N$ 为不同理想中的一个非零正整数，例如该理想的绝对范数。 [卷积复合公式](/proof/notes?file=src%2FLib%2FAdelic%2FCuspForms%2FRealConvolution.lean#l124-realconv_realconv)
 
 取紧集 $((\overline B(1,1)\operatorname{supp}\alpha)^{-1})\times K_f$，由紧集上的高度比较取常数 $D\ge1$。对固定衰减阶 $A$，令 $\varepsilon=D^{-A}/2$。卷积平移估计给出 $0<\delta\le1$，使对 $\operatorname{dist}(u,1)\le\delta$，若在 $\alpha(u^{-1}x)\ne\alpha(x)$ 的所有 $x$ 上有 $\|F(g(x,1))\|\le B_0$，则
 $$
@@ -17,7 +17,7 @@ $$
 H_t(g)\le D H_t(g(x,1)),\qquad
 \|F(g(x,1))\|\le \frac{B D^A}{H_t(g)^A}.
 $$
-于是卷积平移估计给出振荡界 $B/(2H_t(g)^A)$。若 $h(g)>L$，这正可和首极小值的严格不等式一起用在尖点估计中，得到 $Q_t(g)\le B/2$。若 $h(g)\le L$，则用原始界直接得 $Q_t(g)\le cL^A$。由上界折半引理，$Q_t(g)\le cL^A$ 处处成立。取 $g=t$，再让 $t$ 任意，所求常数可取 $R=L^A$。  [深尖点内由振荡控制取值](/proof/notes?file=src%2FLib%2FAdelic%2FCuspForms%2FCuspStep.lean#l78-spaceisformnorm_le_of_firstminimum_lt) ·  [上界折半引理](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FCuspKernel%2FCircleMean.lean#l169-le_of_halving) [Lean 源码](/?file=src%2FLib%2FAdelic%2FCuspForms%2FReproducingKernel.lean&view=source&end=39#L23)
+所以卷积平移估计将振荡控制在 $B/(2H_t(g)^A)$ 内。若 $h(g)>L$，首极小值严格小于尖点估计的阈值，故可把此振荡界代入尖点估计，再乘回截断高度的幂，得到 $Q_t(g)\le B/2$。若 $h(g)\le L$，原始界给出 $Q_t(g)\le cL^A$。由上界折半引理，$Q_t(g)\le cL^A$ 处处成立。取 $g=t$ 时截断高度等于原高度。由于 $t$ 任意，所求常数可取 $R=L^A$。 [深尖点内由振荡控制取值](/proof/notes?file=src%2FLib%2FAdelic%2FCuspForms%2FCuspStep.lean#l78-spaceisformnorm_le_of_firstminimum_lt) · [上界折半引理](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FCuspKernel%2FCircleMean.lean#l169-le_of_halving) · [Lean 源码](/?file=src%2FLib%2FAdelic%2FCuspForms%2FReproducingKernel.lean&view=source&end=39#L23)
 
 ### L48 Space.IsForm.mem_rapidFunctions
 
@@ -27,7 +27,7 @@ $$
 
 在 L23 取 $A=1$，得到只依赖于核和层的常数 $R$。Mahler 判据给出紧集 $C$，使 $h(g)\le 2R$ 的点可经有理左乘移到 $C$。对 $e$ 本身应用卷积平移估计并取 $\varepsilon=1/2$，选单位元邻域 $U$，使任一该层形式 $F$ 在有全局范数上界 $B\ge0$ 时满足 $\|F(pu)-F(p)\|\le B/2$，其中 $u\in U$，因为 $R(e)F=F$。由紧性，用有限多个 $p_iU$ 覆盖 $C$。  [Mahler 紧性判据](/proof/notes?file=src%2FLib%2FAdelic%2FTransference%2FMassBasic.lean#l147-spacemahler_criterion) ·  [卷积平移估计](/proof/notes?file=src%2FLib%2FAdelic%2FCuspForms%2FRealConvolution.lean#l103-eventually_norm_realconv_sub_le)
 
-在有限个 $p_i$ 处取值是到有限维复向量空间的线性映射。若这些值全为零，则对高度至多 $2R$ 的 $g$，可先移到 $C$ 再写成 $p_i u$。左不变性及刚才的振荡界给 $\|F(g)\|\le B/2$。对高度大于 $2R$ 的点，L23 给 $\|F(g)\|h(g)\le BR$，也得 $\|F(g)\|\le B/2$。从任一有限初始界反复折半，得 $F=0$。故有限点取值映射单射，形式空间有限维。 [Lean 源码](/?file=src%2FLib%2FAdelic%2FCuspForms%2FReproducingKernel.lean&view=source&end=64#L54)
+在有限个 $p_i$ 处取值是到有限维复向量空间的线性映射。若这些值全为零，任何高度至多 $2R$ 的 $g$ 都可经有理左乘移到 $C$，然后写成 $p_i u$。左不变性及上述振荡界给出 $\|F(g)\|\le B/2$。若高度大于 $2R$，由 L23 的 $\|F(g)\|h(g)\le BR$ 也得到 $\|F(g)\|\le B/2$。于是任一个非负的全局上界都可以折半，从有限初始界反复折半可知 $F=0$。故有限点取值映射单射，形式空间有限维。 [Lean 源码](/?file=src%2FLib%2FAdelic%2FCuspForms%2FReproducingKernel.lean&view=source&end=64#L54)
 
 ### L68 Space.isForm_realConv
 

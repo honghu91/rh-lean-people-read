@@ -4,7 +4,7 @@
 
 ### L22 algFormCoeff
 
-若代数形式 $\phi$ 是有限群上的向量值函数，固定线性泛函 $\ell$，定义
+代数形式 $\phi$ 在有限阿代尔酉群上取向量值。固定线性泛函 $\ell$，定义
 
 $$
 F_{\phi,\ell}(x,g_f)=\ell\bigl(\rho(x^{-1})\phi(g_f)\bigr).
@@ -56,14 +56,14 @@ $$
 
 ### L78 weylRep_coeff_eq_prod_weightMinors
 
-在位点 $\tau$ 取坐标编号 $p_\tau$，令 $I_{\tau,h}$ 为最先的 $h$ 个指标，$v$ 为相应置换阵的 Weyl 评价向量。由 Gram 与 Weyl 核的相容性，$v^{\mathsf T}G\rho_{\mathrm{Weyl}}(g)v$ 可通过评价最高权多项式的行代换来计算。最高权多项式的每列长度 $h$ 给一个前 $h$ 列子式。在两端都取同一置换阵后，行代换 $g_\tau$ 的这个子式成为 $\det(g_\tau|_{I_{\tau,h}})$。因此位点 $\tau$ 的贡献为
+设 $g$ 为各位点的一般线性群元。在位点 $\tau$，取坐标编号 $p_\tau$，令 $I_{\tau,h}$ 为最先的 $h$ 个编号，取相应置换阵的 Weyl 评价向量 $v$。由 Gram 矩阵与 Weyl 核的相容性，$v^{\mathsf T}G\rho_{\mathrm{Weyl}}(g)v$ 可由行代换后的最高权多项式的评价算出。两端取同一置换阵时，高度为 $h$ 的子式变为 $\det(g_\tau|_{I_{\tau,h}})$。计入行列式扭转，该位点的因子为
 
 $$
 (\det g_\tau)^{e_\tau}\prod_{0\le h<n_\tau}
 \det(g_\tau|_{I_{\tau,h}})^{\kappa_\tau(h)}.
 $$
 
-把权写作 $L_{\tau,i}=e_\tau+\sum_{p_\tau(i)<h<n_\tau}\kappa_\tau(h)$。对 $0<h<n_\tau$，集合 $\{i:L_{\tau,i}\ge t\}$ 等于 $I_{\tau,h}$ 的整数阈值恰有 $\kappa_\tau(h)$ 个。整块出现的阈值是 $t\le e_\tau$，定义中的分母在 $t\le0$ 补去 $\det g_\tau$，两者合计指数 $e_\tau$。空块的子式为 $1$，秩为零时整个贡献也为 $1$。所以该位点的乘积恰是对应权的权子式，最后对位点相乘。 [Lean 源码 · 展开 Weyl 核并按列高重组权子式](/?file=src%2FLib%2FGLn%2FSchurModule%2FSchurOrthogonality.lean&view=source&end=89#L75) · [按整数阈值定义的权子式](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FFlenstedJensen%2FRepresentationDefs.lean#l33-weightminors)
+在位点 $\tau$，将权写成 $L_{\tau,i}=e_\tau+\sum_{p_\tau(i)<h<n_\tau}\kappa_\tau(h)$。对 $0<h<n_\tau$，使阈值集合 $\{i:L_{\tau,i}\ge t\}$ 恰为 $I_{\tau,h}$ 的整数 $t$ 有 $\kappa_\tau(h)$ 个，因为相邻两权值之差就是该列数。整块出现于 $t\le e_\tau$，而定义在 $t\le0$ 除以整行列式。两重区间的公共部分逐项约去，剩下的整行列式指数为 $e_\tau$，其中负指数由分母贡献。空块的子式为 $1$，秩零时因子同为 $1$。故上述因子就是该位点的权子式，再对位点相乘。 [Lean 源码 · 展开 Weyl 核并按列高重组权子式](/?file=src%2FLib%2FGLn%2FSchurModule%2FSchurOrthogonality.lean&view=source&end=89#L75) · [按整数阈值定义的权子式](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FFlenstedJensen%2FRepresentationDefs.lean#l33-weightminors)
 
 ### L94 schur_orthogonality
 

@@ -4,7 +4,7 @@
 
 ### L34 TwistingData.card_le_finrank_translatesIn
 
-若矩阵 $RQ$ 在所选列 $j$ 上等于单位矩阵，则将这些列约化到剩余域后仍线性无关。对约化列的任意零线性组合左乘 $\bar R$，即读出每个系数为零。若这些列分解到各 $x$ 后都满足给定的平移系数条件，换标量相容性说明其约化属于剩余域上的相应子空间。因此所选列数至多是该子空间的维数。 [Lean 源码 · 用约化的左逆验证线性无关](/?file=src%2FNew%2FTwistedHecke%2FElementaryDivisors.lean&view=source&end=40#L33)
+若 $RQ$ 在所选列 $j$ 上等于单位矩阵，则 $Q$ 的相应列约化到剩余域后仍线性无关。对这些约化列的任意零线性组合左乘 $\bar R$，即读出每个系数为零。若各列在每个分量 $x$ 都满足给定的平移系数条件，换标量相容性说明其约化属于剩余域上的相应子空间。因此所选列数至多为这些子空间的乘积的维数。 [Lean 源码 · 用约化的左逆验证线性无关](/?file=src%2FNew%2FTwistedHecke%2FElementaryDivisors.lean&view=source&end=40#L33)
 
 ### L45 TwistingData.of_pairing
 
@@ -18,7 +18,7 @@
 
 ### L77 TwistingData.exists_depth_factorization
 
-在分块点 $r$ 上令 $\mathcal P$ 为 parahoric。设指标 $e$ 覆盖每个 $x$ 和每个陪集 $g_e^{-1}\mathcal P$ 的组合。考虑整矩阵 $J$，它在分量 $e$ 上将输入 $\phi$ 送到 $\operatorname{diag}(\varpi^{\mathrm{depth}})\rho(g_e)\phi(s(e))$。如果 $J\phi$ 每项都被 $b$ 整除，相同结论对任意 $x$ 和任意 $g$ 的深度加权取值都成立。事实上可借陪集覆盖更换 $g$，相差的 parahoric 元在深、浅块之间的相关系数被 $p=\varpi^2$ 整除，因此它和深度对角矩阵交换次序时，产生的共轭矩阵仍整。 [引用引理 · parahoric 元的块整除](/proof/notes?file=src%2FNew%2FTwistedHecke%2FTwistingData.lean#l119-twistingdatap_dvd_lettermatrix_of_mem_parahoric) · [Lean 源码 · 从陪集代表传到全部平移](/?file=src%2FNew%2FTwistedHecke%2FElementaryDivisors.lean&view=source&end=96#L73)
+设 $O$ 是特征零赋值整环，$a<r$，$\mathcal P$ 是分块点 $r$ 对应的 parahoric，且 $e\mapsto(s(e),g_e^{-1}\mathcal P)$ 满射。令 $D=\operatorname{diag}(\varpi^{\mathrm{depth}})$，则 $J$ 的第 $e$ 个分量把 $\phi$ 送到 $D\rho(g_e)\phi(s(e))$。若 $J\phi$ 的每项均被 $b$ 整除，任取 $x,g$，可由满射性取 $e$ 使 $s(e)=x$ 且 $g=tg_e$，其中 $t\in\mathcal P$。在各字母上，若输出浅而输入深，对应的扭转矩阵元被 $p=\varpi^2$ 整除。在其余三种深浅组合中，输出的深度因子已被输入的深度因子整除。因此可将 $D\rho(t)$ 写成整矩阵乘 $D$，逐字母取对称幂并取张量即得。于是 $D\rho(g)\phi(x)$ 也逐项被 $b$ 整除。 [引用引理 · parahoric 元的块整除](/proof/notes?file=src%2FNew%2FTwistedHecke%2FTwistingData.lean#l119-twistingdatap_dvd_lettermatrix_of_mem_parahoric) · [Lean 源码 · 从陪集代表传到全部平移](/?file=src%2FNew%2FTwistedHecke%2FElementaryDivisors.lean&view=source&end=96#L73)
 
 **行列式费用。** Hermite 消元给出 $J=Qd$，其中 $Q$ 有整左逆。对方阵 $d$ 作 Smith 分解，记其对角因子为 $t_i$。在相应输入基 $v_i$ 上，$Jv_i$ 被 $t_i$ 整除。所有深度都至多为 $x_0$，所以把这个整除传到单位平移后可知 $\varpi^{x_0}v_i$ 被 $t_i$ 整除，再用输入基的整逆，得到 $t_i\mid\varpi^{x_0}$。若 $t_i\nmid\varpi^\tau$，则 $v_i$ 的约化在每个平移中，深度小于 $\tau$ 的坐标必须为零。否则该系数为单位，深度加权的整除会推出 $t_i\mid\varpi^\tau$。因此这样的 $v_i$ 属于剩余域上的深形式空间，且其约化线性无关。对每个 $\tau<x_0$ 计数，再交换 $i,\tau$ 的求和次序，得到
 
@@ -35,7 +35,7 @@ $$
 -\tfrac12\operatorname{excess}_i(\alpha)\ge x_0
 $$
 
-可取权 $\omega=\mathbf1_{\rm deep}-\operatorname{excessWeight}_i/2$，在所有平移中考察整除阶加单项式权的最小值。对于每个单项式，只需将整除阶考察到 $\max(0,\lceil x_0-\omega\cdot\alpha\rceil)$，达到此阈值便已满足不等式。若最小值低于 $x_0$，它必由实际的非零项取得。跨块根 $a<r$ 的两个变量在此权下差介于 $2/5,8/5$，因为深指标之差是 $1$，超额权的区间为 $[-1/5,1]$。对这个最小项在全群中应用根引理，得它的超额至多为零。这样其带权阶数至少为整除阶加深度，后者已知至少为 $x_0$，矛盾。 [引用引理 · 从最小项推出超额不等式](/proof/notes?file=src%2FNew%2FTwistedHecke%2FRootLemma.lean#l88-twistingdataroot_lemma) · [Lean 源码 · 选截断最小项和验证根引理的权](/?file=src%2FNew%2FTwistedHecke%2FElementaryDivisors.lean&view=source&end=134#L112)
+取权 $\omega=\mathbf1_{\rm deep}-\operatorname{excessWeight}_i/2$。对每个指数，在所有平移系数共同可除的幂中取最大阶，截断在 $\max(0,\lceil x_0-\omega\cdot\alpha\rceil)$。若截断阶加权的全局最小值低于 $x_0$，该指数处必未达到截断，且有一个平移系数恰达这一整除阶。跨块根 $a<r$ 的两根变量，深指标差为 $1$，而超额权在 $[-1/5,1]$，故两者的 $\omega$ 权差在 $[2/5,8/5]$。对该最小项应用根引理，得到其超额非正。因此其整除阶加 $\omega$ 权至少等于整除阶加深度的下界 $x_0$，矛盾。 [超额权的取值范围](/proof/notes?file=src%2FNew%2FTwistedHecke%2FTwistingData.lean#l150-twistingdataexcessweight_mem_icc) · [引用引理 · 从最小项推出超额不等式](/proof/notes?file=src%2FNew%2FTwistedHecke%2FRootLemma.lean#l88-twistingdataroot_lemma) · [Lean 源码 · 选截断最小项和验证根引理的权](/?file=src%2FNew%2FTwistedHecke%2FElementaryDivisors.lean&view=source&end=134#L112)
 
 两块的 Levi 保持每个字母的深、浅块，所以其表示与深度对角缩放交换。若某坐标的超额超过 $h\ge2c$，上式说明该坐标的深度加权取值可被 $\varpi^{x_0+c}$ 整除。消去 $\varpi^{x_0}$ 后，$Qu$ 的该坐标就被 $\varpi^c$ 整除。这对每个 Levi 平移成立，给出要求的超额条件。 [Lean 源码 · 消去共同幂并验证 Levi 与缩放交换](/?file=src%2FNew%2FTwistedHecke%2FElementaryDivisors.lean&view=source&end=137#L112)
 
@@ -51,7 +51,7 @@ $$
 
 设 $2\ell=L$，$Lnk(\ell+2)+n+k<P_0^\ell$，且 $p$ 为非单位。令 $A_0=(k+k^2)o_0L^2$。对每个字母使用权对角形，将其权重跨字母相乘，得到对角矩阵 $B=\operatorname{diag}(b_\beta)$，满足 $B\rho(g^{\mathsf T})=\rho(g)^{\mathsf T}B$。又由各多项式组合数的整除关系，可取另一个对角矩阵 $B'$，使 $BB'=p^{ko_0L^2}I$。 [引用引理 · 单字母权对角形](/proof/notes?file=src%2FNew%2FTwistedHecke%2FClassMeans.lean#l57-classmeanexists_invariant_diagonal_form) · [Lean 源码 · 跨字母相乘并验证转置关系](/?file=src%2FNew%2FTwistedHecke%2FElementaryDivisors.lean&view=source&end=164#L153) · [Lean 源码 · 转置关系的逐字母验证](/?file=src%2FNew%2FTwistedHecke%2FElementaryDivisors.lean&view=source&end=208#L207)
 
-取一般 Frobenius 算子矩阵，分别对每个字母的多项式变量施加线性平均。记该多线性操作为 $\mathcal Z$。每字母的次数界 $D_*=Lnk(\ell+2)P_0^\ell$ 满足 $D_*+k<q$，故可用 Levi 平均泛函。取 $\kappa_s^{\rm all}$ 为允许所有行权的平均，$\kappa_s^{\rm high}$ 为只允许行权 $B_s>\theta-(2c+1)$ 的平均，定义
+在分块点 $r=a'$，其中 $a'=a+1$，取一般 Frobenius 算子。对每字母的变量施加线性平均，记张量平均为 $\mathcal Z$。每字母次数至多为 $D_*=Lnk(\ell+2)P_0^\ell$。将大小条件乘 $P_0^\ell$ 并用 $2\ell=L$，得 $D_*+k<q=p^{o_0 L}$，故可取截断为 $D_*$ 的 Levi 平均。令 $\kappa_s^{\rm all}$ 允许全部行权，$\kappa_s^{\rm high}$ 只允许行权 $B_s>\theta-(2c+1)$。定义 [一般 Frobenius 算子的逐字母次数界](/proof/notes?file=src%2FNew%2FTwistedHecke%2FFrobeniusFactors.lean#l133-twistingdatadegree_le_of_coeff_froboperator)
 
 $$
 Z=\mathcal Z\bigl((\kappa_s^{\rm all}-\kappa_s^{\rm high})_s\bigr)B'.
@@ -59,9 +59,9 @@ $$
 
 两种平均在高行权上取值相同，且各自都消去行权与列权不等的项。 [引用引理 · 整的 Levi 平均](/proof/notes?file=src%2FNew%2FTwistedHecke%2FClassMeans.lean#l80-classmeanexists_mean) · [Lean 源码 · 张量平均与所构造的矩阵](/?file=src%2FNew%2FTwistedHecke%2FElementaryDivisors.lean&view=source&end=185#L163)
 
-**像的超额受控。** 可任取 Levi 平移，因为把平移移到一般矩阵一侧只改变其共轭，而平均在共轭下不变。若输出在字母 $s$ 的超额 $C>\theta$，考察字母 $i=s-\ell$ 的行权 $B_i$。当 $B_i>\theta-(2c+1)$，两种平均的差消去该项。当 $B_i\le\theta-(2c+1)$，有 $C-B_i>2c+1$，其余字母的行列权须平衡，故 Frobenius 系数整除引理使该项被 $\varpi^c$ 整除。对项求和，得到每个输出 $ZF$ 均满足阈值 $\theta$ 的条件。 [引用引理 · 行权与输出超额差过大时的系数整除](/proof/notes?file=src%2FNew%2FTwistedHecke%2FFrobeniusFactors.lean#l102-twistingdatapow_dvd_coeff_conj_froboperator) · [Lean 源码 · 移动 Levi 共轭并处理两种行权](/?file=src%2FNew%2FTwistedHecke%2FElementaryDivisors.lean&view=source&end=185#L167)
+**像的超额受控。** 取任意 Levi 元 $g$。在一般矩阵中代入 $\iota_s(g^{-1})X\iota_s(g)$ 时，各字母的平均取值不变。再在每个 Frobenius 因子外用 $\iota_s(g)$ 共轭，将像上的 $\rho(g)$ 移入系数计算，右侧伴随一个作用于输入的可逆矩阵。若输出字母 $s$ 的超额 $C>\theta$，令 $i=s-\ell$。当行权 $B_i>\theta-(2c+1)$，两种平均之差消去该项。否则 $C-B_i>2c+1$，且其他各字母的行列权必须相等才有贡献，故系数被 $\varpi^c$ 整除。对各项求和，得 $ZF$ 的每个 Levi 平移都满足阈值 $\theta$ 的整除条件。 [Frobenius 算子在分块共轭下的变换](/proof/notes?file=src%2FNew%2FTwistedHecke%2FFrobeniusFactors.lean#l44-twistingdatafroboperator_map) · [引用引理 · 行权与输出超额差过大时的系数整除](/proof/notes?file=src%2FNew%2FTwistedHecke%2FFrobeniusFactors.lean#l102-twistingdatapow_dvd_coeff_conj_froboperator) · [Lean 源码 · 移动 Levi 共轭并处理两种行权](/?file=src%2FNew%2FTwistedHecke%2FElementaryDivisors.lean&view=source&end=185#L167)
 
-**对低超额测试恢复恒等。** 全部使用 $\kappa_s^{\rm all}$ 时，平均等于单位矩阵上的求值乘 $p^{k^2o_0L^2}$。一般 Frobenius 算子在这些矩阵都为单位时也是单位矩阵，所以再乘 $BB'$ 后得到 $p^{A_0}I$。从全平均切换到构造 $Z$ 的平均时，逐字母换成差，每步误差可写成在一个字母使用 $\kappa_s^{\rm high}$ 的项。高行权平均由支持在这些高权上的泛函的 Levi 共轭线性组合给出。将共轭移到系数一侧时，其他字母的平均仍不变，左侧测试向量则借助 $B$ 的转置关系作 Levi 平移。若 $y$ 满足阈值 $\theta-(4c+2)$ 的超额条件，过高的测试坐标本身被 $\varpi^c$ 整除。余下坐标与所用高行权之差严格超过 $2c+1$，由同一个 Frobenius 系数界被 $\varpi^c$ 整除。因此每步误差均消失于该模，得到
+**低超额测试向量上的恒等。** 取全部 $\kappa_s^{\rm all}$ 时，平均等于在单位矩阵处求值乘 $p^{k^2o_0L^2}$。单位处的 Frobenius 算子是单位矩阵，再用 $BB'$ 得 $p^{A_0}I$。从全平均逐字母改取构造 $Z$ 的差，每一步误差在一个字母 $i$ 使用 $\kappa_i^{\rm high}$。将其写成支持在高行权上的泛函的 Levi 共轭之和。把其中一个共轭移到系数一侧时，其他字母的平均因共轭不变而保持其值。若共轭元是 $g$，则 $B$ 的转置关系将测试向量换成 $\rho((g^{-1})^{\mathsf T})y$。逆转置仍在 Levi 中，所以当 $y$ 满足阈值 $\theta-(4c+2)$ 的条件时，变换后测试向量中超额高于该阈值的坐标都被 $\varpi^c$ 整除。余下坐标在字母 $i+\ell$ 的超额与输入高行权相差严格超过 $2c+1$，其他字母保持行列权平衡，由系数界得这些项也被 $\varpi^c$ 整除。因此每次更换平均都保持模 $\varpi^c$ 的配对，得到
 
 $$
 y^{\mathsf T}BZF\equiv p^{A_0}y^{\mathsf T}F\pmod{\varpi^c}.
@@ -75,11 +75,11 @@ $$
 
 ### L217 TwistingData.hasType_twisted_hecke
 
-设 Hecke 分支以 $e=(x,b)$ 编号，$b$ 遍历 parahoric 陪集，且命题给出的目标类与转置陪集标签为单射。因为是同样大小的有限集合，这个标签也是满射。令 $D_0=|X||I|$ 为列坐标总数，$M_n$ 为全部字母的单项式数，因此 $D_0=|X||H|M_n$。以分支的输入和输出两端分别构造深度加权矩阵 $J=Qd$ 和 $J'=Q'd'$，权用 $\varpi^{\mathrm{depth}}$。一端的陪集覆盖来自给定双射，另一端来自 $b$ 本身的遍历。每个原始因子有左逆，且 $\det d,\det d'$ 都整除 $\varpi^{D_{\rm deep}}$，其中维数和的上界给出 $D_{\rm deep}\le(1+z)D_0$。 [引用引理 · 所有坐标系中深形式的维数和](/proof/notes?file=src%2FNew%2FTwistedHecke%2FCounting.lean#l210-twistingdatasum_finrank_deepforms_le) · [Lean 源码 · 两侧的陪集覆盖与深度分解](/?file=src%2FNew%2FTwistedHecke%2FElementaryDivisors.lean&view=source&end=235#L225)
+设 Hecke 分支以 $e=(x,b)$ 编号，$b$ 遍历分块 parahoric 的陪集。假定 $e\mapsto(\operatorname{src}(e),(g_e^{\mathsf T})^{-1}\mathcal P)$ 单射。源、目标标签集大小相同且有限，故也是满射。令 $D_0=|X||I|$ 为输入列数，$M_n$ 为全部字母的单项式数，则 $D_0=|X||H|M_n$，其中 $H$ 是辅助坐标集。构造深度加权矩阵 $J=Qd$ 和 $J'=Q'd'$。前者用 $\operatorname{src}(e)$ 和 $g_e^{\mathsf T}$，后者用 $x$ 和代表 $b$ 的逆元。前者的陪集覆盖来自上述双射，后者来自 $b$ 遍历全部陪集。两者都用深度权 $\varpi^{\mathrm{depth}}$。$Q,Q'$ 有整左逆，且 $\det d,\det d'$ 都整除 $\varpi^{D_{\rm deep}}$，其中 $D_{\rm deep}\le(1+z)D_0$ 由各输入分量的深形式维数和得到。 [深度矩阵的分解](/proof/notes?file=src%2FNew%2FTwistedHecke%2FElementaryDivisors.lean#l77-twistingdataexists_depth_factorization) · [引用引理 · 所有坐标系中深形式的维数和](/proof/notes?file=src%2FNew%2FTwistedHecke%2FCounting.lean#l210-twistingdatasum_finrank_deepforms_le) · [Lean 源码 · 两侧的陪集覆盖与深度分解](/?file=src%2FNew%2FTwistedHecke%2FElementaryDivisors.lean&view=source&end=235#L225)
 
-取 $c=2A_0+2$、$\theta=y$，并令 $a=p^{A_0}=\varpi^{2A_0}$。将原始矩阵的一侧与近似投影 $Z$ 配对，另一侧用对角权矩阵 $B$。具体地，在辅助分量上使用 Hecke 分支的可逆整矩阵及其逆，它们在乘积中抵销，所以所构造的 $\beta,M$ 满足 $\beta M\equiv aI\bmod\varpi^c$，从而也模 $a\varpi$ 成立。这里用到原始因子满足超额条件，且大小条件 $\theta\ge6c+2$ 保证 $\theta-(4c+2)\ge2c$，可在近似投影中充当测试向量。 [Lean 源码 · 利用投影的配对恒等式验证模 $a\varpi$ 的条件](/?file=src%2FNew%2FTwistedHecke%2FElementaryDivisors.lean&view=source&end=241#L236)
+取 $c=2A_0+2$、$\theta=y$，令 $a=p^{A_0}=\varpi^{2A_0}$。用 $Z$ 和 $Q'$ 的左逆转置构造 $M$，用 $B$ 和 $Q'$ 的转置构造 $\beta$。两侧在每个分支的辅助坐标分别乘 Hecke 分支的可逆整矩阵和其逆，所以 $\beta M$ 的辅助作用相消。由于 $\theta\ge6c+2$，有 $\theta-(4c+2)\ge2c$，故 $Q'$ 的列满足投影恒等式的测试条件。应用该恒等式，再用 $Q'$ 的左逆关系，得 $\beta M\equiv aI\bmod\varpi^c$，从而模 $a\varpi$ 也成立。 [近似投影与测试恒等式](/proof/notes?file=src%2FNew%2FTwistedHecke%2FElementaryDivisors.lean#l153-twistingdataexists_projector) · [Lean 源码 · 利用投影的配对恒等式验证模 $a\varpi$ 的条件](/?file=src%2FNew%2FTwistedHecke%2FElementaryDivisors.lean&view=source&end=241#L236)
 
-若 $Qu-Mv=a\varpi F$，等式左侧两项都满足模 $\varpi^c$ 的阈值 $\theta$ 条件，分别由原始因子与投影的像性质给出。因为 $a\varpi=\varpi^{c-1}$，逐坐标消去该幂后得高超额系数落在极大理想。这验证了配对指数引理。它给出指数 $a^{D_0}p^{m\ell_0}$，其中 $D_0+\ell_0$ 被剩余域上的超额空间维数控制。评价分支数带来 parahoric 指数这一因子，乘以单分支的维数后，旗标与交错锥的估计使它至多为 $(1+\kappa)D_0$，所以 $\ell_0\le\kappa D_0$。 [引用引理 · 旗标指数乘超额空间维数](/proof/notes?file=src%2FNew%2FTwistedHecke%2FCounting.lean#l173-twistingdataindex_mul_finrank_excesscond_le) · [Lean 源码 · 验证整除后的剩余条件并应用配对引理](/?file=src%2FNew%2FTwistedHecke%2FElementaryDivisors.lean&view=source&end=246#L236)
+若 $Qu-Mv=a\varpi F$，则左侧两项都满足模 $\varpi^c$ 的阈值 $\theta$ 条件。第一项来自分解，第二项来自 $Z$ 的像性质，分支内辅助坐标的线性组合保留该条件。因 $a\varpi=\varpi^{c-1}$，逐个条件消去该幂后，所需超额系数均落在极大理想。这验证了配对指数引理，给出见证 $a^{D_0}p^{m\ell_0}$，其中 $D_0+\ell_0$ 至多为剩余域上满足条件的空间维数。该维数是单分支维数乘分支数与辅助坐标数。旗标与交错锥的估计将 parahoric 陪集数乘单分支维数限制在 $(1+\kappa)M_n$，故总维数至多为 $(1+\kappa)D_0$，得到 $\ell_0\le\kappa D_0$。 [配对指数引理](/proof/notes?file=src%2FNew%2FTwistedHecke%2FElementaryDivisors.lean#l45-twistingdataof_pairing) · [引用引理 · 旗标指数乘超额空间维数](/proof/notes?file=src%2FNew%2FTwistedHecke%2FCounting.lean#l173-twistingdataindex_mul_finrank_excesscond_le) · [Lean 源码 · 验证整除后的剩余条件并应用配对引理](/?file=src%2FNew%2FTwistedHecke%2FElementaryDivisors.lean&view=source&end=246#L236)
 
 把 $d$ 和 $(d')^{\mathsf T}$ 两次行列式代价与配对代价合并。两次 $\varpi$ 指数相加后，利用 $\varpi^2=p$ 至多付出 $p^{D_{\rm deep}}$，故总 $p$ 指数至多
 
@@ -88,6 +88,6 @@ D_{\rm deep}+A_0D_0+m\ell_0
 \le (z+\kappa m+y)D_0,
 $$
 
-其中用了 $A_0+1=c/2\le y$。将分解矩阵乘回去，两个深度缩放合成为 $p^{\mathrm{depth}}$，用 $B$ 的转置关系把剩余对角因子移到输入，所得像包含于 Hecke 算子在整坐标上的像。最后沿 $f$ 推前指数见证。由 $Yf=fA$ 且 $A$ 的矩阵元为整，$Y$ 保持 $\operatorname{im}f$。将所证指数应用到 $Y(\operatorname{im}f)+p^m\operatorname{im}f$，得到命题的算子类型界。 [Lean 源码 · 合并行列式、还原 Hecke 矩阵并沿 $f$ 推前](/?file=src%2FNew%2FTwistedHecke%2FElementaryDivisors.lean&view=source&end=261#L247)
+这里用了 $A_0+1=c/2\le y$。乘回分解矩阵，得到 $(d')^{\mathsf T}\beta Qd$。两个深度对角因子与 $B$ 交换，相乘为 $p^{\mathrm{depth}}$；由 $B$ 的转置关系，剩余 $B$ 可移到输入侧。逐分支相加得到 $A B$，其中 $A$ 是给定 Hecke 算子，$B$ 在整输入坐标上逐分量作用。因此所得像包含于 $A$ 的像。沿 $f$ 推前指数见证。由 $Yf=fA$，$Y$ 保持 $\operatorname{im}f$，且前述见证适用于 $Y(\operatorname{im}f)+p^m\operatorname{im}f$，给出所需的算子类型界。 [指数见证在复合下相乘](/proof/notes?file=src%2FNew%2FCore%2FModuleIndex.lean#l50-indexdvdcomp) · [指数见证沿线性映射推前](/proof/notes?file=src%2FNew%2FCore%2FModuleIndex.lean#l37-indexdvdmap) · [Lean 源码 · 合并行列式、还原 Hecke 矩阵并沿 $f$ 推前](/?file=src%2FNew%2FTwistedHecke%2FElementaryDivisors.lean&view=source&end=261#L247)
 
 [Lean 源码](/?file=src%2FNew%2FTwistedHecke%2FElementaryDivisors.lean&view=source&end=261#L217)

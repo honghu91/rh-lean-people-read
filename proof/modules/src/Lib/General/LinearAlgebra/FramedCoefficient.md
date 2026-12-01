@@ -137,7 +137,7 @@ $$
 
 ### L132 measurePreserving_frameEquiv
 
-框架 $p$ 将 $J$ 变为 $\operatorname{diag}(\varepsilon)$。紧对偶 Haar 测度的换框公式适用于这样的 Hermitian 形式同构，并确保选定的归一化在共轭下保持。因此 $g\mapsto p^{-1}gp$ 保测。 [Lean 源码 · 对两个形式及框架应用 Haar 测度换框公式](/?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FFramedCoefficient.lean&view=source&end=133#L132)
+框架 $p$ 将 $J$ 变为 $\operatorname{diag}(\varepsilon)$。紧对偶 Haar 测度的换框公式适用于这样的 Hermitian 形式同构，并确保选定的归一化在共轭下保持。因此 $g\mapsto p^{-1}gp$ 保测。 [紧对偶 Haar 测度的换框公式](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FHaar%2FCompactDualMeasure.lean#l173-measurepreserving_haaru) · [Lean 源码 · 对两个形式及框架应用 Haar 测度换框公式](/?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FFramedCoefficient.lean&view=source&end=133#L132)
 
 ### L135 integral_comp_frameEquiv
 

@@ -34,7 +34,7 @@
 
 ### L44 abbrev
 
-要求这个整数子模的诱导拓扑为离散拓扑，并且其在实标量下张成 $V$，由 IsZLattice 表达。 [Lean 源码](/?file=src%2FLib%2FShimura%2FUniformisation%2FLieExponential.lean&view=source#L44)
+满秩格是一个整数子模，要求其诱导拓扑离散，并且在实标量下张成 $V$。其中实张成的条件由 IsZLattice 表达。 [Lean 源码](/?file=src%2FLib%2FShimura%2FUniformisation%2FLieExponential.lean&view=source#L44)
 
 ### L51 LatticeForm
 
@@ -222,7 +222,7 @@ $f^n$ 全纯。将 $f$ 的平移律取 $n$ 次幂，指数乘 $n$、乘子变为
 $$
 \|\phi(n\psi(b))-nb\|\le\epsilon\|nb\|.
 $$
-证明对 $n$ 归纳。由前一步的估计，$\phi(n\psi(b))$ 的范数不超过 $(1+\epsilon)\|nb\|$，加上 $\|b\|$ 后仍小于 $r$，因为 $(1+\epsilon)\|(n+1)b\|<r$。比较 $A(\phi(n\psi(b)),b)$ 与 $A(\phi(n\psi(b)),0)$，一步误差不超过 $\epsilon\|b\|$，而加法仍落在 $C$ 中。相加误差，并用 $\|(n+1)b\|=\|nb\|+\|b\|$。这就证明归纳。对足够小的 $v$ 将此估计用于见证 $b_n$，因 $C$ 闭且 $\phi$ 在其上连续，取极限给出 $\psi\phi(x)=x$ 及 $\|\phi(x)-v\|\le\epsilon\|v\|$。
+对 $n$ 归纳。由前一步的估计，$\|\phi(n\psi(b))\|\le (1+\epsilon)\|nb\|$。加上 $\|b\|$ 仍小于 $r$，因为 $(1+\epsilon)\|(n+1)b\|<r$。比较 $A(\phi(n\psi(b)),b)$ 与 $A(\phi(n\psi(b)),0)$，一步误差不超过 $\epsilon\|b\|$，而加法仍落在 $C$ 中。相加误差，并用 $\|(n+1)b\|=\|nb\|+\|b\|$。这就证明归纳。对足够小的 $v$ 将此估计用于见证 $b_n$，因 $C$ 闭且 $\phi$ 在其上连续，取极限给出 $\psi\phi(x)=x$ 及 $\|\phi(x)-v\|\le\epsilon\|v\|$。
 
 特别在 $v=0$ 时只可能有 $x=0$。将同一 $v$ 的两个候选分别与 $-v$ 的一个对应点相加，得到两候选相等。因此关系定义 $e(v)$，其加性来自关系可相加。由任意 $\epsilon$ 的估计，$\phi e$ 在零处的导数为恒等，且 $e$ 在零附近落在坐标内。对小 $x$，$\phi e(x+y)$ 在 $y=0$ 附近可写作 $A(\phi e(x),\phi e(y))$。用 $A$ 在附近的解析性和 $\phi e$ 在零处可微，得 $\phi e$ 在零的邻域可微，因而在零处复解析。
 

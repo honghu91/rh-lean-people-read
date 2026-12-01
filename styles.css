@@ -76,6 +76,14 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
 .header-actions { display: flex; justify-content: flex-end; align-items: center; gap: clamp(0.4rem, 1.5vw, 1.25rem); }
 .header-link { padding: 0.44rem 0.65rem; border: 1px solid #537367; border-radius: 0.45rem; color: #effaf2; font-size: 0.875rem; text-decoration: none; white-space: nowrap; }
 .header-link:hover { background: #28473c; border-color: #b1d8be; }
+.language-select {
+  padding: 0.44rem 0.45rem;
+  border: 1px solid #537367;
+  border-radius: 0.45rem;
+  background: var(--header);
+  color: #effaf2;
+  font-size: 0.875rem;
+}
 
 .search-results {
   position: absolute;
@@ -278,7 +286,7 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
 
 .outline-panel { position: sticky; top: 6.7rem; align-self: start; min-width: 0; padding-top: 0.45rem; }
 .outline-panel summary { font-size: 0.88rem; font-weight: 650; }
-.outline-panel summary span { margin-left: 0.22rem; color: var(--muted); font-size: 0.75rem; font-weight: 450; }
+.outline-panel summary #outline-count { margin-left: 0.22rem; color: var(--muted); font-size: 0.75rem; font-weight: 450; }
 .outline { display: grid; gap: 0.14rem; overflow: auto; max-height: calc(100dvh - 10rem); margin-top: 0.8rem; }
 .outline a { padding: 0.4rem 0.57rem; border-left: 2px solid var(--line); color: var(--muted); text-decoration: none; font: 0.76rem / 1.55 var(--mono); overflow-wrap: anywhere; }
 .outline a:hover, .outline a[aria-current="location"] { background: var(--accent-soft); color: var(--accent-strong); border-color: #5c9a76; }
@@ -365,6 +373,8 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
   html { scroll-padding-top: 8.75rem; }
   .proof-page { scroll-padding-top: 5.85rem; }
   .topbar { grid-template-columns: minmax(0, 1fr) auto; gap: 0.55rem; }
+  .header-actions { flex-wrap: wrap; }
+  .header-link, .language-select { font-size: 0.79rem; }
   .search-box { grid-column: 1 / -1; grid-row: 2; }
   .brand-mark { width: 2rem; height: 2rem; font-size: 1.28rem; border-radius: 0.45rem; }
   .brand > span:last-child { display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; }

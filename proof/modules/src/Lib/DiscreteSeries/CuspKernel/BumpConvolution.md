@@ -10,7 +10,7 @@
 
 ### L26 bumpDeriv
 
-沿右导数作用对光滑紧支撑函数求导。若一点在支撑之外，函数在该点的一个邻域恒为零，微分也在该点为零。因此导数的支撑包含于原来的紧支撑。于是右导数作用可限制到这一个子空间。 [Lean 源码 · 用支撑外局部为零验证右导数保持紧支撑](/?file=src%2FLib%2FDiscreteSeries%2FCuspKernel%2FBumpConvolution.lean&view=source&end=27#L24)
+对光滑紧支撑函数施加右导数。若一点在函数的闭支撑之外，则函数在该点附近恒为零，右导数在该点也为零。故右导数的闭支撑包含于原函数的闭支撑。于是右导数作用可限制到这一子空间。 [右导数只取决于局部函数](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FFlenstedJensen%2FRightDerivatives.lean#l104-rightderiv_comp_clm) · [Lean 源码 · 用支撑外局部为零验证右导数保持紧支撑](/?file=src%2FLib%2FDiscreteSeries%2FCuspKernel%2FBumpConvolution.lean&view=source&end=27#L24)
 
 ### L31 integrable_bump_inv_smul
 
@@ -18,13 +18,13 @@
 
 ### L36 smear
 
-对每个 $g$，用上面的可积性定义
+固定 $g$，对左平移后的连续函数 $y\mapsto F(gy)$ 使用上一条可积性结论，定义
 
 $$
 \operatorname{smear}(F,\alpha)(g)=\int_G \alpha(y^{-1})F(gy)\,dy .
 $$
 
-在被积函数中对 $\alpha$ 线性，且每项都可积，因此这是从光滑紧支撑权到向量值函数的复线性映射。 [Lean 源码 · 定义积分并逐点验证线性](/?file=src%2FLib%2FDiscreteSeries%2FCuspKernel%2FBumpConvolution.lean&view=source&end=38#L34)
+被积函数对 $\alpha$ 线性，而且各项均可积，所以逐点积分给出从光滑紧支撑权到向量值函数的复线性映射。 [反演权的可积性](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FCuspKernel%2FBumpConvolution.lean#l31-integrable_bump_inv_smul) · [Lean 源码 · 定义积分并逐点验证线性](/?file=src%2FLib%2FDiscreteSeries%2FCuspKernel%2FBumpConvolution.lean&view=source&end=38#L34)
 
 ### L43 hasDerivAt_smear
 
@@ -35,7 +35,7 @@ $$
 =\int_G \alpha(y^{-1}\gamma(t))F(y)\,dy .
 $$
 
-取 $\gamma(t_0)$ 的一个紧邻域 $Q$。在 $t_0$ 附近，所有可能有非零贡献的 $y$ 都属于紧集 $K=Q(\operatorname{supp}\alpha)^{-1}$。在 $K$ 上，$y^{-1}\gamma(t)$ 落入固定紧集，光滑权可在该紧集使用统一的 Lipschitz 界。由 $\gamma$ 在 $t_0$ 可微，$\|\gamma(t)-\gamma(t_0)\|/|t-t_0|$ 在附近有界。这样差商的范数被常数倍的
+取 $\gamma(t_0)$ 的紧邻域 $Q$，记 $\operatorname{supp}\alpha$ 为闭支撑。对 $t_0$ 附近的 $t$，若 $\alpha(y^{-1}\gamma(t))$ 或 $\alpha(y^{-1}\gamma(t_0))$ 非零，则 $y$ 属于紧集 $K=Q(\operatorname{supp}\alpha)^{-1}$。当 $y$ 属于 $K$ 时，$y^{-1}\gamma(t)$ 与 $y^{-1}\gamma(t_0)$ 都落在固定紧集内。用光滑权在该紧集上的统一 Lipschitz 界，再用 $\gamma$ 在 $t_0$ 可微所给的差商界 $\|\gamma(t)-\gamma(t_0)\|/|t-t_0|$，得到卷积被积函数的差商模由下式的某个常数倍控制。
 
 $$
 \mathbf 1_K(y)\|y^{-1}\|\|F(y)\|
@@ -49,10 +49,10 @@ $$
 =\operatorname{smear}(F,D_X\alpha)(\gamma(t_0)).
 $$
 
-末步是同一 Haar 换元的反向。 [Lean 源码 · 在紧集上取得统一差商界](/?file=src%2FLib%2FDiscreteSeries%2FCuspKernel%2FBumpConvolution.lean&view=source&end=56#L45) · [Lean 源码 · 用支配求导并换回卷积](/?file=src%2FLib%2FDiscreteSeries%2FCuspKernel%2FBumpConvolution.lean&view=source&end=61#L57)
+最后一个等号是同一 Haar 换元的逆向应用。 [沿曲线计算右导数](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FFlenstedJensen%2FRightDerivatives.lean#l88-hasderivat_curve) · [Lean 源码 · 在紧集上取得统一差商界](/?file=src%2FLib%2FDiscreteSeries%2FCuspKernel%2FBumpConvolution.lean&view=source&end=56#L45) · [Lean 源码 · 用支配求导并换回卷积](/?file=src%2FLib%2FDiscreteSeries%2FCuspKernel%2FBumpConvolution.lean&view=source&end=61#L57)
 
 [Lean 源码](/?file=src%2FLib%2FDiscreteSeries%2FCuspKernel%2FBumpConvolution.lean&view=source&end=61#L43)
 
 ### L63 rightDeriv_smear
 
-假设 $f$ 的底层函数等于 $\operatorname{smear}(F,\alpha)$。对实酉 Lie 代数中的 $Y$，在曲线 $t\mapsto g\exp(tY)$ 的 $t=0$ 应用上一条。由导数唯一性，$D_Yf(g)=\operatorname{smear}(F,D_Y\alpha)(g)$。任意复矩阵 $X$ 可写成 $Y+iZ$，其中 $Y,Z$ 属于该实 Lie 代数。两边按 $X$ 复线性，故等式延伸到任意 $X$。 [Lean 源码 · 先用指数曲线识别实 Lie 导数，再按复线性延伸](/?file=src%2FLib%2FDiscreteSeries%2FCuspKernel%2FBumpConvolution.lean&view=source&end=66#L63)
+设光滑函数 $f$ 的底层函数等于 $\operatorname{smear}(F,\alpha)$。对实酉 Lie 代数中的 $Y$，沿曲线 $t\mapsto g\exp(tY)$ 在 $t=0$ 使用卷积求导公式。由导数唯一性，$D_Yf(g)=\operatorname{smear}(F,D_Y\alpha)(g)$。任意复矩阵 $X$ 可写成 $Y+iZ$，其中 $Y,Z$ 属于该实 Lie 代数。两边对 $X$ 都复线性，故所求等式对每个 $X$ 成立。 [卷积求导公式](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FCuspKernel%2FBumpConvolution.lean#l43-hasderivat_smear) · [指数曲线给出的右导数](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FFlenstedJensen%2FRightDerivatives.lean#l95-hasderivat_rightderiv_expu) · [酉 Lie 代数的复化](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FFlenstedJensen%2FRightDerivatives.lean#l61-eq_unitaryliepart_add_i_smul) · [Lean 源码 · 先用指数曲线识别实 Lie 导数，再按复线性延伸](/?file=src%2FLib%2FDiscreteSeries%2FCuspKernel%2FBumpConvolution.lean&view=source&end=66#L63)

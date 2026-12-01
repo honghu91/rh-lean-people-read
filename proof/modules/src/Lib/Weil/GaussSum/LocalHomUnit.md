@@ -36,7 +36,7 @@ $$
 \chi(\det g)\widehat S(yg)=\widehat S(y).
 $$
 
-若 $y$ 可逆，可取 $g=y^{-1}$，故 $\widehat S(y)=\chi(\det y)^{-1}\widehat S(1)$。要处理不可逆 $y$，假设 $\widehat S(y)\ne0$。若存在非零矩阵 $V$ 满足 $yV=0$，取一个非零项 $V_{ij}$。本原性给 $c$，使 $\chi(1+cV_{ij})$ 非零且异于 $1$。令 $g=1+c(Ve_j)e_i^{\mathsf T}$。秩一行列式公式给 $\det g=1+cV_{ij}$，故 $g$ 可逆，且 $yg=y$。上面的等变式于是要求 $\chi(\det g)=1$，矛盾。因此左乘 $y$ 没有非零零因子，在有限矩阵环上是双射，$y$ 必为单位。由此 $\widehat S$ 在所有不可逆矩阵处为零。
+若 $y$ 可逆，可取 $g=y^{-1}$，得到 $\widehat S(y)=\chi(\det y)^{-1}\widehat S(1)$。现设 $\widehat S(y)\ne0$。若有非零矩阵 $V$ 满足 $yV=0$，选非零条目 $V_{ij}$。本原性给出 $c$，使 $\chi(1+cV_{ij})$ 非零且异于 $1$。令 $g=1+c(Ve_j)e_i^{\mathsf T}$，秩一行列式公式给出 $\det g=1+cV_{ij}$ 为单位，故 $g$ 可逆，且 $yg=y$。等变式迫使 $\chi(\det g)=1$，矛盾。因此左乘 $y$ 单射，在有限矩阵环上也满射，故存在 $z$ 满足 $yz=1$。再由 $yzy=y$ 及单射性得 $zy=1$。所以 $y$ 可逆，证明了 $\widehat S$ 在所有不可逆矩阵处为零。
 
 最后将 $\widehat S(y)$ 的完整公式代入在 $-I$ 处的二次 Fourier 反演。乘法单位的逆角色与加法负字符分别是原值的复共轭，所以得到
 

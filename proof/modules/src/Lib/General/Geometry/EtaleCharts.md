@@ -20,7 +20,7 @@
 
 先证 $V$ 由其域值点判定。若一点沿所有到域的映射均落入 $V$，则都落入图像，故由 $a$ 的图像开性该点本身在图像内。对图像内该点用拉回的开性，又推出该点在 $V$。反向由自然性。
 
-固定测试点 $x\in X(A)$。取由所有满足以下条件的 $g\in A$ 生成的理想：对任何把 $g$ 送到单位的 $A\to B$，$x$ 的像落入 $V$。沿 $A\to K$ 的域值点若有某个这样的 $g$ 非零，则它属于 $V$。反过来，若域值点属于 $V$，先用图像开性取 $f$，使 $f$ 在 $K$ 中非零且 $x$ 在 $A[1/f]$ 上落入图像。到 $K$ 的箭头分解过此局部化。用拉回的开性，在 $A[1/f]$ 中取 $h$，使其在 $K$ 中非零且倒置它后点落入 $V$。写 $h=r/f^n$，取 $g=fr$。则 $g$ 在 $K$ 中非零，且倒置 $g$ 会同时倒置 $f$ 与 $h$。由此所取理想给出域值点的开集，再用 isOpenSub_fieldLocus。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FGeometry%2FEtaleCharts.lean&view=source&end=37#L30)
+固定测试点 $x\in X(A)$。取由所有满足以下条件的 $g\in A$ 生成的理想：对任何把 $g$ 送到单位的 $A\to B$，$x$ 的像落入 $V$。沿 $A\to K$ 的域值点若有某个这样的 $g$ 非零，则它属于 $V$。反过来，若域值点属于 $V$，先用图像开性取 $f$，使 $f$ 在 $K$ 中非零且 $x$ 在 $A[1/f]$ 上落入图像。到 $K$ 的箭头分解过此局部化。用拉回的开性，在 $A[1/f]$ 中取 $h$，使其在 $K$ 中非零且倒置它后点落入 $V$。写 $h=r/f^n$，取 $g=fr$。则 $g$ 在 $K$ 中非零，且倒置 $g$ 会同时倒置 $f$ 与 $h$。由此所取理想给出域值点的开集，再用 isOpenSub_fieldLocus。 [开子函子中的基本开邻域](/proof/notes?file=src%2FLib%2FGeneral%2FGeometry%2FOpenSubfunctors.lean#l107-isopensubexists_basicopen) · [由域值点判定开子函子](/proof/notes?file=src%2FLib%2FGeneral%2FGeometry%2FOpenSubfunctors.lean#l111-isopensub_fieldlocus) · [Lean 源码](/?file=src%2FLib%2FGeneral%2FGeometry%2FEtaleCharts.lean&view=source&end=37#L30)
 
 ### L40 polyEval
 
@@ -36,7 +36,7 @@
 
 ### L55 etale_polyEval_iff
 
-令 $P=k[X_i]$。若 $P\to R$ étale，给定方零满射 $\pi:B\to A$、箭头 $\zeta:R\to A$ 及坐标提升 $b_i$，用 $X_i\mapsto b_i$ 给 $B$ 赋予 $P$-代数结构，$A$ 取其约化结构。此时 $\zeta$ 是 $P$-线性的代数映射。由形式光滑性存在提升，形式非分歧性给唯一性。保持 $P$ 的结构恰好说提升取指定坐标值。
+设底环 Noether，且图环在其上有限型。令 $P=k[X_i]$。若 $P\to R$ étale，给定方零满射 $\pi:B\to A$、箭头 $\zeta:R\to A$ 及坐标提升 $b_i$，用 $X_i\mapsto b_i$ 给 $B$ 赋予 $P$-代数结构，$A$ 取其约化结构。此时 $\zeta$ 是 $P$-线性的代数映射。由形式光滑性存在提升，形式非分歧性给唯一性。保持 $P$ 的结构恰好说提升取指定坐标值。
 
 反过来，对任一 $P$-代数 $B$ 和方零理想 $J$，取 $b_i$ 为 $X_i$ 在 $B$ 的像，使用假设提升任意 $P$-代数映射 $R\to B/J$。因提升保持指定坐标，仍为 $P$-代数映射，且唯一。因此形式 étale。$R$ 在 $k$ 上有限型，故亦在 $P$ 上有限型。$P$ 为有限变量的 Noether 环，故有限型提升为有限表示，得 étale。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FGeometry%2FEtaleCharts.lean&view=source&end=70#L55)
 
@@ -46,7 +46,7 @@
 
 ### L78 EtaleChart.restrict
 
-对方零满射及 $R$ 上的待提升箭头 $\zeta$，先把 $\zeta$ 与 $\phi:a.R\to R$ 复合，用 $a$ 的 étale 提升条件，将这个复合连同指定坐标提升到方零扩张上。该提升给出 $X$ 中的点，其约化落入 $R$ 所代表的开图像。开性在方零扩张上给出该点也落入此图像，因而来自某个 $R$ 的箭头。由 $a$ 的图点映射单射，此箭头与 $\phi$ 的复合就是先前所得提升，故坐标正确。由 $R$ 的图点映射单射，该箭头的约化为 $\zeta$。对任一另一提升，先用 $a$ 的提升唯一性取得相同复合，再用 $R$ 图点映射的单射性。由 etale_polyEval_iff 得新坐标 étale，给定的单射性与开性组成图。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FGeometry%2FEtaleCharts.lean&view=source&end=84#L78)
+对方零满射及 $R$ 上的待提升箭头 $\zeta$，先把 $\zeta$ 与 $\phi:a.R\to R$ 复合，用 $a$ 的 étale 提升条件，将这个复合连同指定坐标提升到方零扩张上。该提升给出 $X$ 中的点，其约化落入 $R$ 所代表的开图像。开性在方零扩张上给出该点也落入此图像，因而来自某个 $R$ 的箭头。由 $a$ 的图点映射单射，此箭头与 $\phi$ 的复合就是先前所得提升，故坐标正确。由 $R$ 的图点映射单射，该箭头的约化为 $\zeta$。对任一另一提升，先用 $a$ 的提升唯一性取得相同复合，再用 $R$ 图点映射的单射性。由 etale_polyEval_iff 得新坐标 étale，给定的单射性与开性组成图。 [平方零扩张上保持开子函子成员资格](/proof/notes?file=src%2FLib%2FGeneral%2FGeometry%2FOpenSubfunctors.lean#l115-isopensubmem_of_issquarezero) · [Lean 源码](/?file=src%2FLib%2FGeneral%2FGeometry%2FEtaleCharts.lean&view=source&end=84#L78)
 
 ### L88 EtaleChart.away
 

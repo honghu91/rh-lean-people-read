@@ -38,4 +38,4 @@ $$
 B(\iota(\rho(Y)v),\iota(w))=-B(\iota(v),\iota(\rho(Y)w)).
 $$
 
-令 $\delta=\varepsilon_a\varepsilon_b$。矩阵 $E_{ab}-\delta E_{ba}$ 与 $i(E_{ab}+\delta E_{ba})$ 都在实酉 Lie 代数中。分别代入，利用 $B$ 第一变量共轭线性、第二变量线性，将两条恒等式相加消去反向单位的项，得到 $B(\iota(E_{ab}v),\iota(w))=\delta B(\iota(v),\iota(E_{ba}w))$。 [Lean 源码 · 微分群不变性并代入两组实酉方向](/?file=src%2FLib%2FDiscreteSeries%2FRigidity%2FAnalyticVectors.lean&view=source&end=65#L59)
+令 $\delta=\varepsilon_a\varepsilon_b$。矩阵 $E_{ab}-\delta E_{ba}$ 与 $i(E_{ab}+\delta E_{ba})$ 都在实酉 Lie 代数中。分别代入斜伴随恒等式。第二条中，$B$ 第一变量的共轭线性和第二变量的线性使两侧的虚数单位因子异号。约去该因子，再与第一条相加，消去等式左侧的反向矩阵单位和右侧的正向矩阵单位，得到 $B(\iota(E_{ab}v),\iota(w))=\delta B(\iota(v),\iota(E_{ba}w))$。 [Lean 源码 · 微分群不变性并代入两组实酉方向](/?file=src%2FLib%2FDiscreteSeries%2FRigidity%2FAnalyticVectors.lean&view=source&end=65#L59)

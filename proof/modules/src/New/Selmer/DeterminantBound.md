@@ -78,9 +78,9 @@ $\iota_\ell^{-1}g^{-1}e=\iota_\ell^{-1}(g')^{-1}e$ 等价于 $g(g')^{-1}$ 固定
 
 ### L111 norm_gram_det_le_of_operators
 
-设 $A$ 张成 $Z$，$s=\dim Z$，从 $A$ 中选基 $\omega_1,\ldots,\omega_s$。给每个基向量 $\omega_p$ 选择题设算子 $G_p$。记 $G_p\omega_k=l_{pk}\,j(\omega_k)$，则 $|m\,\iota_\ell(l_{kk})|_\ell\ge e^{-\gamma}$。将 $x_b$ 写成 $\sum_k P_{bk}\omega_k$。对每个 $p,b$，$w_{pb}=\sum_k P_{bk}l_{pk}\omega_k$ 满足 $j(w_{pb})=G_p x_b$，所以 $m\,\iota_\ell(\eta_a(w_{pb}))$ 为 $\ell$ 进整数。 [Lean 源码 · 选基及坐标](/?file=src%2FNew%2FSelmer%2FDeterminantBound.lean&view=source&end=120#L108)
+设 $A$ 张成有限维空间 $Z$，$s=\dim Z$，$x_b\in Z$，$j$ 为线性映射，$\eta_a$ 为线性泛函。对每个非零 $p\in A$，假定有算子 $G$，它在每个生成向量 $v$ 上的值是 $j(v)$ 的标量倍，在 $p$ 上的标量乘 $m$ 后经嵌入的范数至少为 $e^{-\gamma}$。另假定 $w\in Z$ 且 $j(w)=Gx_b$ 时，$m\,\iota_\ell(\eta_a(w))$ 为整。现在从 $A$ 取基 $\omega_1,\ldots,\omega_s$，给每个 $\omega_p$ 取相应的 $G_p$，记 $G_p\omega_k=l_{pk}\,j(\omega_k)$，则 $|m\,\iota_\ell(l_{kk})|_\ell\ge e^{-\gamma}$。写 $x_b=\sum_k P_{bk}\omega_k$，则 $w_{pb}=\sum_k P_{bk}l_{pk}\omega_k$ 属于 $Z$ 且满足 $j(w_{pb})=G_p x_b$，所以 $m\,\iota_\ell(\eta_a(w_{pb}))$ 为 $\ell$ 进整数。 [Lean 源码 · 选基及坐标](/?file=src%2FNew%2FSelmer%2FDeterminantBound.lean&view=source&end=120#L108)
 
-对每个 $k$，线性多项式 $d\mapsto \sum_p m\,\iota_\ell(l_{pk})d_p$ 的某一系数有范数至少 $e^{-\gamma}$。同时选取整 $d_p$，使每个多项式的值 $\lambda_k$ 都保有至少这个范数。所用赋值引理可在放缩后同时避开各非零剩余多项式的零集。于是矩阵
+对每个 $k$，线性多项式 $d\mapsto \sum_p m\,\iota_\ell(l_{pk})d_p$ 的对角系数范数至少为 $e^{-\gamma}$。用赋值求值引理同时选取整 $d_p$，使每个多项式的值 $\lambda_k$ 都保有至少这个范数。该引理将各多项式分别按最大系数放缩，在无限剩余域中同时避开各非零剩余多项式的零集。于是矩阵
 
 $$
 \big(\iota_\ell(\eta_a(\omega_k))\big)_{a,k}
@@ -88,6 +88,6 @@ $$
 \big(\iota_\ell(P_{bk})\big)_{k,b}
 $$
 
-的每个条目是 $\sum_p d_p m\,\iota_\ell(\eta_a(w_{pb}))$，故为整，其行列式范数至多 $1$。把对角矩阵移到乘积末尾取行列式，剩余乘积正是 $\big(\iota_\ell(\eta_a(x_b))\big)_{a,b}$。由于 $\prod_k|\lambda_k|_\ell\ge e^{-s\gamma}$，得到 Gram 行列式的范数至多 $e^{s\gamma}$。 [Lean 源码 · 整性与行列式分解](/?file=src%2FNew%2FSelmer%2FDeterminantBound.lean&view=source&end=127#L118)
+的每个条目为 $\sum_p d_p m\,\iota_\ell(\eta_a(w_{pb}))$，故为整，行列式范数至多 $1$。由行列式乘法性，这个行列式等于 $\prod_k\lambda_k$ 乘去掉中间对角矩阵后所得乘积的行列式。后一个乘积正是 $\big(\iota_\ell(\eta_a(x_b))\big)_{a,b}$。因 $\prod_k|\lambda_k|_\ell\ge e^{-s\gamma}$，Gram 行列式的范数至多 $e^{s\gamma}$。 [同时控制系数的赋值求值引理](/proof/notes?file=src%2FLib%2FCM%2FLocalHeight%2FIsogenyIntegrality.lean#l67-exists_val_coeff_le_val_eval) · [Lean 源码 · 整性与行列式分解](/?file=src%2FNew%2FSelmer%2FDeterminantBound.lean&view=source&end=127#L118)
 
 [Lean 源码](/?file=src%2FNew%2FSelmer%2FDeterminantBound.lean&view=source&end=127#L111)

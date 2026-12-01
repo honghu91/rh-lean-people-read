@@ -68,6 +68,6 @@ $j(\Gamma)$ 是 $G_p$ 的开子群，因而也是闭的，对应于 $\overline{\
 
 记 $k=\iota|_K$，$L=\mathbb Q_p(k(K))\subseteq\overline{\mathbb Q}_p$，$U$ 为 $L$ 的固定群。$K$ 是数域，故 $L/\mathbb Q_p$ 有限，$U$ 开。由于 $U$ 固定 $k(K)$，`exists_galois_restrict` 给出连续限制同态 $f:U\to\Gamma$，满足 $\iota(f(g)x)=g(\iota x)$。局部自同构保留赋值环，故借这个等式和 $\iota^{-1}(\mathcal O_{\overline{\mathbb Q}_p})=A$，得到 $f(U)\subseteq\operatorname{Dec}(A)$。若两个 $g$ 的限制相同，它们便在 $\iota(\Omega)$ 上相同，由 L91 的稠密性及连续性，在整个 $\overline{\mathbb Q}_p$ 上相同。因此 $f$ 单射。
 
-为证满射，$U$ 紧且 $\Gamma$ Hausdorff，所以 $f(U)$ 闭。由 Galois 对应，只须证任意 $\sigma\in\operatorname{Dec}(A)$ 固定 $\Omega^{f(U)}$ 中每个 $x$。对此 $x$，$\iota x$ 被 $U$ 固定，故属于 $L$。由 L86，$k(K)$ 的闭包含 $\mathbb Q_p$，因此也含 $L$。对每个 $a\in K$，$\sigma$ 固定 $a$ 且保持 $A$ 的赋值，故 $\iota(\sigma x)$ 与 $\iota x$ 距 $k(a)$ 的距离相同。对闭包中的点仍有同一距离等式。用点 $\iota x$ 得 $\iota(\sigma x)=\iota x$，从而 $\sigma x=x$。这证明 $f$ 的像等于分解群。
+为证满射，由 $U$ 紧及 $\Gamma$ Hausdorff 知 $f(U)$ 闭。按 Galois 对应，只须证任意 $\sigma\in\operatorname{Dec}(A)$ 固定 $\Omega^{f(U)}$ 的每个 $x$。这样的 $\iota x$ 被 $U$ 固定，故属于 $L$。由 L86，$k(K)$ 的闭包包含 $\mathbb Q_p$，因而包含 $L$。$\sigma$ 保持 $A$ 且固定 $p$，所以比较一个元素和素数范数的有理次幂所得的不等式在作用下保持，即经 $\iota$ 取的局部范数保持。对任意 $a\in K$，$\sigma$ 固定 $a$，于是 $\iota(\sigma x)$ 与 $\iota x$ 到 $k(a)$ 的距离相同。由连续性，距离等式延到闭包。取其中的点 $\iota x$，得 $\iota(\sigma x)=\iota x$，故 $\sigma x=x$。因此 $f$ 的像就是分解群。
 
 连续双射 $U\to\operatorname{Dec}(A)$ 从紧空间到 Hausdorff 空间，故为同胚。令 $j$ 为其逆再包含到 $G_p$，则 $j$ 是开嵌入，像为 $U$。由于 $G_p$ 已经固定 $\mathbb Q_p$，固定 $L$ 等价于固定 $k(K)$。$f$ 的等变等式给出 $j$ 的等变性，连同 $A$ 的拉回条件，得到 L116。 [Lean 源码](/?file=src%2FLib%2FClassField%2FPlaces%2FPadicDecomposition.lean&view=source&end=141#L125)

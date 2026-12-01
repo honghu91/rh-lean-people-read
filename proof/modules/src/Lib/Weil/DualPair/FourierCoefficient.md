@@ -71,7 +71,7 @@ L98 对任意数据成立，故 $\ell_F\circ\omega_{a,b}(g,h)$ 的范数至多 $
 
 对每个这样的泛函应用短向量衰减估计，取衰减阶 $N=0$、$\rho=1$。当目标高度大于 $2$ 时，取目标短非零各向同性列 $d$。源矩阵取 $C_0$ 的非零整数倍 $c$，预先清除 $(C_g)_f$ 的分母；其无穷坐标范数在固定源点统一有界。于是短列乘积满足所需的 $O(1/\operatorname{ht}_T(h))$ 界。
 
-有理平移方向为 $z c^*J_S$。因 $c^*J_Sk_D=0$，源混合参数不变。混合项的位移公式中余空间位移有理，而且字符的参数也是有理量，所以 theta 值不变。支撑上的右逆条件则保证 $(d'_f)^*\operatorname{mat}(y)c'_f\ne0$，其中 $d',c'$ 是移动坐标；非零整数倍可在有限阿代尔中消去。这样衰减引理的所有条件成立，给出有限绝对值和的统一常数界。对 $F$ 取上确界，得到整个非负级数的同一界。目标商测度有限，故其积分有限。 [数学证明 · 短向量衰减估计](/proof/notes?file=src%2FLib%2FWeil%2FDualPair%2FKernelDecay.lean#l80-exists_norm_name_le) · [数学证明 · 源混合项的位移公式](/proof/notes?file=src%2FLib%2FWeil%2FDualPair%2FPairSplitting.lean#l284-spacesplittingsourceterm_varrho) · [Lean 源码 · 核对短列、有理位移及支撑上的非消失](/?file=src%2FLib%2FWeil%2FDualPair%2FFourierCoefficient.lean&view=source&end=132#L125)
+有理平移方向为 $z c^*J_S$。因 $c^*J_Sk_D=0$，源混合参数不变。源混合项位移公式中的余空间位移与字符参数均为有理量，故 theta 值不变。写 $d',c'$ 为移动坐标。对支撑点 $y$，$\operatorname{mat}(y)c'_f$ 的像有右逆，因为 $c$ 的非零整数倍因子在有限阿代尔中为单位。有理短列非零，故由矩阵非零引理得 $(d'_f)^*\operatorname{mat}(y)c'_f\ne0$。因此短向量衰减引理适用，给出有限绝对和的统一常数界。对 $F$ 取上确界，整个非负级数也有同一界。目标商测度有限，故其积分有限。 [右可逆时矩阵乘积非零](/proof/notes?file=src%2FLib%2FWeil%2FDualPair%2FKernelDecay.lean#l34-spacecoordmatrix_mul_ne_zero) · [数学证明 · 短向量衰减估计](/proof/notes?file=src%2FLib%2FWeil%2FDualPair%2FKernelDecay.lean#l80-exists_norm_name_le) · [数学证明 · 源混合项的位移公式](/proof/notes?file=src%2FLib%2FWeil%2FDualPair%2FPairSplitting.lean#l284-spacesplittingsourceterm_varrho) · [Lean 源码 · 核对短列、有理位移及支撑上的非消失](/?file=src%2FLib%2FWeil%2FDualPair%2FFourierCoefficient.lean&view=source&end=132#L125)
 
 [Lean 源码](/?file=src%2FLib%2FWeil%2FDualPair%2FFourierCoefficient.lean&view=source&end=132#L111)
 

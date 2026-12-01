@@ -52,7 +52,7 @@
 
 ### L60 quotMean_quotMean
 
-设 $\phi:A\times A'\to B$ 连续满射，且 $\phi(A_0\times A_1)\subseteq B_0$。它下降为连续满射
+设源群 $A$ 第二可数，两个源商均紧。令 $\phi:A\times A'\to B$ 为连续满加法同态，且 $\phi(A_0\times A_1)\subseteq B_0$。它下降为连续满同态
 
 $$
 (A/A_0)\times(A'/A_1)\longrightarrow B/B_0.
@@ -62,4 +62,4 @@ $$
 
 ### L70 quotMean_comp
 
-给定连续满射 $\phi:A\to B$ 将 $A_0$ 送入 $B_0$，在上一条的乘积中把另一因子取为单点群。该因子的平均没有额外变化，故 $\mathrm{quotMean}_{A_0}(F\circ\phi)=\mathrm{quotMean}_{B_0}(F)$。 [Lean 源码 · 将迭代平均应用到单点因子](/?file=src%2FLib%2FAdelic%2FQuotientMeasure%2FPeriodicMean.lean&view=source&end=72#L70)
+给定连续满加法同态 $\phi:A\to B$ 将 $A_0$ 送入 $B_0$，在迭代平均中取先积分的源因子为原来的群，另一个因子取为单点群。对单点取平均保持函数值，故 $\mathrm{quotMean}_{A_0}(F\circ\phi)=\mathrm{quotMean}_{B_0}(F)$。 [两个紧商上的迭代平均](/proof/notes?file=src%2FLib%2FAdelic%2FQuotientMeasure%2FPeriodicMean.lean#l60-quotmean_quotmean) · [Lean 源码 · 将迭代平均应用到单点因子](/?file=src%2FLib%2FAdelic%2FQuotientMeasure%2FPeriodicMean.lean&view=source&end=72#L70)

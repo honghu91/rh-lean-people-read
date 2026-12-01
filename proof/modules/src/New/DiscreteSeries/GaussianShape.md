@@ -20,7 +20,7 @@ $$
 
 ### L48 dsCoeff_gaussian_shape
 
-设 $l$ 满足大间距条件、$|l_i|\le L$，$X=g-I$ 有 $\|X\|\le\delta$，且 $T\ge1,n^2,n^2\log(n+L+1)$，$\delta T\le10^{-12}$。记 $\mu=l/2+\rho$、$\Lambda=\mu-2\rho_c$，并设
+设秩 $n\ge1$。参数 $l$ 满足大间距条件，即半参数在异号坐标间的差的绝对值至少为 $500n^3+A$，并满足该条件中的单射性与奇偶性。设 $|l_i|\le L$，$X=g-I$ 的 Frobenius 范数满足 $\|X\|\le\delta$，且 $T\ge\max\{1,n^2,n^2\log(n+L+1)\}$、$\delta T\le10^{-12}$。以矩阵幂级数定义 $\log g$，记 $\mu=l/2+\rho$、$\Lambda=\mu-2\rho_c$，并设
 
 $$
 E=\operatorname{tr}(\operatorname{diag}(\Lambda)\log g),\quad

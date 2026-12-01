@@ -74,7 +74,7 @@ $$
 \left\langle v_{S_{B B^*}P},v_P\right\rangle ,
 $$
 
-其中 $S_M$ 是沿矩阵 $M$ 的线性变量代入。Fischer 内积给出 $S_B$ 的伴随为 $S_{B^*}$，且 $S_{B B^*}=S_B S_{B^*}$。因而内积因子等于 $\langle v_{S_{B^*}P},v_{S_{B^*}P}\rangle$。若 $S_{B^*}P=0$，再施加 $S_B$ 得 $S_{L_u^{-1}}P=0$，由代入可逆会推出 $P=0$。所以该内积严格正。两个行列式也正，得到所求的正实数。 [数学证明 · 调和多项式的矩阵系数公式](/proof/notes?file=src%2FLib%2FWeil%2FFock%2FFockHarmonicCoeff.lean#l121-fockmatrixcoeff_eq_realinner) · [引用引理 · 线性变量代入的 Fischer 伴随](/proof/notes?file=src%2FLib%2FGeneral%2FAlgebra%2FZerosCostDegree.lean#l207-linsubst "从这组定义或引理的第一条中文小节开始") · [Lean 源码 · 用正定因子把矩阵系数化成严格正的平方](/?file=src%2FLib%2FWeil%2FFock%2FOscillatorPair.lean&view=source&end=119#L106)
+这里 $S_M$ 表示按矩阵 $M$ 作线性变量代入。由 Fischer 配对的代入伴随式，$S_B$ 的伴随是 $S_{B^*}$，并且 $S_{B B^*}=S_B S_{B^*}$。内积因子于是等于 $\langle v_{S_{B^*}P},v_{S_{B^*}P}\rangle$。若 $S_{B^*}P=0$，再施 $S_B$ 得 $S_{L_u^{-1}}P=0$，因代入可逆而推出 $P=0$，矛盾。因此内积严格正。两个行列式也正，所得系数是正实数。 [线性变量代入的 Fischer 伴随](/proof/notes?file=src%2FLib%2FGeneral%2FAlgebra%2FZerosCostDegree.lean#l209-fockpairing_linsubst) · [数学证明 · 调和多项式的矩阵系数公式](/proof/notes?file=src%2FLib%2FWeil%2FFock%2FFockHarmonicCoeff.lean#l121-fockmatrixcoeff_eq_realinner) · [Lean 源码 · 用正定因子把矩阵系数化成严格正的平方](/?file=src%2FLib%2FWeil%2FFock%2FOscillatorPair.lean&view=source&end=119#L106)
 
 ### L127 OscillatorRep
 

@@ -52,7 +52,7 @@
 
 ### L83 Lift.Pairing.ScaledCupBounds.of_isSafe
 
-设 $x,w$ 都提升 $p^{e_1}(1\otimes c)$，$x'$ 提升 $p^{e_2}(1\otimes c')$，且 $e_1+e_2+e_3\le e$。记 $v=\pi x$、$w_1=\pi w$、$v'=\pi' x'$，将 $p^{e_3} b_W$ 写成 $b_3$。在图卡子群 $\Gamma'$ 上，设 $a_g=1\otimes p^{e_1}\alpha(c)(g)$、$a'_g=1\otimes p^{e_2}\alpha'(c')(g)$，并定义 $T_g=\pi'(gx'-x')=(g-1)v'+a'_g$。这些修正项由扩张作用公式给出。 [Lean 源码 · 提升和小量假设](/?file=src%2FNew%2FLift%2FCupProductBound.lean&view=source&end=93#L83)
+设 $x,w$ 都提升 $p^{e_1}(1\otimes c)$，$x'$ 提升 $p^{e_2}(1\otimes c')$，且 $e_1+e_2+e_3\le e$。记 $v=\pi x$、$w_1=\pi w$、$v'=\pi' x'$、$b_3=p^{e_3}b_W$。在图卡子群 $\Gamma'$ 上设 $a_g=1\otimes p^{e_1}\alpha(c)(g)$、$a'_g=1\otimes p^{e_2}\alpha'(c')(g)$。扩张作用公式给 $T_g=\pi'(gx'-x')=(g-1)v'+a'_g$。假定下文 Frobenius 差的三个配对项，以及余边界中除杯积外的配对项，都属于小量部分。 [Lean 源码 · 提升和小量假设](/?file=src%2FNew%2FLift%2FCupProductBound.lean&view=source&end=93#L83)
 
 令 $d'=(\varphi-1)v'$。Artin–Schreier–Witt 引理断言 $\varphi-1$ 在 $M$ 上满射，因此可选 $y$ 满足 $(\varphi-1)y=b_3(w_1,d')$。对 $g\in\Gamma'$ 构造
 
@@ -77,8 +77,8 @@ $$
 \delta D(g,h)=b_3(a_g,g a'_h)-b_3(\pi(gx-x),g T_h).
 $$
 
-第四个小量条件使第二项在模 $M_{\rm small}$ 后消失。取 $r=p^{e-e_1-e_2-e_3}$，再用常量部分与小量部分交为零，得到 $r\,\delta\kappa$ 就是 $p^e$ 倍的原杯积。用单位根映射把等式送入 $\overline{\mathbb Q}_p^\times$。 [Lean 源码 · 杯积与余边界相等](/?file=src%2FNew%2FLift%2FCupProductBound.lean&view=source&end=109#L105)
+第四个小量条件使第二项模 $M_{\rm small}$ 为零。小量部分在 Galois 作用下稳定，故可先约化余链再取余边界。取 $r=p^{e-e_1-e_2-e_3}$。常量部分与小量部分之交为零，因而在常量部分中，$r\,\delta\kappa$ 恰是 $p^e$ 倍的原杯积。用单位根映射把等式送入 $\overline{\mathbb Q}_p^\times$。 [Lean 源码 · 杯积与余边界相等](/?file=src%2FNew%2FLift%2FCupProductBound.lean&view=source&end=109#L105)
 
-晶体余循环在单位元附近的值被 $p^m$ 整除。Artin–Schreier–Witt 引理的小量连续性结论又给出 $b_3(v,(h-1)v')$ 和 $(h-1)y$ 在 $h$ 近单位元时都属于 $M_{\rm small}$。代入 $D_h$ 得 $\kappa(h)=0$。固定 $g$，余边界恒等式给出 $r\kappa(gh)=r\kappa(g)$，所以单位根值的余链局部常值。杯积本身也连续，且其类受 $p^m$ 消去。该类限制到开子群 $\Gamma'$ 后为零。限制再余限制等于乘 $[\Gamma:\Gamma']$，该指数与 $p$ 互素，所以原群上的杯积类也为零。 [晶体余循环在单位元附近的整除性](/proof/notes?file=src%2FLib%2FPadicHodge%2FBlochKato%2FCocycleContinuity.lean#l70-cryscocycleseventually_eq_pow_smul) · [Lean 源码 · 连续性与由子群返回原群](/?file=src%2FNew%2FLift%2FCupProductBound.lean&view=source&end=122#L110)
+晶体余循环在单位元附近的值被 $p^m$ 整除。小量连续性还给出 $b_3(v,(h-1)v')$ 和 $(h-1)y$ 在 $h$ 充分接近单位元时都属于 $M_{\rm small}$。代入 $D_h$，得 $\kappa(h)=0$。固定 $g$，杯积在第二变量接近单位元时为零，故余边界等式给 $r\kappa(gh)=r\kappa(g)$，从而单位根值余链局部常值。晶体余循环模 $p^m$ 的约化由余循环恒等式也局部常值，故杯积连续，且其上同调类被 $p^m$ 消去。该类限制到开子群 $\Gamma'$ 为零，限制再作余限制等于乘 $[\Gamma:\Gamma']$。此指数与 $p$ 互素，所以原群上的杯积类为零。 [二次上同调中的限制与余限制](/proof/notes?file=src%2FLib%2FClassField%2FGaloisCohomology%2FSylowReduction.lean#l96-discretemoduleindex_smul_eq_zero_of_resh2) · [晶体余循环在单位元附近的整除性](/proof/notes?file=src%2FLib%2FPadicHodge%2FBlochKato%2FCocycleContinuity.lean#l70-cryscocycleseventually_eq_pow_smul) · [Lean 源码 · 连续性与由子群返回原群](/?file=src%2FNew%2FLift%2FCupProductBound.lean&view=source&end=122#L110)
 
 [Lean 源码](/?file=src%2FNew%2FLift%2FCupProductBound.lean&view=source&end=122#L83)

@@ -14,7 +14,7 @@
 
 ### L35 slice_zero_comp
 
-复合分裂的混合模型零项可分两次取得。先取外层分裂的零项，再取内层零项，与一次取复合分裂的零项等价。将这一等式代入积分向量的零项公式，对照第一阶段在真空向量上的归一化，得到 $\operatorname{slice}_{A\circ B}(0)=\operatorname{slice}_B(0)\circ\operatorname{slice}_A(0)$。[Lean 源码 · 两阶段零项和真空归一化](/?file=src%2FNew%2FExchange%2FEqualRankValue.lean&view=source&end=39#L35)
+复合分裂的混合模型零项可分两次取得。先取外层分裂的零项，再取内层零项，与一次取复合分裂的零项相等。应用积分向量的零项公式，并用第一阶段在真空向量上的取值核对归一化，得到 $\operatorname{slice}_{A\circ B}(0)=\operatorname{slice}_B(0)\circ\operatorname{slice}_A(0)$。 [复合分裂的零项公式](/proof/notes?file=src%2FLib%2FWeil%2FMixedModel%2FAdaptedSplitting.lean#l44-spacesplittingzeroterm_comp) · [Lean 源码 · 两阶段零项和真空归一化](/?file=src%2FNew%2FExchange%2FEqualRankValue.lean&view=source&end=39#L35)
 
 ### L44 exists_stdExchange_removing_planes
 
@@ -22,7 +22,7 @@
 
 **先去掉一个平面。** 将分裂的指标重编号为一个坐标，并为比较空间选同样增加一个平面的适配模型。从大侧常数项公式取得锥积分算子 $f$ 和比例 $\gamma$。若 $e=\operatorname{rk}V-\operatorname{rk}W/2$，则 $|\gamma|^2\Pi(e)=C\Pi(e+1)$。将较大比较空间移到已有模型只乘一个模为 $1$ 的数 $a$。[大侧常数项的推导](/proof/notes?file=src%2FLib%2FSiegelWeil%2FTower%2FLargeSideConstantTerm.lean#l63-exists_constant_term_thetalarge) · [Lean 源码 · 构造并比较较大模型](/?file=src%2FNew%2FExchange%2FEqualRankValue.lean&view=source&end=63#L49)
 
-对右侧也取源常数项。快速衰减和标准列数据的界许可交换目标积分与常数项展开。非零索引若能贡献，需给出另一个比较空间的各向同性分裂。在该分裂下，把相应幺幂作用移过零项。标准数据的局部不变性与这项作用的非平凡相位迫使该项为零。故只剩索引零的项，它是较小一侧的标准列数据配对乘真空因子 $v_{\mathrm{vac}}$。如果原交换因子为 $c$，新因子为 $c\,v_{\mathrm{vac}}a/\gamma$。由 $\gamma$ 的模平方公式，原等式中的 $\Pi(e+1)$ 换成 $\Pi(e)$，余下的定值归一化进入新的常数。锥积分在指定参数、秩和权重下还把行列式向量族满射到下降后的相应族。[Lean 源码 · 交换积分、消去非零索引并读出零项](/?file=src%2FNew%2FExchange%2FEqualRankValue.lean&view=source&end=82#L61) · [锥积分的行列式向量满射](/proof/notes?file=src%2FNew%2FExchange%2FDeterminantVectors.lean#l88-surjon_cone_integral_detvectors)
+对右侧也取源常数项。快速衰减和标准列数据的界许可交换目标积分与常数项展开。非零索引若能贡献，须在比较空间中给出非零各向同性列，可将它放入一个分裂。该分裂的零项公式将常数项化为目标侧零项。沿框架的平移一方面固定相关局部标准数据，另一方面对其零项取值乘一个非平凡相位，因此该项为零。只剩索引零的项，即较小一侧的标准列数据配对乘真空因子 $v_{\mathrm{vac}}$。若原交换因子为 $c$，新因子为 $c\,v_{\mathrm{vac}}a/\gamma$。以 $D$ 记原交换式的归一化常数，由 $\gamma$ 的模平方公式可取新常数 $DC/|v_{\mathrm{vac}}|^2$，使乘积由 $\Pi(e+1)$ 换为 $\Pi(e)$。锥积分在指定的参数、秩和权重下将行列式向量族满射到下降后的相应族。 [目标积分与源常数项的交换](/proof/notes?file=src%2FLib%2FSiegelWeil%2FTower%2FConstantTerm.lean#l64-integral_thetaintegral_lineradical) · [非零各向同性列的常数项](/proof/notes?file=src%2FLib%2FSiegelWeil%2FTower%2FConstantTerm.lean#l51-consttermat_smul_k) · [局部不变性与非平凡相位推出消失](/proof/notes?file=src%2FLib%2FWeil%2FDualPair%2FKernelDecay.lean#l60-name_eq_zero_of_invariant) · [Lean 源码 · 交换积分、消去非零索引并读出零项](/?file=src%2FNew%2FExchange%2FEqualRankValue.lean&view=source&end=82#L61) · [锥积分的行列式向量满射](/proof/notes?file=src%2FNew%2FExchange%2FDeterminantVectors.lean#l88-surjon_cone_integral_detvectors)
 
 **再按平面数归纳。** 若至少有两个平面，取适配中间分裂，将原空间和比较空间都分成两段下降。将两次数据变换复合。L31、L35 保证右侧零切片在重编号与复合下相容，两次满射复合给出行列式向量的满射。[Lean 源码 · 取中间分裂并复合](/?file=src%2FNew%2FExchange%2FEqualRankValue.lean&view=source&end=87#L83)
 
@@ -55,7 +55,7 @@ $$
 R_Y(\nu,v)=\frac{|\theta_{\mathrm{large}}(Y,Y;\nu,v)(1)|^2}{\Pi(\operatorname{rk}Y/2)}
 $$
 
-为等秩归一化值，有限数据取标准行列式数据。[等秩值的定义](/proof/notes?file=src%2FNew%2FExchange%2FLowRankIdentity.lean#l90-equalrankthetaratio) · [Lean 源码 · 正定模型与适配分裂](/?file=src%2FNew%2FExchange%2FEqualRankValue.lean&view=source&end=170#L157)
+这个等秩归一化值采用标准行列式有限数据。这里的 $\Pi$ 是由所取驯角色确定的整数指标 Hecke $L$ 值积。 [整数指标的乘积](/proof/notes?file=src%2FLib%2FSiegelWeil%2FTower%2FLargeSideConstantTerm.lean#l29-lvalueprodint) · [等秩值的定义](/proof/notes?file=src%2FNew%2FExchange%2FLowRankIdentity.lean#l90-equalrankthetaratio) · [Lean 源码 · 正定模型与适配分裂](/?file=src%2FNew%2FExchange%2FEqualRankValue.lean&view=source&end=170#L157)
 
 **取得一个非零值。** 假设所有驯角色和快速衰减数据的 $R_Y$ 都为零。因为 $\Pi$ 为正，等秩积分在单位处为零。偶秩等秩积分的常值性使它处处为零。用乘积数据的核分解，将这个消失代入高秩的周期交换关系，取右侧数据为零。L44 的行列式向量满射允许选择高秩数据，使下降到 $J$ 时得到真空向量。下降后的关系会令秩零比较空间上的真空值为零；而唯一参数为零且标准数据值为 $1$，直接计算为 $1$。所以只要取定一个这样的驯角色，全体归一化值便不能同时消失。如果角色族为空，对该族的断言直接成立。[等秩积分常值性](/proof/notes?file=src%2FNew%2FExchange%2FLowRankIdentity.lean#l75-thetalarge_eq_apply_one_of_even_rank) · [Lean 源码 · 真空下降与非零性](/?file=src%2FNew%2FExchange%2FEqualRankValue.lean&view=source&end=192#L169)
 
@@ -65,6 +65,6 @@ $$
 R_Y(\nu,v_1)^2=B C\,|\operatorname{ev}_0(x)|^2,
 $$
 
-右侧与 $\nu$ 无关。该比值非负，因此它本身是常数，并由选定的非零值知常数非零。最后，将 $X$ 换为同符号的 $W$。空间移动只乘单位模因子，等秩积分又与评价点无关，故归一化值不变。这给出 $W$ 加一个双曲平面上的所需数据和常数。[Lean 源码 · 两次交换、乘积相消和模型移动](/?file=src%2FNew%2FExchange%2FEqualRankValue.lean&view=source&end=209#L193)
+右侧与 $\nu$ 无关。该比值非负，因此它本身为常数，选定的非零值说明常数非零。最后将 $X$ 换为同符号的 $W$。空间移动只乘单位模因子，等秩积分与评价点无关，故归一化值不变。这给出 $W$ 加一个双曲平面后的所需数据和常数。 [theta 提升与下降的积分伴随](/proof/notes?file=src%2FLib%2FWeil%2FDualPair%2FLift.lean#l117-thetakernelintegral_lift_eq_integral_descent) · [移动空间时的单位模因子](/proof/notes?file=src%2FNew%2FExchange%2FSquareLawFourier.lean#l45-thetalarge_move) · [Lean 源码 · 两次交换、乘积相消和模型移动](/?file=src%2FNew%2FExchange%2FEqualRankValue.lean&view=source&end=209#L193)
 
 [Lean 源码](/?file=src%2FNew%2FExchange%2FEqualRankValue.lean&view=source&end=209#L160)

@@ -84,7 +84,7 @@
 
 ### L147 heckeAlgebra
 
-取群代数中由 $\mathrm{GU}^+(E)$ 的基元张成的子模，再与 `fixedToEigen` 指定的子模相交。这里左右水平相同、特征平凡，条件是对每个表示，群代数元素把 $K$ 固定向量送到 $K$ 固定向量。对陪集表示，这使对应的陪集函数左 $K$ 不变。单位基元支撑在单位元，且恒等作用保持固定向量。两个元素的积仍满足支撑条件（`spanOn.mul`），且其作用是两个保持固定向量的算子的复合。所以该交是子代数。 [Lean 源码](/?file=src%2FLib%2FShimura%2FIntegralModel%2FNeatLevel.lean&view=source&end=149#L147)
+取群代数中由有限阿代尔酉相似变换的子幺半群 $\mathrm{GU}^+(E)$ 的基元张成的子模，其中的矩阵具有整逆。再与 `fixedToEigen` 指定的子模相交。这里左右水平相同、特征平凡，所以条件是对每个表示，群代数元素把 $K$ 固定向量送到 $K$ 固定向量。对陪集表示，这使对应的陪集函数左 $K$ 不变。支持只含单位元的单位基元满足这两个条件。两个元素的积仍满足支撑条件（`spanOn.mul`），且其作用是保持固定向量的算子的复合。所以该交是子代数。 [Lean 源码](/?file=src%2FLib%2FShimura%2FIntegralModel%2FNeatLevel.lean&view=source&end=149#L147)
 
 ### L157 heckeCosetFn
 
@@ -138,7 +138,7 @@
 
 ### L237 IsScalarFrame.eq_one_of_mem_levelGU
 
-若 $x$ 属于主同余层，$x$ 与 $x^{-1}$ 都在 $GU^+$。若 $x^{-1}$ 是 $cI$ 的标量标架，上一条给出 $c$ 为整数。又由 $c(x^{-1})^*x^{-1}=\varepsilon I$ 可得 $c^{-1}x^*x=\varepsilon^{-1}I$，所以 $x$ 是 $c^{-1}I$ 的标架，$c^{-1}$ 同样为整数。因 $c>0$，只有 $c=1$。 [Lean 源码 · 对矩阵和逆矩阵分别应用整性](/?file=src%2FLib%2FShimura%2FIntegralModel%2FNeatLevel.lean&view=source&end=242#L237)
+若 $x$ 属于主同余层，$x$ 与 $x^{-1}$ 都在 $GU^+$。若 $x^{-1}$ 是 $cI$ 的标量标架，上一条给出 $c\in\mathbb Z$。将 $c(x^{-1})^*x^{-1}=\varepsilon I$ 取逆，再在左侧乘 $x^{-1}$、右侧乘 $x$，得到 $c^{-1}x^*x=\varepsilon^{-1}I$。所以 $x$ 是 $c^{-1}I$ 的标架，$c^{-1}$ 同样为整数。由 $c>0$ 得 $c=1$。 [Lean 源码 · 对矩阵和逆矩阵分别应用整性](/?file=src%2FLib%2FShimura%2FIntegralModel%2FNeatLevel.lean&view=source&end=242#L237)
 
 ### L244 levelGU.isScalarFrame_inv_one
 

@@ -28,7 +28,7 @@ Gram 配对来自 Weyl 核的双重基展开。 [Gram 矩阵的构造](/proof/no
 
 ### L41 IsHCParam
 
-在每个位点要求 $l_w$ 单射，并要求每个值等于 L37 中某个 $0\le p<N$ 的参数值。由于合法位置和坐标一样多，这给出参数值在坐标集上的排列。 [Lean 源码 · 记录单射及合法参数位置](/?file=src%2FLib%2FGLn%2FSchurModule%2FWeightRepBasic.lean&view=source&end=41#L39)
+在每个位点，要求 $l_w$ 单射，且每个值都等于 L37 在某个 $0\le p<N$ 处的参数值。图形权随位置非增，半根和的修正项严格递减，故合法参数值也严格递减。合法位置与坐标个数相同，单射条件遂给出这些参数值的一个排列。 [Lean 源码 · 记录单射及合法参数位置](/?file=src%2FLib%2FGLn%2FSchurModule%2FWeightRepBasic.lean&view=source&end=41#L39)
 
 ### L47 gramForm
 
@@ -56,7 +56,7 @@ Gram 配对来自 Weyl 核的双重基展开。 [Gram 矩阵的构造](/proof/no
 
 ### L76 algFormRep
 
-有限群元 $h$ 将 $\phi$ 送到 $g\mapsto\phi(gh)$。这种平移与有理左协变式交换，并将开右稳定子改为其共轭，所以保持代数形式空间。 [Lean 源码 · 调用光滑形式上的右平移表示](/?file=src%2FLib%2FGLn%2FSchurModule%2FWeightRepBasic.lean&view=source&end=76#L74)
+有限阿代尔群元 $h$ 将 $\phi$ 送到 $g\mapsto\phi(gh)$。右平移与有理左协变式相容，并将开右稳定子变为其共轭，故保持代数形式空间。 [Lean 源码 · 调用光滑形式上的右平移表示](/?file=src%2FLib%2FGLn%2FSchurModule%2FWeightRepBasic.lean&view=source&end=76#L74)
 
 ### L81 weylGauge
 
@@ -64,7 +64,7 @@ Gram 配对来自 Weyl 核的双重基展开。 [Gram 矩阵的构造](/proof/no
 
 ### L88 integralAbove
 
-取所有 $w$ 使整数 $p$ 落入该位点对应的素理想。要求有限群元在这些位点的分量和逆矩阵都整，得到相应局部层。 [Lean 源码 · 将局部整层限制到 $p$ 上方的位点](/?file=src%2FLib%2FGLn%2FSchurModule%2FWeightRepBasic.lean&view=source&end=89#L86)
+取整数 $p$ 位于对应素理想中的所有有限位点 $w$。要求有限阿代尔群元在这些位点的分量矩阵和逆矩阵都整。满足此条件的元素组成 $p$ 上方的局部层。 [Lean 源码 · 将局部整层限制到 $p$ 上方的位点](/?file=src%2FLib%2FGLn%2FSchurModule%2FWeightRepBasic.lean&view=source&end=89#L86)
 
 ### L95 weylRep_map
 

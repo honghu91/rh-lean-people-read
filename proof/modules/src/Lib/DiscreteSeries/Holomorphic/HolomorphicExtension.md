@@ -98,7 +98,7 @@ $$
 
 ### L167 IsHolOfWeight.circle_mean_weightMinors
 
-设各位权重对同一分块占优。设 $F$ 有权重全纯延拓 $F'$，$q$ 在闭单位圆盘的邻域解析。令 $c_\tau(t)$ 是 L68 从 $I$ 到指定 $g_\tau$ 的实解析曲线，始终保持分块。写 $d(s)=\operatorname{diag}(s^{o_i})$、$\chi_u(d(s))=\prod_{\tau,i}s^{o_i u_{\tau,i}}$。要证明
+设坐标次序是单射，分块标签全相同或等于酉群的符号函数，各位权重对该分块占优。设 $F$ 有权重全纯延拓 $F'$，$q$ 在闭单位圆盘的邻域解析。令 $c_\tau(t)$ 是 L68 从 $I$ 到指定分块矩阵 $g_\tau$ 的实解析曲线，始终保持分块。写 $d(s)=\operatorname{diag}(s^{o_i})$、$\chi_u(d(s))=\prod_{\tau,i}s^{o_i u_{\tau,i}}$。以下 $ds$ 表示单位圆上的 Haar 概率测度。要证明
 
 $$
 \int_{|s|=1} F(d(s)g)\chi_u(d(s))^{-1}q(s)\,ds

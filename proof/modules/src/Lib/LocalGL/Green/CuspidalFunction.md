@@ -4,7 +4,7 @@ Hall 乘法对稳定子空间与相应商空间求和。块平均固定两个对
 
 ### L19 Hall.rankInner_mul_eq_rankInner_skew
 
-把秩 $d+n$ 的 Hall 乘积与 $F$ 取内积，按稳定子空间与商的维数拆分。因为 $f$ 只支撑在秩 $d$，只保留它所对应的秩为 $d$、$H$ 所对应的秩为 $n$ 的项。该项的块平均正是秩 $d$ 的伴随 $\operatorname{skew}_d(f,F)$，故内积等于 $\langle H,\operatorname{skew}_d(f,F)\rangle_n$。[Lean 源码 · 证明](/?file=src%2FLib%2FLocalGL%2FGreen%2FCuspidalFunction.lean&view=source&end=22#L19)
+把秩 $d+n$ 的 Hall 乘积与 $F$ 取内积，按稳定子空间及商的维数拆分。因为 $f$ 只支撑在秩 $d$，只保留它所对应的秩为 $d$、$H$ 所对应的秩为 $n$ 的项。该项对秩 $d$ 的块取伴随 $\operatorname{skew}_d(f,F)$，故内积是 $\langle H,\operatorname{skew}_d(f,F)\rangle_n$。 [按块秩拆分 Hall 内积](/proof/notes?file=src%2FLib%2FLocalGL%2FGreen%2FInductionMean.lean#l31-hallrankinner_mul_eq_sum_skew) · [Lean 源码 · 证明](/?file=src%2FLib%2FLocalGL%2FGreen%2FCuspidalFunction.lean&view=source&end=22#L19)
 
 ### L25 Hall.simClassOf_eq_of_dim_zero
 
@@ -32,7 +32,7 @@ $$
 
 ### L41 Hall.skew_mul
 
-设 $c$ 尖型、$d>0$。对 $F*H$ 取块平均，用块平均对 Hall 乘法的相容性，使两个对角块分别出现稳定子空间及商的乘积求和。在被取秩 $d$ 内积的那个块上，L33 只保留 $F$ 或 $H$ 其中之一占全秩的两类项。第一类相加为 $\operatorname{skew}_d(c,F)*H$，第二类为 $F*\operatorname{skew}_d(c,H)$，所以该伴随满足 Leibniz 公式。[Lean 源码 · 证明](/?file=src%2FLib%2FLocalGL%2FGreen%2FCuspidalFunction.lean&view=source&end=43#L41)
+设 $c$ 尖型，且 $d>0$。对 $F*H$ 展开块平均。由块平均的乘法公式，每个对角块分别出现对稳定子空间和商的乘积求和。在取秩 $d$ 内积的块上，L33 只保留由 $F$ 或 $H$ 占据全秩的两类项。第一类相加为 $\operatorname{skew}_d(c,F)*H$，第二类为 $F*\operatorname{skew}_d(c,H)$，所以得到 Leibniz 公式。 [块平均的乘法公式](/proof/notes?file=src%2FLib%2FLocalGL%2FGreen%2FMackeyFormula.lean#l260-hallblockaverage_mul) · [Lean 源码 · 证明](/?file=src%2FLib%2FLocalGL%2FGreen%2FCuspidalFunction.lean&view=source&end=43#L41)
 
 ### L53 Hall.crapo_complementation
 
@@ -44,7 +44,7 @@ $$
 
 ### L63 Hall.mu_mul_constOne
 
-常数函数 $\mathbf1$ 是 Hall 乘法的可逆元，$\mu$ 取其乘法逆。因此 $\mu*\mathbf1$ 是 Hall 单位元，支撑在零维。[Lean 源码 · 证明](/?file=src%2FLib%2FLocalGL%2FGreen%2FCuspidalFunction.lean&view=source#L63)
+常数函数 $\mathbf1$ 在 Hall 代数中可逆，定义 $\mu$ 为其乘法逆。所以 $\mu*\mathbf1$ 是 Hall 单位元，仅在零维有支撑。 [常数函数在 Hall 代数中可逆](/proof/notes?file=src%2FLib%2FLocalGL%2FGreen%2FMackeyFormula.lean#l196-hallisunit_constone) · [Lean 源码 · 证明](/?file=src%2FLib%2FLocalGL%2FGreen%2FCuspidalFunction.lean&view=source#L63)
 
 ### L65 Hall.sum_inverse_constOne
 
@@ -60,7 +60,7 @@ $$
 
 ### L80 Hall.blockAverage_mulMu
 
-块平均与 Hall 乘法相容，而常数函数 $\mathbf1$ 的块平均恒为 $\mathbf1\otimes\mathbf1$。对 L63 作块平均并消去与 $\mathbf1$ 的乘积，得到 $\operatorname{blockAverage}(\mu)(a,b)=\mu(a)\mu(b)$。
+在两个块上分别作 Hall 乘积求和，得到二变量的 Hall 乘法。块平均与此乘法相容，而 $\mathbf1$ 的块平均是 $\mathbf1\otimes\mathbf1$，其双因子乘法逆为 $\mu\otimes\mu$。对 L63 作块平均，再用乘法逆唯一，得到 $\operatorname{blockAverage}(\mu)(a,b)=\mu(a)\mu(b)$。
 
 对角块为 $a,b$ 的任何上三角矩阵，若其 $\mu$ 值非零，由 L71 半单。此时稳定的一个块有稳定补空间，故该矩阵共轭于两个对角块的直和。在平均点乘 $B\mu$ 时，全部非零项里的 $B$ 值因而相同，可提出为 $B(b\oplus a)$。余下的 $\mu$ 平均就是 $\mu(a)\mu(b)$。[Lean 源码 · 证明](/?file=src%2FLib%2FLocalGL%2FGreen%2FCuspidalFunction.lean&view=source&end=93#L80)
 

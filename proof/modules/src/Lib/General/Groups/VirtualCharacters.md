@@ -10,7 +10,7 @@
 
 ### L19 virtualChars
 
-取所有特征标的 $S$ 线性张成。常函数 $1$ 是一维平凡表示的特征标，由 L13 属于张成。乘法为双线性，而 L11 说明两个生成元的积仍为生成元，故乘积封闭。该子模因而给出 $S$ 子代数。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FGroups%2FVirtualCharacters.lean&view=source&end=20#L19)
+设交换半环 $S$ 通过给定代数结构作用在复数上。取所有特征标的 $S$ 线性张成。常函数 $1$ 是一维平凡表示的特征标，故属于张成，乘以标量也得到所有常标量函数。乘法双线性，而两个特征标的积仍是特征标，所以张成对乘法封闭，给出 $S$ 子代数。 [张量积给出特征标的乘积](/proof/notes?file=src%2FLib%2FGeneral%2FGroups%2FVirtualCharacters.lean#l11-ischarmul) · [Lean 源码](/?file=src%2FLib%2FGeneral%2FGroups%2FVirtualCharacters.lean&view=source&end=20#L19)
 
 ### L23 isChar_of_mem_virtualChars
 
@@ -54,7 +54,7 @@ $\chi$ 按假设属于定义张成时的生成元集合，因此由 `subset_span
 
 ### L73 comp_mem_virtualChars
 
-沿 $p$ 预合成是 $S$ 线性的，且 L34 说明每个特征标生成元被送到特征标。由 `mapsTo_span`，$f$ 的像属于 $H$ 上相应的张成。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FGroups%2FVirtualCharacters.lean&view=source&end=74#L73)
+设 $p:H\to G$ 为群同态，$H$ 有限。沿 $p$ 预合成是 $S$ 线性的，且每个特征标生成元被送到特征标。由 `mapsTo_span`，$f$ 的像属于 $H$ 上相应的张成。 [限制表示的特征标](/proof/notes?file=src%2FLib%2FGeneral%2FGroups%2FVirtualCharacters.lean#l34-ischarcomp) · [Lean 源码](/?file=src%2FLib%2FGeneral%2FGroups%2FVirtualCharacters.lean&view=source&end=74#L73)
 
 ### L77 isClassFunction_of_mem_virtualChars
 

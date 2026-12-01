@@ -4,7 +4,7 @@
 
 ### L19 exists_detecting_points_cocycles
 
-**取点与计数。** 置 $M=N\ell^2$、$K=\mathbb Q(\mu_M)$。$M>2$，故 $K$ 是全复域。由 $E\subseteq\mathbb Q(\mu_N)\subseteq K$，包含映射 $j:G_K\to G_E$ 存在，像为限制到 $G_E$ 的模 $M$ 圆分特征 $f$ 的核。取 $S_K$ 为 $K$ 的 $\ell$ 上方处集。由 `index_pow_at_places_le`，在 $S_K$ 各处为 $M$ 次幂的有限伊代尔子群的指数 $I$ 有限且非零。对 $K,S_K,M$ 应用 `exists_detecting_points_hom`，得到检测点 $b_i\in G_K$、正整数 $m_i\ge2$，满足 $\prod_i m_i\mid h_K I$，且检测所有被 $M$ 消去并在 $S_K$ 外非分歧的局部常值同态。取 $s$ 为所有 $j(b_i)$ 与 $f$ 的各像值的一个原像的并集。源码还给 $f$ 像之外的单位类各选一个默认群元素，故总数至多 $\varphi(M)+\#\{i\}$。 [Lean 源码 · 取点](/?file=src%2FLib%2FCyclotomic%2FOddSha%2FOddShaBound.lean&view=source&end=33#L23) · [伊代尔子群指数界](/proof/notes?file=src%2FLib%2FClassField%2FGlobal%2FAvatars.lean#l44-index_pow_at_places_le) · [同态检测引理](/proof/notes?file=src%2FLib%2FClassField%2FGlobal%2FAvatars.lean#l213-exists_detecting_points_hom)
+**取点与计数。** 设 $N\ge1$，$E\subseteq\mathbb Q(\mu_N)$，$\ell$ 为素数。置 $M=N\ell^2$、$K=\mathbb Q(\mu_M)$。因 $M>2$，$K$ 是全复域。由 $E\subseteq\mathbb Q(\mu_N)\subseteq K$，包含映射 $j:G_K\to G_E$ 的像是模 $M$ 圆分特征 $f$ 在 $G_E$ 上的核。取 $S_K$ 为 $K$ 中 $\ell$ 上方的处集。在 $S_K$ 各处为 $M$ 次幂的有限 idèle 子群具有有限非零指数 $I$。对 $K,S_K,M$ 应用同态检测引理，得到点 $b_i\in G_K$ 和整数 $m_i\ge2$，满足 $\prod_i m_i\mid h_K I$。这些点检测所有被 $M$ 消去且在 $S_K$ 外非分歧的局部常值同态。取 $s$ 为所有 $j(b_i)$ 加上 $f$ 各像值的一个原像。给像之外的单位类任选默认值，故总点数至多 $\varphi(M)+\#\{i\}$。 [Lean 源码 · 取点](/?file=src%2FLib%2FCyclotomic%2FOddSha%2FOddShaBound.lean&view=source&end=33#L23) · [伊代尔子群指数界](/proof/notes?file=src%2FLib%2FClassField%2FGlobal%2FAvatars.lean#l44-index_pow_at_places_le) · [同态检测引理](/proof/notes?file=src%2FLib%2FClassField%2FGlobal%2FAvatars.lean#l213-exists_detecting_points_hom)
 
 设 $d=[K:\mathbb Q]=\varphi(M)\le M$。分歧指数与剩余次数的乘积在 $\ell$ 上方诸素理想处求和等于 $d$，且每项至少为 $1$，故 $|S_K|\le d$。圆分判别式公式给 $|\operatorname{disc}(K)|\le M^d$。应用类数界 $(2^d|\operatorname{disc}(K)|)^{d+1}$ 与指数界 $M^{2|S_K|+d}$，再用 $M\le2^M$，得到
 
@@ -22,7 +22,7 @@ $$
 
 ### L69 exists_length_shaOdd_le
 
-**构造共同上界。** 令 $y=N+t+3$。对 $0<e<t$，由 `exists_isStickelbergerBound` 取 $X_e>0$，满足 $X_e\le2^{(N+e+3)^6}$ 及 $\mathrm{IsStickelbergerBound}(N,e,X_e)$。取
+**构造共同上界。** 设 $N\ge1$ 且 CM 域 $E\subseteq\mathbb Q(\mu_N)$。要找一个 $1\le X\le 2^{4(N+t+3)^{27}}h_E$，使所有素数 $\ell$、所有 $0\le e<t$ 及所有 $n$ 的 $\mathrm{shaOdd}(\ell,E,O,e,n)$ 长度至多为 $v_O(X)$。系数环 $O$ 是 $\mathbb Z_\ell$ 上的特征零离散赋值环，各 $O/\ell^mO$ 有限，且含有阶为 $(\mathbb Z/N\mathbb Z)^\times$ 的指数的本原单位根。令 $y=N+t+3$。对 $0<e<t$，取 $X_e>0$，满足 $X_e\le2^{(N+e+3)^6}$ 和 $\mathrm{IsStickelbergerBound}(N,e,X_e)$。定义
 
 $$
 Y_e=4\varphi(N)\cdot 4X_e^2,\qquad
@@ -56,7 +56,7 @@ $$
 
 比较 $g$ 与 $\mathrm{conjGal}(g)$ 两次等式，使用该共轭是对合以及 $x(\mathrm{conjGal}(g))=-x(g)$，得 $4\varphi(N)x=0$。这也给全体 $x$ 的统一消去数 $Y_e$。确实，L367 使 $4X_e^2$ 杀掉每个奇 $z_\psi$，而分解 $x\mapsto z_\psi$ 线性。再对 $4X_e^2x$ 使用刚才的结论。 [Lean 源码 · 字符正交性与消去](/?file=src%2FLib%2FCyclotomic%2FOddSha%2FOddShaBound.lean&view=source&end=125#L113) · [圆分分量消去数](/proof/notes?file=src%2FLib%2FCyclotomic%2FKolyvagin%2FComponentBound.lean#l367-nsmul_component_eq_zero)
 
-**点数与长度。** 若 $\ell\le y^2$，用 L19 取至多 $y^{20}$ 个检测点，因为 $\mathrm{shaOdd}$ 是该引理中 Selmer 模的子模。若 $\ell>y^2$，则 $\ell>N+e+3$，由 L387 对每个奇 $\psi$ 取 $v_\ell(X_e)+1$ 个检测 $z_\psi$ 的点 $\gamma_{\psi,i}$。在 $G_E$ 取点 $b(s(u),\gamma_{\psi,i})$，遍历所有 $u$、奇 $\psi$ 及 $i$。若 $x$ 在这些点为零，奇分量在对应检测点上全为零，继而各奇分量为零。于是 $4\varphi(N)x=0$。又 $\ell^n x=0$，且 $4\varphi(N)\le4N<y^2<\ell$，两整数互素，故 $x=0$。模 $N$ 单位及全部 Dirichlet 特征均有 $\varphi(N)\le y$ 个。由 $X_e\le2^{y^6}\le\ell^{y^6}$，有 $v_\ell(X_e)+1\le y^6+1\le y^{18}$。故此分支也只需至多 $y^{20}$ 个检测点。
+**点数与长度。** 若 $\ell\le y^2$，用 L19 取至多 $y^{20}$ 个检测点，因为 $\mathrm{shaOdd}$ 是其中 Selmer 模的子模。若 $\ell>y^2$，则 $\ell>N+e+3$。由圆分分量的检测定理，对每个满足 $\Upsilon_\psi(c)=-1$ 的分量 $z_\psi$ 取 $v_\ell(X_e)+1$ 个检测点 $\gamma_{\psi,i}$。在 $G_E$ 中取 $b(s(u),\gamma_{\psi,i})$，遍历所有 $u$、上述 $\psi$ 与指标 $i$。若 $x$ 在这些点为零，则这些分量都在相应检测点为零，因而全为零。于是 $4\varphi(N)x=0$。又有 $\ell^n x=0$，且 $4\varphi(N)\le4N<y^2<\ell$，所以两整数互素，得到 $x=0$。模 $N$ 的单位和 Dirichlet 特征各有 $\varphi(N)\le y$ 个。由 $X_e\le2^{y^6}\le\ell^{y^6}$，有 $v_\ell(X_e)+1\le y^6+1\le y^{18}$。故此分支也只需至多 $y^{20}$ 个检测点。
 
 两种情形下，每个点的取值都被 $Y_e$ 杀掉。用 `length_le_of_detecting_points` 再用点数界，得模长至多 $v_O(Y_e^{y^{20}})$。由于 $0<e<t$，$Y_e^{y^{20}}\mid X$，所以此模长也至多 $v_O(X)$，完成对所有 $e<t$ 与所有 $\ell,n,O$ 的统一估计。 [Lean 源码 · 点数及长度估计](/?file=src%2FLib%2FCyclotomic%2FOddSha%2FOddShaBound.lean&view=source&end=134#L121) · [圆分分量的检测点](/proof/notes?file=src%2FLib%2FCyclotomic%2FKolyvagin%2FComponentBound.lean#l387-exists_detecting_points_component)
 

@@ -12,7 +12,7 @@
 
 ### L26 integratedRep
 
-以 Haar 测度取算子族 $g\mapsto f(g)\pi(g)$ 的强积分。在每个向量上满足可积条件时，其作用为 $\pi(f)x=\int_G f(g)\pi(g)x\,dg$。下方用算子增长估计给出所需的可积性。 [Lean 源码 · 用强积分定义加权表示算子](/?file=src%2FLib%2FDiscreteSeries%2FRigidity%2FKernelFixes.lean&view=source&end=26#L24)
+以 Haar 测度取算子族 $g\mapsto f(g)\pi(g)$ 的强积分。在 Banach 空间上，若每个向量对应的被积函数都可积，则强积分的作用为 $\pi(f)x=\int_G f(g)\pi(g)x\,dg$。下方用算子增长估计得到这一可积性。 [强积分在向量上的求值](/proof/notes?file=src%2FLib%2FGeneral%2FAnalysis%2FOstrowskiTaussky.lean#l74-strongintegral_apply) · [Lean 源码 · 用强积分定义加权表示算子](/?file=src%2FLib%2FDiscreteSeries%2FRigidity%2FKernelFixes.lean&view=source&end=26#L24)
 
 ### L35 re_integral_pos
 
@@ -31,7 +31,7 @@ $$
 
 ### L51 integrable_smul_rep
 
-设 $f(g)\|g\|^A$ 可积，且 $g\mapsto\pi(g)x$ 连续，$\|\pi(g)\|\le C\|g\|^A$。则 $f(g)\pi(g)x$ 可测，其范数由 $C\|x\|\cdot |f(g)|\|g\|^A$ 控制，故可作向量积分。 [Lean 源码 · 用加权核的可积性控制向量积分](/?file=src%2FLib%2FDiscreteSeries%2FRigidity%2FKernelFixes.lean&view=source&end=53#L50)
+设 $f(g)\|g\|^A$ 可积，且 $g\mapsto\pi(g)x$ 连续，$\|\pi(g)\|\le C\|g\|^A$。群矩阵可逆，其范数严格为正，所以第一个条件给出标量权重可测。因而 $f(g)\pi(g)x$ 可测，其范数由 $C\|x\|\cdot |f(g)|\|g\|^A$ 控制，故可作向量积分。 [Lean 源码 · 用加权核的可积性控制向量积分](/?file=src%2FLib%2FDiscreteSeries%2FRigidity%2FKernelFixes.lean&view=source&end=53#L50)
 
 ### L57 map_integratedRep
 

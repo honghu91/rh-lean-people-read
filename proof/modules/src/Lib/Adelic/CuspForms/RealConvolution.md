@@ -46,11 +46,11 @@ $$
 
 ### L84 isCuspKernel_typeKernel
 
-设秩正，且每个无穷位的 Harish-Chandra 参数满足源码中阶数 $B$ 的间隔条件。已有单群引理给出 $e_v$ 的最小幂等性、$B+1$ 阶可积矩、$B$ 阶点态衰减，以及以 $x_v$ 的逆为参数的紧支撑卷积函数。令 $e=\prod_v e_v$。连续性、取逆共轭和单位元非零逐位成立。把最小幂等卷积式按乘积测度分离为各位的卷积，得到全群的等式。带矩绝对积分同样分离，为有限个有限积分的乘积。取各位的点态界相乘，得到全群的 $B$ 阶有界性。最后用上一条的紧支撑函数乘积，并分离卷积积分，得到 $\alpha*e=e$。 [引用引理 · 单个实酉群的幂等核和紧支撑卷积](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FRigidity%2FKernelFixes.lean#l64-hcparamhaslargegapisidempotentkernel_dskernel "从这组定义或引理的第一条中文小节开始") · [引用引理 · 带幂可积矩](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FCuspKernel%2FSchurOrthogonality.lean#l110-hcparamhaslargegapintegrable_norm_pow_smul_dskernel) · [引用引理 · 系数的点态衰减](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FFlenstedJensen%2FPsiDecay.lean#l52-norm_dscoeff_le_pow) · [Lean 源码 · 将单群的各条件组成乘积核](/?file=src%2FLib%2FAdelic%2FCuspForms%2FRealConvolution.lean&view=source&end=92#L81)
+设秩为正。每个无穷位的 Harish-Chandra 参数各分量互异，属于$(|n|-1)/2+\mathbb Z$，且不同符号的分量相差至少 $500|n|^3+B$。单群引理给出 $e_v$ 的最小幂等性、$B+1$ 阶可积矩、$B$ 阶点态衰减，以及以 $x_v$ 的逆为参数的紧支撑左卷积函数。令 $e=\prod_v e_v$。连续性、取逆共轭和单位元处非零均逐位成立。用乘积测度将最小幂等卷积式分解为各位的卷积，即得全群的等式。带矩的绝对积分同样分解，为有限个有限积分的乘积。将各位的点态界相乘，得到全群的 $B$ 阶有界性。最后用上一条构造紧支撑的乘积函数，并分解其卷积积分，得到 $\alpha*e=e$。 [引用引理 · 单个实酉群的幂等核和紧支撑卷积](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FRigidity%2FKernelFixes.lean#l64-hcparamhaslargegapisidempotentkernel_dskernel "从这组定义或引理的第一条中文小节开始") · [引用引理 · 带幂可积矩](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FCuspKernel%2FSchurOrthogonality.lean#l110-hcparamhaslargegapintegrable_norm_pow_smul_dskernel) · [引用引理 · 系数的点态衰减](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FFlenstedJensen%2FPsiDecay.lean#l52-norm_dscoeff_le_pow) · [Lean 源码 · 将单群的各条件组成乘积核](/?file=src%2FLib%2FAdelic%2FCuspForms%2FRealConvolution.lean&view=source&end=92#L81)
 
 ### L94 Space.formRep_apply
 
-形式表示由有限群的右平移限制而来，所以在点 $g$ 的值就是原形式在 $g(1,k)$ 的值。 [Lean 源码 · 展开形式表示的求值](/?file=src%2FLib%2FAdelic%2FCuspForms%2FRealConvolution.lean&view=source#L94)
+形式表示由有限阿代尔群的右平移给出，所以在点 $g$ 的值就是原形式在 $g(1,k)$ 的值。 [Lean 源码 · 展开形式表示的求值](/?file=src%2FLib%2FAdelic%2FCuspForms%2FRealConvolution.lean&view=source#L94)
 
 ### L96 Space.mem_levelSpace_formRep_iff
 
@@ -69,7 +69,7 @@ $$
 
 ### L119 integral_mul_realConv
 
-展开 $R(\alpha)F(j(z))$。乘积被积函数 $c(z)\alpha(x)F(j(z)(x,1))$ 可测，其模长被 $\sup\|F\|\,|c(z)||\alpha(x)|$ 控制。由 $c,\alpha$ 可积，乘积可积。Fubini 交换两积分并提出 $\alpha(x)$，即得
+展开 $R(\alpha)F(j(z))$。由于 $j$ 可测，乘积被积函数 $c(z)\alpha(x)F(j(z)(x,1))$ 可测，其模长被 $\sup\|F\|\,|c(z)||\alpha(x)|$ 控制。由 $c,\alpha$ 可积和乘积积分定理，该上界可积。Fubini 交换两积分并提出 $\alpha(x)$，得到
 
 $$
 \int c(z)(R(\alpha)F)(j(z))\,d\nu(z)

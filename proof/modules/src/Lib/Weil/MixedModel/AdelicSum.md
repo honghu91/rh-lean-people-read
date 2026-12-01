@@ -101,7 +101,7 @@ $$
 
 ### L151 IsSchwartzBruhat.mem_of_cosets
 
-设复线性子空间 $P$ 满足如下局部条件。对 $\Psi(y)\ne0$ 的每个点有邻域，落在该邻域中的整尺度陪集函数都属于 $P$，其中陪集的位置按 $S$ 分量检查。将这些邻域与 $\Psi$ 的局部常值邻域相交。投影支撑包含在一个紧集，故可用 Lebesgue 数引理选一个统一的零邻域，使紧集中的点加上这个零邻域后，落入某个这样的常值邻域。
+设复线性子空间 $P$ 具有如下性质。对每个满足 $\Psi(y)\ne0$ 的点，存在邻域，使得只要整 idèle 尺度的陪集在 $S$ 上的投影包含于该邻域，其指标函数就属于 $P$。取各点的局部常值邻域，并在非零点与上述邻域取交。对包含投影支撑的紧集应用 Lebesgue 数引理，选出统一的零邻域。紧集内每个点加上该零邻域后，都落入一个这样的局部常值邻域。
 
 取非零正整数 $N$，使 $N K$ 落在该零邻域内。$N$ 给出一个有限分量皆整的 idèle。于是每个非零点所在的尺度 $N$ 的陪集，在 $S$ 的投影内落入相应邻域，$\Psi$ 在整个陪集上恒定。用有限陪集分解，所有出现的指示函数都由局部条件属于 $P$，于是其线性组合 $\Psi$ 也属于 $P$。 [数学证明 · 有限阿代尔零邻域含整格的整数倍](/proof/notes?file=src%2FLib%2FAdelic%2FAdeles%2FAdeleTopology.lean#l95-mem_nhds_zero_finadele_iff) · [Lean 源码 · 统一缩小邻域并使用有限陪集分解](/?file=src%2FLib%2FWeil%2FMixedModel%2FAdelicSum.lean&view=source&end=163#L148)
 
@@ -119,7 +119,7 @@ $$
 
 ### L182 schrodingerAct_schrodingerAct
 
-逐点展开两次 Schrödinger 作用。函数参数成为 $x+y+y'$，两个字符的乘积与参数 $y+y'$ 的单次作用相比，只留下交叉项。因为 $e_S\overline{e_S}=0$、$e_{S\cup\bar S}=e_S+\overline{e_S}$，用有限字符的共轭关系整理该项，可写成
+设 $S\cap\bar S=\varnothing$。逐点展开两次 Schrödinger 作用，函数的输入变成 $x+y+y'$。两次作用的字符参数减去 $y+y'$ 的单次作用的字符参数，余下 $\tfrac12((y')^*e_S y-y^*e_S y')$。用有限字符的共轭关系，可将其中的负项换为其共轭的相反数，即把 $-y^*e_S y'$ 换成 $(y')^*\overline{e_S}y$。因为 $e_S\overline{e_S}=0$、$e_{S\cup\bar S}=e_S+\overline{e_S}$，两次作用等于
 
 $$
 \beta_f(e_{S\cup\bar S}y,e_{S\cup\bar S}y')
@@ -130,15 +130,15 @@ $$
 
 ### L188 schrodingerAct_boxIndicator
 
-当 $y$ 在 $S\cup\bar S$ 上整，$x+y$ 在 $S$ 整等价于 $x$ 在 $S$ 整，故平移保留盒指标。对盒内 $x$，将 Schrödinger 字符与 $\operatorname{semichar}(e_{S\cup\bar S}y)$ 相乘。利用迹一整元和字符的共轭关系，合并后的字符参数与零只差整配对，因此字符为 $1$。盒外各项都为零，故归一化位移固定盒指标。 [Lean 源码 · 在盒内将合并相位化为整配对](/?file=src%2FLib%2FWeil%2FMixedModel%2FAdelicSum.lean&view=source&end=194#L188)
+设 $S\cap\bar S=\varnothing$ 且 $y$ 在 $S\cup\bar S$ 上整。于是 $x+y$ 在 $S$ 上整等价于 $x$ 在 $S$ 上整，盒指标在平移下保持。对盒内的 $x$，令 $q=y^*e_Sy$、$u=y^*e_Sx$，二者都整。记迹一整元为 $\tau$，则 $\tau+\bar\tau=1$。此外， $e_{S\cup\bar S}$ 上的自配对为 $q+\bar q$。乘上 $\operatorname{semichar}(e_{S\cup\bar S}y)$ 后，合并字符参数为 $u+\tau q+\tfrac12(\bar\tau q+\tau\bar q)$。前两项整，后一项是一个元素与其共轭之和，均在 $\psi_0$ 下取平凡值。因此盒内总字符为 $1$，盒外指标为零，所归一化的位移固定盒指标。 [有限字符对整项和共轭和的消去](/proof/notes?file=src%2FLib%2FWeil%2FConstruction%2FFiniteHeisenberg.lean#l66-psi%E2%82%80_congr) · [Lean 源码 · 在盒内将合并相位化为整配对](/?file=src%2FLib%2FWeil%2FMixedModel%2FAdelicSum.lean&view=source&end=194#L188)
 
 ### L200 IsSchwartzBruhat.schrodingerAct_idem
 
-若位移只在 $S$ 上，则它的共轭在 $\bar S$，和字符的 $S$ 配对部分不相交，故字符为 $1$。$\Psi$ 只依赖 $S$ 的坐标，所以 $\Psi(x+e_Sy)=\Psi(x+y)$。 [Lean 源码 · 用不交性消去纯平移的字符](/?file=src%2FLib%2FWeil%2FMixedModel%2FAdelicSum.lean&view=source&end=202#L198)
+设 $S\cap\bar S=\varnothing$。若位移只在 $S$ 上，其共轭只在 $\bar S$ 上，与字符参数中的 $S$ 分量相乘得零。故字符为 $1$。因 $\Psi$ 只依赖 $S$ 的坐标，有 $\Psi(x+e_Sy)=\Psi(x+y)$。 [Lean 源码 · 用不交性消去纯平移的字符](/?file=src%2FLib%2FWeil%2FMixedModel%2FAdelicSum.lean&view=source&end=202#L198)
 
 ### L207 IsSchwartzBruhat.schrodingerAct_star
 
-若位移只在 $\bar S$ 上，则 $\Psi$ 的参数在 $S$ 不变，而字符中的位移自配对项不出现。剩下 $\psi_0(y^*e_Sx)\Psi(x)$，即纯字符调制。 [Lean 源码 · 用不交性消去局部函数的位移项](/?file=src%2FLib%2FWeil%2FMixedModel%2FAdelicSum.lean&view=source&end=210#L204)
+设 $S\cap\bar S=\varnothing$。若位移只在 $\bar S$ 上，$\Psi$ 的输入在 $S$ 不变，且字符参数中的位移自配对项为零。所得是 $\psi_0(y^*e_Sx)\Psi(x)$，即只乘相应的加法字符。 [Lean 源码 · 用不交性消去局部函数的位移项](/?file=src%2FLib%2FWeil%2FMixedModel%2FAdelicSum.lean&view=source&end=210#L204)
 
 ### L212 Schrödinger 作用后的 Schwartz–Bruhat 性质
 

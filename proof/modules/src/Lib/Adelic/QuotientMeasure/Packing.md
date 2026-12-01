@@ -4,7 +4,7 @@
 
 ### L21 identDistrib_orbitMeasure_of_unfold
 
-设 $\beta$ 是轨道测度所用的截断，故 $\int_H\beta(hx)\,d\nu(h)=1$。假设 $\sigma_*\rho=\nu$ 且 $(z,l)\mapsto\sigma(l)T(z)$ 将 $m\times\rho$ 推为 $\mu$。若 $F$ 可测且沿 $H$ 轨道不变，对任意非负可测测试函数 $\varphi$ 有
+设 $\beta$ 是选定的轨道截断，故 $\int_H\beta(hx)\,d\nu(h)=1$。设 $m,\rho$ 为 s-有限测度，$T$ 可测，$\sigma_\ast\rho=\nu$，且 $(z,l)\mapsto\sigma(l)T(z)$ 将 $m\times\rho$ 推为 $\mu$。若 $F$ 可测且沿 $H$ 轨道不变，对任意非负可测测试函数 $\varphi$ 有
 
 $$
 \begin{aligned}
@@ -22,7 +22,7 @@ $$
 
 ### L39 measurePreserving_smul_prod
 
-设 $\mu$ 在 $H$ 作用下不变，$\beta$ 非负可测。对非负可测 $a$，映射 $(x,h)\mapsto hx$ 将 $(\beta\mu)\times\nu$ 推前后的积分写成
+设群作用及取逆可测，$\mu,\nu$ 为 s-有限测度，$\mu$ 在 $H$ 作用下不变，且 $\beta$ 非负可测。对非负可测 $a$，映射 $(x,h)\mapsto hx$ 将 $(\beta\mu)\times\nu$ 推前后的积分为
 
 $$
 \int_H\int_X a(hx)\beta(x)\,d\mu(x)\,d\nu(h)
@@ -68,7 +68,7 @@ $$
 
 ### L97 integral_rpow_neg_le_of_layers
 
-设 $u\ge1$ 可测，且对 $t\ge1$ 有 $\nu\{u\le t\}\le K^d t^{ed}V$，其中 $V<\infty$。再设 $A>ed$ 及 $A\le c(A-ed)$。次水平集具有有限测度，其可数并覆盖全空间。利用 $u^{-A}=A\int_u^\infty t^{-A-1}\,dt$，由 Tonelli 得
+设 $u\ge1$ 可测，$K\ge0$，且对 $t\ge1$ 有 $\nu\{u\le t\}\le K^d t^{ed}V$，其中 $V<\infty$。再设 $A>ed$ 及 $A\le c(A-ed)$，其中 $d,e$ 为自然数。整数阈值的次水平集具有有限测度，且可数并覆盖全空间。用 $u^{-A}=A\int_u^\infty t^{-A-1}\,dt$ 和 Tonelli 公式可得
 
 $$
 \begin{aligned}
@@ -84,7 +84,7 @@ $$
 
 ### L118 encard_le_of_separated
 
-在实维数 $d$ 的赋范空间中，设点的范数至多 $R$，且任意两点距离至少 $m>0$。以各点为中心取半径 $m/2$ 的开球，它们两两互不相交，并都包含在零点为中心、半径 $R+m/2$ 的开球中。对任意有限子集，球体积按半径的 $d$ 次幂缩放，因此大小至多
+在实维数 $d$ 的赋范空间中，设各点范数至多 $R\ge0$，且任意两个不同指标的点距离至少 $m>0$。以各点为中心取半径 $m/2$ 的开球。它们两两不交，都包含在零点为中心、半径 $R+m/2$ 的开球中。对任意有限子集，将小球体积之和与大球的体积比较。Haar 测度下球体积按半径的 $d$ 次幂缩放，故大小至多
 
 $$
 \left(\frac{R+m/2}{m/2}\right)^d=(1+2R/m)^d.

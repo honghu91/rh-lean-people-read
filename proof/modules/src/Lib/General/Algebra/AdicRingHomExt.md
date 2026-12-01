@@ -34,7 +34,7 @@
 
 ### L43 IsAIC.exists_pow_sub_mul_eq
 
-$n>1$ 时，$cX+b$ 的次数严格小于 $X^n$。因此 $X^n-cX-b$ 依最高次项是 $n$ 次首一多项式。取根并移项得所求。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FAlgebra%2FAdicRingHomExt.lean&view=source&end=45#L43)
+设 $A$ 非零且绝对整闭，$n>1$。$cX+b$ 的次数严格小于 $X^n$。因此 $X^n-cX-b$ 是 $n$ 次首一多项式。取根并移项，得到 $x^n-cx=b$。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FAlgebra%2FAdicRingHomExt.lean&view=source&end=45#L43)
 
 ### L47 IsAIC.of_surjective
 
@@ -90,7 +90,7 @@ $\overline{\mathbb Q}_p$ 具有把 $\mathbb Q_p$ 的范数延伸到代数闭包�
 
 ### L107 pow_dvd_of_map
 
-对 $n$ 归纳。$n=0$ 时 $1\mid x$。若 $\varpi^{n+1}\mid T(x)$，先得 $\varpi\mid T(x)$，故假设给出 $x=\pi y$。于是 $T(x)=\varpi T(y)$。从整除等式消去非零因子 $\varpi$，得 $\varpi^n\mid T(y)$。归纳假设给出 $\pi^n\mid y$，从而 $\pi^{n+1}\mid x$。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FAlgebra%2FAdicRingHomExt.lean&view=source&end=110#L107)
+假设 $T(\pi a)=\varpi T(a)$ 对每个 $a$ 成立，$\varpi$ 是非零因子，且 $\varpi\mid T(a)$ 蕴含 $\pi\mid a$。对 $n$ 归纳。$n=0$ 时 $1\mid x$。若 $\varpi^{n+1}\mid T(x)$，则 $\varpi\mid T(x)$，所以可写 $x=\pi y$，从而 $T(x)=\varpi T(y)$。因 $\varpi$ 是非零因子，可从整除等式消去它，得 $\varpi^n\mid T(y)$。归纳假设给出 $\pi^n\mid y$，于是 $\pi^{n+1}\mid x$。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FAlgebra%2FAdicRingHomExt.lean&view=source&end=110#L107)
 
 ### L112 smodEq_span_pow_iff_dvd
 

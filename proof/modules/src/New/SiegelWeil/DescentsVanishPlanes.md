@@ -17,7 +17,7 @@ $$
 |X|\sum_{i<m}q^i\le \frac{1}{q(q-1)}\le \frac12<\log2.
 $$
 
-因此乘积小于 $2$，括号严格小于 $1$。取上确界，得到 $\|F\|_\infty=0$。 [Lean 源码 · 几何级数把平移总权压到 $1$ 以下](/?file=src%2FNew%2FSiegelWeil%2FDescentsVanishPlanes.lean&view=source&end=28#L24)
+对非负 $t$ 用 $1+t\le e^t$，知乘积小于 $2$，括号严格小于 $1$。取上确界，得 $\|F\|_\infty=0$。 [Lean 源码 · 几何级数把平移总权压到 $1$ 以下](/?file=src%2FNew%2FSiegelWeil%2FDescentsVanishPlanes.lean&view=source&end=28#L24)
 
 ### L35 DescentsVanish.integral_sourceTerm_eq_zero
 
@@ -27,7 +27,7 @@ $$
 
 ### L49 descentsVanish_add_planes
 
-设目标 $V$ 定号、秩 $n$，原来源 $W$ 秩 $r$。将 $p$ 个双曲平面加入来源，得 $W'$，秩 $m=r+2p$。假设 $n>2r+2p+3$，在分裂位点 $w$ 的共轭位点 $\bar w$ 处有真空条件，且 $a$ 的基变换在该处不分歧。自守函数 $Y$ 球形并满足 $H_w(X)Y=0$，其中 $|X|=q^{(r+2-2n)/2}$。对 $p$ 归纳。$p=0$ 时来源零项就是原来源的数据，上条给结论。对 $p>0$，由连续性及允许数据的张成性质，可取一个实多项式与一个有限真空平移的张量，记其下降函数为 $F$。 [Lean 源码 · 归纳和测试数据的约化](/?file=src%2FNew%2FSiegelWeil%2FDescentsVanishPlanes.lean&view=source&end=63#L46)
+设 $V$ 定号、秩 $n$，原来源 $W$ 秩 $r$。在适配分解中将 $p$ 个双曲平面加入来源，得 $W'$，秩 $m=r+2p$。假设 $n>2r+2p+3$，在分裂处 $w$ 的共轭处 $\bar w$ 有真空条件，且 $a$ 的基变换在该处不分歧。设 $Y$ 为在 $w$ 球形的自守函数，满足 $H_w(X)Y=0$，其中 $|X|=q^{(r+2-2n)/2}$。假设较小来源配角色 $a$ 的允许下降均为零，欲证较大来源配 $a\upsilon^p$ 时的对应结论。对 $p$ 归纳。$p=0$ 时来源零项就是原来源的数据，上条给出结论。对 $p>0$，由连续性及允许数据的张成性质，只需考虑由一个实多项式向量与一个有限真空平移构成的测试数据，记下降函数为 $F$。 [约定允许的下降数据](/proof/notes?file=src%2FLib%2FWeil%2FDualPair%2FDescentsVanishDef.lean#l11-descentsvanish) · [Lean 源码 · 归纳和测试数据的约化](/?file=src%2FNew%2FSiegelWeil%2FDescentsVanishPlanes.lean&view=source&end=63#L46)
 
 **把 Hecke 消去关系从 $Y$ 传到 $F$。** 球形 Hecke 转移用于 $\bar w$ 的真空位点，配对的伴随公式把 $Y$ 上的 $H_w(X)$ 移到核上。设 $k=n-m$。转移把核侧算子写成 $k$ 个 Tate 因子的乘积，乘来源侧在某个 $X'$ 的 Hecke 算子，其中 $|X'|=q^{k/2}|X|$。第 $i$ 个 Tate 因子为 $1-\alpha_i$，且 $|\alpha_i|=q^{i+m/2}|X|$，$0\le i<k$，因为不分歧自守角色的局部值范数为 $1$。由
 

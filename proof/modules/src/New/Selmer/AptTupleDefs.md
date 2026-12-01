@@ -36,7 +36,7 @@ $\operatorname{crudeUnit}(\ell,D)=v_\ell(M_k)+2^{-\ell}$，其中 $M_k=D.\mathrm
 
 ### L82 normalisedRep
 
-用上一角色逐点缩放矩阵，$N(g)=\chi(g)R(g)$。因此每处的惯性根和 Frobenius 根随同一个局部角色值缩放。 [Lean 源码 · 表示的归一化](/?file=src%2FNew%2FSelmer%2FAptTupleDefs.lean&view=source&end=82#L81)
+用上一角色逐点缩放矩阵，$N(g)=\chi(g)R(g)$。对每个固定的群元素 $g$，其矩阵的本征值按标量 $\chi(g)$ 缩放。 [Lean 源码 · 表示的归一化](/?file=src%2FNew%2FSelmer%2FAptTupleDefs.lean&view=source&end=82#L81)
 
 ### L86 twistedLabel
 
@@ -52,7 +52,7 @@ $\operatorname{crudeUnit}(\ell,D)=v_\ell(M_k)+2^{-\ell}$，其中 $M_k=D.\mathrm
 
 ### L108 HasRow
 
-表示 $R$ 需要是某个跳跃型的行。对任意温和扭转 $\vartheta$、相应辅助对上的提升本征形式及其附着表示，要求归一化后在每个 $g$ 的迹等于 $\vartheta_\ell^{-1}(g)\operatorname{tr}R(g)+\sum_{0\le e<t}\chi_\ell(g)^{-e}$，其中 $t$ 是辅助对的秩差。 [Lean 源码 · 同一行适用于所有扭转](/?file=src%2FNew%2FSelmer%2FAptTupleDefs.lean&view=source&end=110#L106) · [行存在性的证明](/proof/notes?file=src%2FNew%2FSelmer%2FRowsExist.lean#l29-exists_row_for_all_twists)
+要求 $R$ 为某个跳跃型的行。对任意温和扭转 $\vartheta$，取角色为基础辅助对的角色乘 $\vartheta$ 的辅助对 $V$。在 $V$ 上，任意提升指定来源形式的本征形式及其附着表示，归一化后在每个 $g$ 的迹须为 $\vartheta_\ell^{-1}(g)\operatorname{tr}R(g)+\sum_{0\le e<t}\chi_\ell(g)^{-e}$，其中 $t$ 是 $V$ 的秩差。 [Lean 源码 · 同一行适用于所有扭转](/?file=src%2FNew%2FSelmer%2FAptTupleDefs.lean&view=source&end=110#L106) · [行存在性的证明](/proof/notes?file=src%2FNew%2FSelmer%2FRowsExist.lean#l29-exists_row_for_all_twists)
 
 ### L114 IsLabelledColumn
 

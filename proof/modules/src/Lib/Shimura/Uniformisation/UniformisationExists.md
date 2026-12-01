@@ -14,7 +14,7 @@
 
 ### L50 section_eq_zero_of_torsion
 
-令 $I$ 为使截面 $x$ 通过零截面的闭条件理想。对每个 $R$ 代数，拉回的 $x$ 等于零当且仅当该代数映射杀掉 $I$。由零截面的局部有限表示性，$I$ 有限生成。题设的 $\operatorname{Spec}K$ 值点给出 $R\to K$ 并使 $I$ 落入其核。由于 $K$ 为非平凡交换环，该有单位环同态的核为真理想，故包含在 $R$ 的极大理想中。现在在 $R/I^2$ 上看 $x$，它约化到 $R/I$ 后为零，且仍被 $m$ 杀掉。理想 $I/I^2$ 的平方为零，$m$ 仍为单位，故 IsInfinitesimal.nsmul_injective_and_eq_zero 给出截面在 $R/I^2$ 上已为零。因此 $I\subseteq I^2$。由 $I$ 有限生成且包含在 Jacobson 根中，Nakayama 引理给出 $I=0$，所以 $x=0$。 [Lean 源码](/?file=src%2FLib%2FShimura%2FUniformisation%2FUniformisationExists.lean&view=source&end=63#L50)
+令 $I$ 为使截面 $x$ 通过零截面的闭条件理想。对每个 $R$ 代数，拉回的 $x$ 为零恰当且仅当代数映射杀掉 $I$。零截面的局部有限表示性给出 $I$ 有限生成。将题设的 $\operatorname{Spec}K$ 值点写成 $R\to K$，则 $I$ 包含于其核。$K$ 非平凡，所以该核为真理想，因而包含在 $R$ 的极大理想中。在 $R/I^2$ 上看 $x$，它模 $R/I$ 为零且仍被 $m$ 杀掉。理想 $I/I^2$ 平方为零，$m$ 仍为单位，所以无穷小点的数乘公式迫使截面在 $R/I^2$ 上为零。于是 $I\subseteq I^2$。因 $I$ 有限生成且包含在 Jacobson 根中，Nakayama 引理给出 $I=0$，所以 $x=0$。 [无穷小点的自然数倍](/proof/notes?file=src%2FLib%2FShimura%2FAbelianScheme%2FTangentCoords.lean#l178-isinfinitesimalnsmul_injective_and_eq_zero) · [Lean 源码](/?file=src%2FLib%2FShimura%2FUniformisation%2FUniformisationExists.lean&view=source&end=63#L50)
 
 ### L78 eq_pull_zero_section
 
@@ -46,6 +46,6 @@
 
 ### L194 LineBundle.IsProjEmbedding.nonempty_uniformisation
 
-在单位点用 L123 取全纯图表 $(\phi,\psi)$，L173 给出复点群紧。由 HasGermAt.lift、复合及 L115，群的加法和取负在复点拓扑中连续。类似地，在局部坐标内，加法写成 $(v,w)\mapsto\phi(\psi(v)+\psi(w))$，应用 L123 的解析性条件得到它在零点解析。对该紧拓扑群应用 exists_lie_exponential，取得加性映射 $e:\mathbb C^d\to A(\mathbb C)$，其核是满秩格，像有有限指数 $m>0$，且 $\phi\circ e$ 在零点导数为恒等。它还给出零点附近 $e=\psi\circ\phi\circ e$，故 $e$ 在零点全纯。乘 $m$ 在复点上满射，而 $m$ 倍点都在 $e$ 的像中，因此 $e$ 满射。
+在单位点用 L123 取全纯图 $(\phi,\psi)$，用 L173 得到复点群紧。由 HasGermAt.lift、复合及 L115，复点的加法和取负连续。局部坐标中的加法是 $(v,w)\mapsto\phi(\psi(v)+\psi(w))$，L123 的解析性条件给出其在零点解析。应用 Lie 指数定理得到加性映射 $e:\mathbb C^d\to A(\mathbb C)$。其核为满秩格，像有有限指数 $m>0$，且 $\phi\circ e$ 在零点导数为恒等。零点附近有 $e=\psi\circ\phi\circ e$，故 $e$ 在零点全纯。乘 $m$ 在复点上满射，而 $m$ 倍点都在 $e$ 的像中，故 $e$ 满射。 [紧交换 Lie 群的指数映射](/proof/notes?file=src%2FLib%2FShimura%2FUniformisation%2FLieExponential.lean#l222-exists_lie_exponential)
 
 对一般点 $z$，通过平移将零点附近的全纯性传到 $z$。若在 $z$ 的某方向一阶常值，将该喷流平移回单位点。由 L123 的求导性质及 $\phi\circ e$ 的恒等导数，该方向为零。最后对任一在零点全纯的加性族 $\gamma$，L115 和 L123 给出它在零点连续且 $\phi\circ\gamma$ 可微。由 exists_lie_exponential 的泛性质，它经 $e$ 与一个连续复线性映射因子分解。因此 $e$ 及其核满足 Uniformisation 的全部字段。 [Lean 源码](/?file=src%2FLib%2FShimura%2FUniformisation%2FUniformisationExists.lean&view=source&end=213#L194)

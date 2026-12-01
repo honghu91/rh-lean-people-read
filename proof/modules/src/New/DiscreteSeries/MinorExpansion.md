@@ -34,7 +34,7 @@ $$
 
 ### L49 exists_principalMinor_eq_exp
 
-设 $g$ 是签名酉矩阵，$X=g-I$ 且 $\epsilon=\|X\|<10^{-3}$。取按参数 $l$ 和 $-l$ 在同号块内严格三角的掩码 $b,u$，令 $y=(I-u)g(I-b)$。掩码不增加 Frobenius 范数，展开得 $\|y-I\|\le4\epsilon$。这些矩阵的 Hermitian 部分均为正定。依次移去 Flensted–Jensen 积分的两个三角因子，得到 $\psi_l(g)=\mathrm{FJ}_l(I,y)$。由于两个因子在由较大参数组成的坐标子空间上为幺幂三角块，$y$ 和 $g$ 在这些子空间上的主子式一致，包括全空间的行列式。 [Lean 源码 · 三角修正与所保留的主子式](/?file=src%2FNew%2FDiscreteSeries%2FMinorExpansion.lean&view=source&end=70#L46)
+设参数 $l$ 满足间距条件，$g$ 是签名酉矩阵，$X=g-I$ 且 $\epsilon=\|X\|<10^{-3}$。用 $l$ 和 $-l$ 的顺序，从 $X$ 取同号块内的严格三角掩码 $b,u$，令 $y=(I-u)g(I-b)$。掩码不增加 Frobenius 范数，展开得 $\|y-I\|\le4\epsilon$。因两次移去三角因子所需各矩阵的 Hermitian 部分均正定，Flensted–Jensen 公式给 $\psi_l(g)=\mathrm{FJ}_l(I,y)$。在由较大参数组成的坐标子空间上，两因子限制为对角线全为一的三角块，且压缩保留相应乘积。因此 $y$ 和 $g$ 的这些主子式相等，包括全空间的行列式。 [Flensted–Jensen 积分的三角移位](/proof/notes?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FFramedCoefficient.lean#l91-flenstedjensen_shift_eq_conj) · [Lean 源码 · 三角修正与所保留的主子式](/?file=src%2FNew%2FDiscreteSeries%2FMinorExpansion.lean&view=source&end=70#L46)
 
 现取投影 $P$ 到较小参数组成的子空间，取极大紧群元 $k$，令 $Q=kPk^*$。记 $A=[P,X]$、$B=[P,u]$、$C=[P,b]$、$T=A-B-C$。$B+C$ 正好是 $A$ 的同号对角块，$T$ 是异号块。投影与紧群都保持签名分块，因此 $\operatorname{tr}([Q,P]T)=0$，且 $\|Q-P\|=\|[P,k]\|$。将上一引理分别用于 $g$ 在 $I-P$ 的压缩、$y$ 在 $I-P$ 的压缩和 $y$ 在 $Q$ 的压缩，二阶近似矩阵依次为 $-A,-T,T$。 [Lean 源码 · 选择投影和三个近似矩阵](/?file=src%2FNew%2FDiscreteSeries%2FMinorExpansion.lean&view=source&end=90#L71)
 

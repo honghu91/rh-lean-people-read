@@ -10,7 +10,7 @@
 
 ### L32 thickeningOver.shortExact_oneSubMu
 
-由 exact_mulMu_proj，逐对象的 $\mathrm{mulMu}$ 单射且其像恰为 $\operatorname{ker}(\mathrm{proj})$，同时 $\mathrm{proj}$ 满射。故 $t\mapsto1-\mathrm{mulMu}(t)$ 单射，且投影为 $1$ 的单位恰可这样写。对任一目标单位，先取环中的提升。它在除以投影核的商环中是单位，而核平方为零，由 IsNilpotent.isUnit_quotient_mk_iff 知提升本身即为单位。逐对象短正合性用 shortExact_of_app 合起来。 [Lean 源码](/?file=src%2FLib%2FCohomology%2FPointClass%2FLinePointClass.lean&view=source&end=40#L32)
+逐对象的 $\mathrm{mulMu}$ 单射且其像恰为 $\operatorname{ker}(\mathrm{proj})$，同时 $\mathrm{proj}$ 满射。故 $t\mapsto1-\mathrm{mulMu}(t)$ 单射，且投影为 $1$ 的单位恰可这样写。对任一目标单位，先取环中的提升。它在除以投影核的商环中是单位，而核平方为零，故提升也是单位。最后由 shortExact_of_app 从逐对象的短正合性得到函子列的短正合性。 [加厚投影的核与满射性](/proof/notes?file=src%2FLib%2FPadicComparison%2FHodgeTate%2FGenericFibreTests.lean#l191-thickeningoverexact_mulmu_proj) · [Lean 源码](/?file=src%2FLib%2FCohomology%2FPointClass%2FLinePointClass.lean&view=source&end=40#L32)
 
 ### L45 hodgeTateMap_symbolClass
 
@@ -24,9 +24,9 @@ Teichmüller 提升与从 $\mathcal O^\flat$ 到测试倾斜环的映射相容�
 
 ### L75 projSpace.exists_hodgeTateMap_pointClass_line
 
-在标准图 $0$ 上，点为 $[1:X]$。由 mk_eq_mk_iff_cross_mul，$X=0$ 正切出 $[1:0]$。用 exists_isLocalSymbol 取相对点类 $\xi$，其在该图上是符号类，并以重数 $1$ 映到全局点类。对由一维图覆盖的空间和开子函子，可由相对短正合列的二取三性质把 PairRestrictBijective 从空间和开部传到相对商。由此在 $p$ 进测试上取相对类 $\xi_T$，使其限制是 $\xi$ 的 Hodge–Tate 像。记它向全局射影直线上同调的像为 $\eta$，自然性给出所求的第一条等式。对标准图上的相对商再用 PairRestrictBijective 的单射性和 hodgeTateMap_symbolClass，可知 $\xi_T$ 在该图上的限制是单位扩张边界类的拉回，记该边界类为 $\beta$。
+在标准图 $0$ 上，点为 $[1:X]$，方程 $X=0$ 正切出 $[1:0]$。用局部符号引理取相对点类 $\xi$，其在该图上是符号类，并以重数 $1$ 映到全局点类。对由一维图覆盖的空间和开子函子，相对短正合列的二取三性质把 PairRestrictBijective 从空间和开部传到相对商。由此在 $p$ 进测试上取相对类 $\xi_T$，使其限制是 $\xi$ 的 Hodge–Tate 像。记它向全局射影直线上同调的像为 $\eta$，自然性给出所求的第一条等式。对标准图上的相对商再用 PairRestrictBijective 的单射性及单位扩张与符号类的比较，可知 $\xi_T$ 在该图上的限制是单位扩张边界类 $\beta$ 的拉回。 [局部符号引理](/proof/notes?file=src%2FLib%2FCohomology%2FHodge%2FPointClass.lean#l86-etalechartexists_islocalsymbol) · [符号类和单位扩张的比较](/proof/notes?file=src%2FLib%2FCohomology%2FPointClass%2FLinePointClass.lean#l45-hodgetatemap_symbolclass)
 
-用两张完美圆盘、它们交叠的完美环面以及第二张圆盘的原点作 gluing。将圆盘坐标送到加厚环中的 Teichmüller 提升，记其在一般纤维中的值为 $b$。两条圆盘扭转把坐标分别乘 $\epsilon$ 或其逆，然而 $\mathrm{proj}([\epsilon])=1$，所以 $b$ 不变。在环面上，两个坐标提升的乘积是 $1$，因为它们来自互逆的单项式。因而以第一个提升作单位，沿 projFirst 送进加厚环的单位群，并以环面各点到 $1$ 的增广作加性系数映射。对额外原点，projFirst 的值为零。检查 toda_squares 的交换条件时，投影给回 $b$，一减扭转后 $b$ 的差为零，单位提升的差由 $(1-\mu)[\epsilon u]=[u]$ 给出，因为 $[\epsilon]=1+\mu$、$\mu^2=0$。坐标同态与投影的交换性给出最后一个方块。于是得到 $j$，可沿它拉回 $\beta$，且可用 toda_squares 的提升与消去结论。
+粘合图由两张完美圆盘、交叠的完美环面与第二张圆盘的原点组成。将圆盘坐标送到加厚环中的 Teichmüller 提升，记投影到一般纤维的值为 $b$。扭转把两张圆盘的提升分别乘 $[\epsilon]$ 或其逆，投影后仍有 $\mathrm{proj}([\epsilon])=1$，所以 $b$ 不变。在环面上，两个坐标提升来自互逆单项式，乘积为 $1$。取第一个提升作单位，通过 projFirst 把环面项映入加厚环的单位群，并在 Toda 方块中用其加法记号下的负值。加性系数的映射是环面各点到 $1$ 的增广，经 projFirst 后在额外原点处为零。核对各方块时，单位的投影给回 $b$，一减扭转在 $b$ 上为零，单位提升的变化由 $(1-\mu)[\epsilon u]=[u]$ 给出，因为 $[\epsilon]=1+\mu$、$\mu^2=0$。最后一个方块由坐标同态与投影的自然性给出。于是得到可用来拉回 $\beta$ 的 $j$，并可应用 Toda 方块的提升与消去结论。 [Toda 方块的提升与消去](/proof/notes?file=src%2FLib%2FCohomology%2FProjectiveLine%2FNormalizationPullback.lean#l61-toda_squares)
 
 把第一、第二张圆盘分别映到 $[1:b]$、$[b:1]$，并对各自由生成元减去第二张圆盘原点之像。此映射杀掉 gluing，因为环面两坐标互逆所以两投影点相等，额外原点也被减掉。它也杀掉一减扭转，因为各 $b$ 不变。在相对商中，第二张图的所有点与所减原点都为零，因为其第二坐标是 $1$。第一张图对应于将仿射坐标求值到图的坐标环。由 toda_squares 的提升结论，得到到射影直线自由阿贝尔群的 $j'$，相对化后沿第一张图和 $j$ 复合。仿射坐标求值是取图坐标的截面，因为求值 $X$ 给回该坐标。故由 $\xi_T$ 在图上的等式，$j^*\beta=(j')^*\eta$。
 

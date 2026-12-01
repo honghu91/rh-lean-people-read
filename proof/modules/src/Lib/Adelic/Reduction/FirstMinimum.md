@@ -20,7 +20,7 @@
 
 ### L27 exists_smul_mem_baseLattice
 
-给定 $\xi$，其框架坐标的有限部分只有有限个不整的分量。可以取非零有理整数 $N$ 同时清去这些分量的分母，于是 $N\xi$ 的有限框架坐标整，即进入 $L_V$。 [Lean 源码 · 对有限坐标同时清分母](/?file=src%2FLib%2FAdelic%2FReduction%2FFirstMinimum.lean&view=source&end=28#L27)
+给定 $\xi$，其框架坐标是有限个阿代尔，每个阿代尔的有限部分仅在有限多处不整。共同清分母引理给出一个非零自然数 $N$，使 $N\xi$ 的有限框架坐标均整，因而进入 $L_V$。 [有限族阿代尔的共同清分母](/proof/notes?file=src%2FLib%2FAdelic%2FAdeles%2FAdeleTopology.lean#l99-exists_forall_mul_mem_%C3%B4) · [Lean 源码 · 对有限坐标同时清分母](/?file=src%2FLib%2FAdelic%2FReduction%2FFirstMinimum.lean&view=source&end=28#L27)
 
 ### L30 le_firstMinimum_iff
 
@@ -40,7 +40,7 @@ $\lambda(V)$ 是集合 $\{1\}\cup\{\|y\|_V:y\in L_V,\ y\ne0\}$ 的下确界。�
 
 ### L54 exists_smul_mulVec_mem_latticeBall
 
-紧集 $\Omega$ 中的有限矩阵可由同一个非零整数 $c$ 清分母。理由是每个矩阵都落在某个 $N^{-1}$ 倍整矩阵的开集中，有限子覆盖给出共同倍数。设 $x=g^{-1}\mathrm{ratEmbed}(\gamma)g'$，$x_f\in\Omega$，各无穷位算子范数至多 $R$。由移动坐标公式，$c\gamma y$ 在移动框架 $Vg$ 的坐标是 $cx$ 作用于 $y$ 在 $Vg'$ 的坐标。用上一条，若 $y\in L_{Vg'}$，则 $c\gamma y\in L_{Vg}$，且长度至多 $cR\|y\|_{Vg'}$。 [Lean 源码 · 为紧集清分母并代入范数估计](/?file=src%2FLib%2FAdelic%2FReduction%2FFirstMinimum.lean&view=source&end=62#L50)
+由紧集清分母引理，紧集 $\Omega$ 中的有限矩阵可用同一个正整数 $c$ 清分母。也可直接用开覆盖说明，每个矩阵都落在某个 $N^{-1}$ 倍整矩阵的开集中，取有限子覆盖内分母的共同倍数即可。设 $x=g^{-1}\mathrm{ratEmbed}(\gamma)g'$，$x_f\in\Omega$，各无穷位算子范数至多 $R$。由移动坐标公式，$c\gamma y$ 在移动框架 $Vg$ 的坐标是 $cx$ 作用于 $y$ 在 $Vg'$ 的坐标。用 L42，若 $y\in L_{Vg'}$，则 $c\gamma y\in L_{Vg}$，且其长度至多 $cR\|y\|_{Vg'}$。 [紧集上的共同清分母](/proof/notes?file=src%2FLib%2FAdelic%2FAdeles%2FAdeleTopology.lean#l89-exists_natcast_smul_mem_of_iscompact) · [Lean 源码 · 为紧集清分母并代入范数估计](/?file=src%2FLib%2FAdelic%2FReduction%2FFirstMinimum.lean&view=source&end=62#L50)
 
 ## 定号性与正的下界
 
@@ -53,7 +53,7 @@ $$
 \le \|a_v\|\|b_v\|\le\|a\|_V\|b\|_V .
 $$
 
-若右端小于 $1$，则所有复嵌入下的绝对值都小于 $1$。非零代数整数的绝对范数是正整数，因而此处只能有 $h(a,b)=0$。 [Lean 源码 · 先证配对整，再用各嵌入的范数界](/?file=src%2FLib%2FAdelic%2FReduction%2FFirstMinimum.lean&view=source&end=70#L64)
+若右端小于 $1$，则每个复嵌入下的绝对值都小于 $1$，因为共轭嵌入给相同的绝对值。非零代数整数的绝对范数是正整数，所以只能有 $h(a,b)=0$。 [由各嵌入的大小推出代数整数为零](/proof/notes?file=src%2FLib%2FAdelic%2FReduction%2FMinkowskiSecond.lean#l18-eq_zero_of_norm_%CF%86) · [Lean 源码 · 先证配对整，再用各嵌入的范数界](/?file=src%2FLib%2FAdelic%2FReduction%2FFirstMinimum.lean&view=source&end=70#L64)
 
 ### L72 eq_zero_of_isotropic_of_definite
 

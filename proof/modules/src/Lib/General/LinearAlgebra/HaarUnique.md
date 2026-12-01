@@ -58,7 +58,7 @@ $$
 
 先取可逆 $B$ 使 $A+A^*=B^*B$。于是 $(B^{-1})^* A B^{-1}=\tfrac12 I+iK$，其中 $K$ 为 Hermitian 矩阵。以酉矩阵对角化 $K$，并将酉变换与 $B$ 合并，得 $A=P^*\operatorname{diag}(d_i)P$，所有 $\Re d_i=1/2>0$。换元 $z=Px$ 并令 $b=Pa$，积分变成 $|\det P|^{-2}$ 乘各坐标积分的积。 [Lean 源码 · 先分解正定部分，再酉对角化虚部](/?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FHaarUnique.lean&view=source&end=63#L54)
 
-一个坐标的指数为 $-d|z|^2+d\bar z b$。写 $z=r+it$ 后得到两个实变量的指数 $-dr^2+db\,r$ 与 $-dt^2-i db\,t$ 之和。因 $\Re d>0$，绝对可积。用带线性项的一维复 Gaussian 积分，两个额外指数分别为 $(db)^2/(4d)$ 与 $(-i db)^2/(4d)$，相加为零。两积分常数的乘积是 $\pi/d$，经 $\pi^{-1}$ 归一化即为 $1/d$。
+一坐标的指数为 $-d|z|^2+d\bar z b$。写 $z=r+it$，分成实变量指数 $-dr^2+db\,r$ 和 $-dt^2-i db\,t$。由于 $\Re d>0$，两实积分绝对可积。带线性项的一维复 Gaussian 公式给附加指数 $(db)^2/(4d)$ 和 $(-i db)^2/(4d)$，两者相加为零。两个积分各有因子 $\sqrt\pi/\sqrt d$，平方根取右半平面上在正实轴为正的分支，所以乘积为 $\pi/d$。乘归一化因子 $\pi^{-1}$，得 $1/d$。
 
 故全积分等于 $|\det P|^{-2}\prod_i d_i^{-1}$。由 $\det A=|\det P|^2\prod_i d_i$ 即得结论。 [Lean 源码 · 将复坐标拆成两个实坐标，应用 Gaussian 积分并换元](/?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FHaarUnique.lean&view=source&end=69#L63)
 
@@ -92,4 +92,4 @@ $\|E\|_{\rm op}\le1$ 蕴含 $\|E^*v\|_2\le\|v\|_2$，故 $v^*(I-EE^*)v=\|v\|_2^2
 
 ### L113 addHaar_eq_of_integral_eq_one
 
-设 $\mu,\nu$ 是所给局部紧加法群上的 Haar 测度，$f$ 对二者的积分均为 $1$。Haar 测度的唯一性给出 $\mu=c\nu$，其中 $c>0$ 有限。对 $f$ 积分即得 $1=c\cdot1$，故 $c=1$、$\mu=\nu$。 [Lean 源码 · 用一个共同归一化积分确定 Haar 比例](/?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FHaarUnique.lean&view=source&end=116#L111)
+设 $\mu,\nu$ 是第二可数局部紧加法群上的 Haar 测度，实函数 $f$ 对二者的积分都为 $1$。Haar 测度的唯一性给 $\mu=c\nu$，其中 $c>0$ 有限。对 $f$ 积分得 $1=c\cdot1$，所以 $c=1$，从而 $\mu=\nu$。 [Lean 源码 · 用一个共同归一化积分确定 Haar 比例](/?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FHaarUnique.lean&view=source&end=116#L111)

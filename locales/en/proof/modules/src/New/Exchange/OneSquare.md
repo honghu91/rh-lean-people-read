@@ -1,0 +1,33 @@
+# The two routes around a theta square
+
+Between two unitary groups one can lift and then descend through a larger-rank space, or descend and then lift through a smaller-rank space. Express both routes as pairings at the same two endpoints and compare them with the complementary-rank exchange theorem for theta integrals. [The complementary-rank exchange theorem](/proof/notes?file=src%2FNew%2FExchange%2FExchangeTheorem.lean#l16-exchange_theorem) · [Use of the relation in the triangle construction](/proof/notes?file=src%2FNew%2FExchange%2FTriangleArrows.lean#l113-dataexists_istriangle)
+
+### L22 integral_integral_sum_eq
+
+Suppose the function $F_i$ for index $i$ in a finite sum is integrable with product-space integral $G_i$ when its coefficient $c_i\ne0$. Terms with zero coefficient are zero functions, so all $c_iF_i$ are integrable. Apply Fubini to the sum and use linearity for a finite sum of integrable functions. Each summand integrates to $c_iG_i$, giving the double integral $\sum_i c_iG_i$. [Lean source · applying Fubini with vanishing coefficients](/?file=src%2FNew%2FExchange%2FOneSquare.lean&view=source&end=27#L22)
+
+### L29 apply_eq_mul_of_formRep_one
+
+Suppose the intermediate vector is $y=c\,u(f)$ and the final vector is $w=c'\,d(y)$. At the identity the group representation acts as the identity. The two equalities and linearity give $w=c'c\,d(u(f))$. Apply the linear functional $\ell$ and substitute $C=c'c$ to get $\ell(w)=C\,\ell(d(u(f)))$. [Lean source · composing the two scalar identities](/?file=src%2FNew%2FExchange%2FOneSquare.lean&view=source&end=31#L29)
+
+### L33 exists_integrable_kernel_bound
+
+Suppose the kernel $K_v(g,z)$ is bounded by a multiple of the weighted norm $\|v\|_N$ times the height to the power $B$ of $(g_1,g_2)$ in the direct sum. The direct-sum height is bounded by the product of the individual heights. Rapid decay of $y,y'$ bounds each form by a constant times its respective height to the power $-B$, cancelling the growth. The characters have modulus $1$. Thus the absolute value of the product of the two forms, the characters, and the kernel is everywhere bounded by $C'\|v\|_N$, with $C'$ the product of the absolute values of the three bound constants. The product quotient has finite measure. Kernel continuity and measurability of the forms make the bounded integrand integrable when the weighted norm is finite. [Lean source · cancellation of height powers and integrability](/?file=src%2FNew%2FExchange%2FOneSquare.lean&view=source&end=44#L33)
+
+### L59 one_square
+
+Let the endpoints be $U_1,U_2$ and the intermediate spaces be $A,A'$, with $\operatorname{rk}A-\operatorname{rk}A'=2e$. Put $n=\operatorname{rk}U_1+\operatorname{rk}U_2$, and let $q$ be the total number of negative signs at the endpoints. Assume this equals the total for the two intermediate spaces. At each infinite place $v$, require $2q+2\le n\le2\mu(v)+2q$. Each family member's character $\nu$ is tame for its modulus and weight, and the relevant products of edge characters are $\nu^{-1}\upsilon^{\lfloor n/2\rfloor}$. For a form $f$ on $U_1$ and a linear functional $\ell$ on $U_2$, let $L(x)$ be the value after lifting and then descending through $A$, and let $L'(y)$ be the value after descending and then lifting through $A'$. Split $x$ into column blocks and $y$ into row blocks for the two edges' point data. [Lean source · hypotheses and definition of the two routes](/?file=src%2FNew%2FExchange%2FOneSquare.lean&view=source&end=72#L46)
+
+**Identify the larger-rank integral with a common multiple of the first route.** Join the endpoints into $U_1\oplus U_2$ and apply the complementary-rank exchange theorem to $(A,A')$. It gives a rapid Fock vector and a ratio $c\ne0$ with $|c|^2=C\,\mathrm{lValueProd}(\nu,e)$. To identify the integral from this vector, approximate it by polynomial vectors converging in the weighted norms. Each polynomial is a linear combination of products of reindexed polynomials from the two endpoints. For a product, the infinite-place convolution formulas for the edges and Petersson adjointness identify the integral with a scalar times the pairing from lifting and descending. As functions of the twist, the data and the test forms, these integrals lie in the same at-most-one-dimensional subspace spanned by the fixed pairing. By L33 the weighted norm error controls each integral error. The subspace is closed, so the limit family also belongs to it, with a common scalar $\kappa$. [The complementary-rank exchange theorem](/proof/notes?file=src%2FNew%2FExchange%2FExchangeTheorem.lean#l16-exchange_theorem) · [Lean source · polynomial approximation, the closed subspace, and convolution](/?file=src%2FNew%2FExchange%2FOneSquare.lean&view=source&end=99#L71)
+
+**Check the residue group transformations.** Act on the appropriate rows or columns by an invertible residue matrix. Lift it to an integral local matrix and apply Weil equivariance to the two edges' point data and form actions. The character product assumption makes the two scalars multiply to the tame character $\chi(\det g)$. By L29, $L(gx)=\chi(\det g)L(x)$ and $L'(yg)=\chi(\det g)L'(y)$, with $g$ of the appropriate size in each equation. [Lean source · transformations of the two edges and multiplication of the scalars](/?file=src%2FNew%2FExchange%2FOneSquare.lean&view=source&end=111#L101)
+
+**Compare the finite sums with partner data.** Let $\Phi,\Psi$ satisfy the residue pairing condition. The matrices in their nonzero terms satisfy the requisite full-rank conditions, so the corresponding kernel pairings are integrable. Pair the second route with a test form and use theta adjointness to express the descent as a kernel integral at the other endpoint. Concatenate the two endpoint point data into data for the entire matrix. By L22, interchange the finite sum and integral. Compare the integrals over $A$ and $A'$ by the exchange theorem and use the common scalar $\kappa$ to identify the integral over $A$. Equality for each test form gives vector equality. Applying $\ell$ gives
+
+$$
+\sum_y\Psi(y)L'(y)=\frac{\kappa}{c}\sum_x\Phi(x)L(x).
+$$
+
+This identity and determinant equivariance give $\mathrm{SquareLaw}$. The constants $C,\kappa$ are uniform across the family, and $\kappa$ may vanish. The factor $c$ is chosen for each family member, is nonzero, and has squared modulus given by the corresponding product of $L$-values. [Definition of the theta square law](/proof/notes?file=src%2FNew%2FExchange%2FSquareLawFourier.lean#l69-squarelaw) · [Lean source · termwise integration, exchange of kernels, and adjointness](/?file=src%2FNew%2FExchange%2FOneSquare.lean&view=source&end=134#L112)
+
+[Lean source](/?file=src%2FNew%2FExchange%2FOneSquare.lean&view=source&end=134#L59)

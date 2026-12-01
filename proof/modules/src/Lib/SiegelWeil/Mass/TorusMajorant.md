@@ -38,7 +38,7 @@ $\mathfrak C_1$ 是含零的紧开加法子群。取以 $\mathfrak C_1$ 作为�
 
 ### L55 lintegral_le_idealZeta_mul
 
-对有限指数理想 $I$ 写 $d_I=[R:I]$，$\zeta_R(\mu)=\sum_I d_I^{-\mu}$。假设对几乎每个 $x\in X$，存在一个 $I$ 使 $x\in S(I)$ 且 $d_I^\mu f(x)\rho(S(I))\le V_0$。在 $S(I)$ 中取满足这条不等式的子集 $S'(I)$。有限 $\zeta_R(\mu)$ 使这些有正权的理想至多可数，而 $S'(I)$ 几乎处处覆盖 $X$。若 $0<\rho(S(I))<\infty$，则
+对有限指数理想 $I$ 写 $d_I=[R:I]$，$\zeta_R(\mu)=\sum_I d_I^{-\mu}$。假设 $\zeta_R(\mu)\le2$，且对几乎每个 $x\in X$，存在一个 $I$ 使 $x\in S(I)$ 且 $d_I^\mu f(x)\rho(S(I))\le V_0$。在 $S(I)$ 中取满足这条不等式的子集 $S'(I)$。有限 $\zeta_R(\mu)$ 使这些有正权的理想至多可数，而 $S'(I)$ 几乎处处覆盖 $X$。若 $0<\rho(S(I))<\infty$，则
 
 $$
 \int_{S'(I)} f\,d\rho\le
@@ -58,7 +58,7 @@ $$
 
 ### L73 lintegral_gauss_sum_le_idealZeta
 
-对自共轭 $b$，取加性字符 $\xi_b(r)=\psi_f(br)$ 在整环 $\mathcal O$ 上的导子理想
+设 $\zeta_{\mathcal O}(\mu)\le2$。对自共轭 $b$，取加性字符 $\xi_b(r)=\psi_f(br)$ 在整环 $\mathcal O$ 上的导子理想
 
 $$
 I_b=\{r\in\mathcal O:\xi_b(rt)=1\ \text{对一切 }t\in\mathcal O\}.

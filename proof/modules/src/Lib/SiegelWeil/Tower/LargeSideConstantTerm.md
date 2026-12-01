@@ -18,7 +18,7 @@ $e=0$ 时为空乘积，故 $P(0)=1$。 [Lean 源码 · 定义常数项比例中
 
 ### L31 lValueProdInt_pos
 
-各有限位的剩余域大小为正。分裂温和特征标的无穷权满足正权条件，故部分 Hecke $L$ 函数在每个正整数 $j$ 非零。每个平方模因子为正，因而分子和分母的有限乘积均为正，得到 $\Pi(e)>0$。 [Lean 源码 · 用正权的 L 值非消失逐项证明正性](/?file=src%2FLib%2FSiegelWeil%2FTower%2FLargeSideConstantTerm.lean&view=source&end=33#L31)
+有限位的剩余域大小均为正。分裂温和特征标满足无穷权的正性条件，所以其部分 Hecke $L$ 函数在每个正整数 $j$ 非零。各平方模因子都为正，分子、分母的有限乘积也为正，故 $\Pi(e)>0$。 [正权特征标的 L 值非零性](/proof/notes?file=src%2FLib%2FClassField%2FHeckeL%2FAutCharLFunction.lean#l68-autcharhasweightl_ne_zero) · [Lean 源码 · 用正权的 L 值非消失逐项证明正性](/?file=src%2FLib%2FSiegelWeil%2FTower%2FLargeSideConstantTerm.lean&view=source&end=33#L31)
 
 ### L39 rankTwist_eq_mul_of_splitting
 
@@ -65,7 +65,7 @@ $$
 F_p(a)=
 \begin{cases}
 \chi(a_S)^{-1}\chi((\bar a)_S p),
- &a\text{ 在 }S\cup\bar S\text{ 外整，且 }a_S,(\bar a)_S p\text{ 为单位},\\
+ &a_w\in\mathcal O_w\ (w\notin S\cup\bar S),\qquad a_S,(\bar a)_S p\in\prod_{w\in S}\mathcal O_w^\times,\\
 0,&\text{其余情形}.
 \end{cases}
 $$

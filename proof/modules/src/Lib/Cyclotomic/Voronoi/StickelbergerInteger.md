@@ -6,7 +6,7 @@
 
 ### L21 smul_bernoulli_mem_lifts
 
-记 $B_n(T)$ 为 Bernoulli 多项式。对 $n$ 作强归纳，证明 $(n+1)!N^n B_n(T/N)$ 是整系数多项式。利用递推
+设 $N\ge1$，记 $B_n(T)$ 为 Bernoulli 多项式。对 $n$ 作强归纳，证明 $(n+1)!N^n B_n(T/N)$ 是整系数多项式。使用递推公式
 $$
 B_n(X)=X^n-\frac{1}{n+1}\sum_{k<n}\binom{n+1}{k}B_k(X).
 $$
@@ -52,7 +52,7 @@ $$
 =2 B_\psi+(-1)^e+\psi(-1),\qquad
  B_\psi=\sum_{0\le t<N}\psi(t)b(t).
 $$
-第一等式由在矩阵第 $s$ 行把 $t$ 换成 $s u$，再用 $\psi(su)=\psi(s)\psi(u)$ 得到。非单位余数上的特征值为零，因此可把和扩到所有余数。
+在矩阵第 $s$ 行将 $t$ 换成 $su$，再用 $\psi(su)=\psi(s)\psi(u)$，即得到第一个等式。Dirichlet 特征在非单位余数上取零，故可把和扩到所有余数。
 
 对复特征 $\chi$，Hurwitz 值公式 $\zeta(-e,x)=-B_{e+1}(x)/(e+1)$ 配上 $L(\chi,-e)$ 的 Hurwitz 展开给 $B_\chi=-D(e+1)L(\chi,-e)$。由 L43，若 $\chi(-1)=(-1)^e$，则 $B_\chi=0$ 而 $\lambda_\chi=2(-1)^e\ne0$。另一种奇偶性使修正项相消，但 $B_\chi\ne0$。因此每个复特征的特征值都非零。有限阿贝尔群 $U$ 的复特征组成函数空间的一组基，可由特征正交关系验证，因此 $T$ 的行列式非零。
 
@@ -84,4 +84,4 @@ $$
 $$
 64M\le 2^{6+(e+3)^2+(e+2)+N(e+1)+(e+1)^2}\le 2^{4Y^2}.
 $$
-又 $d\le N\le Y$，所以 $|\det T|\le 2^{Y^2+4Y^3}$。其余四个因子的积至多 $(c_1c_2)^{2e+1}\le2^{6Y^2}$。合并得 $X\le2^{4Y^3+7Y^2}\le2^{Y^6}$，因为 $Y\ge5$。 [Lean 源码](/?file=src%2FLib%2FCyclotomic%2FVoronoi%2FStickelbergerInteger.lean&view=source&end=117#L70)
+又有 $d\le N\le Y$，故 $|\det T|\le2^{Y^2+4Y^3}$。其余四个因子的积至多 $(c_1c_2)^{2e+1}\le2^{6Y^2}$。合并给出 $X\le2^{4Y^3+7Y^2}\le2^{Y^6}$，最后一步用 $Y\ge5$。 [带特征的 Voronoi 同余](/proof/notes?file=src%2FLib%2FCyclotomic%2FVoronoi%2FStickelbergerInteger.lean#l58-voronoi_congruence) · [负整数处的平凡零点](/proof/notes?file=src%2FLib%2FCyclotomic%2FVoronoi%2FStickelbergerInteger.lean#l43-lfunction_neg_nat_eq_zero_iff) · [Lean 源码](/?file=src%2FLib%2FCyclotomic%2FVoronoi%2FStickelbergerInteger.lean&view=source&end=117#L70)

@@ -6,7 +6,7 @@
 
 ### L24 lineTermReal
 
-从直线零项展开中取已选定的适配混合分解。对各无穷位给定 $a_v\in\mathbb C$，切片参数在最后一列取 $a_v$，其余列取零。所得连续线性映射是该直线零项的实部分。 [Lean 源码 · 使用直线项对应的切片并限制参数坐标](/?file=src%2FLib%2FWeil%2FDualPair%2FThetaIntegralLaws.lean&view=source&end=28#L21)
+两个原空间各分出一条各向同性直线。由直线零项展开，选择相应的适配混合模型。给定各无穷位的 $a_v\in\mathbb C$，在最后一个切片坐标取 $a_v$，其余坐标均取零。对实 Fock 数据取此切片，所得连续线性映射就是直线零项的实部分。 [两种混合模型中的直线零项展开](/proof/notes?file=src%2FLib%2FWeil%2FDualPair%2FTwoLineTerms.lean#l194-tsum_lineterm) · [Lean 源码 · 使用直线项对应的切片并限制参数坐标](/?file=src%2FLib%2FWeil%2FDualPair%2FThetaIntegralLaws.lean&view=source&end=28#L21)
 
 ### L37 atPlaces_star
 
@@ -32,7 +32,7 @@ $$
 
 ### L56 exists_linear_thetaIntegral
 
-在 $[U(T)]$ 上的可积函数构成复向量子空间，积分在该子空间上线性。作线性延拓到全函数空间。对每个 $g$，先取线性的 theta 核 $f\mapsto[h\mapsto\theta_{\alpha,\beta}^{S,T}(f)(g,h)]$，再复合这个延拓，得到依 $g$ 求值的线性映射。
+在 $[U(T)]$ 上的可积函数构成复向量子空间，积分在该子空间上线性。取一个代数补空间，在补空间上将积分定义为零，从而线性延拓到全函数空间。对每个 $g$，先取线性映射 $f\mapsto[h\mapsto\theta_{\alpha,\beta}^{S,T}(f)(g,h)]$，再与这个延拓复合。按所有 $g$ 合在一起，所得算子对 $f$ 线性。
 
 若 $f$ 满足目标侧一致界，固定 $g$ 时，被积函数界为常数 $C\,\operatorname{ht}_S(g)^B$。商测度有限且核可测，所以它可积。延拓此时与原积分一致，因此得到在这些 $f$ 上等于 theta 积分的线性算子。 [数学证明 · 酉群商测度有限](/proof/notes?file=src%2FLib%2FAdelic%2FReduction%2FDefs.lean#l129-spaceisfinitemeasure_quotmeasure) · [Lean 源码 · 延拓积分并在目标有界数据上验证一致性](/?file=src%2FLib%2FWeil%2FDualPair%2FThetaIntegralLaws.lean&view=source&end=60#L56)
 
@@ -56,7 +56,7 @@ $$
 
 ### L75 IsTargetBounded.isAutFunction_thetaIntegral
 
-设 $f$ 满足目标侧一致界。在 $U(S)$ 的任一紧集内，$\operatorname{ht}_S(g)^B$ 有上界，所以核有独立于 $g$ 的常数控制。这个常数在有限商测度上可积。核随 $g$ 连续，由控制收敛得到 theta 积分在每个紧集上连续，进而在整个群上连续。有理左平移下核逐点不变，对其积分得到同样的有理不变性。 [Lean 源码 · 在紧集上应用控制收敛并继承有理不变性](/?file=src%2FLib%2FWeil%2FDualPair%2FThetaIntegralLaws.lean&view=source&end=79#L75)
+设 $f$ 满足目标侧一致界。在 $U(S)$ 的任一紧集上，紧集高度估计给出 $\operatorname{ht}_S(g)^B$ 的统一上界。核因而由一个常数控制，该常数在有限商测度上可积。核随 $g$ 连续，由控制收敛可知 theta 积分限制到任意紧集连续。群的拓扑由这些紧集上的限制决定，故该积分在全群连续。对有理左平移，核逐点不变，因此积分同样不变。 [紧集上的高度幂估计](/proof/notes?file=src%2FLib%2FAdelic%2FCuspForms%2FDefinite.lean#l41-spaceexists_mul_height_pow_le) · [theta 核的有理不变性](/proof/notes?file=src%2FLib%2FWeil%2FDualPair%2FLift.lean#l45-thetakerneltheta_rat_mul) · [Lean 源码 · 在紧集上应用控制收敛并继承有理不变性](/?file=src%2FLib%2FWeil%2FDualPair%2FThetaIntegralLaws.lean&view=source&end=79#L75)
 
 ### L81 ReadsAt.isTargetBounded
 

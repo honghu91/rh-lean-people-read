@@ -30,7 +30,7 @@
 
 ### L61 exists_sup_idelesUnitOff_eq_top
 
-给定有限位点集 $R,R'$。对每个在 $c(J_K)$ 中的理想类 $\gamma$，选取代表 $a_\gamma\in J_K$。由 $K$ 在有限阿代尔中的稠密性，可选 $x_\gamma\in K^\times$，使 $x_\gamma$ 在 $R'$ 的每个位点有与 $a_\gamma$ 相同的赋值。因为非零局部分量的赋值是局部常数，且 $R'$ 有限，这些条件共同给出包含 $a_\gamma$ 的开邻域，同时可以避开零。令 $b_\gamma=a_\gamma/(x_\gamma)_f$，则 $b_\gamma$ 在 $R'$ 上处处为单位。 [Lean 源码 · 用有限阿代尔稠密性调整有限多个赋值](/?file=src%2FLib%2FClassField%2FPlaces%2FAdeleNorm.lean&view=source&end=66#L59)
+给定两个有限位点集 $R,R'$。对 $c(J_K)$ 中每个理想类 $\gamma$，选代表 $a_\gamma\in J_K$。非零局部元素的赋值局部常值，所以在有限集 $R'$ 上同时要求与 $a_\gamma$ 赋值相同，并避开零，得到一个包含 $a_\gamma$ 的开邻域。由对角像的稠密性，取落在该邻域内的 $x_\gamma\in K^\times$。则 $b_\gamma=a_\gamma/(x_\gamma)_f$ 在 $R'$ 的各处都是单位。 [数域在有限阿代尔中稠密](/proof/notes?file=src%2FLib%2FAdelic%2FAdeles%2FAdeleTopology.lean#l134-denserange_algebramap_finadele) · [Lean 源码 · 用有限阿代尔稠密性调整有限多个赋值](/?file=src%2FLib%2FClassField%2FPlaces%2FAdeleNorm.lean&view=source&end=66#L59)
 
 取 $S$ 为 $R$ 和所有 $b_\gamma$ 的非单位位点集的并。各非单位集有限，且理想类群有限，所以 $S$ 有限。又 $S\cap R'\subseteq R$。对任意 $a\in J_K$，取 $\gamma=c(a)$，则 $c(a/b_\gamma)=1$，所以 $a/b_\gamma\in P_K U$。而 $b_\gamma\in U_S$、$U\subseteq U_S$，故 $a\in P_K U_S$，即 $P_K U_S=J_K$。 [Lean 源码 · 对有限多个理想类取支撑之并并验证生成](/?file=src%2FLib%2FClassField%2FPlaces%2FAdeleNorm.lean&view=source&end=70#L67)
 
@@ -103,7 +103,7 @@ $$
 
 ### L145 adeleNorm_mem_Ohat
 
-域范数把 $\mathcal O_L$ 送到 $\mathcal O_K$。$\mathcal O_L$ 的对角像在 $\widehat{\mathcal O}_L$ 稠密，而 $\widehat{\mathcal O}_K$ 是闭集。用阿代尔范数的连续性，得到 $\mathcal N(\widehat{\mathcal O}_L)\subseteq\widehat{\mathcal O}_K$。 [Lean 源码 · 用整元的稠密性和整阿代尔的闭性传递整性](/?file=src%2FLib%2FClassField%2FPlaces%2FAdeleNorm.lean&view=source&end=147#L145)
+域范数把 $\mathcal O_L$ 送到 $\mathcal O_K$。$\mathcal O_L$ 的对角像在 $\widehat{\mathcal O}_L$ 稠密，而 $\widehat{\mathcal O}_K$ 紧且在 Hausdorff 的有限阿代尔环中闭。由阿代尔范数连续，得到 $\mathcal N(\widehat{\mathcal O}_L)\subseteq\widehat{\mathcal O}_K$。 [整元在整有限阿代尔中的稠密性](/proof/notes?file=src%2FLib%2FAdelic%2FAdeles%2FAdeleTopology.lean#l129-dense_%C3%B4) · [Lean 源码 · 用整元的稠密性和整阿代尔的闭性传递整性](/?file=src%2FLib%2FClassField%2FPlaces%2FAdeleNorm.lean&view=source&end=147#L145)
 
 ### L151 adeleNorm_locIdele
 

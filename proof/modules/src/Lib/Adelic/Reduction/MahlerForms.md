@@ -34,7 +34,7 @@ $$
 
 ### L66 exists_finite_gram
 
-设 $y^*Jy$ 落在给定紧集 $K$。取规约基 $Y$、指数 $x$，使 $B=y^{-1}YD_x^{-1}$ 在统一紧集内。缩放后的 Gram 项在固定紧集内，所以可选阈值 $b$，使 $x_i+x_j<b$ 时 $(Y^*JY)_{ij}=0$。令 $d_i=0$ 若 $x_i<\lfloor b/2\rfloor$，否则取 $d_i=1$。这样，$d_i,d_j\ne1$ 所选出的列彼此正交。 [数学证明 · 规约基的紧性](#l54-exists_iscompact_profilebases) · [数学证明 · 缩小方向的有理项必须为零](#l16-exists_eq_zero_of_zpow_mul_mem) · [Lean 源码 · 以阈值选出两两正交的列](/?file=src%2FLib%2FAdelic%2FReduction%2FMahlerForms.lean&view=source&end=79#L71)
+设 $y^*Jy$ 落在给定紧集 $K$。取规约基 $Y$、指数 $x$，使 $B=y^{-1}YD_x^{-1}$ 落在统一紧集中。缩放后的 Gram 项也在固定紧集中。选阈值 $b$，使 $x_i+x_j<b$ 时 $(Y^*JY)_{ij}=0$。取 $d_i=0$ 若 $x_i<\lfloor b/2\rfloor$，否则 $d_i=1$。于是 $d_i,d_j\ne1$ 时，选出的列之间的 Gram 项为零，包括相同列的情形。 [数学证明 · 规约基的紧性](#l54-exists_iscompact_profilebases) · [数学证明 · 缩小方向的有理项必须为零](#l16-exists_eq_zero_of_zpow_mul_mem) · [Lean 源码 · 以阈值选出两两正交的列](/?file=src%2FLib%2FAdelic%2FReduction%2FMahlerForms.lean&view=source&end=79#L71)
 
 记 $\Delta=\operatorname{diag}(d_i)$、$W=(Y^*J)^{-1}$、$Z=W\Delta$。因为 $D_x$ 在有限位恒为单位矩阵，$(W^{-1}y)_f=(Y^*Jy)_f$ 是 $(B^*y^*Jy)_f$，故在固定紧集内。又有
 

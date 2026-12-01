@@ -1,12 +1,12 @@
 # 收敛范围内的 Siegel–Weil 公式
 
-证明所用的局部与全局估计可以沿这两个分支继续阅读。 [数学证明 · theta 与零项的伸缩估计](/proof/notes?file=src%2FLib%2FSiegelWeil%2FFormula%2FZeroTermHeight.lean#l126-theta_normalisedtorus_le) · [数学证明 · 零项的可和上界](/proof/notes?file=src%2FLib%2FSiegelWeil%2FFormula%2FSiegelSets.lean#l135-exists_summable_zeroterm_bound) · [数学证明 · Hecke 最大值引理](/proof/notes?file=src%2FLib%2FSiegelWeil%2FFormula%2FSiegelSets.lean#l19-eq_zero_of_le_tsum_zeroterm)
+用 theta 被积函数和零项的统一上界控制收敛，最后用 Hecke 最大值引理得到等式。 [数学证明 · theta 与零项的伸缩估计](/proof/notes?file=src%2FLib%2FSiegelWeil%2FFormula%2FZeroTermHeight.lean#l126-theta_normalisedtorus_le) · [数学证明 · 零项的可和上界](/proof/notes?file=src%2FLib%2FSiegelWeil%2FFormula%2FSiegelSets.lean#l135-exists_summable_zeroterm_bound) · [数学证明 · Hecke 最大值引理](/proof/notes?file=src%2FLib%2FSiegelWeil%2FFormula%2FSiegelSets.lean#l19-eq_zero_of_le_tsum_zeroterm)
 
 对 Weil 作用作商积分换元，给出误差泛函所需的 $U(T)$ 不变性。 [数学证明 · theta 积分的等变性](/proof/notes?file=src%2FLib%2FWeil%2FDualPair%2FThetaIntegralLaws.lean#l71-thetaintegral_pairweil)
 
 ### L20 siegel_weil
 
-设 $E$ 是带有源码所需 Weil 数据的 CM 域，$S$ 完全分裂为 $p$ 个双曲平面，$T$ 的秩 $m$ 满足 $m>2p$。记 $\omega$ 为这对空间的 Weil 作用，$\theta$ 为有理点求和泛函，$dh$ 为 $[U(T)]$ 上的商测度，$v_T=\operatorname{vol}([U(T)])$。对 $S$ 的每个 拉格朗日子空间 $L$，记 $\operatorname{ev}_L$ 为沿 $L$ 的零项泛函。要证其算子范数之和有限，并且对每个数据向量 $f$，
+设 $E$ 是带有 Weil 数据的 CM 域，$S$ 完全分裂为 $p$ 个双曲平面，$T$ 的秩 $m$ 满足 $m>2p$。记 $\omega$ 为这对空间的 Weil 作用，$\theta$ 为有理点求和泛函，$dh$ 为 $[U(T)]$ 上的商测度，$v_T=\operatorname{vol}([U(T)])$。对 $S$ 的每个拉格朗日子空间 $L$，记 $\operatorname{ev}_L$ 为沿 $L$ 的零项泛函。要证这些泛函的算子范数可和，且对每个数据向量 $f$，下面左端的被积函数可积并满足等式
 
 $$
 \int_{[U(T)]}\theta(\omega(1,h)f)\,dh
@@ -50,7 +50,7 @@ W(a,h)=\sup_{b\in\Omega,\ f\in C}
 \|\varrho(B_h(ab))f-f\| .
 $$
 
-连续性和紧性给出 $W(a,h)\to0$（$a\to0$）。酉性给出 $W(a,h)\le2\sup_C\|f\|$，所以 $\int N(h)W(a,h)\,dh\to0$。取任意要求的误差，先选一个非零正整数 $M$，使其有限阿代尔坐标进入上述极限所需的零邻域。因为商平均的被积函数有有理周期，$M\Omega$ 仍可用来选择所有平移参数的代表。此时实际参数为 $a=M(2_\infty^{x_i})^{-1}$。其有限分量满足所选邻域条件，无穷分量则随 $x_i$ 增大而进入相应邻域。逐个代表应用 theta 的统一上界，再对商平均和 $h$ 积分，得到积分差一致趋于零。因此 $\ell_S(A_x f)\to0$，对 $f\in C$ 一致，且每次只需一个固定的 $x_i\to\infty$。 [引用引理 · 沿标架取零项的商平均](/proof/notes?file=src%2FLib%2FWeil%2FMixedModel%2FZeroTerm.lean#l556-spacesplittingzeroterm "从这组定义或引理的第一条中文小节开始") · [引用引理 · Levi 的坐标作用](/proof/notes?file=src%2FLib%2FWeil%2FDualPair%2FPairSplitting.lean#l325-spacesplittingsourceterm_levi) · [数学证明 · 有限阿代尔的零邻域](/proof/notes?file=src%2FLib%2FAdelic%2FAdeles%2FAdeleTopology.lean#l95-mem_nhds_zero_finadele_iff) · [Lean 源码 · 紧集上一致的控制收敛](/?file=src%2FLib%2FSiegelWeil%2FFormula%2FSiegelWeilFormula.lean&view=source&end=64#L52) · [Lean 源码 · 用有理周期和 Levi 公式估计商平均](/?file=src%2FLib%2FSiegelWeil%2FFormula%2FSiegelWeilFormula.lean&view=source&end=80#L67)
+连续性和紧性给出 $a\to0$ 时 $W(a,h)\to0$。酉性给出 $W(a,h)\le2\sup_C\|f\|$，故控制收敛给出 $\int N(h)W(a,h)\,dh\to0$。对给定误差，先选正整数 $M$，使其有限阿代尔分量落入这个极限所需的零邻域。乘 $M$ 是加法商的自同构，故 $M\Omega$ 仍覆盖加法商，而有理周期允许用这组代表计算平均。实际参数为 $a=M(2_\infty^{x_i})^{-1}$。其有限分量符合所选邻域，无穷分量则随 $x_i$ 增大而进入相应邻域。对各代表用 theta 的统一上界，并对商及 $h$ 积分，得积分差一致趋于零。结合零项的估计，$\ell_S(A_x f)\to0$ 对 $f\in C$ 一致，只需一个固定的 $x_i\to\infty$。 [引用引理 · 沿标架取零项的商平均](/proof/notes?file=src%2FLib%2FWeil%2FMixedModel%2FZeroTerm.lean#l556-spacesplittingzeroterm "从这组定义或引理的第一条中文小节开始") · [引用引理 · Levi 的坐标作用](/proof/notes?file=src%2FLib%2FWeil%2FDualPair%2FPairSplitting.lean#l325-spacesplittingsourceterm_levi) · [数学证明 · 有限阿代尔的零邻域](/proof/notes?file=src%2FLib%2FAdelic%2FAdeles%2FAdeleTopology.lean#l95-mem_nhds_zero_finadele_iff) · [Lean 源码 · 紧集上一致的控制收敛](/?file=src%2FLib%2FSiegelWeil%2FFormula%2FSiegelWeilFormula.lean&view=source&end=64#L52) · [Lean 源码 · 用有理周期和 Levi 公式估计商平均](/?file=src%2FLib%2FSiegelWeil%2FFormula%2FSiegelWeilFormula.lean&view=source&end=80#L67)
 
 **把尖端衰减变成全群上的上界。** Siegel 集分解写 $g=\gamma a_x\kappa$，其中 $\gamma$ 有理，$\kappa$ 在一个固定紧集中。$\theta$ 在有理酉元下不变，有理酉元也置换全部零项，所以 $\gamma$ 可从误差中消去。真空向量 $v$ 的标准零项在每个 $\kappa$ 处非零，因此
 

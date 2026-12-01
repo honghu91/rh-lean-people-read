@@ -72,7 +72,7 @@ $$
 
 ### L78 Space.IsForm.norm_le_of_firstMinimum_lt
 
-令 $W=V.\mathrm{move}(g)$，$H=W.x$，$\kappa=\mathrm{cuspConst}(E,n,N)$，$\alpha=\delta/(M\kappa^2)$。因为 $M\ge1$、$\kappa\ge1$、$0<\delta\le1$，有 $0<\alpha\le1$ 且 $0<\alpha\kappa\le1$。由首极小值判据和严格假设，得到移动格中一个非零向量 $\xi$，其长度小于 $\alpha^n$。特别地 $n\ge1$。Minkowski 第二定理给出格向量组成的 $E$-基 $Y_j$，长度上界为 $2^{x_j}$。由于 $|\det H|_{\mathbb A}=1$ 且 $f\ge1$，该定理的行列式界推出 $(\prod_j 2^{x_j})^2\le\kappa^n$。  [截断首极小值的判据](/proof/notes?file=src%2FLib%2FAdelic%2FReduction%2FFirstMinimum.lean#l30-le_firstminimum_iff) ·  [Minkowski 第二定理的阿代尔形式](/proof/notes?file=src%2FLib%2FAdelic%2FReduction%2FMinkowskiSecond.lean#l161-minkowski_second)
+设 $F$ 为主同余层 $K(M)$ 的形式，其类型满足尖点核条件，$N\ne0$ 属于微分理想。令 $W=V.\mathrm{move}(g)$，$H=W.x$，$\kappa=\mathrm{cuspConst}(E,n,N)$，$\alpha=\delta/(M\kappa^2)$。由 $M\ge1$、$\kappa\ge1$ 和 $0<\delta\le1$，有 $0<\alpha\le1$、$0<\alpha\kappa\le1$。首极小值严格小于 $\alpha^n$，故移动格有长度小于 $\alpha^n$ 的非零向量 $\xi$，特别地 $n\ge1$。Minkowski 第二定理给出格向量组成的 $E$-基 $Y_j$，长度上界为 $2^{x_j}$。用 $|\det H|_{\mathbb A}=1$ 与 $f\ge1$，行列式界给出 $(\prod_j2^{x_j})^2\le\kappa^n$。 [截断首极小值的判据](/proof/notes?file=src%2FLib%2FAdelic%2FReduction%2FFirstMinimum.lean#l30-le_firstminimum_iff) · [Minkowski 第二定理的阿代尔形式](/proof/notes?file=src%2FLib%2FAdelic%2FReduction%2FMinkowskiSecond.lean#l161-minkowski_second)
 
 把 $\xi$ 和 $n$ 个基向量的长度从小到大记为 $m_0,\ldots,m_n$，用 $i^\vee=n-i$。若所有 $m_i m_{i^\vee}\ge\alpha\kappa$，则 $(\prod_i m_i)^2\ge(\alpha\kappa)^{n+1}$。但由上一段有
 $$
@@ -96,7 +96,7 @@ $$
 x_0u=\mathcal R_J(MP),\qquad
 P=(y(c-r(c))-a(d-r(d)))a^*.
 $$
-$x_0$ 同时在膨胀群中和在移动后的有理群中。后一点由 $H$ 共轭看出，$x_0$ 的共轭矩阵是 $\mathcal R_{W.J}((X_i r(d)-X_{i^\vee}r(c))M X_i^*)$，其系数全在 $E$。其单位性与可逆性由阿代尔中的等式和嵌入的单射性传回 $E$。  [不同理想给出的有理逼近](/proof/notes?file=src%2FLib%2FAdelic%2FTransference%2FMassBasic.lean#l116-exists_rat_near_of_mem_differentideal)
+$x_0$ 既在膨胀群中，也在移动后的有理酉群中。为证后者，沿 $H$ 共轭，得到有理矩阵 $\mathcal R_{W.J}((X_i r(d)-X_{i^\vee}r(c))M X_i^*)$，系数全在 $E$。由嵌入的单射性，阿代尔中的保型方程也在 $E$ 上成立。逆矩阵由保型方程和可逆 Gram 矩阵给出，系数也在 $E$。 [不同理想给出的有理逼近](/proof/notes?file=src%2FLib%2FAdelic%2FTransference%2FMassBasic.lean#l116-exists_rat_near_of_mem_differentideal)
 
 $P$ 的有限部分整。每个无穷处，由 $m_i\le m_{i^\vee}$ 和 L62，
 $$

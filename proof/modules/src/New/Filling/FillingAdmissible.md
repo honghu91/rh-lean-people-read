@@ -35,7 +35,7 @@ $$
 
 ### L40 填充数据满足 IsAdmissible
 
-令 $o=\varrho$、$n=o+1$、$m=2n$、$h=m-1$，则 $r=k+h$。设 $X=\log x$、$B=\log b$、$G=\log g$、$Z=\log N$，并记
+为核对填充数据的可容许性，令 $o=\varrho$、$n=o+1$、$m=2n$、$h=m-1$，于是 $r=k+h$。设 $X=\log x$、$B=\log b$、$G=\log g$、$Z=\log N$，并记 [填充数据可容许性的各项条件](/proof/notes?file=src%2FNew%2FFilling%2FSetup.lean#l301-fillingisadmissible)
 
 $$
 d_E=\operatorname{rd}_E,\qquad R=\log d_E,\qquad

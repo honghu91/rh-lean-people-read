@@ -65,7 +65,7 @@ $$
 
 ### L75 lintegral_inv_add_rpow
 
-设 $q\ge0$ 可测，$c>0$，$s>0$ 且 $s>a$。对每个 $x$，Gamma 积分给出
+设测度为 σ-有限并具有上述 Gaussian 归一化。设 $q\ge0$ 可测，$c>0$，$s>0$ 且 $s>a$。对每个 $x$，Gamma 积分给出
 
 $$
 (c+q(x))^{-s}
@@ -204,7 +204,7 @@ $$
 
 对 $m$ 归纳。空行集给出等式。固定一行 $y=xS+a$，设 $M'=M+y^*y$，仍正定。对剩下 $m-1$ 行用归纳假设，参数取 $r+1$，使指数保持 $m+r$。去掉常因子后，只需估计 $\int \det(M')^{-(r+1)} dx$。 [Lean 源码 · 添上一行并对其余各行使用归纳假设](/?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FHuaIntegral.lean&view=source&end=200#L197)
 
-取可逆 $C$ 使 $M=C^*C$。令 $z=(xS+a)C^{-1}$，则 $M'=C^*(I+z^*z)C$。秩一扰动的行列式公式给出 $\det(I+z^*z)=1+\|z\|^2$。复仿射换元的逆实 Jacobian 为 $|\det C|^2/|\det S|^2=\det M/|\det S|^2$，因此
+取可逆 $C$ 使 $M=C^*C$。令 $z=(xS+a)C^{-1}$，则 $M'=C^*(I+z^*z)C$。秩一扰动的行列式公式给出 $\det(I+z^*z)=1+\|z\|^2$。复仿射换元的逆实 Jacobian 为 $|\det C|^2/|\det S|^2=\det M/|\det S|^2$，因此 [复线性积分换元](/proof/notes?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FHaarUnique.lean#l38-lintegral_eq_det_mul)
 
 $$
 \begin{aligned}

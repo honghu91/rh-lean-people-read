@@ -30,7 +30,7 @@ $$
 设 $x$ 为 $K$ 最高向量，$l$ 坐标互异。称子空间 $T$ 对紧下降算子稳定，是指同号且 $l_a<l_b$ 的 $E_{ab}$ 保持 $T$。对任意符号对集合 $R$，取子空间
 
 $$
-T_R=\{v:E_{ab}v\in T\text{ 对所有 }(\varepsilon_a,\varepsilon_b)\in R\text{ 成立}\}.
+T_R=\{v:\forall a,b,\ (\varepsilon_a,\varepsilon_b)\in R\implies E_{ab}v\in T\}.
 $$
 
 若 $T$ 对下降稳定，则 $T_R$ 也稳定。交换一个紧下降算子和 $E_{ab}$ 时，交换子产出的单位作用仍在原来的符号对内，故作用到 $v\in T_R$ 后落在 $T$。 [Lean 源码 · 验证取逆像后保持紧下降稳定性](/?file=src%2FLib%2FDiscreteSeries%2FRigidity%2FHighestVectors.lean&view=source&end=50#L43)

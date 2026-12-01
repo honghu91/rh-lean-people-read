@@ -23,7 +23,7 @@ M_N\bigl(\operatorname{coneIntegrand}_{\beta,\sigma}(v)(k,a)\bigr)
 \frac{\prod_w|a_w|^{2\sigma}}{(1+\max_w |a_w|)^M}.
 $$
 
-这里相位角色的模为一。取 $M$ 足够大，分母中的幂可支配每个坐标所需的 $(1+|a_w|)$ 幂的乘积。对单个半径 $r=|a_w|$，在 $0<r\le1$ 用 $r^{2\sigma}$ 控制 $1+(\log r)^2$，在 $r\ge1$ 用所留的额外倒数幂控制同一对数因子。于是各 $N$ 阶矩分别有形如
+相位角色的模为一。令 $d$ 为无穷位数，取整数 $P>2\sigma$ 及 $M\ge dP$。由于每个 $1+|a_w|$ 都不超过 $1+\max_w|a_w|$，分母控制 $\prod_w(1+|a_w|)^P$。令 $r=|a_w|$。当 $0<r\le1$ 时，$r^{2\sigma}(1+(\log r)^2)$ 有界。当 $r\ge1$ 时，$(1+r)^{-P}r^{2\sigma}(1+(\log r)^2)$ 有界。于是各 $N$ 阶矩都具有形如下式的可积上界。
 
 $$
 C_N\prod_w(1+(\log |a_w|)^2)^{-1}

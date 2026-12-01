@@ -34,7 +34,7 @@ $A_{\inf}$ 到 $B_{\mathrm{dR}}$ 的映射单射，且 $\varphi^{-a}$ 是自同�
 
 ### L49 Lift.KummerChart.phiInvToBdR_mem_hodgeFil_one_iff
 
-进 $\mathrm{Fil}^1$ 的条件等价于 $\theta$ 杀掉 $\varphi^{-a}(r)$。由 `thetaPhiInv_phi_pow` 和 `frobE_dvd_iff`，这恰是 $\varphi^a(E)$ 整除 $r$。 [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FWachKisin%2FDeRhamValues.lean&view=source&end=50#L49)
+$\varphi^{-a}(r)$ 的 de Rham 像在 $\mathrm{Fil}^1$ 当且仅当 $\theta(\varphi^{-a}(r))=0$。扭转的 Fontaine 映射在 $r$ 上的值就是 $\theta(\varphi^{-a}(r))$。由扭转 Fontaine 映射的核的整除判据，这恰是 $\varphi^a(E)$ 整除 $r$。 [第一滤过与 Fontaine 映射的核](/proof/notes?file=src%2FLib%2FPadicHodge%2FTateSen%2FDeRhamFiltration.lean#l48-algebramap_mem_hodgefil_one_iff) · [扭转 Fontaine 映射的核](/proof/notes?file=src%2FLib%2FPadicHodge%2FWachKisin%2FChartScalars.lean#l27-liftfrobe_dvd_iff) · [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FWachKisin%2FDeRhamValues.lean&view=source&end=50#L49)
 
 ### L54 Lift.KummerChart.mul_mem_hodgeFil_iff_of_not_frobE_dvd
 
@@ -62,9 +62,9 @@ $\varphi^{-a}(\varphi^a(E))=E$。$E$ 在 $B_{\mathrm{dR}}^+$ 中与 $\xi$ 相伴
 
 ### L82 Lift.KummerChart.sum_map_mem_of_valueField
 
-记 $\eta=\varphi^{-a}$ 后接 $B_{\mathrm{dR}}$ 的结构嵌入。令 $A$ 为在固定域上由 $b\eta(s)$ 生成的子代数。$\mathcal K_a$ 是 $A$ 的分式域。由于指标有限，可取共同的非零分母 $d\in A$，使 $w_l=dv_l\in A$。生成元在乘法下封闭并含 $1$，所以每个 $w_l$ 写成有限和 $\sum_{b,s} c_{l,b,s}\,b\eta(s)$，其中 $c_{l,b,s}$ 属于固定域。
+记 $\eta$ 为 $\varphi^{-a}$ 后接结构嵌入到 $B_{\mathrm{dR}}$ 的复合。令 $A$ 为固定域上由 $b\eta(s)$ 生成的子代数，则 $\mathcal K_a$ 是 $A$ 的分式域。因指标有限，可取共同的非零分母 $d\in A$，使 $w_l=dv_l\in A$。生成族在乘法下封闭并含 $1$，故每个 $w_l$ 是有限和 $\sum_{b,s} c_{l,b,s}\,b\eta(s)$，其中 $c_{l,b,s}$ 在固定域内。
 
-共轭映射 $f'=\varphi^{-a}f\varphi^a$ 是 $S$-线性的，因为 $\varphi^a$ 把 $S$ 送入 $S$ 且 $f$ 保 $S$-标量。对有限族 $b\,\varphi^{-a}(s r_l)$ 在 $B^+$ 的像及上述固定域系数，应用 `dvd_extendToBPlus`。它说明延拓后的加权和是原加权和乘某个 $u\in B_{\mathrm{dR}}^+$。延拓对 $S_B$ 线性，且在 $A_{\inf}$ 的像上与 $f'$ 相容，所以替换 $s r_l$ 为 $s f(r_l)$。恢复对 $l$ 的求和，得到 $\sum_l w_l\eta(f(r_l))=u\sum_l w_l\eta(r_l)$。在 $B_{\mathrm{dR}}$ 中消去共同的非零 $d$，故新和是旧和的 $B_{\mathrm{dR}}^+$ 标量倍，仍属于给定子模。 [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FWachKisin%2FDeRhamValues.lean&view=source&end=97#L82)
+共轭映射 $f'=\varphi^{-a}f\varphi^a$ 在 $A_{\inf}$ 上是 $S$-线性的，因为 $\varphi^a$ 把 $S$ 送入 $S$，而 $f$ 保 $S$-标量。对有限族 $b\,\varphi^{-a}(s r_l)$ 在 $B^+$ 的像及上述固定域系数，应用延拓的整除引理，得到延拓后的加权和等于原和乘某个 $u\in B_{\mathrm{dR}}^+$。延拓对 $S_B$ 线性，在 $A_{\inf}$ 的像上与 $f'$ 相容，且 $f$ 对 $S$ 线性。因此延拓作用到各项时保留 $b$，把 $\varphi^{-a}(s r_l)$ 换为 $\varphi^{-a}(s f(r_l))$。恢复对 $l$ 的求和得 $\sum_l w_l\eta(f(r_l))=u\sum_l w_l\eta(r_l)$。在 $B_{\mathrm{dR}}$ 中消去共同的非零分母 $d$，因此新和是旧和的 $B_{\mathrm{dR}}^+$ 标量倍，仍在给定子模内。 [延拓后的和式整除性](/proof/notes?file=src%2FLib%2FPadicHodge%2FWachKisin%2FKummerChart.lean#l26-liftchartischartofdvd_extendtobplus) · [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FWachKisin%2FDeRhamValues.lean&view=source&end=97#L82)
 
 ### L101 Lift.KummerChart.smul_sub_mem_hodgeFil_of_valueField
 
@@ -73,4 +73,4 @@ $$
 p^m x-\varphi^{-a}(s)\in\mathrm{Fil}^1,\qquad
 s=\mathrm{coord}_0(\varphi^a r)\in S.
 $$
-按假设，$\varphi^a(E)$ 整除 $s$ 代入所给算子后的差。由 L42 和 L49，$\varphi^{-a}(s)$ 代入同一算子后的差在 $\mathrm{Fil}^1$。由 L45 及子模封闭性，逼近误差代入该算子后也仍在 $\mathrm{Fil}^1$。相加表明目标差的 $p^m$ 倍在 $\mathrm{Fil}^1$。由 `not_frobE_dvd_p` 与 L54，可消去这一幂。 [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FWachKisin%2FDeRhamValues.lean&view=source&end=111#L101)
+令 $A=(g-1)\sum_l t_l$ 表示题设的作用算子。假设给出 $\varphi^a(E)$ 整除 $A(s)$。由 Frobenius 与作用交换，以及第一滤过的整除判据，$A(\varphi^{-a}(s))\in\mathrm{Fil}^1$。该滤过在各群元作用下稳定，故对上式的逼近误差施加 $A$，仍在 $\mathrm{Fil}^1$。两项相加得 $p^m A(x)\in\mathrm{Fil}^1$，因为群作用固定 $p$。由于 $\varphi^a(E)$ 不整除 $p$，可按单位倍数的滤过判据消去 $p^m$。 [第一滤过的整除判据](/proof/notes?file=src%2FLib%2FPadicHodge%2FWachKisin%2FDeRhamValues.lean#l49-liftkummerchartphiinvtobdr_mem_hodgefil_one_iff) · [扭转后的 E 不整除 p](/proof/notes?file=src%2FLib%2FPadicHodge%2FWachKisin%2FKummerChart.lean#l151-liftkummerchartnot_frobe_dvd_p) · [乘单位保持滤过](/proof/notes?file=src%2FLib%2FPadicHodge%2FWachKisin%2FDeRhamValues.lean#l54-liftkummerchartmul_mem_hodgefil_iff_of_not_frobe_dvd) · [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FWachKisin%2FDeRhamValues.lean&view=source&end=111#L101)

@@ -1,6 +1,6 @@
 # Bessel 向量的卷积与 Schur 正交性
 
-记 $G$ 为带双侧 Haar 测度的局部紧群。$S\le G$ 带用于轨道积分的 Haar 测度，$\nu$ 表示由截断函数得到的轨道测度。对左 $S$ 不变的被积函数，可按商空间 $S\backslash G$ 上的测度计算其 $\nu$ 积分。以下先证明卷积公式，再用再生核的性质求出卷积后的平方范数。 [数学证明 · 轨道测度与右平移](/proof/notes?file=src%2FLib%2FAdelic%2FQuotientMeasure%2FUnimodular.lean#l168-identdistrib_orbitmeasure_mul_right)
+记 $G$ 为带双侧 Haar 测度的局部紧 Polish 群。$S\le G$ 带允许构造截断函数的反演不变 s-有限测度。记 $\nu$ 为由该截断函数构造的 s-有限轨道测度。对左 $S$ 不变的被积函数，可按商空间 $S\backslash G$ 上的测度计算其 $\nu$ 积分。以下先证明卷积公式，再用再生核的性质求出卷积后的平方范数。 [数学证明 · 轨道测度与右平移](/proof/notes?file=src%2FLib%2FAdelic%2FQuotientMeasure%2FUnimodular.lean#l168-identdistrib_orbitmeasure_mul_right)
 
 再生核的平移积分恒等式还给出卷积幂等性。 [数学说明 · 幂等核的条件](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FCuspKernel%2FCircleMean.lean#l84-isidempotentkernel)
 
@@ -74,7 +74,7 @@ $$
 
 ### L92 IsBoundedMeasurable.lintegral_sq_convolve
 
-设 $F$ 有界强可测且 $\nu$ 可积，左 $S$ 作用满足 $F(sy)=c(s)F(y)$，其中 $|c(s)|=1$。假设 $\psi$ 有界且为上述再生核，$F*\psi=F$，$x\in L^1(G)$ 且 $\psi*x=x$。设 $A=F*x$。卷积保持该左变换律，也使 $A$ 有界。$x=\psi*x$ 同样有界，所以 $x$ 属于 $L^2(G)$。 [Lean 源码 · Schur 正交性所需的前提与有界性](/?file=src%2FLib%2FDiscreteSeries%2FCuspKernel%2FBesselSchurBound.lean&view=source&end=41#L34) · [Lean 源码 · 取卷积的有界性](/?file=src%2FLib%2FDiscreteSeries%2FCuspKernel%2FBesselSchurBound.lean&view=source&end=95#L89)
+取值空间为复 Hilbert 空间。设 $F$ 有界强可测且 $\nu$ 可积，左 $S$ 作用满足 $F(sy)=c(s)F(y)$，其中 $|c(s)|=1$。假设 $\psi$ 有界且为上述再生核，$F*\psi=F$，$x\in L^1(G)$ 且 $\psi*x=x$。设 $A=F*x$。卷积保持该左变换律，也使 $A$ 有界。$x=\psi*x$ 同样有界，所以 $x$ 属于 $L^2(G)$。 [Lean 源码 · Schur 正交性所需的前提与有界性](/?file=src%2FLib%2FDiscreteSeries%2FCuspKernel%2FBesselSchurBound.lean&view=source&end=41#L34) · [Lean 源码 · 取卷积的有界性](/?file=src%2FLib%2FDiscreteSeries%2FCuspKernel%2FBesselSchurBound.lean&view=source&end=95#L89)
 
 **将平方范数改写为内积。** 采用第二变量线性的内积。令 $b(a,y)=\langle A(ya),x(a)F(y)\rangle$。两个向量同时左乘同一个单位复数，所以 $b(a,\cdot)$ 左 $S$ 不变。对固定的 $y$，反演 $a$ 给出 $\int_G b(a,ya^{-1})\,da=\langle A(y),A(y)\rangle$。又有 $|b(a,y)|\le\|A\|_\infty |x(a)|\|F(y)\|$，从而 $b$ 在乘积测度下可积。轨道测度的右平移公式适用于 $b$ 及其绝对值，故将 $y$ 换为 $ya^{-1}$ 也保持各切片的绝对积分。这验证了两次交换积分所需的可积性。于是
 

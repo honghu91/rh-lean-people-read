@@ -33,7 +33,7 @@ $$
 
 **Jacobian。** $L_\sigma\nu=0$ 会给出一组循环等式 $P_0\nu_{j+1}=A_{\sigma_j}\nu_j$。取全体坐标最大绝对值，由 $P_0>1$ 得 $\nu=0$，故 $L_\sigma$ 可逆。沿循环消去前 $L-1$ 个字母后，末方程的系数为 $P_0(I-q^{-1}A_\tau)$。所以行列式绝对值等于 $P_0^{kL}\Delta(\tau)$，符号 $\epsilon_j$ 的对角因子不影响绝对值。换元时可以要求所有 $\beta_{b,j}>0$，因为等号所在的有限个坐标超平面体积为零。 [Lean 源码 · 可逆、去除超平面及因式分解行列式](/?file=src%2FNew%2FTwistedHecke%2FInterlacingCone.lean&view=source&end=77#L51)
 
-**逐点的带符号和。** 固定 $\nu$。各字母分别重排坐标，使序列不增。若某种重排使对应的 $L_1\nu$ 严格为正并落在 $\Omega$，交错不等式会使每组被重排的坐标严格递减，因此该重排唯一。另一方面，将相邻两组坐标按允许的严格不等式组成 $0$、$1$ 矩阵。对这些矩阵的行列式按排列展开，其积正是 $\sum_\sigma\operatorname{sgn}(\tau)\mathbf1_{L_\sigma\nu>0}$。各字母重排产生的行列式符号在相邻两个矩阵中成对抵销。按排序后的矩阵使用交错行列式公式，乘积恰为上述唯一重排的指标。如果出现相等坐标，相关的严格交错条件失败，乘积也为零。各字母的总坐标和不随重排变化，所以两侧可施加同一薄层的总和条件。 [Lean 源码 · 排序、展开置换和应用交错行列式](/?file=src%2FNew%2FTwistedHecke%2FInterlacingCone.lean&view=source&end=106#L78)
+**逐点带符号求和。** 固定 $\nu$，对每个字母将坐标按不增顺序排列。若某重排使 $L_1\nu$ 严格为正且落在 $\Omega$，严格比较与交错弱比较合起来使各字母的序列严格递减，故这样的重排唯一。对每对相邻字母，以允许的严格比较作为 $0$、$1$ 矩阵的条目。将各矩阵的行列式按排列展开，积为 $\sum_\sigma\operatorname{sgn}(\tau)\mathbf1_{L_\sigma\nu>0}$。重排一个字母会分别改变相邻两矩阵的行符号和列符号，两者抵消。对排序后的矩阵用交错行列式公式，乘积恰给存在该唯一重排的指标。若有并列坐标，严格交错失败，指标与行列式积都为零。由于坐标和在重排下不变，且各字母的 $L_\sigma\nu$ 坐标和也与 $\sigma$ 无关，两边可同时乘同一薄层指标。 [严格交错的行列式指标公式](/proof/notes?file=src%2FNew%2FTwistedHecke%2FInterlacingCone.lean#l27-det_interlacing_indicator) · [Lean 源码 · 排序、展开置换和应用交错行列式](/?file=src%2FNew%2FTwistedHecke%2FInterlacingCone.lean&view=source&end=106#L78)
 
 **积分。** 对上述逐点等式积分并逐项线性换元。左侧从每个字母的 $k!$ 个重排得到 $(k!)^L$ 份 $\operatorname{vol}(\Omega\cap\Sigma)/(P_0^{kL}\Delta(1))$。右侧固定循环乘积 $\tau$ 后，前 $L-1$ 个排列任取，最后一个唯一，因此每个 $\tau$ 出现 $(k!)^{L-1}$ 次。消去共同因子，得到
 
@@ -55,4 +55,4 @@ $$
 (F\beta)_b=d_b(\beta_b-q\beta_{b+1}).
 $$
 
-$F$ 是上三角矩阵，对角元为 $d_b$。系数恒等式 $d_b-q d_{b-1}=1$ 说明 $F$ 保持总和。它把上述区域送到非负薄层。反过来，对薄层中的任意向量从末坐标往前求逆，得到非负且满足交错条件的唯一 $\beta$，所以该映射满射到整个薄层。由换元，区域体积乘 $\det F=\prod_bd_b$ 即为薄层体积。此薄层体积正，因而可消去它，确定一般情形的比例为 $1/\prod_b d_b$。 [Lean 源码 · 单字母的三角变换、总和不变与逆像](/?file=src%2FNew%2FTwistedHecke%2FInterlacingCone.lean&view=source&end=138#L108)
+$F$ 为上三角矩阵，对角元为 $d_b$。由于 $d_b-q d_{b-1}=1$，且首项为一，它保持坐标总和。交错不等式保证像非负，故原区域被送入薄层。给定薄层中的向量，从最后坐标向前解线性方程，得到唯一非负 $\beta$，且它满足交错条件并保持总和。故该映射将区域双射到整个薄层。线性换元给区域体积乘 $\det F=\prod_bd_b$ 等于薄层体积。薄层有正体积，因为包含盒子 $[0,1/(k+1)]^k$，故可消去其体积，得到一般情形的比例 $1/\prod_b d_b$。 [Lean 源码 · 单字母的三角变换、总和不变与逆像](/?file=src%2FNew%2FTwistedHecke%2FInterlacingCone.lean&view=source&end=138#L108)

@@ -28,7 +28,7 @@ $f_a$ 是 Euclidean 单位向量，所以 $\|F_a(y)\|\le\|y^{-1}\|$. 又 $y^{-1}
 
 ### L28 norm_sum_le_mul_norm_sum_frameVector
 
-令 $w=\sum_a c_aF_{e(a)}(y)$。则 $(sy)w=\sum_a c_a s f_{e(a)}$，其第 $i$ 个坐标就是左边的标量和。坐标绝对值至多向量范数，再用算子范数得到上界 $\|sy\|\|w\|$。 [Lean 源码 · 把标量和识别为矩阵作用的一项](/?file=src%2FNew%2FRealPlace%2FFrameNorm.lean&view=source&end=31#L28)
+令 $w=\sum_a c_aF_{e(a)}(y)$，则 $(sy)w=\sum_a c_a s f_{e(a)}$。取第 $i$ 个坐标，得 $\sum_a c_a s_{i,f_{e(a)}}$，其中列下标为框架向量对应的基指标。该坐标的模至多向量范数，再用算子范数得到上界 $\|sy\|\|w\|$。 [Lean 源码 · 把标量和识别为矩阵作用的一项](/?file=src%2FNew%2FRealPlace%2FFrameNorm.lean&view=source&end=31#L28)
 
 ### L33 besselSize_le
 
@@ -73,7 +73,7 @@ AA^*=J+A(I-J)A^*,\qquad
 I-J=\sum_{a<o}(e_a-e_a^\vee)(e_a-e_a^\vee)^*+2zz^* .
 $$
 
-中间正定块没有贡献。因为秩一矩阵 $vv^*$ 的算子范数为 $\|v\|^2$，有 $\|A\|^2\le 1+(4o+2)M^2$。用 $\|x\|=\|A\|$、$M\ge1$，化为 $\|x\|+1\le 8(o+1)M$。 [Lean 源码 · 只用框架及其双曲对偶列界住整个矩阵](/?file=src%2FNew%2FRealPlace%2FFrameNorm.lean&view=source&end=75#L63)
+中间正定块在 $I-J$ 中没有贡献。秩一矩阵 $vv^*$ 的算子范数为 $\|v\|^2$，且 $\|A(e_a-e_a^\vee)\|\le2M$、$\|Az\|\le M$。由三角不等式，$\|A\|^2=\|AA^*\|\le 1+(4o+2)M^2$。结合 $\|x\|=\|A\|$、$M\ge1$，可得 $\|x\|+1\le 8(o+1)M$。 [Lean 源码 · 只用框架及其双曲对偶列界住整个矩阵](/?file=src%2FNew%2FRealPlace%2FFrameNorm.lean&view=source&end=75#L63)
 
 ### L77 norm_inner_J₁_le
 
@@ -115,7 +115,7 @@ $$
 
 ### L97 besselSize_le_of_dual
 
-设 $V_0,\ldots,V_{2o}$ 长度至多 $M$，前 $o+1$ 个是 $x^{-1}F$ 的列，且在 $a+b\le2o$ 时，$\langle V_a,JV_b\rangle$ 在 $a+b=2o$ 时为 $-1$、在 $a+b<2o$ 时为零。对前 $o+1$ 列作 Euclidean Gram–Schmidt，得正交列 $g_a$。框架列线性独立。原列 $V_b$ 是 $g_b$ 加上较早的 $g_a$ 的线性组合，故过渡矩阵上三角且对角为一。将此矩阵提升到 $\mathcal U$ 的元 $u$，由框架列的变换公式，$(ux)^{-1}f_a=g_a$。 [引用引理 · 上三角幺幂矩阵的酉提升](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FBessel%2FUnipotentCoords.lean#l208-framematrix_liftunitri "从这组定义或引理的第一条中文小节开始") · [Lean 源码 · 用幺幂元实现框架的 Gram–Schmidt](/?file=src%2FNew%2FRealPlace%2FFrameNorm.lean&view=source&end=106#L97)
+设 $M\ge1$，$V_0,\ldots,V_{2o}$ 的长度至多 $M$，前 $o+1$ 个是 $x^{-1}F$ 的列。假设对于 $a+b\le2o$，配对 $\langle V_a,JV_b\rangle$ 在 $a+b=2o$ 时为 $-1$、在 $a+b<2o$ 时为零。对前 $o+1$ 个线性无关的列作 Euclidean Gram–Schmidt，得到正交列 $g_a$。原列 $V_b$ 等于 $g_b$ 加上较早的 $g_a$ 的线性组合，所以过渡矩阵上三角且对角为一。将过渡矩阵提升为 $\mathcal U$ 的元 $u$。按框架变换公式和上三角系数逐列求出 $(ux)^{-1}f_a=g_a$。 [引用引理 · 上三角幺幂矩阵的酉提升](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FBessel%2FUnipotentCoords.lean#l208-framematrix_liftunitri "从这组定义或引理的第一条中文小节开始") · [Lean 源码 · 用幺幂元实现框架的 Gram–Schmidt](/?file=src%2FNew%2FRealPlace%2FFrameNorm.lean&view=source&end=106#L97)
 
 正交投影给出 $\|g_a\|\le\|V_a\|\le M$。因 $g_a$ 由 $V_a$ 减去较早列的组合，配对假设给出 $\langle g_a,JV_{2o-a}\rangle=-1$。于是 $1\le \|g_a\|M$。令 $v_a=g_a/\|g_a\|^2$，则 $\|v_a\|\le M$。对 $a<o$，取 $B_a=Jv_a$。这些列满足 $\langle g_b,JB_a\rangle=\delta_{ba}$，并彼此 $J$ 正交，因为 $g_0,\ldots,g_{o-1}$ 张成的子空间各向同性。 [Lean 源码 · 配对条件给出正交列的下界和短对偶列](/?file=src%2FNew%2FRealPlace%2FFrameNorm.lean&view=source&end=118#L107)
 

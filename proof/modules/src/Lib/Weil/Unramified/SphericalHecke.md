@@ -8,7 +8,7 @@
 
 ### L26 heckeSplit
 
-在分裂位点 $w$，通过 $\operatorname{atSplit}_w$ 将表示 $\pi$ 限制到 $\operatorname{GL}_N(E_w)$。对 $0\le j\le N$，$T_{w,j}$ 是基本双陪集 $\operatorname{GL}_N(\mathcal O_w)\operatorname{diag}(\varpi_w I_j,I_{N-j})\operatorname{GL}_N(\mathcal O_w)$ 的 Hecke 作用，即对相应的陪集代表作用求和。对 $j>N$，基本双陪集为空，算子为零。 [基本局部 Hecke 算子](/proof/notes?file=src%2FLib%2FAdelic%2FUnitary%2FSpaceDefs.lean#l137-heckegl) · [Lean 源码 · 将局部算子通过分裂嵌入施加到 $\pi$](/?file=src%2FLib%2FWeil%2FUnramified%2FSphericalHecke.lean&view=source&end=26#L24)
+在分裂位点 $w$，通过 $\operatorname{atSplit}_w$ 将表示 $\pi$ 限制到 $\operatorname{GL}_N(E_w)$。对 $0\le j\le N$，$T_{w,j}$ 是基本双陪集 $\operatorname{GL}_N(\mathcal O_w)\operatorname{diag}(\varpi_w I_j,I_{N-j})\operatorname{GL}_N(\mathcal O_w)$ 的 Hecke 算子。在球形向量上，它等于对相应陪集代表的作用求和。对 $j>N$，基本双陪集为空，算子为零。 [基本局部 Hecke 算子](/proof/notes?file=src%2FLib%2FAdelic%2FUnitary%2FSpaceDefs.lean#l137-heckegl) · [Lean 源码 · 将局部算子通过分裂嵌入施加到 $\pi$](/?file=src%2FLib%2FWeil%2FUnramified%2FSphericalHecke.lean&view=source&end=26#L24)
 
 ### L30 sphericalAt
 

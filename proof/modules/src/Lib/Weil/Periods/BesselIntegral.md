@@ -61,13 +61,13 @@ $$
 
 其中 $n$ 在升次数幺幂子群。接下来把 $n$ 的有理左平移控制在另一个固定紧集内。 [Lean 源码 · 先把正定块归约到固定紧集](/?file=src%2FLib%2FWeil%2FPeriods%2FBesselIntegral.lean&view=source&end=72#L62) · [正定空间有理商的紧性](/proof/notes?file=src%2FLib%2FAdelic%2FTransference%2FMassBasic.lean#l156-spaceexists_iscompact_of_definite)
 
-令 $M$ 为 $n^{-1}$ 的有理坐标矩阵，选一个覆盖 $\mathbb A_E/E$ 的紧代表集 $A$。构造有理单位上三角矩阵 $R$，使 $MR$ 的所有条目落在 $A\cup\{0,1\}$。对每列，按行级数递增构造 $R_{ik}$。不允许严格升级的条目设置为恒等项。对允许的条目，
+令 $M$ 为 $n^{-1}$ 的有理坐标矩阵，取紧集 $A$，使 $\mathbb A_E=E+A$。构造按级数分块的有理单位三角矩阵 $R$，使 $MR$ 的所有条目落在 $A\cup\{0,1\}$。每一列都按行级数递增构造 $R_{ik}$。只在行级数严格高于列级数的条目上自由选取，其余取恒等矩阵的值。对允许的条目，有
 
 $$
 (MR)_{ik}=R_{ik}+\sum_{\lambda(l)<\lambda(i)}(M-I)_{il}R_{lk}.
 $$
 
-和式已由低级行确定，故可选 $R_{ik}\in E$ 将它调整到 $A$。由单位上三角条件，$R$ 可逆。这给出有理上三角子群中的有界架见证。对该子群使用有界架紧性定理，取得有理酉元 $\beta$，它仍严格升次数到恒等项之上，且 $\beta n$ 落入固定紧集 $K$。因此 $\beta\operatorname{incl}_X(\delta)g$ 落入 $K\operatorname{incl}_X(D)$。取与闭子群 $B_Y$ 的交，便得到所需的紧代表集。 [Lean 源码 · 逐行构造有理架并用有界架回到有理酉群](/?file=src%2FLib%2FWeil%2FPeriods%2FBesselIntegral.lean&view=source&end=84#L68) · [有界架紧性定理](/proof/notes?file=src%2FLib%2FAdelic%2FTransference%2FMassBasic.lean#l132-spaceexists_iscompact_of_bounded_frame)
+自由条目中的和式已由低级行确定，故可选 $R_{ik}\in E$ 将结果调整到 $A$。其余条目中，每个可能进入和式的中间行级数都严格低于列级数，所以该行在这一列取零，余下恒等矩阵的条目。由单位三角条件，$R$ 可逆。这给出有理三角子群中的有界标架见证。对该子群使用有界标架紧性定理，取得有理酉元 $\beta$，其与恒等矩阵之差仍严格升次数，且 $\beta n$ 落入固定紧集 $K$。因此 $\beta\operatorname{incl}_X(\delta)g$ 落入 $K\operatorname{incl}_X(D)$。取与闭子群 $B_Y$ 的交，便得到所需的紧代表集。 [Lean 源码 · 逐行构造有理架并用有界架回到有理酉群](/?file=src%2FLib%2FWeil%2FPeriods%2FBesselIntegral.lean&view=source&end=84#L68) · [有界架紧性定理](/proof/notes?file=src%2FLib%2FAdelic%2FTransference%2FMassBasic.lean#l132-spaceexists_iscompact_of_bounded_frame)
 
 [Lean 源码](/?file=src%2FLib%2FWeil%2FPeriods%2FBesselIntegral.lean&view=source&end=84#L64)
 
@@ -87,7 +87,7 @@ $$
 
 ### L103 Grading.isFiniteMeasure_besselMeasure
 
-由 L64，有理 Bessel 点在 $B_Y$ 中余紧。应用余紧离散子群的商测度有限性，得到 $\mu_B$ 是有限测度。 [Lean 源码 · 由余紧性推出商测度有限](/?file=src%2FLib%2FWeil%2FPeriods%2FBesselIntegral.lean&view=source&end=104#L103)
+由 L64，有理 Bessel 点在 $B_Y$ 中余紧。余紧离散子群的商测度有限，所以 $\mu_B$ 是有限测度。 [余紧离散子群的商测度有限](/proof/notes?file=src%2FLib%2FAdelic%2FQuotientMeasure%2FUnimodular.lean#l197-isfinitemeasure_quotmeasure_of_cocompact) · [Lean 源码 · 由余紧性推出商测度有限](/?file=src%2FLib%2FWeil%2FPeriods%2FBesselIntegral.lean&view=source&end=104#L103)
 
 ### L106 Bessel 子群的 Haar 测度右不变
 
@@ -97,11 +97,11 @@ $$
 
 ### L112 Grading.integral_besselMeasure_eq_of_mean
 
-取互异的一级串基行 $v_i$，记 $R(n)_{i,x}=c(M_n-I)_{v_i,x}$，其中 $x$ 遍历正定块。设 $\phi$ 连续并在有理 Bessel 点左乘下不变，且 $\phi(n\,\operatorname{incl}_X(a))=f_a(R(n))$。假设 $f_a$ 关于有理行向量周期，其商平均 $M(a)$ 连续且在正定块有理点左乘下不变。
+取互异的一级串基行 $v_i$，记 $R(n)_{i,x}=c(M_n-I)_{v_i,x}$，其中 $x$ 遍历正定块。设 $\phi$ 在酉群上连续，并在有理 Bessel 点左乘下不变。假定对每个正定块参数 $a$，存在连续的有理行向量周期函数 $f_a$，使幺幂元上有 $\phi(n\,\operatorname{incl}_X(a))=f_a(R(n))$。设商平均 $M(a)$ 连续且在正定块有理点左乘下不变。
 
 两个严格升次数的矩阵相乘至少升两级，因而乘积差项在 $X$ 到一级的条目中只保留两份原来的差项。有 $R(n_1n_2)=R(n_1)+R(n_2)$。对任意行向量 $b$，用 L91 构造 $u_b$。取 $x$ 为一级串基向量的指标函数，取 $y$ 在 $X$ 中的坐标为相应的 $c^{-1}\bar b$。串基中至多有一个一级指标，所以单射的行指标恰与这些坐标对应。Eichler 公式给出 $R(u_b)=b$，从而 $R(nu_b)=R(n)+b$，并且 $b\mapsto u_b$ 连续。 [Lean 源码 · 用 Eichler 变换实现行变量的任意平移](/?file=src%2FLib%2FWeil%2FPeriods%2FBesselIntegral.lean&view=source&end=129#L118)
 
-令 $F=\phi-M\circ p$，$H=p^{-1}(\Gamma_X)$，其中 $\Gamma_X$ 是正定块的有理点群。$H$ 闭，包含有理 Bessel 点，且仍由同一离散子群给出余紧商。因此 $H$ 的 Haar 测度右不变。对 $r=n_r\operatorname{incl}_X(p(r))\in B_Y$，用 $j(r,b)=u_b n_r^{-1}\in H$。若 $s\in H$，其正定块 $p(s)$ 有理，可在 $\phi$ 中去掉左乘的 $\operatorname{incl}_X(p(s))$。剩下的幺幂因子写成 $\tilde n_s u_b$，因此
+令 $F=\phi-M\circ p$，$H=p^{-1}(\Gamma_X)$，其中 $\Gamma_X$ 是正定块的有理点群。$H$ 闭，包含有理 Bessel 点，且这些点在 $H$ 中仍然余紧。因此 $H$ 的 Haar 测度右不变。对 $r=n_r\operatorname{incl}_X(p(r))\in B_Y$，取 $j(r,b)=u_b n_r^{-1}\in H$。若 $s\in H$，其正定块 $p(s)$ 有理。先将 $sj(r,b)r$ 写成 $su_b\operatorname{incl}_X(p(r))$，再用 $F$ 的左不变性去掉左侧的 $\operatorname{incl}_X(p(s))$。于是剩下的幺幂因子为 $\tilde n_s u_b$，其中 $\tilde n_s=\operatorname{incl}_X(p(s))^{-1}s$，从而
 
 $$
 F(sj(r,b)r)

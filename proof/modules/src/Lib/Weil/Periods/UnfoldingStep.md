@@ -30,7 +30,7 @@ $$
 A_u-I=v x^*J-(x+\eta v)v^*J,\qquad \eta=\tfrac12x^*Jx .
 $$
 
-第一个支撑条件使三项的次数都至少为 $2$。左乘 $W$ 后，含 $Wv$ 的项由第二个条件得正次数，含 $Wx$ 的项由最后一个条件得正次数。因此 $u$ 可用于 L35。 [Lean 源码 · 选取完全由坐标 $k$ 和参数 $t$ 决定的 Eichler 方向](/?file=src%2FLib%2FWeil%2FPeriods%2FUnfoldingStep.lean&view=source&end=51#L43) · [Eichler 变换的分级条件](/proof/notes?file=src%2FLib%2FWeil%2FPeriods%2FBesselIntegral.lean#l91-gradingexists_eichlermap)
+逐项检查次数。$vx^*J$ 的输入列是 $k$，输出行至少高两级。$xv^*J$ 的输出级数为 $-\lambda(k)$，输入级数至多为 $-(2+\lambda(k))$。$\eta vv^*J$ 的输出至少为一级，输入至多为负一级。因此三项都至少升两级。左乘 $W$ 后，$Wv$ 的支撑级数同时严格大于 $\lambda(k)$ 和 $-1$，所以含有 $Wv$ 的两项为正次数。含 $Wx$ 的一项为正次数正是最后一个支撑条件。故 $u$ 可用于 L35。 [Lean 源码 · 选取完全由坐标 $k$ 和参数 $t$ 决定的 Eichler 方向](/?file=src%2FLib%2FWeil%2FPeriods%2FUnfoldingStep.lean&view=source&end=51#L43) · [Eichler 变换的分级条件](/proof/notes?file=src%2FLib%2FWeil%2FPeriods%2FBesselIntegral.lean#l91-gradingexists_eichlermap)
 
 对任意 $Z:V\to V'$，令 $Q=Z^*J'Z$，并展开 $\operatorname{tr}(Z^\sharp Z A_u)$。恒等项的迹和 $\eta v^*Qv$ 都自伴，乘以反自伴的 $j/2$ 后，在标准加法特征标下贡献为 $1$。两个交叉项为 $x^*Qv-\overline{x^*Qv}$，所以 $\beta(ZA_u,Z)=\psi_E(jx^*Qv)$。由 $x$ 的选取，$jx^*Qv=t(Z^\sharp Z v)_k$。对 $Z=T,W$ 使用 L35，得到
 
@@ -55,7 +55,7 @@ $$
 
 ### L72 Grading.agreesWithT_mul_iff
 
-设 $W$ 已在正级列的负次数部分与 $T$ 一致。若 $g\in B_Y$，对正级列 $a$，$A_g-I$ 的该列只到更高级。对 $\lambda'(b)<\lambda(a)$，这些更高级中间指标 $i$ 对应的 $W_{bi}$ 等于 $T_{bi}=0$，因为 $T$ 只降低一级。因此 $WA_g$ 仍与 $T$ 一致。若 $h\in B_{Y'}$，$B_h$ 不降低级数，所以 $B_hWA_g$ 在所考察位置与 $B_hT$ 相同。后者与 $T$ 的差次数非负，得到正向。
+设 $W$ 已在正级列的负次数部分与 $T$ 一致。若 $g\in B_Y$，正级列 $a$ 在 $A_g-I$ 中只支撑到更高级。若 $\lambda'(b)<\lambda(a)$，这些更高级的中间指标 $i$ 满足 $W_{bi}=T_{bi}=0$，因为 $T$ 只降一级。因此 $WA_g$ 仍与 $T$ 一致。若 $h\in B_{Y'}$，$B_h$ 不降级，所以在所考察条目上 $B_hWA_g$ 等于 $B_hT$。$T$ 的像支撑在串基上，而 $B_h-I$ 在串基列中严格升次数。因此 $(B_h-I)T$ 的次数非负，得到正向。
 
 反过来，设 $WA_g$ 和 $B_hWA_g$ 都在指定部分与 $T$ 一致。要验证 $h$ 的 Bessel 条件，对目标的非负级串基列 $k$ 按级数递减归纳。固定 $\lambda'(b)\le\lambda'(k)$，取 $m$ 为 $B_h-I$ 的第 $b$ 行。归纳已知 $m$ 在高于 $\lambda'(k)$ 的坐标上为零。按 L65，选出对应的源列 $a$，则 $(mWA_g)_a=m_kT_{ka}$。由于 $\lambda'(b)<\lambda(a)$，两个一致条件之差又给出 $(mWA_g)_a=0$。$T_{ka}$ 可逆，所以 $m_k=0$。这就验证了目标 Bessel 子群的每个所需条目。 [Lean 源码 · 用正级列的单位系数做递减归纳](/?file=src%2FLib%2FWeil%2FPeriods%2FUnfoldingStep.lean&view=source&end=79#L71) · [Bessel 作用稳定 $T$ 的负次数部分](/proof/notes?file=src%2FLib%2FWeil%2FPeriods%2FDegreeOfT.lean#l28-gradinghasdegreege_zero_mul_stringmap_mul_sub)
 
@@ -203,7 +203,7 @@ $$
 
 ### L277 Grading.isGeneric_unfoldStep
 
-假设源函数 $P$ 满足通用条件，且 $Y,Y'$ 使用同一常数 $c$。写 $P'_x$ 为 L149 的函数。先固定输入 datum，把对 $r$ 的积分视为作用到 $\omega(1,h)f$ 上的线性泛函。积分中的算子对每个输入强连续，并由 L265 和 $P$ 的有理不变性在源有理 Bessel 点下不变。源商余紧，故对每个输入可积，强积分给出连续线性泛函。复合 $h\mapsto\omega(1,h)f$ 得 $P'_x$ 连续。再用 L265 的目标有理不变性，得 $P'_x(\delta h)=P'_x(h)$ 对有理 Bessel 点成立。 [Lean 源码 · 在余紧源商上积分得到连续泛函并验证有理不变性](/?file=src%2FLib%2FWeil%2FPeriods%2FUnfoldingStep.lean&view=source&end=285#L271)
+假设源函数 $P$ 满足通用条件，且 $Y,Y'$ 使用同一常数 $c$。写 $P'_x$ 为 L149 的函数。把对 $r$ 的积分视为作用在 $\omega(1,h)f$ 上的线性泛函。对每个固定输入，被积函数关于源变量连续，并由 L265 和 $P$ 的有理不变性在源有理 Bessel 点下左不变。源商余紧，故对每个输入可积。对 Banach 空间上的有界算子族应用强积分引理，得到连续线性泛函。再与 $h\mapsto\omega(1,h)f$ 复合，得 $P'_x$ 连续。L265 在目标端也给出 $P'_x(\delta h)=P'_x(h)$，其中 $\delta$ 为目标有理 Bessel 点。 [有界算子族的强积分公式](/proof/notes?file=src%2FLib%2FGeneral%2FAnalysis%2FOstrowskiTaussky.lean#l74-strongintegral_apply) · [Lean 源码 · 在余紧源商上积分得到连续泛函并验证有理不变性](/?file=src%2FLib%2FWeil%2FPeriods%2FUnfoldingStep.lean&view=source&end=285#L271)
 
 若 $\delta$ 是目标幺幂元，且 $B_\delta-I$ 至少升两级，则 $B_\delta^{-1}-I$ 也至少升两级。$T$ 降一级，所以 $B_\delta^{-1}T-T$ 次数为正。L230 与 L185 因而使每个被积项乘以 $\beta(T,B_\delta^{-1}T)$。因 $\delta$ 酉，且 $TT^\sharp=S_{Y'}$，此相位为
 

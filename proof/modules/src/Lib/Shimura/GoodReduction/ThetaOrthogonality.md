@@ -14,7 +14,7 @@ IsAmpleType 同时要求 Appell–Humbert 数据、Riemann 形式正性，以及
 
 ### L33 LatticeForm.thetaNorm
 
-$\|f\|$ 定义为 $f$ 在全部模 $L$ 挠点处的大小的上确界。 [Lean 源码](/?file=src%2FLib%2FShimura%2FGoodReduction%2FThetaOrthogonality.lean&view=source#L33)
+$\|f\|$ 定义为 $f$ 在全部模 $L$ 挠点处的大小在非负实数中的条件上确界。全秩格情形下，该值域的有界性见 L128。 [Lean 源码](/?file=src%2FLib%2FShimura%2FGoodReduction%2FThetaOrthogonality.lean&view=source#L33)
 
 ### L37 LatticeForm.sizes
 
@@ -92,7 +92,7 @@ L128 保证值域有上界，所以每个 $\phi(x)$ 都不超过该值域的上�
 
 ### L153 mul_le_iSup_of_hasShiftBound
 
-令 $d=y-x-w$，$S_k=\sup_z\phi(z)\psi(z+w+kd)$。若欲证不等式失败，则由在 $x$ 处取值，$S_0<\phi(x)\psi(y)\le S_1$。L83 使定义 $S_{k+1}$ 的乘积函数具有次数 $B+B'$，所以对它施行位移 $d$ 界。将两点乘积的四个因子交叉配对并用 L149，得 $S_{k+1}^2\le S_k S_{k+2}$。若 $S_k<S_{k+1}$，乘以正的 $S_{k+1}$ 得 $S_k S_{k+1}<S_{k+1}^2$，因而 $S_{k+1}<S_{k+2}$。归纳得严格递增。但取非零 $n$ 使 $nd\in L$，L78 给出 $S_n=S_0$，矛盾。 [Lean 源码](/?file=src%2FLib%2FShimura%2FGoodReduction%2FThetaOrthogonality.lean&view=source&end=162#L153)
+令 $d=y-x-w$，$S_k=\sup_z\phi(z)\psi(z+w+kd)$。假设次数 $B+B'$ 对位移 $d$ 有常数 $1$ 的界。若要证的不等式失败，则在 $x$ 处取值得 $S_0<\phi(x)\psi(y)\le S_1$。记 $F_k(z)=\phi(z)\psi(z+w+kd)$。L83 说明 $F_{k+1}$ 是次数 $B+B'$ 的大小函数，故可用位移 $d$ 的界。右边逐点有 $F_{k+1}(z)F_{k+1}(z+d)=F_{k+2}(z)F_k(z+d)$，用 L149 得 $S_{k+1}^2\le S_kS_{k+2}$。若 $S_k<S_{k+1}$，则 $S_{k+1}>0$，故刚得的不等式迫使 $S_k>0$。于是 $S_kS_{k+1}<S_{k+1}^2\le S_kS_{k+2}$，消去 $S_k$ 得 $S_{k+1}<S_{k+2}$。归纳得严格递增。然而存在非零 $n$ 使 $nd\in L$，由 L78 有 $S_n=S_0$，矛盾。 [Lean 源码](/?file=src%2FLib%2FShimura%2FGoodReduction%2FThetaOrthogonality.lean&view=source&end=162#L153)
 
 ### L165 IsAmpleType.nsmul
 
@@ -106,7 +106,7 @@ L128 保证值域有上界，所以每个 $\phi(x)$ 都不超过该值域的上�
 
 写 $\phi=\operatorname{size}_{B'}(f)$，置 $D=B-B'$。用原乘子除以 $f$ 的乘子，得到次数 $D$ 的正 Appell–Humbert 数据，有限阶由两原阶的乘积保证。按 exists_theta_ne_zero 取非零 theta 函数 $g$，记其大小为 $\psi$，则 $\sup\psi>0$。固定 $x$，要证 $\phi(x)^2$ 的界，可以先乘上 $(\sup\psi)^2$，逐个以 $\psi(s)^2$ 证明后取上确界。
  
-对每个挠点 $s$，取 $u$ 使 $B$ 的 Riemann 配对 $B(u,-)$ 等于 $B'(s-x,-)$。$B$ 的非退化性给出唯一 $u$。用 $s-x$ 的挠阶及将 $B$ 的对偶格乘回 $L$ 的非零整数，可知 $u$ 仍为挠点。函数 $(U_{u-(s-x)}^{B'}f)(U_u^D g)$ 的次数为 $B$，而两个乘子的扭转由上述配对等式抵消，所以它使用题设的 $\chi$。在 $s-u$ 处，它的大小按 L61 与 L74 为 $\phi(x)\psi(s)$。对它用题设的位移界，右侧每项都被 $(\sup\psi)^2\sup_z\phi(z)\phi(z+w)$ 控制，再乘 $C$。对 $s$ 取上确界并消去正的 $(\sup\psi)^2$，得到次数 $B'$ 的界。 [Lean 源码](/?file=src%2FLib%2FShimura%2FGoodReduction%2FThetaOrthogonality.lean&view=source&end=192#L175)
+对每个挠点 $s$，取 $u$ 使 $B$ 的 Riemann 配对 $B(u,-)$ 等于 $B'(s-x,-)$。由 $B$ 的非退化性，$u$ 存在且唯一。先取非零整数将 $s-x$ 乘进 $L$，则同一整数倍的 $u$ 在 $B$ 的对偶格。再乘一个使对偶格落入 $L$ 的非零整数，故 $u$ 是挠点。函数 $(U_{u-(s-x)}^{B'}f)(U_u^D g)$ 的次数为 $B$，两个乘子的 Riemann 扭转之和是 $B(u,-)-B'(s-x,-)=0$，故它用的乘子正是题设的 $\chi$。在 $s-u$ 处，L61 与 L74 给出的大小为 $\phi(x)\psi(s)$。用题设的位移界，右侧每个乘积被 $(\sup\psi)^2\sup_z\phi(z)\phi(z+w)$ 控制，再乘 $C$。对 $s$ 取上确界并消去正的 $(\sup\psi)^2$，即得次数 $B'$ 的位移界。 [Lean 源码](/?file=src%2FLib%2FShimura%2FGoodReduction%2FThetaOrthogonality.lean&view=source&end=192#L175)
 
 ### L197 IsAmpleType.eventually_isPosRiemann_smul_sub
 
@@ -114,7 +114,7 @@ $(1/m)A$ 随 $m\to\infty$ 趋于零，故由 eventually_add_neg，最终 $B-(1/m
 
 ### L209 IsAppellHumbert.sum_shift_mul_shift
 
-在 theta 空间上定义算子 $Q(x)=\sum_s(U_{-a_s}x)(z)\,U_{a_s}f$。将它与任一对偶格平移 $U_t$ 交换时，用题设的置换重新编号。相差格点的平移由 thetaShift_add_mem 相差标量，而成对出现的平移互为逆，标量相消。故 $Q$ 与所有 $U_t$ 交换，由 schur_lemma 得 $Q=c\,\mathrm{id}$。
+设有限指标集为 $T$，$a_s$ 是对偶格点，并假设任一对偶格平移都能置换它们模 $L$ 的类。定义 theta 空间上的算子 $Q(x)=\sum_s(U_{-a_s}x)(z)\,U_{a_s}f$。将它与任一对偶格平移 $U_t$ 交换时，用题设的置换重新编号。由 thetaShift_add_mem，相差格点的平移只差一个标量。成对的平移互为逆，所产生的标量相消。因此 $Q$ 与所有 $U_t$ 交换。由 theta 群的 Schur 引理，$Q=c\,\mathrm{id}$。 [theta 群的 Schur 引理](/proof/notes?file=src%2FLib%2FShimura%2FComplexTheta%2FThetaDimension.lean#l212-isappellhumbertschur_lemma)
  
 设 theta 空间维数为 $d$。由 finrank_sq_eq_relIndex，$d$ 是指数的自然数平方根。每个秩一和项的迹为 $(U_{-a_s}U_{a_s}f)(z)=f(z)$，所以 $dc=|T|f(z)$。对 $Q$ 施于 $g$ 并在 $w$ 取值，再乘 $d$，便是所述等式。 [Lean 源码](/?file=src%2FLib%2FShimura%2FGoodReduction%2FThetaOrthogonality.lean&view=source&end=221#L209)
 

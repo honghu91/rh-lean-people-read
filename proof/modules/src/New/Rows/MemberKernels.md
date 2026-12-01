@@ -12,7 +12,7 @@ $K=\mathbb Q(\sqrt{-d})$ 在 $\mathbb C$ 中只有原嵌入和共轭嵌入。若
 
 ### L47 Parameters.norm_jet_le_of_isAdmissibleComb
 
-设有限数据是归一化真空平移的有限组合，组合系数在每个复域自同构下的模之和至多 $B$。设 $F$ 是把该数据施以有限 Weil 作用后、按 $c\,\mathrm{per}$ 取出的 jet 级数，令 $u=\log(|\sigma(c)|^2/\Omega)$，$\Omega$ 是 CM 周期量，$d=f nn'$ 是矩阵变量数。对多项式 $Q$，假设在 $\sum_i|\sigma(z_i)|^2\le e^u(2L+2)R$ 时有 $|\sigma Q(z)|\le A e^{w+LR}$，其中 $A\ge0$。则
+设有限数据是归一化真空平移的有限线性组合，且每个复域自同构下的系数模之和至多 $B$。对数据施以有限 Weil 作用，按 $c\,\mathrm{jetScale}$ 取 jet 级数 $F$。记 $u=\log(|\sigma(c)|^2/\Omega)$，其中 $\Omega$ 是 CM 周期量，$c=0$ 时依 Lean 的实对数约定取 $u=0$。记变量数为 $d=f nn'$。对多项式 $Q$，设 $L$ 为非负整数、$A\ge0$，并假定只要 $\sum_i|\sigma(z_i)|^2\le e^u(2L+2)R$ 就有 $|\sigma(Q(z))|\le A e^{w+LR}$。则
 
 $$
 |\sigma(\operatorname{jet}(Q,F))|\le
@@ -21,7 +21,7 @@ $$
 
 其中 $C$ 是参数中的真空估计常数。[Lean 源码 · 估计的两种形式](/?file=src%2FNew%2FRows%2FMemberKernels.lean&view=source&end=59#L42)
 
-**多项式 jet。** 用 L37 只对固定 $K$ 的自同构应用 jet 的半线性共轭公式。逐项共轭真空平移，有限 Weil 作用产生的角色因子具有模一，有限部分的每个共轭真空由 $\exp(C(N_1 nn'+1)^2)$ 控制。把 jet 写成 Fock 多项式与真空的高斯积分。共轭后的变量按无穷位置换，并按模平方 $e^u$ 缩放。取 $R=\sum_i|y_i|^2/(2L+2)$，使所给的球上界可用于变换后的变量。多项式的 $e^{LR}$ 乘高斯仍有可积高斯上界，其积分带来 $(2L+2)^d$。乘有限部分的界并对系数求和，得到所示估计。[Lean 源码 · 半线性共轭及高斯积分](/?file=src%2FNew%2FRows%2FMemberKernels.lean&view=source&end=88#L68)
+**多项式 jet。** 用 L37 将绝对值的计算化到固定 $K$ 的自同构，再用 jet 的半线性共轭公式。逐项处理真空平移，有限 Weil 作用给出的角色因子模为一，各共轭真空值由 $\exp(C(N_1 nn'+1)^2)$ 控制。将 jet 表成 Fock 多项式与真空的高斯积分。共轭后的变量按无穷位重排，缩放的模平方由 $e^u$ 控制。取 $R=\sum_i|y_i|^2/(2L+2)$ 即可应用球上的假设。因子 $e^{LR}$ 乘上高斯后仍由可积高斯控制，积分给 $(2L+2)^d$。再乘有限部分的界并对系数的模求和，得所示估计。 [jet 共轭的半线性公式](/proof/notes?file=src%2FNew%2FCurve%2FConjugatesOfJets.lean#l164-parametersexists_semilinear_isjetconjugate) · [Lean 源码 · 半线性共轭及高斯积分](/?file=src%2FNew%2FRows%2FMemberKernels.lean&view=source&end=88#L68)
 
 **Schur jet 的算子界。** 用 Weyl Gram 范数的对偶刻画，测试右侧向量 $\xi$ 的 Schur jet。相应的系数多项式在点 $z$ 的值，是测试向量与 $S_\kappa(\sigma z)\sigma(\xi)$ 的配对。Schur 矩阵的 Gram 范数界给非负数 $\rho_{\tau i}$，其和至多 $\sum_i|\sigma z_i|^2$，平方范数增长至多 $\prod_{\tau,i}\rho_{\tau i}^{\lambda_{\tau i}}$。其中 $\lambda_{\tau i}$ 是图形权。对每项用 $x^\lambda\le\lambda!\exp(\lambda v+xe^{-v})$，取 $v=u+1/L$。因为 $(L+1)e^{-1/L}\le L$，开平方后的增长项至多 $e^{LR}$，其余常数是
 
@@ -30,7 +30,14 @@ $$
 (\log(\lambda_{\tau i}!)+\lambda_{\tau i}(u+1/L))\right).
 $$
 
-故可将该系数多项式及此常数代入第一部分，再对所有单位测试向量取上界，得到源码中的 Schur jet 估计。[Schur 矩阵的 Gram 界](/proof/notes?file=src%2FLib%2FAdelic%2FCuspForms%2FDeltaForms.lean#l46-weylnormsq_schur_le) · [Lean 源码 · 对偶测试及指数估计](/?file=src%2FNew%2FRows%2FMemberKernels.lean&view=source&end=67#L60)
+在 Schur 估计中取正整数 $L$。记上式指数为 $w_{\rm S}$，记前面的多项式界中乘 $A$ 的因子为 $M(L,w)$。以该系数多项式和上述常数应用多项式界，再在所有单位测试向量上取上界，得到
+
+$$
+\sqrt{\operatorname{weylNormSq}(\sigma\circ(\operatorname{schurJet}(\kappa,F)\xi))}
+\le M(L,w_{\rm S})\sqrt{\operatorname{weylNormSq}(\sigma\circ\xi)} .
+$$
+
+[Schur 矩阵的 Gram 界](/proof/notes?file=src%2FLib%2FAdelic%2FCuspForms%2FDeltaForms.lean#l46-weylnormsq_schur_le) · [Lean 源码 · 对偶测试及指数估计](/?file=src%2FNew%2FRows%2FMemberKernels.lean&view=source&end=67#L60)
 
 [Lean 源码](/?file=src%2FNew%2FRows%2FMemberKernels.lean&view=source&end=88#L47)
 
@@ -62,7 +69,7 @@ $$
 
 ### L143 exists_modKernel_integral_bound
 
-设 $Q$ 齐次、次数为 $a$，有限数据 $\Psi$ 在 $q$ 外整，且 $qg_{\rm prod}^2$ 属于模数。由真空数据的标准模估计，以只依赖基本数据的整数乘有限数据，使它在 $p\nmid q$ 时成为 $g_{\rm prod}^2$ 的标准数据。两个有限参数在 $p$ 上方整时，Weil 作用保持该标准模。按次数 $a$ 再清除 jet 的尺度分母，选出与测试参数无关的非零常数，使整多项式的核值在这些嵌入下范数至多一。[标准数据的整性](/proof/notes?file=src%2FNew%2FExchange%2FCrudeModularData.lean#l121-parameterssmul_vacuumdatum_mem_standarddata) · [Lean 源码 · 标准模稳定及整 jet](/?file=src%2FNew%2FRows%2FMemberKernels.lean&view=source&end=154#L138)
+设 $Q$ 齐次、次数为 $a$，有限数据 $\Psi$ 在 $q$ 外整，且 $qg_{\rm prod}^2$ 属于模数理想。由真空数据的标准模估计，乘上只依赖基本数据的整数后，在 $p\nmid q$ 时得到 $g_{\rm prod}^2$ 的标准数据。若两个有限参数在 $p$ 上方整，Weil 作用保持该标准模。再按次数 $a$ 清除 jet 尺度的分母，得到一个与核数据和测试点无关的非零常数。它乘上核值后，对每个所给的 $p$ 进嵌入，只要 $Q$ 的系数在对应估值环中，所得范数就不超过一。 [整 jet 的范数上界](/proof/notes?file=src%2FNew%2FCurve%2FConjugatesOfJets.lean#l89-parametersnorm_jet_jetseries_le_one) · [标准数据的整性](/proof/notes?file=src%2FNew%2FExchange%2FCrudeModularData.lean#l121-parameterssmul_vacuumdatum_mem_standarddata) · [Lean 源码 · 标准模稳定及整 jet](/?file=src%2FNew%2FRows%2FMemberKernels.lean&view=source&end=154#L138)
 
 当 $q=1$、两秩至多 $40k$ 且 $a\le g_{\rm prod}$ 时，用真空组合估计。若 $\Psi$ 的共轭值至多 $M$，组合系数总模至多 $|\mathcal O_E/\mathfrak m|^{nn'}M$。已知 $Q$ 在坐标模至多 $g_{\rm prod}^4$ 时共轭值至多 $B$，在 L47 的任意球中用 $e^{-R}$ 缩放变量降到此区域；齐次性恢复因子 $e^{aR}$。因此可用 $L=a,w=0$ 的 jet 估计。模数、次数、秩与参数的界把剩余归一化和各指数因子吸收入 $e^{x_1}$，得到缩放核值的共轭模至多 $e^{x_1}MB$。[真空组合的范数界](/proof/notes?file=src%2FNew%2FExchange%2FCrudeModularData.lean#l133-parametersisadmissiblecomb_vacuumdatum) · [Lean 源码 · 用齐次性放大球并合并常数](/?file=src%2FNew%2FRows%2FMemberKernels.lean&view=source&end=167#L155)
 

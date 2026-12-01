@@ -27,7 +27,7 @@ $$
 \psi(b,a)=(\ell b-f(a),g(b)).
 $$
 
-若 $\psi(b,a)=0$，由 $g(b)=0$ 写 $b=f(a')$，再由 $f$ 单射得到 $a=\ell a'$。故 $\ker\psi$ 是 $a'\mapsto(f(a'),\ell a')$ 的像。另一方面，$\operatorname{im}\psi$ 是映射 $(b,c)\mapsto-g(b)+\ell c$ 的核。为证明后一点，若 $g(b)=\ell c$，先由满射性取 $y$ 使 $g(y)=c$，再取 $a$ 使 $f(a)=\ell y-b$，便有 $\psi(y,a)=(b,c)$。 [Lean 源码 · 验证 $\psi$ 前后的两个正合关系](/?file=src%2FLib%2FClassField%2FGreenbergWiles%2FExtendCharacter.lean&view=source&end=41#L35)
+若 $\psi(b,a)=0$，由 $g(b)=0$ 写 $b=f(a')$，再由 $f$ 单射得到 $a=\ell a'$。反过来，这样的数对都映为零，故 $\ker\psi$ 是 $a'\mapsto(f(a'),\ell a')$ 的像。另一方面，$\operatorname{im}\psi$ 是映射 $(b,c)\mapsto-g(b)+\ell c$ 的核。与该映射复合确实为零。为证反向包含，若 $g(b)=\ell c$，先由满射性取 $y$ 使 $g(y)=c$，再由正合性取 $a$ 使 $f(a)=\ell y-b$，便有 $\psi(y,a)=(b,c)$。 [Lean 源码 · 验证 $\psi$ 前后的两个正合关系](/?file=src%2FLib%2FClassField%2FGreenbergWiles%2FExtendCharacter.lean&view=source&end=41#L35)
 
 令 $\alpha:B\to\operatorname{im}\psi$ 为 $b\mapsto\psi(b,0)$，$\beta:\operatorname{im}\psi\to B$ 为第一坐标投影。于是 $\beta\alpha=\ell_B$。由上述核公式，$\ker\alpha\simeq A[\ell]$，$\operatorname{coker}\alpha\simeq (B\oplus A)/(B\oplus0+\ker\psi)\simeq A/\ell A$，所以 $q(\alpha)=q(\ell_A)$。由上述像公式，$\ker\beta$ 是 $\{0\}\oplus C[\ell]$，而 $\operatorname{im}\beta=g^{-1}(\ell C)$，故 $\operatorname{coker}\beta\simeq C/\ell C$，得到 $q(\beta)=q(\ell_C)$。当 $q(\ell_A)\ne0$ 时，可对复合应用乘法公式，得到
 
@@ -113,4 +113,4 @@ $$
 
 设 $A,G,C$ 为阿贝尔群，$C$ 可除，$H\le G$，并给定同态 $f:A\to G$ 与 $\theta:A\to C$。假设 $f(a)\in H$ 总能推出 $\theta(a)=1$。令 $q:G\to G/H$ 为商映射。若 $q(f(a))=q(f(b))$，则 $f(ab^{-1})\in H$，故 $\theta(ab^{-1})=1$，即 $\theta(a)=\theta(b)$。因此在 $\operatorname{im}(q\circ f)$ 上可以定义同态 $\bar\theta(q(f(a)))=\theta(a)$。 [Lean 源码 · 将条件写成商映射复合的核条件](/?file=src%2FLib%2FClassField%2FGreenbergWiles%2FExtendCharacter.lean&view=source&end=131#L126)
 
-可除阿贝尔群是 $\mathbb Z$ 模范畴的内射对象，故 $\bar\theta$ 沿子群包含 $\operatorname{im}(q\circ f)\hookrightarrow G/H$ 延拓为 $\Theta:G/H\to C$。取 $\chi=\Theta\circ q$，便有 $H\subseteq\ker\chi$，且 $\chi(f(a))=\bar\theta(q(f(a)))=\theta(a)$。源码在加法记号下调用可除群延拓引理 QZ.exists_extend，再转回乘法记号。 [Lean 源码 · 应用可除群的同态延拓并拉回](/?file=src%2FLib%2FClassField%2FGreenbergWiles%2FExtendCharacter.lean&view=source&end=131#L128)
+可除阿贝尔群是 $\mathbb Z$ 模范畴的内射对象，故 $\bar\theta$ 沿子群包含 $\operatorname{im}(q\circ f)\hookrightarrow G/H$ 延拓为 $\Theta:G/H\to C$。取 $\chi=\Theta\circ q$，便有 $H\subseteq\ker\chi$，且 $\chi(f(a))=\bar\theta(q(f(a)))=\theta(a)$。源码在加法记号下调用可除群的延拓引理 `QZ.exists_extend`，再转回乘法记号。 [Lean 源码 · 应用可除群的同态延拓并拉回](/?file=src%2FLib%2FClassField%2FGreenbergWiles%2FExtendCharacter.lean&view=source&end=131#L128)

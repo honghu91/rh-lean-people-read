@@ -38,7 +38,7 @@ moduleCoeff 由给定函子与取底层加法群的函子组成。它们都在�
 
 ### L73 HodgeTatePair.pairAlg
 
-配对态射 $(f,\phi_0,\phi_1)$ 将 $(b,(t,m))$ 送到 $(f_B(b)+\mathrm{mulMu}(\phi_0(m)),(f_T(t),\phi_1(m)))$。第一分量中的加厚增量投影为零，故由投影自然性，新元素仍在拉回。它保持和、$1$ 及 $k$ 的像。乘法展开时两个核增量的积为零，而乘一个加厚环元素可在 mulMu 内换成乘该元素的投影（mulMu_proj_mul），配合 $\phi$ 的半线性给出乘法公式。恒等无增量，复合时用 map_mulMu 将前一个增量沿下一态射传递，两个增量之和正是配对复合中的标量分量。因此得到代数值函子。 [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FHodgeTate%2FHodgeTatePairs.lean&view=source&end=82#L73)
+配对态射 $(f,\phi_0,\phi_1)$ 将 $(b,(t,m))$ 送到 $(f_B(b)+\mathrm{mulMu}(\phi_0(m)),(f_T(t),\phi_1(m)))$。加厚增量投影为零，由投影的自然性，像仍在拉回中。公式保持和、$1$ 及 $k$ 的像。验证乘法时，两个加厚增量的积为零，因为它们在平方零核中。增量乘加厚环元素只依赖该元素的投影，因此乘法中的两个交叉项恰好对应平方零扩张模分量的乘法，这用到 $\phi$ 的半线性。恒等态射的增量为零。复合时，乘 $\mu$ 映射的自然性把第一个增量沿下一态射传过去，两项之和就是配对复合的标量分量所给的增量。 [乘 μ 的增量投影为零](/proof/notes?file=src%2FLib%2FPadicComparison%2FHodgeTate%2FGenericFibreTests.lean#l178-thickeningoverproj_mulmu) · [加厚环的作用通过投影](/proof/notes?file=src%2FLib%2FPadicComparison%2FHodgeTate%2FGenericFibreTests.lean#l181-thickeningovermulmu_proj_mul) · [乘 μ 映射的自然性](/proof/notes?file=src%2FLib%2FPadicComparison%2FHodgeTate%2FGenericFibreTests.lean#l185-thickeningovermap_mulmu) · [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FHodgeTate%2FHodgeTatePairs.lean&view=source&end=82#L73)
 
 ### L85 HodgeTatePair.toSqZero
 
@@ -62,11 +62,11 @@ genericCoeff 上 $k$ 的作用给出自然自态射。预合成到配对范畴�
 
 ### L106 HodgeTatePair.contractionCocycle
 
-在态射 $f$ 上取沿 $f$ 的模分量的 contraction，即用其标量分量收缩、其余外积因子沿模分量映射。对可复合的 $f,g$，配对复合的标量分量分成两项。对外代数元素按标量、和及左乘向量归纳，得到复合外代数映射等于两步复合，且复合收缩等于先收缩后映外代数与先映外代数后收缩之和。归纳中生成元情形分别代入复合的两个分量与收缩公式。这正是 cocycle_comp。 [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FHodgeTate%2FHodgeTatePairs.lean&view=source&end=111#L106)
+对态射 $f$，记 $A_f$ 为模分量诱导的外代数映射，$D_f$ 为用标量分量定义的收缩。若 $v$ 是一次生成元，则 $A_f(vx)=\phi_1(v)A_f(x)$，$D_f(vx)=\phi_0(v)A_f(x)-\phi_1(v)D_f(x)$。对可复合的 $f,g$，证明 $A_{gf}=A_gA_f$ 和 $D_{gf}=A_gD_f+D_gA_f$。对标量，外代数映射给出底环映射的复合而收缩为零。对和用可加性。对 $vx$，把两条公式代入，并用上一节的态射复合公式合并标量分量与模分量。由左乘归纳得到两个恒等式，第二个就是收缩的余循环律。 [配对态射的复合公式](/proof/notes?file=src%2FLib%2FPadicComparison%2FHodgeTate%2FHodgeTatePairs.lean#l50-hodgetatepairinstcategory) · [左乘一次生成元的收缩公式](/proof/notes?file=src%2FLib%2FCohomology%2FDuality%2FContraction.lean#l521-contraction_iota_mul) · [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FHodgeTate%2FHodgeTatePairs.lean&view=source&end=111#L106)
 
 ### L115 HodgeTatePair.contractionPow
 
-零次取外代数到其零次标量部分的投影所给的态射类。投影的自然性由 algebraMapInv_exteriorMap，因为模映射保持外代数次数。第 $h+1$ 次定义为一次收缩余循环的类与第 $h$ 次的 Yoneda 复合。 [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FHodgeTate%2FHodgeTatePairs.lean&view=source&end=118#L115)
+零次取外代数到零次标量部分的投影所给的态射类。模映射保持外代数次数，故投影自然。第 $h+1$ 次是一次收缩余循环的类与第 $h$ 次的 Yoneda 复合，即先收缩一次再施用已有类。 [零次投影与外代数映射相容](/proof/notes?file=src%2FLib%2FCohomology%2FDuality%2FContraction.lean#l507-algebramapinv_exteriormap) · [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FHodgeTate%2FHodgeTatePairs.lean&view=source&end=118#L115)
 
 ### L121 HodgeTatePair.wedgePairing
 
@@ -78,4 +78,4 @@ genericCoeff 上 $k$ 的作用给出自然自态射。预合成到配对范畴�
 
 ### L133 HodgeTatePair.scaleModule_comp_contractionPow
 
-对 $h$ 归纳。零次仅取零次部分，缩放模不改变零次投影（algebraMapInv_exteriorMap）。对任意配对态射，其外代数模分量的映射与缩放交换，因为半线性环映射保持 $t$。收缩将一次向量送进标量，故缩放越过收缩时多出一个 $t$。这两条公式对标量、和及左乘生成向量同时归纳得到。由余循环自然性将它们提升到类。展开第 $h+1$ 次，用 act_comp_contractionPow 移出一个 $t$，其余缩放由归纳假设给 $t^h$，合为 $t^{h+1}$。 [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FHodgeTate%2FHodgeTatePairs.lean&view=source&end=145#L133)
+对 $h$ 归纳。零次投影仅取外代数的零次部分，缩放模对它无影响。记 $s_t$ 为各外代数上由模乘 $t$ 诱导的映射。它在齐次次数 $r$ 上乘 $t^r$。态射的外代数映射 $A_f$ 保持次数并相对于保 $t$ 的环映射半线性，故 $A_fs_t=s_tA_f$。收缩 $D_f$ 将正次数降低一次且杀掉标量，所以在正次数上 $D_fs_t=t\,s_tD_f$，两边在零次都为零。由余循环类的自然性，这些交换关系也成立于类。展开第 $h+1$ 次，把缩放移过第一次收缩并由标量作用引理提出一个 $t$，余下的缩放由归纳假设给出 $t^h$。总因子是 $t^{h+1}$。 [收缩的定义](/proof/notes?file=src%2FLib%2FCohomology%2FDuality%2FContraction.lean#l512-contraction) · [收缩幂上的标量作用](/proof/notes?file=src%2FLib%2FPadicComparison%2FHodgeTate%2FHodgeTatePairs.lean#l124-hodgetatepairact_comp_contractionpow) · [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FHodgeTate%2FHodgeTatePairs.lean&view=source&end=145#L133)

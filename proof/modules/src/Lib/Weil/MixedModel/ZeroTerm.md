@@ -351,7 +351,7 @@ $$
 
 ### L479 Space.Splitting.IsAdapted.omega_projOn_of_isMixedLaw
 
-记 $P^S$ 为 $S\cup\bar S$ 上的有限真空投影，$x'$ 为 $x$ 在这些位置以外的分量。对 $P^S f$，其在这些位置的整 Heisenberg 平移保持不变。若 $x$ 在其中某处不整，由标准格对字符配对的自对偶性，可取支撑于这些位置的整 $b$，使 $\psi_0(b^*x)\ne1$。用参数 $(0,0,b)$ 作有限适配平移。投影后的原数据保持不变，但混合系数按上一条乘以该非平凡字符，所以它必为零。
+记 $P^S$ 为 $S\cup\bar S$ 上的有限真空投影，$x'$ 为 $x$ 在这些位置以外的分量。$P^S f$ 在这些位置的整 Heisenberg 平移下不变。若 $x$ 在其中某处不整，由标准格对字符配对的自对偶性，可取支撑于这些位置的整 $b$，使 $\psi_0(b^*x)\ne1$。作仅含 $b$ 坐标的有限适配平移，投影后的原数据保持不变，但混合系数按上一条乘以该非平凡字符，所以它必为零。
 
 若 $x$ 在 $S\cup\bar S$ 上整，取 $a$ 为这一部分的负值，用整适配平移将混合参数变为 $x'$。将任意支撑于这些位置的整余空间位移 $w$ 与之组合，再用混合模型作用律，可见从 $x$ 得到的是 $x'$ 处系数的余空间真空投影。合并两种情形，
 
@@ -440,7 +440,7 @@ $Z$ 由带有坐标等式的存在性引理选出。应用该等式，在余空�
 
 ### L583 Space.Splitting.exists_tsum_mixedTerm_le
 
-取尺度为 $1$ 的适配真空 $u=\omega(g)v$。其真空矩阵系数在零处非零，来自 Weil 作用的真空归一化。适配真空公式给出 $u[x]$ 是 $|e(x)|^2$ 乘一个固定余空间向量，因此 $x\mapsto u[x]$ 可积。对任意位移 $z$，混合模型作用律说明 $\|Z\varrho(z+lx)u\|=\|u[l^\flat z+x]\|$，因为额外字符与余空间平移不改变范数。
+取尺度为 $1$ 的适配真空 $u=\omega(g)v$。由 Weil 作用的真空归一化，$u(0)\ne0$。适配真空公式给出 $u[x]$ 是 $|e(x)|^2$ 乘一个固定余空间向量。阿代尔真空函数平方可积，故 $x\mapsto u[x]$ 可积。对任意位移 $z$，混合模型作用律说明 $\|Z\varrho(z+lx)u\|=\|u[l^\flat z+x]\|$，因为额外字符与余空间平移不改变范数。 [引用引理 · Weil 作用后的真空在原点非零](/proof/notes?file=src%2FLib%2FWeil%2FConstruction%2FWeilOperators.lean#l81-heisenbergisvacuumconj_delta_mul_weilrep_vacelem)
 
 这正满足 Wiener 型求和界的条件，取其中的有界算子为 $Z$、方向映射为 $x\mapsto lx$。得到紧集 $B$ 与常数 $M$，使任意加法映射 $\phi$ 下
 

@@ -2,9 +2,9 @@
 
 ### L30 exists_factor_through_isogeny
 
-由 exists_finite_kernel_ring，$\ker f$ 有仿射坐标环 $S$，对 $k$ 模有限。要证 $g$ 在该核上为零，用零截面的闭嵌入把此条件化为某个理想在 $S$ 中的像为零。对 $S$ 的每个素点局部化。局部化是 Noether 局部 $k$ 代数，因 $S$ 在 Artin 环上有限，该局部化仍对 $k$ 有限。于是 h 适用，说明该理想在每个局部化中像为零。由 eq_zero_of_localization 得 $g|_{\ker f}=0$。
+设 $k$ 为 Artin 环，$f$ 为同源映射，$g$ 为到阿贝尔概形的群同态，并假设在每个有限 Noether 局部 $k$ 代数的取值点上，$g$ 杀掉 $f$ 的核。核的有限坐标环引理给出 $\ker f=\operatorname{Spec}S$，其中 $S$ 在 $k$ 上模有限。由零截面的闭浸入条件，$g$ 在核上为零等价于零截面的定义理想在 $S$ 中的像为零。$S$ 是 Artin 环，其各素点处的局部化是局部直积分量，仍在 $k$ 上模有限，并且 Noether。将假设用于这些局部化的取值点，便知该理想在各局部化中的像为零。局部化检测零元，故 $g|_{\ker f}=0$。 [同源核的有限坐标环](/proof/notes?file=src%2FLib%2FShimura%2FAbelianScheme%2FKernelRing.lean#l155-exists_finite_kernel_ring)
  
-现在以 $f(x)=y$ 为提升关系。两个提升之差在核中，故有同样的 $g$ 像。又 $f$ 有限、平坦、满射，给出 fpqc 覆盖。用 exists_hom_of_rel 沿该覆盖下降 $g$，加法相容性由提升关系在取差下封闭保证。取 $y=f(x)$ 即得 $f\gg j=g$。 [Lean 源码](/?file=src%2FLib%2FShimura%2FAbelianScheme%2FThetaFamily.lean&view=source&end=42#L30)
+以 $f(x)=y$ 作为提升关系。两个提升之差在核中，故它们的 $g$ 像相同。$f$ 有限、平坦、满射，因此提供 fpqc 局部提升。用 exists_hom_of_rel 沿此覆盖下降 $g$。提升关系与群运算相容，所以下降的态射 $j$ 也是群同态。对 $y=f(x)$ 得 $f\gg j=g$。 [由局部提升关系下降态射](/proof/notes?file=src%2FLib%2FGeneral%2FGeometry%2FConstantFunctions.lean#l36-exists_hom_of_rel) · [Lean 源码](/?file=src%2FLib%2FShimura%2FAbelianScheme%2FThetaFamily.lean&view=source&end=42#L30)
 
 ### L49 finite_flat_of_quasiFinite
 
@@ -12,7 +12,7 @@
  
 **该处平坦。** 将 $f$ 沿 $u$ 拉回为 $\operatorname{Spec}P\to\operatorname{Spec}D$。$P$ 是有限且有限呈示的 $D$ 模，来自有限态射和局部有限呈示性。另一方面，$P$ 对 $R$ 平坦，因为到 $A$ 的投影是平坦 $u$ 的基变换，而 $A/R$ 光滑。由 $R$ 平坦性，$\mathfrak m_R\otimes_R P\to P$ 单射。由 $\mathfrak m_R D=\mathfrak m_D$ 及张量右正合性，该映射分解为到 $\mathfrak m_D\otimes_D P$ 的满射，接自然乘法映射。故后一映射单射；由 free_of_maximalIdeal_rTensor_injective，$P$ 为自由 $D$ 模，因而平坦。
  
-**下降。** 用覆盖 $A\times_S\operatorname{Spec}D\to B$，其公式为 $(a,d)\mapsto f(a)+u(d)$。借助群的平移自同构和基变换，$u$ 的平坦性与 $A/S$ 的平坦性保证覆盖平坦，$f$ 的满射性与 $D/R$ 的忠实平坦性保证覆盖满射。将 $f$ 沿该覆盖拉回时，把原像 $x$ 改写为 $a+(x-a)$，于是 $f(x-a)=u(d)$，故该拉回是前述平坦态射与 $A$ 的基变换。由 descendsAlong_flat 得 $f$ 平坦。连同已证有限和已知满射，得到 IsIsogeny。 [Lean 源码](/?file=src%2FLib%2FShimura%2FAbelianScheme%2FThetaFamily.lean&view=source&end=90#L49)
+**下降。** 取 $q:A\times_S\operatorname{Spec}D\to B$，其中 $S=\operatorname{Spec}R$，$q(a,d)=f(a)+u(d)$。为证平坦，将它写成 $u$ 沿 $A$ 的基变换、在 $A\times_S B$ 上按 $f(a)$ 平移第二坐标的自同构，以及到 $B$ 的投影的复合。投影由 $A\to S$ 的平坦性为平坦。为证满射，先沿 $\operatorname{Spec}D$ 基变换 $f$，再在 $B\times_S\operatorname{Spec}D$ 上按 $u(d)$ 平移第一坐标，最后沿忠实平坦的投影到 $B$，三步均满射。把 $f$ 沿 $q$ 拉回，条件 $f(x)=f(a)+u(d)$ 等价于 $f(x-a)=u(d)$。因此拉回是已证平坦的 $\operatorname{Spec}P\to\operatorname{Spec}D$ 沿 $A$ 的基变换。由忠实平坦下降，$f$ 平坦。连同有限性和满射性，得 $f$ 为同源映射。 [Lean 源码](/?file=src%2FLib%2FShimura%2FAbelianScheme%2FThetaFamily.lean&view=source&end=90#L49)
 
 ### L100 Uniformisation.linear_ext
 
@@ -20,11 +20,11 @@
 
 ### L107 relIndex_comap_lattice
 
-取 $L$ 的整数基并用 $F^{-1}$ 拉成 $F^{-1}L$ 的整数基，合法性来自 $F$ 单射及有限维。相对指数的行列式公式给出对应整数坐标矩阵之行列式的绝对值；此矩阵也是 $F$ 在 $L$ 所生成实空间的实基下的表示。限制标量的行列式是复行列式的域范数，即 $\det F\,\overline{\det F}$，为非负实数，所以绝对值不变。逐基向量比较坐标即可检验两个表示矩阵相同。 [Lean 源码](/?file=src%2FLib%2FShimura%2FAbelianScheme%2FThetaFamily.lean&view=source&end=114#L107)
+设 $F$ 为有限维复空间的单射线性自映射，且 $F(L)\subseteq L$。由有限维性，$F$ 可逆。把 $L$ 的整数基沿 $F^{-1}$ 传到 $F^{-1}L$。在这两套基下，$L\hookrightarrow F^{-1}L$ 的整数坐标矩阵由 $F$ 作用于原格基的坐标给出。因此相对指数等于该行列式的绝对值，而同一矩阵也是 $F$ 限制标量到实数后的矩阵，因为全秩格基给出实基。实行列式为复行列式的域范数 $\det F\,\overline{\det F}$，它非负，故这也是所求指数。 [Lean 源码](/?file=src%2FLib%2FShimura%2FAbelianScheme%2FThetaFamily.lean&view=source&end=114#L107)
 
 ### L119 Uniformisation.card_torsion
 
-均匀化满射且核为 $L$，乘 $m$ 的核在 $V/L$ 中对应 $m^{-1}L/L$，故其基数等于相对指数。对可逆的复标量算子 $m\operatorname{id}$ 用 relIndex_comap_lattice，其行列式为 $m^{\dim_\mathbb C V}$，乘共轭后得到 $m^{2\dim_\mathbb C V}$。 [Lean 源码](/?file=src%2FLib%2FShimura%2FAbelianScheme%2FThetaFamily.lean&view=source&end=124#L119)
+设 $m\ne0$。均匀化满射且核为 $L$，所以乘 $m$ 的核对应 $V/L$ 中的 $m^{-1}L/L$，其基数等于相对指数。对复标量算子 $m\operatorname{id}$ 用 relIndex_comap_lattice。其复行列式为 $m^{\dim_\mathbb C V}$，乘上共轭，得到 $m^{2\dim_\mathbb C V}$。 [Lean 源码](/?file=src%2FLib%2FShimura%2FAbelianScheme%2FThetaFamily.lean&view=source&end=124#L119)
 
 ### L135 ThetaFamily
 
@@ -112,7 +112,7 @@ schemeMap 来自拉回中的唯一提升。应用拉回泛性质的第一投影�
 
 ### L255 ThetaObject.FullStructure
 
-指定从全部有限阿代尔扭群到对象截面的 $\mathcal O_E$ 线性单射，并要求它扩张给定水平点。对每个 $R\to\mathbb C$，还要求存在整有限阿代尔单位 $\varepsilon$，使任意两个 $m$ 扭点在 $N^m$ 上的任意平移提升，对所有坐标截面的两种复合只差所指定的标量 $c$。$c$ 在复数中的值是 $\psi_f(\varepsilon m\,\xi(x,z))$，由所列阿代尔配对公式规定。 [Lean 源码](/?file=src%2FLib%2FShimura%2FAbelianScheme%2FThetaFamily.lean&view=source&end=263#L255)
+完整结构给出从全部有限阿代尔扭群到对象截面的 $\mathcal O_E$ 线性单射，并扩张给定水平点。对每个环同态 $\iota:R\to\mathbb C$，要求有一个单位 $\varepsilon\in\widehat{\mathbb Z}^{\times}$，用于该同态下的所有配对。若 $m$ 杀掉有限阿代尔向量 $x,z$ 的扭类，则存在标量 $c$，使它们在 $N^m$ 上的任意两次平移提升，在所有坐标截面上的正反复合相差因子 $c$。$\iota(c)=\psi_f(\varepsilon m\,\xi(x,z))$，这里将 $\varepsilon$ 嵌入 $E$ 的有限阿代尔，$\xi$ 为给定配对。 [Lean 源码](/?file=src%2FLib%2FShimura%2FAbelianScheme%2FThetaFamily.lean&view=source&end=263#L255)
 
 ### L265 ThetaObject.IsPullbackAlong.baseHom_eq_comp
 
@@ -120,16 +120,16 @@ schemeMap 来自拉回中的唯一提升。应用拉回泛性质的第一投影�
 
 ### L274 ThetaObject.exists_tangent_log
 
-用 $X$ 的签名字段取 Lie 图和向量 $Y,\xi$ 以及 $Y_k$ 可逆的指标 $k$。在任意测试环上先用 pointEquiv 把点送到族中，对其乘 $\bar\beta-b$，再取 Lie 图切坐标的第 $k$ 分量作为 $\omega$。方零扩张下，点的无穷小性在该等价及标量作用下保持。由 $\rho(\beta-b)=0$ 和签名公式，乘 $\bar\beta-b$ 在切坐标上为外积 $Y\xi^{\mathsf T}$，所以切向量落在 $Y$ 张成的线内。该线上的标量 $c$ 按 $\rho(c)$ 作用，故所取分量满足要求的半线性式。若该分量为零，$Y_k$ 可逆迫使整向量为零；由 étale 图的唯一性，相应无穷小点为零，再由 pointEquiv 单射得 $(\bar\beta-b)x=0$。
+设局部底环中的结构映射 $\rho$ 满足 $\rho(\beta-b)=0$。从族 $X$ 的签名条件取 Lie 图、向量 $Y,\xi$ 和使 $Y_k$ 可逆的指标 $k$。在测试环上，用 pointEquiv 把点 $x$ 送到族，施加 $\bar\beta-b$ 后，取 Lie 图的第 $k$ 个切坐标定义 $\omega(x)$。若 $x$ 在方零商中化为零，则该性质在点等价和标量作用下保持。由签名公式，乘 $\bar\beta-b$ 的切坐标作用为外积 $Y\xi^{\mathsf T}$，其输出落在线 $Y$ 上。该线上 $c$ 的作用为测试环中的 $\rho(c)$，故 $\omega$ 满足半线性式。若 $\omega(x)=0$，$Y_k$ 的可逆性使投影后向量的全部切坐标为零。由 étale 图的唯一性，投影后的无穷小点为零，再用 pointEquiv 的单射性，得到 $(\bar\beta-b)x=0$。
  
-同一 Lie 图的加法公式给出 $\omega$ 对无穷小点可加。在方零商中相应点化为零截面，故切坐标差的像为零，即 $\omega$ 属于核。最后用 tangentCoords_comp，切坐标差沿相容的测试环映射逐项取像，得到 $\omega$ 的基变换公式。 [Lean 源码](/?file=src%2FLib%2FShimura%2FAbelianScheme%2FThetaFamily.lean&view=source&end=290#L274)
+同一 Lie 图的加法公式使 $\omega$ 对无穷小点可加。点在方零商中化为零截面，所以切坐标差的像为零，$\omega$ 的值落在方零理想中。最后用 tangentCoords_comp，切坐标差沿相容的测试环映射逐项取像，得到基变换公式。 [切坐标与测试环映射相容](/proof/notes?file=src%2FLib%2FShimura%2FAbelianScheme%2FTangentCoords.lean#l134-isetalecharttangentcoords_comp) · [Lean 源码](/?file=src%2FLib%2FShimura%2FAbelianScheme%2FThetaFamily.lean&view=source&end=290#L274)
 
 ### L292 ThetaObject.FullStructure.exists_isTranslationLift
 
-由平移提升存在性判据，只需线丛幂 $N^m$ 的相关 Picard 配对为零。用平行四边形律的 nsmul_class_pairing，把对幂的配对改成对原线丛在乘 $m$ 后的配对。因 $m l=0$ 且 torsionPoint 线性，这一参数化为零截面，配对为零，遂得平移提升。 [Lean 源码](/?file=src%2FLib%2FShimura%2FAbelianScheme%2FThetaFamily.lean&view=source&end=295#L292)
+由平移提升的存在准则，只需线丛幂 $N^m$ 的相关 Picard 配对为零。平行四边形律的 nsmul_class_pairing 把对线丛幂的配对改成对原线丛在乘 $m$ 后的配对。因 $m l=0$ 且 torsionPoint 线性，乘 $m$ 后的截面为零截面，其配对为零。于是存在平移提升。 [平移提升的存在判据](/proof/notes?file=src%2FLib%2FShimura%2FThetaGroup%2FThetaStructure.lean#l22-exists_istranslationlift_iff) · [Lean 源码](/?file=src%2FLib%2FShimura%2FAbelianScheme%2FThetaFamily.lean&view=source&end=295#L292)
 
 ### L300 ThetaObject.FullStructure.exists_pullback
 
-定义新扭点映射为原映射接拉回截面。若一个扭点的拉回截面为零，取杀死该扭点的非零自然数 $m$。其在 $\mathbb C$ 的像为单位，因 $\phi$ 是局部同态，在 $R$ 也是单位。用 section_eq_zero_of_torsion，原截面已经为零，再用原扭点映射单射得到该扭点为零。水平相容由 levelPoints_eq_pullSection。
+设 $R$ 为局部环，$\phi:R\to\mathbb C$ 为局部同态。新扭点映射由原扭点映射再拉回截面得到。若某个扭点拉回后为零，取杀死该扭点的非零自然数 $m$。它在 $\mathbb C$ 中为单位，由局部性知它在 $R$ 中也为单位。使用单位阶扭截面的零检测引理，原截面为零，由原扭点映射单射知扭点为零。水平相容由 levelPoints_eq_pullSection。 [单位阶扭截面的零检测](/proof/notes?file=src%2FLib%2FShimura%2FUniformisation%2FUniformisationExists.lean#l50-section_eq_zero_of_torsion)
  
 对任意 $\iota$，用原 Weil 配对条件作用于 $\iota\phi$，保留其 $\varepsilon$ 并把比较标量沿 $\phi$ 映过去。用 exists_isTranslationLift 选原环上两个平移提升；群平移与基变换相容，线丛幂及坐标截面也相容，所以经截面拉回满足相应复合交换式。新环上任取的两个提升，与拉回分别复合，仍是同一态射的截面提升。由 IsSectionLift.exists_eq_smul 和全局函数在纤维上恒定，这两套提升在拉回的截面上分别相差一个标量。将这两个标量从两种复合中提出，线性和交换律使等式保留。由坐标截面拉回公式，得到任意新提升的所需交换式。因此给出的拉回扭点映射确实定义 FullStructure。 [Lean 源码](/?file=src%2FLib%2FShimura%2FAbelianScheme%2FThetaFamily.lean&view=source&end=314#L300)

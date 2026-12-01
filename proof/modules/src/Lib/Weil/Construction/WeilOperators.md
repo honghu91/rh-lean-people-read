@@ -115,4 +115,4 @@ $$
 
 ### L84 Heisenberg.IsVacuum.continuous_weilRep
 
-固定 $v$ 时，$I_g(v,e)$ 的被积向量随 $g$ 连续，范数始终至多 $|v(y)|\|e\|$。控制收敛给出对 $g$ 的连续性。固定 $g$ 时，积分算子关于 $v$ 的 Lipschitz 常数至多 $\|e\|$，对所有 $g$ 一致。由三角不等式得到 $(g,v)$ 联合连续。再乘连续的群乘子 $\Delta(g)$，得到 Weil 表示作用的联合连续性。 [Lean 源码 · 用控制收敛及统一算子界得到联合连续性](/?file=src%2FLib%2FWeil%2FConstruction%2FWeilOperators.lean&view=source&end=87#L84)
+群拓扑假设为第一可数。固定 $v$ 时，$I_g(v,e)$ 的被积向量随 $g$ 连续，范数由可积函数 $|v(y)|\|e\|$ 控制。控制收敛给出对 $g$ 的连续性。固定 $g$ 时，它关于 $v$ 的 Lipschitz 常数至多 $\|e\|$，且对所有 $g$ 一致。由三角不等式得 $(g,v)$ 联合连续。再乘连续乘子 $\Delta(g)$，得到 Weil 表示的联合连续性。 [Lean 源码 · 用控制收敛及统一算子界得到联合连续性](/?file=src%2FLib%2FWeil%2FConstruction%2FWeilOperators.lean&view=source&end=87#L84)

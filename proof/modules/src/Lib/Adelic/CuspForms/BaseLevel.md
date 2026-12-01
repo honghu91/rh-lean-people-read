@@ -59,7 +59,7 @@
 把同型空间定义中的存在见证换成 L60 选定的 $t_X$，即得
 $$
 f\in X\quad\Longleftrightarrow\quad
-f\in W_w(t_X(w))\text{ 对几乎所有 }w\text{ 成立。}
+f\in W_w(t_X(w))\quad\text{ 对几乎所有 }w.
 $$
 
 [Lean 源码](/?file=src%2FLib%2FAdelic%2FCuspForms%2FBaseLevel.lean&view=source&end=85#L84)
@@ -74,7 +74,7 @@ $f\ne0$ 意味其底层函数非零，因为形式子空间的嵌入是单射。
 
 ### L100 exists_isotypic_of_isSphericalOff
 
-假设给出了 $f\ne0$，并在每个 $w,\bar w$ 均不在 $S$ 的分裂处给出球形性和 Hecke 多项式。对这样的 $w$，按多项式判据选出一个特征值序列 $t(w)$，其他处任意补齐。令 $X$ 为几乎处处满足 $W_w(t(w))$ 条件的形式集合。零形式满足条件。若两形式分别在各自的例外集外满足条件，则任意复线性组合在两个例外集的并之外仍满足条件，因为每个 $W_w(t(w))$ 都是子空间。这给出复子空间 $X$，系统 $t$ 使其成为同型空间。$f$ 在 $S$ 与其共轭的并之外都满足所需条件，故 $f\in X$。 [用局部特征值刻画已有 Hecke 多项式](/proof/notes?file=src%2FLib%2FGaloisRep%2FLocalGlobal%2FLocalTranslates.lean#l31-hasheckepolyat_iff) [Lean 源码](/?file=src%2FLib%2FAdelic%2FCuspForms%2FBaseLevel.lean&view=source&end=105#L100)
+设 $f\ne0$，且在 $w$ 与 $\bar w$ 均避开有限集合 $S$ 的每个分裂处，已知其球形性和 Hecke 多项式。按多项式判据在这些 $w$ 选取特征值序列 $t(w)$，在其余处任意补齐。令 $X$ 为几乎处处属于 $W_w(t(w))$ 的形式集合。零形式满足条件。两形式的任意复线性组合在两个例外集的并之外仍满足条件，因为每个 $W_w(t(w))$ 都是子空间。于是 $X$ 是复子空间，由系统 $t$ 成为同型空间。$f$ 在 $S$ 及其共轭之外满足条件，故 $f\in X$。 [用局部特征值刻画已有 Hecke 多项式](/proof/notes?file=src%2FLib%2FGaloisRep%2FLocalGlobal%2FLocalTranslates.lean#l31-hasheckepolyat_iff) · [Lean 源码](/?file=src%2FLib%2FAdelic%2FCuspForms%2FBaseLevel.lean&view=source&end=105#L100)
 
 ### L107 Isotypic.iSupIndep_val
 

@@ -2,7 +2,7 @@
 
 ### L13 apply_eq_self_of_mem_inertiaGroup
 
-惯性元素是剩余域上的指数 $1$ Frobenius。由 `apply_eq_pow_of_isFrob`，它在阶整除 $f$ 且 $p\nmid f$ 的单位根上作用为 $\zeta\mapsto\zeta^1=\zeta$。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FNumberTheory%2FValuation.lean&view=source&end=14#L13)
+在 $p$ 处，惯性元素保持整数环并在剩余域上作用为恒等，即指数 $1$ 的 Frobenius。由单位根上的 Frobenius 公式，若单位根的阶整除 $f$ 且 $p\nmid f$，则其像为 $\zeta\mapsto\zeta^1=\zeta$。 [Frobenius 在单位根上的作用](/proof/notes?file=src%2FLib%2FClassField%2FPlaces%2FFrobeniusOnRoots.lean#l17-apply_eq_pow_of_isfrob) · [Lean 源码](/?file=src%2FLib%2FGeneral%2FNumberTheory%2FValuation.lean&view=source&end=14#L13)
 
 ### L16 类型类实例 L16
 
@@ -14,7 +14,7 @@
 
 ### L22 ellVal_le_add_iff
 
-若 $y=0$，两边都成立。若 $y\ne0$ 而 $x=0$，左边是无穷大与有限值的比较，右边是正数与零的比较，两边都不成立。现在设二者非零。由 $\lVert y\rVert\le1$，$v(y)=-\log_\ell\lVert y\rVert\ge0$。写 $b=c-\log_\ell\lVert y\rVert\ge0$。左边等价于 $\max(0,-\log_\ell\lVert x\rVert)\le b$，也即 $-\log_\ell\lVert x\rVert\le b$。因 $\ell>1$，指数化后等价于 $\ell^{-b}\le\lVert x\rVert$。再用 $\ell^{-b}=\ell^{-c}\lVert y\rVert$ 即得结论。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FNumberTheory%2FValuation.lean&view=source&end=24#L22)
+记 $v$ 为截断的 $\ell$ 进赋值，$c\ge0$，且 $\lVert y\rVert\le1$。若 $y=0$，所求两边都成立。若 $y\ne0$ 而 $x=0$，左边比较无穷大与有限值，右边比较正数与零，两边都不成立。若二者均非零，则 $v(y)=-\log_\ell\lVert y\rVert\ge0$。设 $b=c-\log_\ell\lVert y\rVert\ge0$。左边等价于 $\max(0,-\log_\ell\lVert x\rVert)\le b$，也即 $-\log_\ell\lVert x\rVert\le b$。因 $\ell>1$，指数化后等价于 $\ell^{-b}\le\lVert x\rVert$。代入 $\ell^{-b}=\ell^{-c}\lVert y\rVert$ 即得结论。 [截断赋值的定义](/proof/notes?file=src%2FLib%2FClassField%2FPlaces%2FSelmerDefs.lean#l26-ellval) · [Lean 源码](/?file=src%2FLib%2FGeneral%2FNumberTheory%2FValuation.lean&view=source&end=24#L22)
 
 ### L26 ellVal_le_iff
 
@@ -66,7 +66,7 @@ $\ell$ 的范数为 $\ell^{-1}$，故 $-\log_\ell\lVert\ell\rVert=1$。取到扩
 
 ### L67 CoeffRing.eventually_primitiveRoot
 
-由 `HasEnoughRootsOfUnity.prim`，在代数闭包中选一个本原 $k$ 次单位根 $\zeta$。有限阶给 $\lVert\zeta\rVert=1$。由 `eventually_mem`，足够大的系数环都含 $\zeta$。把它取为该环中的元素，嵌入单射使等式 $\zeta^k=1$ 及满足 $\zeta^j=1$ 的指数条件都可拉回，故它仍是本原 $k$ 次根。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FNumberTheory%2FValuation.lean&view=source&end=69#L67)
+设 $k>0$。由 `HasEnoughRootsOfUnity.prim`，在代数闭包中选本原 $k$ 次单位根 $\zeta$。它有有限阶，故 $\lVert\zeta\rVert=1$。足够大的系数环都含 $\zeta$。将其视为系数环内元素，嵌入的单射性传递 $\zeta^k=1$ 以及满足 $\zeta^j=1$ 的指数条件，故其仍为本原 $k$ 次单位根。 [整元素最终属于系数环](/proof/notes?file=src%2FLib%2FGeneral%2FNumberTheory%2FStableLattice.lean#l72-coeffringeventually_mem) · [Lean 源码](/?file=src%2FLib%2FGeneral%2FNumberTheory%2FValuation.lean&view=source&end=69#L67)
 
 ### L71 CoeffRing.类型类实例 L71
 

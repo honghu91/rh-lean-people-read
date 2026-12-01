@@ -87,7 +87,7 @@ $$
 
 ### L107 Space.vacElem
 
-真空向量是阿代尔 Gaussian 与有限带相位格指标的乘积，以再生空间元素读入。 [Lean 源码 · 取模型中的真空向量](/?file=src%2FLib%2FWeil%2FConstruction%2FPairDefs.lean&view=source&end=107#L106)
+真空向量是无穷位的 Gaussian 与有限位带相位的整格指标的乘积，作为再生空间元素。 [Lean 源码 · 取模型中的真空向量](/?file=src%2FLib%2FWeil%2FConstruction%2FPairDefs.lean&view=source&end=107#L106)
 
 ### L111 Space.rawTheta
 
@@ -200,7 +200,7 @@ $$
 
 ### L195 Space.dataInner_omega
 
-一般 Weil 内积公式中，同时施加 $\omega(g)$ 会乘上余循环在 $(g^{-1},g)$ 处的值。阿代尔余循环为 $1$，因此 $\langle\omega(g)f,\omega(g)f'\rangle=\langle f,f'\rangle$。 [数学证明 · Weil 算子的内积公式](/proof/notes?file=src%2FLib%2FWeil%2FConstruction%2FWeilOperators.lean#l70-heisenbergisvacuummodelinner_weilrep) · [Lean 源码 · 数据内积的 Weil 不变性](/?file=src%2FLib%2FWeil%2FConstruction%2FPairDefs.lean&view=source&end=195#L193)
+阿代尔 Weil 作用的余循环恒为 $1$。由 Weil 表示的内积不变性，$\langle\omega(g)f,\omega(g)f'\rangle=\langle f,f'\rangle$。 [Weil 表示保持内积](/proof/notes?file=src%2FLib%2FWeil%2FConstruction%2FWeilOperators.lean#l70-heisenbergisvacuummodelinner_weilrep) · [Lean 源码 · 数据内积的 Weil 不变性](/?file=src%2FLib%2FWeil%2FConstruction%2FPairDefs.lean&view=source&end=195#L193)
 
 ### L197 Space.eq_zero_of_dataInner_self
 
@@ -239,7 +239,7 @@ $$
 
 ### L227 Space.ext_of_vacElem
 
-若 $T,T'$ 在每个 $\omega(g)\varrho(y)e$ 上相等，则 $T\circ\omega(g)$ 与 $T'\circ\omega(g)$ 在每个真空位移上相等。真空位移决定连续线性算子，故这两个复合相等。再右复合逆算子 $\omega(g^{-1})$，得 $T=T'$。 [数学证明 · 真空位移决定算子](/proof/notes?file=src%2FLib%2FWeil%2FConstruction%2FModel.lean#l208-heisenbergisvacuumhom_ext) · [Lean 源码 · 以 Weil 逆元还原算子外延性](/?file=src%2FLib%2FWeil%2FConstruction%2FPairDefs.lean&view=source&end=229#L227)
+固定一个群元 $g$。若 $T,T'$ 在每个 $\omega(g)\varrho(y)e$ 上相等，则 $T\circ\omega(g)$ 与 $T'\circ\omega(g)$ 在每个真空位移上相等。真空位移决定连续线性算子，所以两个复合相等。再右复合逆算子 $\omega(g^{-1})$，得 $T=T'$。 [数学证明 · 真空位移决定算子](/proof/notes?file=src%2FLib%2FWeil%2FConstruction%2FModel.lean#l208-heisenbergisvacuumhom_ext) · [Lean 源码 · 以 Weil 逆元还原算子外延性](/?file=src%2FLib%2FWeil%2FConstruction%2FPairDefs.lean&view=source&end=229#L227)
 
 ### L238 homSigns
 

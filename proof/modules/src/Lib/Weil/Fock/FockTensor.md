@@ -4,7 +4,7 @@
 
 ### L19 fockSpace
 
-$\mathcal F_\varepsilon$ 是 $L^1(\mu_\iota)$ 中满足真空再生条件 $c(x)=\int c(y)\beta(y,x)e(x-y)\,d\mu_\iota(y)$ 的空间，范数为 $L^1$ 范数。 [数学证明 · 一般真空再生模型](/proof/notes?file=src%2FLib%2FWeil%2FConstruction%2FModel.lean#l29-heisenbergisvacuummodelsubmodule) · [Lean 源码 · 在实 Heisenberg 数据上取模型](/?file=src%2FLib%2FWeil%2FFock%2FFockTensor.lean&view=source&end=19#L17)
+$\mathcal F_\varepsilon$ 由关于 $\mu_\iota$ 可积并逐点满足真空再生条件 $c(x)=\int c(y)\beta(y,x)e(x-y)\,d\mu_\iota(y)$ 的函数组成，范数为 $L^1$ 范数。 [数学证明 · 一般真空再生模型](/proof/notes?file=src%2FLib%2FWeil%2FConstruction%2FModel.lean#l29-heisenbergisvacuummodelsubmodule) · [Lean 源码 · 在实 Heisenberg 数据上取模型](/?file=src%2FLib%2FWeil%2FFock%2FFockTensor.lean&view=source&end=19#L17)
 
 ### L23 realWeil
 
@@ -146,7 +146,7 @@ $$
 
 ### L175 realInner_piTensor
 
-两个张量向量的内积被积函数为 $\prod_\tau \overline{v_\tau(x_\tau)}w_\tau(x_\tau)$。这些因子逐个可积，且测度为积测度，故 Fubini 将内积化为 $\prod_\tau\langle v_\tau,w_\tau\rangle_\infty$。 [Lean 源码 · 分解 Fock 张量向量的内积](/?file=src%2FLib%2FWeil%2FFock%2FFockTensor.lean&view=source&end=176#L175)
+两个张量向量的内积被积函数为 $\prod_\tau \overline{v_\tau(x_\tau)}w_\tau(x_\tau)$。模型向量有界且可积，所以每个因子可积。测度为积测度，故 Fubini 将内积化为 $\prod_\tau\langle v_\tau,w_\tau\rangle_\infty$。 [Lean 源码 · 分解 Fock 张量向量的内积](/?file=src%2FLib%2FWeil%2FFock%2FFockTensor.lean&view=source&end=176#L175)
 
 ### L180 blockMatrix
 

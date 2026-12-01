@@ -56,7 +56,7 @@ $y\mapsto x^{-1}y$ 是先逐项嵌入阿代尔，再乘以可逆矩阵。两步�
 
 ### L78 Space.signedSpace_eq_reindex
 
-设 $V$ 的标架与符号 $s$ 的标准空间标架相同，且指标双射 $e$ 把 $s$ 送到 $t$。标准标架在每个坐标的对角元只由该坐标的符号决定。因此按 $e$ 重排得到符号 $t$ 的标准标架。由 L48，标架相同的两个空间相等。 [Lean 源码 · 比较重排后的标准对角标架并用外延性](/?file=src%2FLib%2FAdelic%2FUnitary%2FSpaceBasic.lean&view=source&end=79#L78) · [符号标准空间的定义](/proof/notes?file=src%2FLib%2FAdelic%2FWitt%2FSpaceOperations.lean#l203-signedspace)
+在稳定无分歧的假设下，设 $V$ 的标架与符号 $s$ 的标准空间标架相同，且指标双射 $e$ 把 $s$ 送到 $t$。标准标架的每个对角元只由该坐标的符号决定。因此按 $e$ 重排即得符号 $t$ 的标准标架。再由 L48，标架相同的两个空间相等。 [Lean 源码 · 比较重排后的标准对角标架并用外延性](/?file=src%2FLib%2FAdelic%2FUnitary%2FSpaceBasic.lean&view=source&end=79#L78) · [符号标准空间的定义](/proof/notes?file=src%2FLib%2FAdelic%2FWitt%2FSpaceOperations.lean#l203-signedspace)
 
 ### L81 Space.mem_move_Γ
 

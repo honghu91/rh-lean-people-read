@@ -22,7 +22,7 @@
 
 ### L42 exists_comap_intQpBar_eq
 
-由 `exists_rat_place_of_prime` 取 $\mathbb Q$ 上对应于 $p$ 的有限处 $v_p$。任取环嵌入 $\iota:\Omega\to\overline{\mathbb Q}_p$。由 `valuation_comap_intQpBar_lt_one`，其拉回赋值环对 $p$ 的赋值小于 $1$，所以它与 $A$ 同在 $v_p$ 之上。由 `IsPlaceOver.exists_smul`，取 $g\in\operatorname{Gal}(\Omega/\mathbb Q)$ 把 $\iota$ 拉回的赋值环送到 $A$。由 `smul_eq_comap`，此作用等于沿 $g^{-1}$ 再拉回，故 $e=\iota\circ g^{-1}$ 所诱导的环正是 $A$。 [Lean 源码](/?file=src%2FLib%2FClassField%2FPlaces%2FDecompositionLocal.lean&view=source&end=44#L42)
+由 `exists_rat_place_of_prime` 取 $\mathbb Q$ 上对应于 $p$ 的有限处 $v_p$。任取嵌入 $\iota:\Omega\to\overline{\mathbb Q}_p$。由 `valuation_comap_intQpBar_lt_one`，其拉回赋值对 $p$ 的值小于 $1$，故该赋值环与 $A$ 都位于 $v_p$ 之上。用 `IsPlaceOver.exists_smul` 取 $g\in\operatorname{Gal}(\Omega/\mathbb Q)$ 将 $\iota$ 拉回的赋值环送到 $A$。由 `smul_eq_comap`，此作用等于沿 $g^{-1}$ 再拉回，所以 $e=\iota\circ g^{-1}$ 拉回的整数环就是 $A$。 [有理素数对应的有限位点](/proof/notes?file=src%2FLib%2FClassField%2FPlaces%2FPlaces.lean#l97-exists_rat_place_of_prime) · [上方位点的 Galois 传递性](/proof/notes?file=src%2FLib%2FClassField%2FPlaces%2FPlaces.lean#l142-isplaceoverexists_smul) · [Lean 源码](/?file=src%2FLib%2FClassField%2FPlaces%2FDecompositionLocal.lean&view=source&end=44#L42)
 
 ### L49 nonempty_isCompletionEmb_of_isPadicAt
 
@@ -30,7 +30,7 @@
 
 由 $j^{-1}(\mathcal O_{\overline{\mathbb Q}_p})=A$ 和 `exists_inducesPlace`，取开嵌入 $J:D_A\to G_p$，其像恰是固定 $j(K)$ 的自同构，并有 $J(g)(j(x))=j(gx)$。沿 $J$ 取作用；`isLocalGalois_localFieldOf` 给出该开群像的局部 Galois 结构。每个 $J(g)$ 固定 $i(K)$，因为 $j$ 与 $i$ 在 $K$ 上相容，而 $D_A$ 固定 $K$。由 $K$ 在 $K_v$ 中稠密及两个映射 $i,J(g)\circ i$ 的连续性，$J(g)$ 固定 $C$。反过来，固定 $C$ 的任一 $G_p$ 元素固定 $j(K)$，因而属于 $J$ 的像。由 `fixedFieldOf_fixingSubgroup`，这些自同构的共同固定域恰为 $C$。
 
-群作用因固定 $C$ 而与 $K_v$ 标量可交换。$i$ 拉回的赋值环等于 $\mathcal O_v$，故它是离散赋值环且有有限剩余域。连同开嵌入提供的群拓扑及赋值环稳定性、上述固定域和等变等式，得到 `IsCompletionEmb`。 [Lean 源码](/?file=src%2FLib%2FClassField%2FPlaces%2FDecompositionLocal.lean&view=source&end=61#L49)
+群作用固定 $C$，因而与 $K_v$ 的标量乘法交换。$i$ 拉回的赋值环是 $\mathcal O_v$，所以该环是离散赋值环且剩余域有限。开嵌入提供群拓扑和赋值环稳定性，再结合固定域及等变等式，得到 `IsCompletionEmb`。 [分解群的局部开嵌入](/proof/notes?file=src%2FLib%2FClassField%2FPlaces%2FPadicDecomposition.lean#l125-exists_inducesplace) · [开子群固定域的局部 Galois 结构](/proof/notes?file=src%2FLib%2FClassField%2FPlaces%2FPadicDecomposition.lean#l105-islocalgalois_localfieldof) · [Lean 源码](/?file=src%2FLib%2FClassField%2FPlaces%2FDecompositionLocal.lean&view=source&end=61#L49)
 
 ### L63 IsPadicAt.residueCard_eq
 
@@ -44,7 +44,7 @@
 
 由 `exists_prime_and_absNorm_eq_pow`，取落在 $v$ 的素理想中的有理素数 $p$。用给定的 $A$ 在 $v$ 之上，得 $A(p)<1$。由 `exists_comap_intQpBar_eq`，取诱导 $A$ 的 $j:\Omega\to\overline{\mathbb Q}_p$。引理 `isPlaceOver_placeOfEmb` 表明 $A$ 也位于 $j|_K$ 所定义的处之上，由 `IsPlaceOver.unique`，这个处就是 $v$。
 
-由 `exists_placeOfEmb_extension`，$j|_K$ 延拓为连续域同态 $i:K_v\to\overline{\mathbb Q}_p$，且诱导的赋值与 $K_v$ 原有赋值等价。比较赋值是否至多为 $1$，即得 $i$ 拉回的环为 $\mathcal O_v$。用 $i$ 给出代数结构，连同连续性、$j$ 的拉回等式及两映射在 $K$ 上相容，组成 `IsPadicAt`。应用 `nonempty_isCompletionEmb_of_isPadicAt` 即得所求。 [Lean 源码](/?file=src%2FLib%2FClassField%2FPlaces%2FDecompositionLocal.lean&view=source&end=80#L73)
+由 `exists_placeOfEmb_extension`，$j|_K$ 延拓为连续域同态 $i:K_v\to\overline{\mathbb Q}_p$，其拉回赋值与 $K_v$ 的标准赋值等价。比较赋值是否至多为 $1$，即得 $i$ 拉回的环是 $\mathcal O_v$。用 $i$ 给出代数结构，连同连续性、$j$ 的赋值环拉回等式及两映射在 $K$ 上相容，得到 `IsPadicAt`。应用 `nonempty_isCompletionEmb_of_isPadicAt` 得所求。 [处所对应的嵌入延拓到完备化](/proof/notes?file=src%2FLib%2FClassField%2FPlaces%2FUnramifiedCharacters.lean#l63-exists_placeofemb_extension) · [完备化嵌入给出分解群作用](/proof/notes?file=src%2FLib%2FClassField%2FPlaces%2FDecompositionLocal.lean#l49-nonempty_iscompletionemb_of_ispadicat) · [Lean 源码](/?file=src%2FLib%2FClassField%2FPlaces%2FDecompositionLocal.lean&view=source&end=80#L73)
 
 ### L86 cocycleKer
 
@@ -89,7 +89,7 @@ $$
 
 ### L149 IsPlaceOver.ordRat_nonneg_iff
 
-记 $\operatorname{ord}_K(x)=a/d$，其中 $d>0$。取 `exists_uniformiser` 给出的分解域一致化元 $\pi$。由 `val_pow_eq_iff_mul_ordRat` 和阶函数在 $K$ 与分解域上相同，有 $A(x)^d=A(\pi)^a$。由于 $0<A(\pi)<1$，右边至多为 $1$ 当且仅当 $a\ge0$，也就是 $\operatorname{ord}_K(x)\ge0$。因 $d>0$，左边至多为 $1$ 当且仅当 $A(x)\le1$，恰表示 $x\in A$。 [Lean 源码](/?file=src%2FLib%2FClassField%2FPlaces%2FDecompositionLocal.lean&view=source&end=152#L149)
+对 $x\in\Omega^\times$，写 $\operatorname{ord}_K(x)=a/d$，其中 $d>0$。取 `exists_uniformiser` 给出的分解域一致化元 $\pi$。由 `val_pow_eq_iff_mul_ordRat` 和两归一化阶相同，$A(x)^d=A(\pi)^a$。因 $0<A(\pi)<1$，右侧至多为 $1$ 当且仅当 $a\ge0$，即 $\operatorname{ord}_K(x)\ge0$。因 $d>0$，左侧至多为 $1$ 当且仅当 $A(x)\le1$，即 $x\in A$。 [乘法赋值的幂等式与有理阶](/proof/notes?file=src%2FLib%2FClassField%2FPlaces%2FLocalFrobenius.lean#l54-isuniformiserval_pow_eq_iff_mul_ordrat) · [Lean 源码](/?file=src%2FLib%2FClassField%2FPlaces%2FDecompositionLocal.lean&view=source&end=152#L149)
 
 ### L156 IsPlaceOver.ordRat_ofBase
 
@@ -105,7 +105,7 @@ $$
 
 ### L176 IsPlaceOver.ramification_in_tower
 
-设 $D=\operatorname{Dec}_\Gamma(A)$。由 $A$ 在 $v$ 和 $w$ 之上及 `IsPlaceOver.unique`，$v$ 是 $w$ 下方的处，故可用它们的分歧指数和剩余次数公式。令 $V=U\cap D$，视作 $D$ 的开子群。$V$ 逐点固定的元素正是 $\operatorname{Dec}_U(A)$ 逐点固定的元素，所以 $V$ 的固定域是 $L$ 上的分解域。对 $K$ 上的分解域和 $V$ 用 `IsLocalGalois.of_finite`，再由两处的 `decompGroup_spec` 和 `ordRat_fixedFieldOf_decompGroup` 认出剩余域基数及阶函数。得到自然数 $e',f'$ 满足
+设 $U$ 是 $\Gamma$ 的开子群，$L$ 是其固定域。令 $D=\operatorname{Dec}_\Gamma(A)$。因 $A$ 在 $v$ 和 $w$ 之上，由 `IsPlaceOver.unique` 知 $w$ 位于 $v$ 之上，可比较分歧指数及剩余次数。取 $V=U\cap D$，它是 $D$ 的开子群，正是 $A$ 对于 $L$ 的分解群，所以其固定域是 $L$ 上的分解域。对 $K$ 上的分解域及 $V$ 用 `IsLocalGalois.of_finite`。由两个位点的 `decompGroup_spec` 和 `ordRat_fixedFieldOf_decompGroup` 识别剩余域基数及归一化阶。得到自然数 $e',f'$ 满足
 $$
 [D:V]=e'f',\qquad q_w=q_v^{f'},\qquad \operatorname{ord}_L=e'\operatorname{ord}_K,
 $$
@@ -113,7 +113,7 @@ $$
 
 由 `absNorm_pow_inertiaDeg`，$q_w=q_v^f$，其中 $f$ 是 $w/v$ 的剩余次数。$q_v>1$，所以 $f'=f$。取 $K$ 中 $v$ 赋值为 $\exp(-1)$ 的一致化元 $\pi$。它经 $K\to\Omega$ 与 $K\to L\to\Omega$ 的像相同。由 `ordRat_ofBase`，其 $K$ 归一化阶是 $1$，所以同一个像的 $L$ 归一化阶是 $e'$。另一方面，`valuation_liesOver` 把 $w$ 对此像的赋值写成 $\exp(-e)$，其中 $e$ 是分歧指数；再次用 `ordRat_ofBase`，此阶等于 $e$。故 $e'=e$。
 
-这给出相对指数 $\operatorname{relIndex}_D(U)=[D:U\cap D]=ef$。如果 $U$ 包含惯性群，因为惯性群本就包含于 $D$，它也包含于 $V$，于是 $e=1$。如果 $U$ 包含 $D$，则 $V=D$，$ef=1$ 强制 $e=f=1$，从而 $q_w=q_v$ 且 $\operatorname{ord}_L=\operatorname{ord}_K$。 [Lean 源码](/?file=src%2FLib%2FClassField%2FPlaces%2FDecompositionLocal.lean&view=source&end=191#L176)
+相对指数为 $\operatorname{relIndex}_D(U)=[D:U\cap D]=ef$。若 $U$ 包含惯性群，则惯性群同时包含于 $D$，所以包含于 $V$，于是 $e=1$。若 $U$ 包含 $D$，则 $V=D$，由 $ef=1$ 得 $e=f=1$。此时 $q_w=q_v$ 且 $\operatorname{ord}_L=\operatorname{ord}_K$。 [局部域有限扩张的分歧指数与剩余次数](/proof/notes?file=src%2FLib%2FClassField%2FPlaces%2FLocalExtension.lean#l19-islocalgaloisof_finite) · [Lean 源码](/?file=src%2FLib%2FClassField%2FPlaces%2FDecompositionLocal.lean&view=source&end=191#L176)
 
 ### L193 IsPlaceOver.decompGroup_le
 

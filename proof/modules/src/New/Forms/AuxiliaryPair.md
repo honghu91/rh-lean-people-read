@@ -20,7 +20,7 @@ $Q$ 的指标有限，每个因子是有限域上的有限秩矩阵群，因此�
 
 ### L39 AuxPair.upsilon_eq_sum
 
-展开辅助有限数据 $\Upsilon$，它在 $M$ 上要求包含矩阵，在 $Q$ 上用包含行块的行列式角色作权。对水平指示数据施加来源端 $k_A$ 的 Weil 作用。用极大紧子群上的变换公式，在 $M$ 处的包含矩阵条件不变，在 $Q$ 处的第 $w$ 个指示条件变为包含行块恰好等于 $A_w$，对应乘子是 $\psi_w(\det A_w)$。 [Lean 源码 · 展开移动后的模数据](/?file=src%2FNew%2FForms%2FAuxiliaryPair.lean&view=source&end=47#L36) · [辅助数据的剩余矩阵公式](/proof/notes?file=src%2FNew%2FRows%2FStackedDeterminants.lean#l80-auxpairresdetdatum)
+有限数据 $\Upsilon$ 在 $M$ 上筛选包含矩阵，在 $Q$ 上按包含行块的行列式角色加权。对层指示数据施加来源的 $k_A$。有限 Weil 公式把矩阵变量从右乘以该元的约化。它在 $M$ 是单位，在 $Q$ 的第 $w$ 处分量为 $A_w^{-1}$，故包含行块必须为 $A_w$ 才使指示函数非零。来源行列式角色取逆，因而乘子为 $\psi_w(\det A_w)$。 [Lean 源码 · 展开移动后的模数据](/?file=src%2FNew%2FForms%2FAuxiliaryPair.lean&view=source&end=47#L36) · [辅助数据的剩余矩阵公式](/proof/notes?file=src%2FNew%2FRows%2FStackedDeterminants.lean#l80-auxpairresdetdatum)
 
 若所有 $Q$ 行块都可逆，只有取这些行块组成的 $A$ 时有非零贡献，该项等于 $\Upsilon$ 原有的行列式权。若有行块不可逆，所有移动后的指示函数都为零，而原有乘积中此块的行列式角色也为零。逐点求和，故 $\Upsilon$ 等于这些移动后数据之和。 [Lean 源码 · 唯一匹配与奇异块的零贡献](/?file=src%2FNew%2FForms%2FAuxiliaryPair.lean&view=source&end=50#L48)
 
@@ -44,7 +44,7 @@ $Q$ 的指标有限，每个因子是有限域上的有限秩矩阵群，因此�
 
 ### L85 AuxPair.FitsParams
 
-来源参数 $l$ 须在 Weil 对应下匹配目标参数及给定两个权。每个来源基向量的次序等于同号向量中有符号参数比它更大的数目。正号与负号的列数函数也分别在列高超过该号块的秩时为零。这些是后面构造阶梯子式所需的条件。 [Lean 源码 · 参数匹配、次序及列高](/?file=src%2FNew%2FForms%2FAuxiliaryPair.lean&view=source&end=90#L81)
+来源参数 $l$ 须在 Weil 对应下匹配目标参数。两边的权取 $r_-$ 和 $\lfloor n/2\rfloor+\operatorname{wt}_w(\mu)$，其中 $r_-$ 为负号数，$n$ 为目标秩。来源基的同号指标按有符号参数递减编号，每个编号等于同号中有符号参数比它更大的项数。正负两组的列数函数在列高超过该组的秩时为零。 [Lean 源码 · 参数匹配、次序及列高](/?file=src%2FNew%2FForms%2FAuxiliaryPair.lean&view=source&end=90#L81)
 
 ### L97 realPairWeil_fockLetters
 

@@ -18,7 +18,7 @@
 
 ### L38 greenTau
 
-对多项式 $P$ 记 $d=\deg P$。取它在 $K$ 中的所选根 $x$，令 $Q=|k|^d$ 后构造 $\theta_x$。从 Green 尖型函数 $C_{\theta_x}$ 取秩 $d$ 的部分，并乘 $(-1)^d$，得到 $\tau_P$。[Lean 源码 · 定义](/?file=src%2FLib%2FLocalGL%2FGreen%2FFrobeniusOrbits.lean&view=source&end=39#L36)
+对多项式 $P$ 记 $d=\deg P$，在定义中取自然数次数，零多项式的自然数次数为零。用带默认值的选择从 $K$ 选根 $x$，以 $Q=|k|^d$ 构造 $\theta_x$。将 Green 尖型函数 $C_{\theta_x}$ 的秩 $d$ 分量乘 $(-1)^d$，得到 $\tau_P$。 [Lean 源码 · 定义](/?file=src%2FLib%2FLocalGL%2FGreen%2FFrobeniusOrbits.lean&view=source&end=39#L36)
 
 ### L43 labelChar
 
@@ -38,7 +38,7 @@
 
 ### L61 labelIdem
 
-对合法的秩 $n$ 标签，令 $G=\mathrm{GL}_n(k)$、$\Xi_c$ 为在 $G$ 上评价的标签字符。定义群代数元素
+对合法的秩 $n$ 标签，令 $G=\mathrm{GL}_n(k)$。用 faithfulChar 构造标签字符 $\Xi_c$，并在 $G$ 上评价。定义群代数元素
 
 $$
 e_c=\frac{\Xi_c(1)}{|G|}\sum_{g\in G}\overline{\Xi_c(g)}\,g .

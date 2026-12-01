@@ -6,13 +6,13 @@
 
 以自然数的 hyperfilter 取 $U$ 的超幂 $G$。任意两个代表序列逐坐标的整除关系至少一个方向成立，超滤性质选出几乎处处成立的方向，分量上的商给出 $G$ 中的整除，所以 $G$ 是预赋值环。$p$ 在 $G$ 上正则，因为可在 $U\subseteq K$ 逐坐标消去 $p$。此外，若来自 $z\in\mathfrak m$ 的常序列在 $G$ 可逆，则代表逆元的序列在某个坐标已给出 $z$ 的像的逆元，与局部性矛盾。
 
-令 $W$ 是 $G$ 的 $p$ 进完备化。为证明 $G\to W$ 满射，对任意序列方程 $x_j-px_{j+1}=c_j$ 选 $c_j$ 在超幂中的代表。第 $k$ 坐标取从 $j$ 到 $k-1$ 的有限和 $\sum_{i=j}^{k-1}p^{i-j}c_i(k)$。对每个固定 $j$，当 $k>j$ 即满足方程，余有限集属于 hyperfilter，故在 $G$ 中解出方程。用 isPrecomplete_of_shiftDiff_surjective 与 AdicCompletion.of_surjective_iff。满射使 $W$ 保有整除可比性。$p$ 的正则性传到完备化（isSMulRegular_completion）。若 $p$ 在 $W$ 的像等于 $1$，模 $p$ 已有 $1$ 被 $p$ 整除于 $G$，与 $p\in\mathfrak m$ 矛盾，故 $W$ 非平凡。若 $ab=0$ 且 $b\ne0$，每个 $p^n$ 都正则，所以 $a$ 不能整除 $p^n$。由可比性 $p^n\mid a$ 对所有 $n$ 成立，由分离性得 $a=0$。
+令 $W$ 为 $G$ 的 $p$ 进完备化。为证 $G\to W$ 满射，对任意序列方程 $x_j-px_{j+1}=c_j$ 选 $c_j$ 在超幂中的代表。第 $k$ 坐标取有限和 $\sum_{i=j}^{k-1}p^{i-j}c_i(k)$。对固定 $j$，该方程在 $k>j$ 时成立，余有限集属于 hyperfilter，故超幂中有解。由 isPrecomplete_of_shiftDiff_surjective 与 AdicCompletion.of_surjective_iff 得满射，因而 $W$ 保有整除可比性。$p$ 的正则性传到完备化（isSMulRegular_completion）。若 $W$ 是零环，则 $p$ 的像等于 $1$，在模 $p$ 的第一层即推出 $p$ 在 $G$ 中整除 $1$，与 $p\in\mathfrak m$ 的像非单位矛盾。若 $ab=0$ 且 $b\ne0$，各 $p^n$ 正则，故 $a$ 不能整除任何 $p^n$。整除可比性给出 $p^n\mid a$ 对所有 $n$ 成立，由分离性得 $a=0$。
 
 $U$ 是代数闭域中的整闭赋值子环，满足测试环条件。测试环条件经直积和所用满射传到 $W$。结合上述整环性、$p$ 进完备性及 $p\ne0$，得到 IsCell。最后 $G\to W$ 是局部同态，所以 $B\to G\to W$ 仍将 $\mathfrak m$ 中的元素送为非单位。 [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FDescent%2FTestCover.lean&view=source&end=50#L23)
 
 ### L55 exists_padicTest_cover
 
-把任意测试点 $z:B\to\prod_jD_j$ 逐分量分解。用 exists_isSolutionClosed，将每个 $B\to D_j$ 延拓到同一个由方程解的名称为变量的多项式环，再取其商 $P/\mathfrak q_{z,j}$，使该商单射到 $D_j$ 且对可解方程封闭。商从 $D_j$ 继承整环性和整除可比性，$p$ 进分离性也由嵌入和整除反映得到。$p$ 进 Cauchy 序列在 $D_j$ 的极限条件是一个形如 $\forall n,\ p^n\mid x_n-x$ 的方程，故可在商中解出。测试环条件与 $p\ne0$ 同样沿该嵌入取得，所以每个商都是 cell。
+设 $B$ 有一个测试点。任取测试点 $z:B\to\prod_jD_j$，逐分量处理。用 exists_isSolutionClosed 将各 $B\to D_j$ 延拓到同一个以解的名称为变量的多项式环，再取其商 $P/\mathfrak q_{z,j}$。该商嵌入 $D_j$，且对于 IsSolution 定义的几类方程，凡能在目标中求解的，也能在商中求解。商从 $D_j$ 继承整环性，解方程性质把整除反映回商，所以继承整除可比性及 $p$ 进分离性。$p$ 进 Cauchy 序列在 $D_j$ 有满足 $\forall n,\ p^n\mid x_n-x$ 的极限，故该方程组在商中也可解。测试环条件及 $p\ne0$ 沿嵌入取得，所以每个商都是一个 cell。 [延拓到对方程解封闭的子环](/proof/notes?file=src%2FLib%2FCohomology%2FEtale%2FTestEnvelope.lean#l34-envelopeexists_issolutionclosed)
 
 令全体这样的 cell 商作一个直积测试。指标集非空，因为起初给出了一个测试点和其非空分量集。$B$ 的各个到商的结构映射给出通用点。对任意 $z$，要映入目标的第 $j$ 分量，先投影到 $P/\mathfrak q_{z,j}$，再取它到 $D_j$ 的嵌入。逐分量与通用点复合正是 $z$，故所得环同态也相容于 $O_C$ 的结构映射，是测试态射。由此得逐点满射。 [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FDescent%2FTestCover.lean&view=source&end=67#L55)
 

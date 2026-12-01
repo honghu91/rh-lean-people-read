@@ -34,7 +34,7 @@ $u$ 与签名矩阵交换，故异号坐标之间的矩阵项为零。按两个�
 
 假设每个 $x_w,y_w$ 都按自身签名分块。这些块是普通酉矩阵，故诱导的矩阵 $M=\operatorname{pairHomInf}(x,y)$ 保持欧氏范数及符号。Gaussian 因此在 $M$ 下不变。在 Weil 积分中换元后用真空再生，可将 $\omega_0(M)v_P$ 写为 $\Delta_0(M)v_P(M^{-1}\cdot)$。
 
-对变量 $X_{w,a,b}$，若 $s'_a=s_b$，Fock 坐标取共轭，用 $\overline{(M^{-1})_{(a,b),(i,j)}}=M_{(i,j),(a,b)}$。因此代入系数为 $(y_w)_{ia}(x_w^{-1})_{bj}$。若 $s'_a\ne s_b$，Fock 坐标取原值，代入系数是 $(y_w^{-1})_{ai}(x_w)_{jb}$。所有变量代入后得到多项式 $Q$，共同的 Gaussian 因子仍为真空。 [Lean 源码 · 在保持真空的紧群上用逆矩阵换元，按符号识别变量代入](/?file=src%2FLib%2FWeil%2FDualPair%2FPairReal.lean&view=source&end=75#L54)
+对变量 $X_{w,a,b}$，若 $s'_a=s_b$，全纯坐标取共轭。用酉矩阵恒等式 $\overline{(M^{-1})_{(a,b),(i,j)}}=M_{(i,j),(a,b)}$，代入变为 $\sum_{i,j}(y_w)_{ia}(x_w^{-1})_{bj}X_{w,i,j}$。若 $s'_a\ne s_b$，全纯坐标使用原值，代入变为 $\sum_{i,j}(y_w^{-1})_{ai}(x_w)_{jb}X_{w,i,j}$。将这些线性形式代入全部变量得到多项式 $Q$，Gaussian 因子保持不变。 [依符号取全纯坐标](/proof/notes?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FHuaIntegral.lean#l40-holcoord_eq) · [Lean 源码 · 在保持真空的紧群上用逆矩阵换元，按符号识别变量代入](/?file=src%2FLib%2FWeil%2FDualPair%2FPairReal.lean&view=source&end=75#L54)
 
 记 $n_\sigma=\#\{j:s_j=\sigma\}$、$n'_\sigma=\#\{i:s'_i=\sigma\}$，$D_\sigma$ 为符号块行列式。Hom 负坐标由目标符号 $\sigma$ 与源符号 $-\sigma$ 的配对组成，矩阵块为 $y_{w,\sigma}\otimes(x_{w,-\sigma}^{-1})^{\mathsf T}$。其行列式是 $D_\sigma(y_w)^{n_{-\sigma}}D_{-\sigma}(x_w)^{-n'_\sigma}$。每个行列式取单位模，故 $\Delta_0$ 的共轭把指数取负。再乘 L35 的角色，得到
 

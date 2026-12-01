@@ -2,7 +2,7 @@
 
 记 $1_S$ 为在 $S$ 上整的有限向量的指示函数，$P^S$ 为 $S\cup\bar S$ 上的真空投影。局部替换算子记为 $\Psi\otimes f$。 [局部替换算子的定义](#l19-spaceheisenbergcomb "从这组定义或引理的第一条中文小节开始")
 
-局部函数可展开为标准整盒的有限平移。有限真空投影则逐坐标保留标准整部。 [数学证明 · 局部 Schwartz–Bruhat 函数的有限展开](/proof/notes?file=src%2FLib%2FWeil%2FMixedModel%2FAdelicSum.lean#l218-spaceexists_schrodingercomb_eq) · [数学证明 · 投影的系数公式](/proof/notes?file=src%2FLib%2FWeil%2FConstruction%2FProjections.lean#l157-spaceprojon_val)
+当 $S\cap\bar S=\varnothing$ 时，$S$ 上的 Schwartz–Bruhat 函数有标准整盒的有限 Schrödinger 平移展开。有限真空投影在系数表示中逐坐标保留标准整部。 [数学证明 · 局部 Schwartz–Bruhat 函数的有限展开](/proof/notes?file=src%2FLib%2FWeil%2FMixedModel%2FAdelicSum.lean#l218-spaceexists_schrodingercomb_eq) · [数学证明 · 投影的系数公式](/proof/notes?file=src%2FLib%2FWeil%2FConstruction%2FProjections.lean#l157-spaceprojon_val)
 
 ### L19 Space.heisenbergComb
 
@@ -30,15 +30,15 @@
 
 ### L44 Space.localInner_boxIndicator_mulVec
 
-计算 $1_S(x)$ 与 $1_S(gx)$ 的局部内积。局部积分域已要求 $x$ 在 $S$ 外整，因此第一个指标又要求 $x$ 全部整。记 $a$ 为 $g$ 保留 $S$ 分量、其余分量置为单位矩阵的元素。第二个指标此时等价于 $ax$ 全部整。因此该积分是 $\widehat{\mathcal O}^{\,n}\cap a^{-1}\widehat{\mathcal O}^{\,n}$ 的体积。有限乘子的体积公式给出该值为 $|\Delta_{\rm GL}(a)|^{-2}$。 [Lean 源码 · 将两个指标的积分识别为整格交体积](/?file=src%2FLib%2FWeil%2FMixedModel%2FNames.lean&view=source&end=49#L44)
+计算 $1_S(x)$ 与 $1_S(gx)$ 的局部内积。积分域要求 $x$ 在 $S$ 外整，因此第一个指标进一步要求 $x$ 处处整。令 $a$ 在 $S$ 处与 $g$ 相同，在其余位点取单位矩阵。在第一个指标非零时，第二个指标恰好要求 $ax$ 处处整。因此该积分是 $\widehat{\mathcal O}^{\,n}\cap a^{-1}\widehat{\mathcal O}^{\,n}$ 的体积。有限乘子的体积公式给出 $|\Delta_{\rm GL}(a)|^{-2}$。 [格交体积公式](/proof/notes?file=src%2FLib%2FWeil%2FConstruction%2FFiniteMultiplier.lean#l156-latticemeasure_inter_eq_glmultiplier) · [Lean 源码 · 将两个指标的积分识别为整格交体积](/?file=src%2FLib%2FWeil%2FMixedModel%2FNames.lean&view=source&end=49#L44)
 
 ### L54 Space.fourier_boxIndicator
 
-给定平移 $m$、参数 $z$ 与常数 $c$。积分域要求 $x$ 在 $S$ 外整。用 $1_S m$ 平移变量，保持域不变，并将 $1_S(x+m)$ 化成 $1_S(x)$。于是域与指标合起来要求 $x$ 在每个有限位都整，被积字符只配对 $x$ 的 $S$ 分量。标准整格的字符积分等于对偶整格的指标，因此积分要求 $z$ 的 $\bar S$ 分量整。原来外乘的 $1_S(z)$ 另外要求其 $S$ 分量整。故总积分为 $c\,1_{S\cup\bar S}(z)$。 [引用引理 · 整格上的字符平均](/proof/notes?file=src%2FLib%2FWeil%2FConstruction%2FFiniteVacuum.lean#l62-stdlatticemem_stdlattice_iff_psi%E2%82%80 "从这组定义或引理的第一条中文小节开始") · [Lean 源码 · 平移后合并整性条件](/?file=src%2FLib%2FWeil%2FMixedModel%2FNames.lean&view=source&end=60#L51)
+给定平移 $m$、参数 $z$ 与常数 $c$。设 $e_S$ 为在 $S$ 处取一、其余取零的阿代尔幂等元。将新变量取为旧变量 $x$ 加 $e_S m$，既保持 Haar 测度，也保持积分域的条件，即在 $S$ 外整。这使 $1_S(x+m)$ 化为新变量的盒指标。积分域和该指标合起来给出标准整格，被积字符仅配对新变量在 $S$ 上的分量。按整格上的字符积分公式，字符平均等于 $z$ 在 $\bar S$ 上整的指标。外乘的 $1_S(z)$ 再要求其 $S$ 分量整，故总积分为 $c\,1_{S\cup\bar S}(z)$。 [整格上的字符积分](/proof/notes?file=src%2FLib%2FWeil%2FConstruction%2FFiniteVacuum.lean#l66-integral_psi%E2%82%80_stdlattice) · [Lean 源码 · 平移后合并整性条件](/?file=src%2FLib%2FWeil%2FMixedModel%2FNames.lean&view=source&end=60#L51)
 
 ### L65 Space.dataInner_heisenbergComb
 
-对两组有限平移系数展开内积，只需比较一个平移对 $y,y+z$。在数据内积中同时平移 $-y$，将第一项化成投影后的数据，第二项只保留位移 $z$ 和两次平移的字符。若 $z$ 在 $S\cup\bar S$ 上整，投影数据被归一化的整 Heisenberg 位移固定，所得为相应字符乘 $\langle P^Sf,P^Sf'\rangle$。若 $z$ 在这些位置不整，有限投影压掉第二项，内积为零。
+从这里起假设 $S\cap\bar S=\varnothing$。对两组有限平移系数展开内积，只需比较位移对 $y,y+z$。在数据内积两侧同时施加位移 $-y$。第一项还原为投影数据，第二项化为投影数据经位移 $z$ 后乘复合产生的字符。若 $z$ 在 $S\cup\bar S$ 上整，对应的归一化有限位移固定投影数据，因此内积是相应字符乘 $\langle P^Sf,P^Sf'\rangle$。若 $z$ 在这些位点不整，由投影的自伴性可移到第二项，再由整性指标公式得到内积为零。
 
 同一对 Schrödinger 平移的局部内积可用平移整盒的 Fourier 公式求出。它有相同整性指标，而且留下的字符是局部 Schrödinger 作用在零点的值，与数据平移的字符一致。因此逐对比较后求有限和，得到
 
@@ -48,7 +48,7 @@ $$
 \langle P^Sf,P^Sf'\rangle .
 $$
 
-[数学证明 · 平移整盒的 Fourier 积分](#l54-spacefourier_boxindicator) · [Lean 源码 · 比较局部和全局的每对平移项](/?file=src%2FLib%2FWeil%2FMixedModel%2FNames.lean&view=source&end=79#L65)
+[整位移固定投影数据](/proof/notes?file=src%2FLib%2FWeil%2FConstruction%2FProjections.lean#l122-spacefinheisop_projon) · [投影移位数据的整性指标](/proof/notes?file=src%2FLib%2FWeil%2FConstruction%2FProjections.lean#l149-spaceprojon_finheisop) · [Schrödinger 位移的复合律](/proof/notes?file=src%2FLib%2FWeil%2FMixedModel%2FAdelicSum.lean#l182-schrodingeract_schrodingeract) · [归一化整位移固定整盒](/proof/notes?file=src%2FLib%2FWeil%2FMixedModel%2FAdelicSum.lean#l188-schrodingeract_boxindicator) · [数学证明 · 平移整盒的 Fourier 积分](#l54-spacefourier_boxindicator) · [Lean 源码 · 比较局部和全局的每对平移项](/?file=src%2FLib%2FWeil%2FMixedModel%2FNames.lean&view=source&end=79#L65)
 
 ### L81 Space.name_schrodingerComb
 

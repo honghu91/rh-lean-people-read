@@ -1,0 +1,61 @@
+# Galois lattices, Tate duals, and pairings modulo prime powers
+
+### L19 Lift.GalLattice
+
+A lattice has the structure of a finite free $O$-module, a compatible $\mathbb Z_p$-module structure, and an $O$-linear group representation $\rho$. The additive group, both module structures, their scalar tower, and finite freeness are fields of the structure. [Lean source](/?file=src%2FLib%2FPadicHodge%2FHerr%2FGaloisLattices.lean&view=source&end=24#L19)
+
+### L31 Lift. The underlying type of a lattice
+
+Use the underlying module `Carrier` to view the lattice as a type. Its algebraic structures come from the fields of the lattice. [Lean source](/?file=src%2FLib%2FPadicHodge%2FHerr%2FGaloisLattices.lean&view=source#L31)
+
+### L37 Lift.GalLattice.tateDual
+
+Take the dual lattice $\operatorname{Hom}_O(L,O(1))$, where $O(1)$ is $O$ with the group acting through the cyclotomic character. The induced action on the Hom module is $(g\lambda)(x)=\chi(g)\lambda(g^{-1}x)$. [Lean source](/?file=src%2FLib%2FPadicHodge%2FHerr%2FGaloisLattices.lean&view=source#L37)
+
+### L41 Lift.InClass
+
+First, the periods fixed along $\operatorname{nearOne}(\Gamma)\sqcup F$ must span. A predicate holds eventually along this supremum exactly when it holds eventually along both filters. Second, at each embedding $g$, every weight $u$ of nonzero multiplicity must belong to $U(g)$. Third, if $K(s,Q)$ holds and $(j(s),0)$ is a Weil pair, the representation must be potentially crystalline and evaluating $Q$ at the associated linear Frobenius must give the zero operator. [Definition of admissibility in terms of periods](/proof/notes?file=src%2FLib%2FPadicHodge%2FCrystalline%2FDefs.lean#l46-isadmissible) · [The annihilation condition for linear Frobenius](/proof/notes?file=src%2FLib%2FPadicHodge%2FCrystalline%2FDefs.lean#l113-iskilledby) · [Lean source](/?file=src%2FLib%2FPadicHodge%2FHerr%2FGaloisLattices.lean&view=source&end=42#L41)
+
+### L44 Lift.InClass.isPotCrys
+
+Since $\operatorname{nearOne}(\Gamma)\le\operatorname{nearOne}(\Gamma)\sqcup F$, `IsAdmissible.mono` restricts the first condition to `nearOne`. This is the definition of potential crystallinity. [Lean source](/?file=src%2FLib%2FPadicHodge%2FHerr%2FGaloisLattices.lean&view=source#L44)
+
+### L47 Lift.GalLattice.tensor
+
+Take $Y\otimes_O L$ with the diagonal action $g(y\otimes l)=(gy)\otimes(gl)$ on pure tensors. Tensoring the bases of the two lattices gives a finite basis for the tensor product. [Lean source](/?file=src%2FLib%2FPadicHodge%2FHerr%2FGaloisLattices.lean&view=source#L47)
+
+### L51 Lift.Pairing
+
+The pairing data consist of a natural number $m$, an $O$-linear form $\psi:Y\otimes_O L\to O(1)$, a $\mathbb Z_p$-linear functional $f:O\to\mathbb Z_p$, and a crystalline cocycle $c$ valued in the Tate dual of the tensor product. Compatibility means $p^m c(g)=g\psi-\psi$ for each $g$. [Lean source](/?file=src%2FLib%2FPadicHodge%2FHerr%2FGaloisLattices.lean&view=source&end=53#L51)
+
+### L59 Lift.Pairing.modPairing
+
+Curry $\psi$ on pure tensors and restrict scalars in both arguments to $\mathbb Z_p$. Apply $f$ followed by reduction modulo $p^m$. This gives the bilinear pairing $b(y,l)=f(\psi(y\otimes l))\bmod p^m$. [Lean source](/?file=src%2FLib%2FPadicHodge%2FHerr%2FGaloisLattices.lean&view=source&end=60#L59)
+
+### L64 Lift.Pairing.CupBounds
+
+For $(g,h)$, compute $b(a(g),\rho_L(g)c(h))$ and use `zmodPowToUnits` to map the value into $\overline{\mathbb Q}_p^\times$, written additively. The defining condition is that this function belongs to `B2`, the image of the degree-one coboundary on continuous cochains for the action through $j$. [Lean source](/?file=src%2FLib%2FPadicHodge%2FHerr%2FGaloisLattices.lean&view=source&end=65#L64)
+
+### L72 Lift.cupOrthogonal
+
+Take all functions $c:\Gamma\to L$ such that for every lattice $Y$ satisfying $\mathcal Q(Y)$, every pairing $P$, and every crystalline cocycle $a$, the cup product lies in `B2`. For zero $c$ it is the zero coboundary. Bilinearity and closure of `B2` under addition give closure under addition of functions. For $o\in O$, $L$ has an $O$-linear action. The pairing comes from the tensor product over $O$ before taking its value in $\mathbb Z_p$ and reducing it, so $b(a(g),g(oc(h)))=b(oa(g),gc(h))$. Apply the condition to the crystalline cocycle $oa$ to obtain closure under scalar multiplication. [Lean source](/?file=src%2FLib%2FPadicHodge%2FHerr%2FGaloisLattices.lean&view=source&end=75#L72)
+
+### L77 Lift. Freeness over the p-adic integers
+
+Restrict scalars along $\mathbb Z_p\to O$ by `Module.Free.trans`. The module $L$ is free over $O$ and $O$ is free over $\mathbb Z_p$, so $L$ is free over $\mathbb Z_p$. [Lean source](/?file=src%2FLib%2FPadicHodge%2FHerr%2FGaloisLattices.lean&view=source#L77)
+
+### L81 Lift.Pairing.thirdPairing
+
+Send $(\lambda,o)$ in $(Y\otimes_O L)^\vee(1)\times O$ to $p^m\lambda+o\psi$ and evaluate the resulting form on $t\in Y\otimes_O L$. The first term is scalar multiplication and the second is the linear map generated by $\psi$. [Lean source](/?file=src%2FLib%2FPadicHodge%2FHerr%2FGaloisLattices.lean&view=source#L81)
+
+### L86 Lift.Pairing.thirdPairing_equivariant
+
+The extension representation sends $(\lambda,o)$ to $(g\lambda+o c(g),o)$. Under the pairing this gives the form $p^m g\lambda+o p^m c(g)+o\psi$. Substituting $p^m c(g)=g\psi-\psi$ reduces it to $g(p^m\lambda+o\psi)$. Evaluating on $gt$ with the Tate-dual action multiplies the original value by $\chi(g)$. [Lean source](/?file=src%2FLib%2FPadicHodge%2FHerr%2FGaloisLattices.lean&view=source&end=88#L86)
+
+### L90 Lift.Pairing.modPairing_rho
+
+In L86 take $x=(0,1)$ and $t=y\otimes l$. Apply $f$ and reduce modulo $p^m$. The term $p^m c(g)$ from the extension vanishes on the left. Both $f$ and the quotient map commute with $\mathbb Z_p$-scalar multiplication, so the right side retains the factor $\chi(g)$. This is the claimed identity of pairings. [Lean source](/?file=src%2FLib%2FPadicHodge%2FHerr%2FGaloisLattices.lean&view=source&end=92#L90)
+
+### L97 Lift. Finiteness over the p-adic integers
+
+The module $L$ is finitely generated over $O$, and $O$ is finitely generated over $\mathbb Z_p$. Apply `Module.Finite.trans` to give $L$ the structure of a finite $\mathbb Z_p$-module. [Lean source](/?file=src%2FLib%2FPadicHodge%2FHerr%2FGaloisLattices.lean&view=source#L97)

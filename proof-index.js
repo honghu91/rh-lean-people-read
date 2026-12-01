@@ -15,7 +15,7 @@ let latestResponse = "";
 
 function link(text, href) {
   const anchor = document.createElement("a");
-  anchor.textContent = text;
+  anchor.textContent = site.t(text);
   anchor.href = site.href(href);
   return anchor;
 }
@@ -24,9 +24,13 @@ function itemView(item) {
   const row = document.createElement("li");
   row.dataset.state = item.status;
   const name = document.createElement("strong");
-  name.textContent = item.name;
+  const lineLabel = " L" + item.line;
+  const generatedName = item.kind + lineLabel;
+  name.textContent = item.name === generatedName || item.name.endsWith("." + generatedName)
+    ? item.name.slice(0, -generatedName.length) + site.t(item.kind) + lineLabel
+    : item.name;
   const meta = document.createElement("span");
-  meta.textContent = item.kind + " · " + states[item.status] + " · " + item.file + " · L" + item.line;
+  meta.textContent = site.t(item.kind) + " · " + site.t(states[item.status]) + " · " + item.file + " · L" + item.line;
   const controls = document.createElement("div");
   const search = new URLSearchParams({ file: item.file, view: "source", end: item.endLine });
   if (item.proof) controls.append(link("自然语言证明", item.proof));
@@ -40,9 +44,9 @@ async function load(refresh = false) {
   if (!refresh) {
     activeParams = new URLSearchParams(new FormData(form));
     activeParams.set("page", page);
-    history.replaceState(null, "", "?" + activeParams);
+    history.replaceState(null, "", "?" + site.addLanguage(new URLSearchParams(activeParams)));
     latestResponse = "";
-    status.textContent = "正在加载…";
+    status.textContent = site.t("正在加载…");
   }
   const request = ++version;
   try {
@@ -52,15 +56,18 @@ async function load(refresh = false) {
     if (refresh && content === latestResponse) return;
     const { proof, instance, other } = data.counts.categories;
     const totals = data.counts.totals;
-    const ratio = item => item.checked.toLocaleString("zh-CN") + " / " + item.total.toLocaleString("zh-CN");
-    const percent = totals.total ? (totals.checked / totals.total).toLocaleString("zh-CN", {
+    const ratio = item => item.checked.toLocaleString(site.locale) + " / " + item.total.toLocaleString(site.locale);
+    const percent = totals.total ? (totals.checked / totals.total).toLocaleString(site.locale, {
       style: "percent", minimumFractionDigits: 2, maximumFractionDigits: 2,
     }) : "—";
-    counts.textContent = "全库已核对 " + ratio(totals) + "（" + percent + "） · 命题证明 " + ratio(proof) +
-      " · 类型类实例 " + ratio(instance) + " · 定义与其他声明 " + ratio(other) +
-      " · 占位陈述 " + data.counts.placeholders;
+    counts.textContent = site.t("全库已核对 {totals}（{percent}） · 命题证明 {proof} · 类型类实例 {instance} · 定义与其他声明 {other} · 占位陈述 {placeholders}", {
+      totals: ratio(totals), percent, proof: ratio(proof), instance: ratio(instance),
+      other: ratio(other), placeholders: data.counts.placeholders,
+    });
     results.replaceChildren(...data.items.map(itemView));
-    status.textContent = data.total ? data.total.toLocaleString("zh-CN") + " 条声明" : "没有匹配的声明。";
+    status.textContent = data.total
+      ? site.t("{count} 条声明", { count: data.total.toLocaleString(site.locale) })
+      : site.t("没有匹配的声明。");
     page = data.page;
     pageLabel.textContent = String(data.page) + " / " + data.pages;
     previous.disabled = data.page <= 1;
@@ -91,7 +98,7 @@ form.addEventListener("submit", event => {
 previous.addEventListener("click", () => { page--; void load(); });
 next.addEventListener("click", () => { page++; void load(); });
 if (site.isStatic) {
-  document.getElementById("proof-index-refresh").textContent = "进度随站点发布更新。";
+  document.getElementById("proof-index-refresh").textContent = site.t("进度随站点发布更新。");
   void load();
 } else {
   void load().then(() => setTimeout(refreshProgress, 4000));

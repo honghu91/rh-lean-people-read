@@ -95,7 +95,7 @@ $$
 
 ### L91 Space.omega_integrated
 
-全阿代尔 Weil 作用在实有限直积下等于两个因子的 Weil 作用，因为群元及真空乘子都按该分解相乘。对参数为 $v$ 的积分操作，先在两部分真空的 Heisenberg 平移上核对。该操作在实因子上由秩一公式把原实向量的零点值乘到 $v$，有限因子原样保留。作用 $g$ 后，实因子变成 $\omega_\infty(g_\infty)v$，有限因子经 $\omega_f(g_f)$ 作用。有限作用和取原实坐标的零点值交换。由于这些平移的线性张成在数据空间稠密，连续性给出对任意数据 $f$，
+全阿代尔 Weil 作用在实与有限的正交和下分解成两个因子的作用，因为群元和真空乘子都按这两个因子分解。先在全真空的任意 Heisenberg 平移上检验等式。这样的数据是两份真空位移的外积，实积分的秩一公式把原实向量的零点值乘到 $v$ 上，并保留有限因子。施加 $g$ 后，实因子变为 $\omega_\infty(g_\infty)v$，有限因子经 $\omega_f(g_f)$ 作用。后者也可先在原数据上施加，因为取原实向量的零点值与有限作用交换。两侧都是关于 $f$ 的有界线性算子，由真空平移决定算子的引理，有
 
 $$
 \omega(g)(v\otimes f)=\bigl(\omega_\infty(g_\infty)v\bigr)
@@ -152,11 +152,11 @@ $$
 
 ### L149 Space.projOn_finHeisOp
 
-设 $P^Sf=f$。在 $P^S\rho_f(y)f$ 的积分中，把 $\rho_f(y)$ 移到各被积位移的左侧。交换产生字符 $\psi_0(y^*e_{S^+}z)$。剩余整位移固定 $f$，所以整个积分为 $\rho_f(y)f$ 乘字符在 $K$ 上的平均。由整格的自对偶性，该平均为 $1$ 当且仅当 $y$ 在 $S^+$ 上整，否则为零。 [引用引理 · 整格上的字符平均](/proof/notes?file=src%2FLib%2FWeil%2FConstruction%2FFiniteVacuum.lean#l62-stdlatticemem_stdlattice_iff_psi%E2%82%80 "从这组定义或引理的第一条中文小节开始") · [Lean 源码 · 交换有限位移并积分所得字符](/?file=src%2FLib%2FWeil%2FConstruction%2FProjections.lean&view=source&end=152#L148)
+设 $P^Sf=f$。在 $P^S\rho_f(y)f$ 的积分中，把 $\rho_f(y)$ 移到每个被积位移的左侧。交换因子为 $\psi_0(y^*e_{S^+}z)$，剩下的整位移固定 $f$。因 $S^+$ 在共轭下不变，$y^*e_{S^+}z=(e_{S^+}y)^*z$。故整个积分是 $\rho_f(y)f$ 乘该字符在 $K$ 上的平均。由整格的自对偶性，平均在 $y$ 于 $S^+$ 上整时为 $1$，其余情形为零。 [引用引理 · 整格上的字符平均](/proof/notes?file=src%2FLib%2FWeil%2FConstruction%2FFiniteVacuum.lean#l62-stdlatticemem_stdlattice_iff_psi%E2%82%80 "从这组定义或引理的第一条中文小节开始") · [Lean 源码 · 交换有限位移并积分所得字符](/?file=src%2FLib%2FWeil%2FConstruction%2FProjections.lean&view=source&end=152#L148)
 
 ### L157 Space.projOn_val
 
-数据的真空模型系数可以用与 Heisenberg 平移后的真空的内积读取。系数中出现的 $P^S$ 可由自伴性移到测试向量上。将该真空平移写成一个实积分向量与归一化有限位移的组合。$P^S$ 与实积分交换，且对真空的有限位移，上一条给出在 $S^+$ 整的指标。于是 $P^S$ 在每个系数坐标上恰好乘 $1_{S^+}(\operatorname{finCoord}(y))$。 [Lean 源码 · 移动自伴投影后计算有限参数的整性](/?file=src%2FLib%2FWeil%2FConstruction%2FProjections.lean&view=source&end=160#L154)
+再生模型的系数由与 Heisenberg 平移后的真空配对给出，即 $c_{P^S f}(y)=\langle\varrho(y)v_{\rm vac},P^S f\rangle$。将自伴的 $P^S$ 移到测试向量上。由实真空投影固定真空，可用 L53 把测试向量写成实积分作用在真空的归一化有限位移上，有限参数为 $\operatorname{finCoord}(y)$。$P^S$ 与实积分交换，且对该有限位移由 L149 乘上整性指标。此指标为实数，移出内积第一变量时不变。故每个模型系数恰乘 $1_{S^+}(\operatorname{finCoord}(y))$。 [Lean 源码 · 移动自伴投影后计算有限参数的整性](/?file=src%2FLib%2FWeil%2FConstruction%2FProjections.lean&view=source&end=160#L154)
 
 ### L162 Space.projOn_empty
 
@@ -168,7 +168,7 @@ $$
 
 ### L169 Space.ω_projOn
 
-设 $g$ 在 $S$ 的每个有限位整可逆。酉条件在共轭位给出逆共轭转置，所以 $g$ 在 $S^+$ 上也整可逆。对 $P^Sf$，用 Weil 协变性把一个整有限位移从 $\omega(g)$ 左边搬到右边，它仍是支撑于 $S^+$ 的整位移，故固定 $P^Sf$。因此 $\omega(g)$ 保持 $P^S$ 的像，同理 $\omega(g^{-1})$ 也保持其像。
+设 $g$ 在 $S$ 的每个有限位整可逆。酉条件使共轭位的分量等于原分量的逆共轭转置，故 $g$ 在 $S^+$ 上也整可逆。由 Weil 协变公式，把支撑于 $S^+$ 的归一化整位移从 $\omega(g)$ 左边搬到右边，所得仍是同一支集上的整位移，所以固定 $P^Sf$。因此每个参与平均的位移都固定 $\omega(g)P^Sf$。取归一化平均，得到 $\omega(g)P^Sf$ 属于 $P^S$ 的像。对 $\omega(g^{-1})$ 同理。
 
 因为 $P^S$ 是自伴投影，而 $\omega(g^{-1})$ 是 $\omega(g)$ 的内积伴随，$\omega(g)$ 也保持该像的正交补。这可由对任一像中向量取内积检验。两个算子于是交换。 [Lean 源码 · 将整固定性经 $g$ 搬运，再用内积伴随和幂等性](/?file=src%2FLib%2FWeil%2FConstruction%2FProjections.lean&view=source&end=175#L167)
 

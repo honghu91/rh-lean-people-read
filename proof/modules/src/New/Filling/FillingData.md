@@ -38,7 +38,7 @@ Weyl Gram 矩阵正定，写成 $C^*C$。Schur 矩阵保持这个 Gram 矩阵，
 
 应用截断引理，得到完整函数 $F$ 与截断函数 $F_{\rm cut}$，满足 $\mathrm{IsCutPair}$，且 $F$ 被离散级数核卷积固定。这里峰值指数加上 $99r^2$ 至多 $347r^2+1\le r^3$，而 $3r^3 f\le r^7$ 由 $r\ge x^5$、$f\le x^{12}$ 得到。剩余的尺度条件 $b\ge2000$ 与 $r+A+1\le b^4$ 来自 $B=\log b\ge10^{12}\log x$ 和 $a\le2xb$。完整函数的平方积分归一为坐标数 $|I|$。对卷积固定的 $F$，Schur 引理给出常数 $d^{-1}|I|$，可用于每个尺度参数至少 $b^5$ 的情形，因为 $(r+1)^4(A+r+1+2(\varrho+1)^2)\le b^5$。例如 $A\le b^2$，$r+1$ 和 $2(\varrho+1)^2$ 都至多 $b^{1/8}$，由这些界直接相乘即可。 [引用引理 · 归一化与截断](/proof/notes?file=src%2FNew%2FRealPlace%2FBesselCut.lean#l72-haspeakatexists_cut_iscutpair) · [引用引理 · 卷积固定给出的 Schur 界](/proof/notes?file=src%2FNew%2FRealPlace%2FBesselCut.lean#l27-isbesselfunctionhasschurbound_of_convolve_eq) · [Lean 源码 · 构造截断对并计算 Schur 常数](/?file=src%2FNew%2FFilling%2FFillingData.lean&view=source&end=101#L94)
 
-还需验证带宽引理中的数值条件。记 $h=r-k=2\varrho+1$。令 $P_l=\prod_{l_i>l_j}(l_i-l_j)/2$。由紧酉群体积的公式，
+核对带宽引理的数值条件。记 $h=r-k=2\varrho+1$，令 $P_l=\prod_{l_i>l_j}\bigl((l_i-l_j)/2\bigr)$。由紧酉群体积公式，
 
 $$
 d\,\mathrm{bandConst}

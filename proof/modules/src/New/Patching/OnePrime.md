@@ -31,9 +31,9 @@ T\!\left(\sum_{p\in H}f(p)\rho(p)\right)\!\rho(x^{-1})
 =\sum_{g\in\Gamma}f(w(g,x))\rho(g).
 $$
 
-设 $B$ 是题设的权到算子的加法映射，令 $v$ 把模 $m$ 类取为整数代表。构造 $F=T B(-v)U$，在指定子环内。 [Lean 源码 · 陪集分解和一阶算子的选取](/?file=src%2FNew%2FPatching%2FOnePrime.lean&view=source&end=100#L90)
+设 $a$ 是 $H$ 上模 $m$ 的加法角色，$\sigma$ 是杀掉 $m$ 的环同态。设整权到算子的加法映射 $B$ 满足 $B(f)\rho(p)=B(f(\,\cdot-a(p)))$。令 $v$ 将模 $m$ 类取为整数代表。构造 $F=T B(-v)U$。题设子环包含群作用及 $B$ 的像，所以也包含 $F$，且其元素均与 $\operatorname{ac}(t)$ 交换。 [Lean 源码 · 陪集分解和一阶算子的选取](/?file=src%2FNew%2FPatching%2FOnePrime.lean&view=source&end=100#L90)
 
-**群作用产生可控的余项。** 由 $\sum_{p\in H}\rho(p^{-1})\Psi\rho(p)=n$，且 $B(1)$ 被 $H$ 固定，陪集分解给 $\mathcal N\Psi B(1)=n\,T B(1)$。左乘 $L$ 后，右边为零，而 $L\mathcal N=|\Gamma|L$。因为乘 $|\Gamma|$ 可消去，得到 $L\Psi B(1)=0$。展开 $F(\rho(g)-1)$ 时，用 $\Gamma/H$ 上由 $g$ 给出的置换重新编号。右移 $B$ 的权，把权差模 $m$ 化为常数 $v(a(w(g,r_\eta)))$。因此乘 $n$ 并取 $\sigma$ 后，余项为 $\sigma(\mathcal N Z_g)$，其中
+**群作用的余项。** 由 $\sum_{p\in H}\rho(p^{-1})\Psi\rho(p)=n$，且 $B(1)$ 被 $H$ 左乘固定，陪集分解给 $\mathcal N\Psi B(1)=n\,T B(1)$。假定 $L B(1)=0$ 且 $L\rho(g)=L$。在该等式左乘 $L$ 后，右边为零，左边为 $|\Gamma|L\Psi B(1)$。消去 $|\Gamma|$ 得 $L\Psi B(1)=0$。以 $g$ 在 $\Gamma/H$ 上的置换重排 $U\rho(g)$；由 $r_{gr_\eta H}^{-1}g=w(g,r_\eta)r_\eta^{-1}$，右乘的权平移将 $F(\rho(g)-1)$ 的权差化为模 $m$ 的常数 $v(a(w(g,r_\eta)))$。乘 $n$，用群和等式并取 $\sigma$，所得为 $\sigma(\mathcal N Z_g)$，其中 [模 $m$ 同余的权取像相等](/proof/notes?file=src%2FNew%2FPatching%2FOnePrime.lean#l72-map_eq_of_weights_modeq)
 
 $$
 Z_g=\Psi B(1)\sum_\eta v(a(w(g,r_\eta)))\rho(r_\eta^{-1}).
@@ -41,7 +41,7 @@ $$
 
 它满足 $LZ_g=0$。 [Lean 源码 · 余项公式与消去条件](/?file=src%2FNew%2FPatching%2FOnePrime.lean&view=source&end=107#L98)
 
-**得到角色与转移的一阶关系。** 对 $H$ 上的 $a$ 加权再用陪集代表左右求和，模 $m$ 后得到全群的 $\operatorname{Ver}(a)$ 加权。因为每个 $g$ 的系数按陪集累加，正是转移定义中的 $\sum_\eta a(w(g,r_\eta))$。选二次整权 $f(x)=-v(x)(v(x)+k)$，有 $f(x-k)-f(x)\equiv2kx\pmod m$。于是第一个加权关系给
+**两个加权关系。** 按 $a$ 给 $H$ 加权并在两侧乘陪集和，模 $m$ 后得到全群按 $\operatorname{Ver}(a)$ 加权。实际上，每个 $g$ 的系数是转移定义中的 $\sum_\eta a(w(g,r_\eta))$。取二次整权 $f(x)=-v(x)(v(x)+k)$，则 $f(x-k)-f(x)\equiv2kx\pmod m$。第一个假设将以此权差作用在 $\operatorname{ac}(t)$ 上的 $B$ 换成作用在 $\operatorname{ac}(t')$ 上的子群加权和。两侧乘陪集和并取 $\sigma$，利用 $\operatorname{ac}(t),\operatorname{ac}(t')$ 都与 $U$ 交换，得到
 
 $$
 2k\,\sigma(F\,\operatorname{ac}(t))

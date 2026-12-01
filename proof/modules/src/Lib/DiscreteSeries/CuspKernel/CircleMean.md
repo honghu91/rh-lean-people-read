@@ -24,7 +24,7 @@
 
 ### L40 IsBoundedMeasurable.integrable_mul_comp
 
-若 $c$ 可积，且 $F$ 有界强可测、$j$ 可测，则 $c(a)F(j(a))$ 强可测，且其模至多为 $C|c(a)|$，其中 $C$ 是 $F$ 的界。因此乘积可积。 [Lean 源码 · 用 $L^1$ 和 $L^\infty$ 的乘积判据](/?file=src%2FLib%2FDiscreteSeries%2FCuspKernel%2FCircleMean.lean&view=source&end=42#L40)
+若 $c$ 可积，且 $F$ 有界强可测、$j$ 可测，则 $c(a)F(j(a))$ 与一个强可测函数几乎处处相等，且其模至多为 $C|c(a)|$，其中 $C$ 是 $F$ 的界。因此乘积可积。 [Lean 源码 · 用 $L^1$ 和 $L^\infty$ 的乘积判据](/?file=src%2FLib%2FDiscreteSeries%2FCuspKernel%2FCircleMean.lean&view=source&end=42#L40)
 
 ### L46 sq_lintegral_le
 
@@ -40,7 +40,7 @@ $$
 
 ### L55 MeasureTheory.MeasurePreserving.fubini
 
-设可测映射 $T$ 满足 $T_*(\nu\times\mu)=\rho$，且 $F$ 对 $\rho$ 可积。推前测度的积分公式说明 $F\circ T$ 对乘积测度可积，并有相同的积分。再按乘积的两个坐标应用 Fubini，得到
+设两因子测度均为 s-有限测度。设可测映射 $T$ 满足 $T_*(\nu\times\mu)=\rho$，且 $F$ 对 $\rho$ 可积。推前测度的积分公式说明 $F\circ T$ 对乘积测度可积，并有相同的积分。再按乘积的两个坐标应用 Fubini，得到
 
 $$
 \int\!\int F(T(k,g))\,d\mu(g)\,d\nu(k)=\int F\,d\rho .
@@ -50,7 +50,7 @@ $$
 
 ### L63 integral_skew_product
 
-设 $(k,g)\mapsto T_k(g)$ 联合可测，且各 $T_k$ 保持 $\mu$。对任一可测集 $B$，记 $B_k$ 为它在 $k$ 处的切片。由 $\mu(T_k^{-1}(B_k))=\mu(B_k)$，按切片积分可知 $(k,g)\mapsto(k,T_k(g))$ 保持 $\nu\times\mu$。若 $f$ 对乘积测度可积，利用保测性和 Fubini，函数 $g\mapsto\int f(k,T_k(g))\,d\nu(k)$ 可积，且
+设两因子测度均为 s-有限测度。设 $(k,g)\mapsto T_k(g)$ 联合可测，且各 $T_k$ 保持 $\mu$。对任一可测集 $B$，记 $B_k$ 为它在 $k$ 处的切片。由 $\mu(T_k^{-1}(B_k))=\mu(B_k)$，按切片积分可知 $(k,g)\mapsto(k,T_k(g))$ 保持 $\nu\times\mu$。若 $f$ 对乘积测度可积，利用保测性和 Fubini，函数 $g\mapsto\int f(k,T_k(g))\,d\nu(k)$ 可积，且
 
 $$
 \int\!\left(\int f(k,T_k(g))\,d\nu(k)\right)d\mu(g)
@@ -61,7 +61,7 @@ $$
 
 ### L73 integral_conv
 
-设 $\mu$ 左不变，$k$ 对 $\nu$ 可积，$\alpha$ 对 $\mu$ 可积，$F$ 有界强可测，$j$ 可测。双重被积函数 $k(x)\alpha(g)F(j(x)g)$ 的范数被 $|k(x)||\alpha(g)|\|F\|_\infty$ 控制，因此两种积分顺序相等。对固定 $x$ 再换元 $g'=j(x)g$，并用 Fubini，得该积分等于
+取 s-有限测度，群的乘法与求逆均可测，且被积函数取值于复 Banach 空间。设 $\mu$ 左不变，$k$ 对 $\nu$ 可积，$\alpha$ 对 $\mu$ 可积，$F$ 有界强可测，$j$ 可测。双重被积函数 $k(x)\alpha(g)F(j(x)g)$ 的范数被 $|k(x)||\alpha(g)|\|F\|_\infty$ 控制，因此两种积分顺序相等。对固定 $x$ 再换元 $g'=j(x)g$，并用 Fubini，得该积分等于
 
 $$
 \int \beta(g')F(g')\,d\mu(g'),\qquad
@@ -133,7 +133,7 @@ $$
 
 ### L153 integral_eq_of_circle_mean
 
-设每个 $T_\theta$ 保持 $\mu$，$(\theta,x)\mapsto T_\theta x$ 联合可测，$f$ 可积，且 $g(x)=\int f(T_\theta x)\,d\theta$，其中圆周 Haar 测度总质量为一。由 L63 的保测积分公式，
+设底空间的测度为 s-有限。设每个 $T_\theta$ 保持 $\mu$，$(\theta,x)\mapsto T_\theta x$ 联合可测，$f$ 可积，且 $g(x)=\int f(T_\theta x)\,d\theta$，其中圆周 Haar 测度总质量为一。由 L63 的保测积分公式，
 
 $$
 \int g(x)\,d\mu(x)

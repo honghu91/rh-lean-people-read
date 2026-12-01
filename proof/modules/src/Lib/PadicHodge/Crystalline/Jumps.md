@@ -22,7 +22,7 @@
 
 ### L52 crysCocycles.apply_mul
 
-若 $1\otimes c(g)=gy-y$，则 $(gh)y-y=(gy-y)+g(hy-y)$。代入各见证式并利用张量作用，得到 $1\otimes c(gh)=1\otimes(c(g)+\rho(g)c(h))$。自由性与平坦扩标量的单射判据给出 $x\mapsto1\otimes x$ 单射，故所需式在 $T$ 内成立。 [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FCrystalline%2FJumps.lean&view=source&end=55#L52)
+若 $1\otimes c(g)=gy-y$，则 $(gh)y-y=(gy-y)+g(hy-y)$。代入各见证式并利用张量作用，得到 $1\otimes c(gh)=1\otimes(c(g)+\rho(g)c(h))$。自由性与平坦扩标量的单射判据给出 $x\mapsto1\otimes x$ 单射，故所需式在 $T$ 内成立。 [结晶条件的张量见证](/proof/notes?file=src%2FLib%2FPadicHodge%2FCrystalline%2FDefs.lean#l53-cryscocycles) · [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FCrystalline%2FJumps.lean&view=source&end=55#L52)
 
 ### L59 crysCocycles.of_smul
 
@@ -34,7 +34,7 @@
 
 ### L84 jump_baseChange
 
-记 $\gamma=\gamma'\circ\varphi$。对任意半线性映射，沿 $f$ 拉回在两个基的求值坐标中是同一个坐标向量，因为 $f(b_i)=b'_i$，故拉回双射。pull 说明它把权重 $u$ 的子空间映入源表示的权重 $u$ 子空间。反之，若拉回后的映射有该权重，用 $f$ 在单位元附近的等变性，推出原映射在每个 $b'_i$ 上满足权重等式。$R'$ 代数于 $\mathbb Z_p$，故由 mem_hodgeTateMaps_of_span，等式推广到整个模。拉回因而限制成两个权重空间的线性等价，维数相同。 [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FCrystalline%2FJumps.lean&view=source&end=91#L84)
+记 $\gamma=\gamma'\circ\varphi$。对任意半线性映射，沿 $f$ 拉回在两个基的求值坐标中是同一个坐标向量，因为 $f(b_i)=b'_i$，故拉回双射。pull 说明它把权重 $u$ 的子空间映入源表示的权重 $u$ 子空间。反之，若拉回后的映射有该权重，用 $f$ 在单位元附近的等变性，推出原映射在每个 $b'_i$ 上满足权重等式。$R'$ 代数于 $\mathbb Z_p$，故由 mem_hodgeTateMaps_of_span，等式推广到整个模。拉回因而限制成两个权重空间的线性等价，维数相同。 [从生成元推广 Hodge–Tate 权重条件](/proof/notes?file=src%2FLib%2FPadicHodge%2FWachKisin%2FHodgeFrame.lean#l39-mem_hodgetatemaps_of_span) · [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FCrystalline%2FJumps.lean&view=source&end=91#L84)
 
 ### L96 jump_twist_of_period
 
@@ -46,7 +46,7 @@
 
 ### L109 exists_jump_bound
 
-在所有权重的映射组成的集合中，取有限个映射张成它们在 $\mathbb C_p$ 上的张成空间。给每个所选映射指定一个所属权重，选 $a$ 控制这些整数的绝对值。若 $k$ 在 $[-a,a]$ 外，则任一权重 $k$ 的映射由 mem_span_same_weight 落在所选同权重映射的张成中。该子族为空，所以映射为零，由 jump_eq_zero_iff 得重数为零。 [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FCrystalline%2FJumps.lean&view=source&end=112#L109)
+在所有权重的映射组成的集合中，取有限个映射张成它们在 $\mathbb C_p$ 上的张成空间。给每个所选映射指定一个所属权重，选 $a$ 控制这些整数的绝对值。若 $k$ 在 $[-a,a]$ 外，则任一权重 $k$ 的映射由 mem_span_same_weight 落在所选同权重映射的张成中。该子族为空，所以映射为零，由 jump_eq_zero_iff 得重数为零。 [同权重泛函的张成判据](/proof/notes?file=src%2FLib%2FPadicHodge%2FWachKisin%2FHodgeFrame.lean#l51-hodgetatemapsmem_span_same_weight) · [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FCrystalline%2FJumps.lean&view=source&end=112#L109)
 
 ### L119 jump_eq_of_pairing
 
@@ -54,7 +54,7 @@
 \[
  A(g)\,j(g)P\,\operatorname{diag}(\chi(g)^{k_i})=P.
 \]
-左乘 $N(g)^{\mathsf T}$ 再转置，得 $P^{\mathsf T}N(g)=\operatorname{diag}(\chi(g)^{c+k_i})\,j(g)(P^{\mathsf T})$。故 hasJumps_of_rows 用 $P^{\mathsf T}$ 给出 $\sigma$ 的权重 $-c-k_i$。数出等于 $u$ 的指标，恰是 $k_i=-u-c$ 的指标数。 [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FCrystalline%2FJumps.lean&view=source&end=128#L119)
+左乘 $N(g)^{\mathsf T}$ 再转置，得 $P^{\mathsf T}N(g)=\operatorname{diag}(\chi(g)^{c+k_i})\,j(g)(P^{\mathsf T})$。故 hasJumps_of_rows 用 $P^{\mathsf T}$ 给出 $\sigma$ 的权重 $-c-k_i$。数出等于 $u$ 的指标，恰是 $k_i=-u-c$ 的指标数。 [由矩阵各行计算 Hodge–Tate 跳跃](/proof/notes?file=src%2FLib%2FPadicHodge%2FCrystalline%2FHodgeTateFrame.lean#l136-hasjumps_of_rows) · [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FCrystalline%2FJumps.lean&view=source&end=128#L119)
 
 ### L132 hasJumps_of_cyclotomicGp_zpow
 
@@ -66,7 +66,7 @@
 
 ### L152 top_le_span_pullback
 
-在 $e$ 上求值，把 $T'$ 的半线性形式识别成 $\mathbb C_p$ 坐标向量。由 span_flip_eq_top_iff_linearIndependent，题设的列线性无关意味着转置的各行张成整个坐标空间。每一行是 $S_i$ 的一个基坐标经 $\delta_i$ 和 $f_i$ 拉回后再求值的向量。该坐标形式本身由 $b_i$ 张成，拉回与求值是线性的，故这些行都落在所需张成中。 [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FCrystalline%2FJumps.lean&view=source&end=155#L152)
+在 $e$ 上求值，把 $T'$ 的半线性形式识别成 $\mathbb C_p$ 坐标向量。由 span_flip_eq_top_iff_linearIndependent，题设的列线性无关意味着以这些向量作列的矩阵，其各行张成整个坐标空间。每一行是 $S_i$ 的一个基坐标经 $\delta_i$ 和 $f_i$ 拉回后再求值的向量。该坐标形式本身由 $b_i$ 张成，拉回与求值是线性的，故这些行都落在所需张成中。 [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FCrystalline%2FJumps.lean&view=source&end=155#L152)
 
 ### L162 exists_jump_of_linearIndependent
 
@@ -78,7 +78,7 @@
 
 ### L185 linearIndependent_emb_coords
 
-记 $V$ 为以这些向量为列的矩阵，令 $W=\ker V\subseteq\mathbb C_p^\kappa$。对 $g\in G_p$，它把索引中的嵌入 $\gamma$ 置换成 $g\circ\gamma$，故对关系在 $g^{-1}\circ\gamma$ 的坐标作用 $g$，得到 $g$ 逐项作用后的系数仍在 $W$。应用零权重的 le_of_hodgeTate_stable，只需说明其中代数、整且逐项被全群固定的系数向量必为零。每个这样的系数属于 $\mathbb Q_p$ 且范数不超过 $1$，故在 $\mathbb Z_p$ 中。取任一嵌入 $R\to\mathbb C_p$，由其单射性与基坐标的分离性，关系说明每个 $f_i$ 都杀掉相应的 $e_a$ 线性组合。公共核为零使组合为零，基 $e$ 的线性无关又使系数全为零。因此 $W=0$。 [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FCrystalline%2FJumps.lean&view=source&end=197#L185)
+记 $V$ 为以这些向量为列的矩阵，令 $W=\ker V\subseteq\mathbb C_p^\kappa$。对 $g\in G_p$，它把索引中的嵌入 $\gamma$ 置换成 $g\circ\gamma$，故对关系在 $g^{-1}\circ\gamma$ 的坐标作用 $g$，得到 $g$ 逐项作用后的系数仍在 $W$。应用零权重的 le_of_hodgeTate_stable，只需说明其中代数、整且逐项被全群固定的系数向量必为零。每个这样的系数属于 $\mathbb Q_p$ 且范数不超过 $1$，故在 $\mathbb Z_p$ 中。取任一嵌入 $R\to\mathbb C_p$，由其单射性与基坐标的分离性，关系说明每个 $f_i$ 都杀掉相应的 $e_a$ 线性组合。公共核为零使组合为零，基 $e$ 的线性无关又使系数全为零。因此 $W=0$。 [Galois 稳定子空间的权重判据](/proof/notes?file=src%2FLib%2FPadicHodge%2FTateSen%2FNearOne.lean#l96-le_of_hodgetate_stable) · [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FCrystalline%2FJumps.lean&view=source&end=197#L185)
 
 ### L201 asSemilinear
 
@@ -98,6 +98,6 @@ card_algHom_le_finrank 给出同态数不超过秩。反向把 linearIndependent
 
 ### L218 IsPotCrys.sum_jump_eq_jump_overZp
 
-取 $\mathbb Z_p$ 上的 $R$ 基与 $R$ 上的 $T$ 基作塔式基。在每个 $\gamma$ 处选一个 Hodge–Tate 基 $b_{\gamma,i}$，并把这些形式看作 $\mathbb Z_p$-线性的。由 linearIndependent_emb_coords 与 top_le_span_pullback，合起来张成整个 $\mathbb Z_p$-半线性形式空间。利用 card_algHom_eq_finrank 及塔式基，所选形式的数目等于该空间的 $\mathbb C_p$ 维数，所以组成一组基。每个 $b_{\gamma,i}$ 仍有原权重 $k_{\gamma,i}$。由 hasJumps_of_basis，按 $\gamma$ 分组计数得限制标量后在 $u$ 的重数等于各 $\gamma$ 的重数之和。
+取 $\mathbb Z_p$ 上的 $R$ 基与 $R$ 上的 $T$ 基作塔式基。在每个 $\gamma$ 处选一个 Hodge–Tate 基 $b_{\gamma,i}$，并把这些形式看作 $\mathbb Z_p$-线性的。由 linearIndependent_emb_coords 与 top_le_span_pullback，合起来张成整个 $\mathbb Z_p$-半线性形式空间。利用 card_algHom_eq_finrank 及塔式基，所选形式的数目等于该空间的 $\mathbb C_p$ 维数，所以组成一组基。每个 $b_{\gamma,i}$ 仍有原权重 $k_{\gamma,i}$。由 hasJumps_of_basis，按 $\gamma$ 分组计数得限制标量后在 $u$ 的重数等于各 $\gamma$ 的重数之和。 [从带权基数出跳跃重数](/proof/notes?file=src%2FLib%2FPadicHodge%2FWachKisin%2FHodgeFrame.lean#l68-hasjumps_of_basis)
 
-任取题设集合中的 $f$，在这组基上展开。mem_span_same_weight 保证只使用 $k_{\gamma,i}=u$ 的项。再比较 $f(\zeta t)$ 与 $wf(t)$ 的展开，因 $b_{\gamma,i}$ 沿 $\gamma$ 半线性，每个系数 $a_{\gamma,i}$ 满足 $(\gamma(\zeta)-w)a_{\gamma,i}=0$。所以还只须保留 $\gamma(\zeta)=w$ 的项。这些基向量的个数正是所给的重数之和，故得到张成空间的维数上界。 [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FCrystalline%2FJumps.lean&view=source&end=234#L218)
+任取题设集合中的 $f$，在这组基上展开。mem_span_same_weight 保证只使用 $k_{\gamma,i}=u$ 的项。再比较 $f(\zeta t)$ 与 $wf(t)$ 的展开，因 $b_{\gamma,i}$ 沿 $\gamma$ 半线性，每个系数 $a_{\gamma,i}$ 满足 $(\gamma(\zeta)-w)a_{\gamma,i}=0$。所以还只须保留 $\gamma(\zeta)=w$ 的项。这些基向量的个数正是所给的重数之和，故得到张成空间的维数上界。 [同权重泛函的张成判据](/proof/notes?file=src%2FLib%2FPadicHodge%2FWachKisin%2FHodgeFrame.lean#l51-hodgetatemapsmem_span_same_weight) · [Lean 源码](/?file=src%2FLib%2FPadicHodge%2FCrystalline%2FJumps.lean&view=source&end=234#L218)

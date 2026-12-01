@@ -26,7 +26,7 @@ $\psi^d$ 的核包含 $\psi$ 的开核，故开。将原来的主伊代尔恒等
 
 ### L59 IsHeckeOfType.tate_integral
 
-设 $J$ 为处处整单位的有限伊代尔群，$W=J\cap V$，$\kappa=\mu(W)$。$W$ 开且含 $1$，故 Haar 测度正。又 $J$ 紧，故 $\mu(W)$ 有限。因此以实数记的 $\kappa$ 非零。令 $d$ 为 `exists_idele_divisor_hom` 给出的除子同态。它的核是 $J$，把一致化元伊代尔 $\varpi_v$ 送到素理想 $v$；有限伊代尔整的条件对应其除子所有重数非负。用理想素因子分解，把 `heckeCoeff` 延拓为乘法函数 $\chi$，令 $\chi(0)=0$。由于每个素处系数的模至多 $1$，每个 $\chi(I)$ 的模也至多 $1$。
+设 $J$ 为处处整单位的有限 idèle 群，$V$ 是含单位元的开集。置 $W=J\cap V$、$\kappa=\mu(W)$。因为 $W$ 开且含 $1$，Haar 测度为正。又 $J$ 紧，故 $\mu(W)$ 有限。因此把 $\kappa$ 视为实数时仍非零。令 $d$ 为有限 idèle 的除子同态。它以 $J$ 为核，将均匀化元 idèle $\varpi_v$ 送到素理想 $v$。有限 idèle 整当且仅当除子的全部重数非负。将素处的 Hecke 系数按素因子分解乘法延拓为理想函数 $\chi$，令 $\chi(0)=0$。由于每个素处系数的模至多 $1$，每个 $\chi(I)$ 的模也至多 $1$。 [有限 idèle 的除子同态](/proof/notes?file=src%2FLib%2FClassField%2FPlaces%2FAdeleNorm.lean#l30-exists_idele_divisor_hom)
 
 固定 $s>1$，记 $Z(x)=f(x)\psi(x)|x|_f^s$。若 $f(x)\ne0$，$x$ 的各分量都整，故 $d(x)$ 对应一个非零整理想。对每个非零整理想 $I$，把 $Z$ 限制到 $d(x)=I$ 的纤维。若 $I$ 含 $S$ 中的素因子，则该纤维上 $f$ 为零，且 $\chi(I)=0$。否则可写 $x=b_I u$，其中 $b_I$ 是按 $I$ 的素因数分解取一致化元伊代尔的乘积，$u\in J$。两者 $x,u$ 都整，并在 $S$ 的分量相同，故 $f(x)=f(u)$。由 $f(u)\psi(u)=\mathbf 1_V(u)$、$\psi(b_I)=\chi(I)$ 以及 $|b_I|_f=N(I)^{-1}$，得到
 \[
@@ -60,7 +60,7 @@ D_s(a)=X(c)X(a)\big(\Theta_{r/3}(a)-\Theta_{r/3}(ca)\big)N(a)^s
 |\Theta_{r/3}(a)-\Theta_{r/3}(ca)|
  \le C N(a)^\delta\big(|\Theta_r(a)|+|\Theta_r(ca)|\big).
 \]
-取 $\sigma=1-\delta/2$。$D_\sigma$ 的模由两个指数为 $\sigma+\delta>1$、半径为 $r$ 的展开积分的绝对值控制，所以有有限模积分。$D_2$ 可积，且模量正而可测，故 `mellin_analytic_on_strip` 给出 $F$ 在 $1$ 实解析。此前得到分母 $G(s)=(X(c)-1)\kappa A_{r/3}(s)$ 也在 $1$ 实解析，且 $G(1)\ne0$。
+取 $\sigma=1-\delta/2$。由于 $X$ 的模为一，$|D_\sigma(a)|$ 不超过 $C N(a)^{\sigma+\delta}(|\Theta_r(a)|+|\Theta_r(ca)|)$。其中 $\sigma+\delta>1$，故由半径取 $r$ 时的展开，两项都有有限模积分。$D_2$ 也可积，且模量正而可测。由 Mellin 积分的解析性，$F$ 在 $1$ 实解析。此前构造的分母 $G(s)=(X(c)-1)\kappa A_{r/3}(s)$ 在 $1$ 也实解析，且 $G(1)\ne0$。 [Mellin 积分在收敛带内的解析性](/proof/notes?file=src%2FLib%2FGeneral%2FAnalysis%2FHolomorphicIntegral.lean#l111-mellin_analytic_on_strip) · [只依赖模量的主项及误差界](/proof/notes?file=src%2FLib%2FClassField%2FHeckeL%2FIdelicThetaSum.lean#l62-exists_abs_sub_thetasum_le)
 
 最后对有限集 $Q$ 记 $P_Q(s)=\prod_{v\in Q}(1-\psi(\varpi_v)q_v^{-s})$。由 `eulerProd_erase`，$P_T,P_S$ 在 $1$ 实解析且非零，并且 $s>1$ 时 $L^Q=L^\varnothing P_Q$。因此 $F(s)P_S(s)/(G(s)P_T(s))$ 在 $1$ 实解析，并在足够接近 $1$ 的右侧等于 $L^S(s,\psi)$。 [Lean 源码](/?file=src%2FLib%2FClassField%2FHeckeL%2FHeckeContinuation.lean&view=source&end=162#L107)
 

@@ -68,7 +68,7 @@ $\mathcal O=\prod_{i\in P}\mathcal O_i$ 中的元素可逆当且仅当每个分�
 
 取有限剩余环 $\prod_{i\in S} k_i$、逐分量归约和剩余特征 $\eta(r)=\prod_{i\in S}\psi_i^{-1}(r_i)$。乘法及 $1$ 逐项保持，任何非单位至少一处为零，所以 $\eta$ 在它上面为零。归约逐项满射；其核由各个分量都在相应极大理想刻画，等于 $\varpi\mathcal O$，其中 $\varpi$ 在每个分量是一致化元。
 
-证 $\eta$ 本原。任取非零 $a$，取 $a_i\ne0$ 的分量。因 $\psi_i$ 非平凡，取 $x\in k_i^\times$ 使 $\psi_i(x)\ne1$。令 $y_i=(x-1)/a_i$、其余 $y_j=0$。此时 $1+ay$ 在第 $i$ 项是 $x$，其余为 $1$，故 $\eta(1+ay)=\psi_i^{-1}(x)\ne1$。最后，若 $u$ 是整单位，由 `localChar_apply_of_isUnit` 取逆得到 $\operatorname{invOnUnits}(\chi)(u)=\eta(\operatorname{res}(u))$。若 $u$ 不是整环单位，至少一个剩余类为零，两边均为零。这验证 `TameLocalChar` 的各条件。 [Lean 源码](/?file=src%2FLib%2FClassField%2FHeckeCharacter%2FLineParabolic.lean&view=source&end=129#L123)
+证 $\eta$ 本原。任取非零 $a$，选一个分量 $a_i\ne0$。因 $\psi_i$ 非平凡，取 $x\in k_i^\times$ 使 $\psi_i(x)\ne1$。令 $y_i=(x-1)/a_i$，其余分量 $y_j=0$。此时 $1+ay$ 在第 $i$ 项是 $x$，其余为 $1$，故 $\eta(1+ay)=\psi_i^{-1}(x)\ne1$。记 $\chi_k$ 为对 $\nu$ 作基变换后以指数 $k$ 构造的局部特征。若 $u$ 是整单位，由 `localChar_apply_of_isUnit` 取逆，得到 $\operatorname{invOnUnits}(\chi_k)(u)=\eta(\operatorname{res}(u))$。若 $u$ 是整环中的非单位，至少一个剩余类为零，两边均为零。这验证了 `TameLocalChar` 的其余条件。 [局部特征在整单位上的取值公式及证明](/proof/notes?file=src%2FLib%2FClassField%2FHeckeCharacter%2FLineParabolic.lean#l110-splittamecharlocalchar_apply_of_isunit) · [Lean 源码](/?file=src%2FLib%2FClassField%2FHeckeCharacter%2FLineParabolic.lean&view=source&end=129#L123)
 
 ### L140 componentsAt
 

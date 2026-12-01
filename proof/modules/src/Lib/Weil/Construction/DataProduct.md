@@ -40,11 +40,11 @@ $$
 
 ### L62 blockEmb_mem_Gamma_iff
 
-在标准空间中，属于有理子群等价于底层矩阵来自有理酉矩阵。若两个块都来自有理矩阵，块嵌入后仍有理。反向对一个有理块对角矩阵取两个对角块，它们分别有理且保各自标准型。故块嵌入属于有理子群恰好等价于两个因子均属于各自有理子群。 [Lean 源码 · 沿块坐标拆开有理矩阵的像](/?file=src%2FLib%2FWeil%2FConstruction%2FDataProduct.lean&view=source&end=64#L62)
+在标准空间中，属于有理子群等价于底层矩阵来自有理酉矩阵。若两个块都来自有理矩阵，块嵌入后仍有理。反向对整个有理矩阵用指标双射还原块次序，再取两个对角块，二者分别有理且保各自标准型。因此块嵌入属于有理子群当且仅当两个因子属于各自的有理子群。 [有理子群的逐项有理判据](/proof/notes?file=src%2FLib%2FAdelic%2FUnitary%2FSpaceBasic.lean#l51-spacemem_%CE%B3_iff_range) · [Lean 源码 · 沿块坐标拆开有理矩阵的像](/?file=src%2FLib%2FWeil%2FConstruction%2FDataProduct.lean&view=source&end=64#L62)
 
 ### L66 G.isClosedEmbedding_blockEmb
 
-块对角嵌入的像由两个非对角块为零的条件给出，所以闭。从像取回两个对角块是连续逆。再作坐标重排，这是一个同胚，仍得到闭嵌入。 [Lean 源码 · 将块嵌入的闭性与坐标同胚复合](/?file=src%2FLib%2FWeil%2FConstruction%2FDataProduct.lean&view=source&end=68#L66)
+块对角直和是闭嵌入，因为它的像由两个非对角块为零的条件给出，并可连续取回两个对角块。符号兼容的坐标重排及其逆均连续，故重排是同胚。将上述闭嵌入与这一步复合，仍为闭嵌入。 [直和群映射的闭嵌入](/proof/notes?file=src%2FLib%2FAdelic%2FUnitary%2FSpaceBasic.lean#l32-gisclosedembedding_sum) · [Lean 源码 · 将块嵌入的闭性与坐标同胚复合](/?file=src%2FLib%2FWeil%2FConstruction%2FDataProduct.lean&view=source&end=68#L66)
 
 ### L71 realSigns_comp_split
 
@@ -68,7 +68,7 @@ $$
 
 ### L98 Space.boxProd_integrated
 
-把两个实数据积分移入双线性直积。对两个积分变量，分别在两块施加的实 Heisenberg 位移恰好拼成原空间的一个位移。系数是两实 Fock 向量的点值乘积，所以合并积分后，系数为相应的实 Fock 直积，输入为原始数据直积。 [Lean 源码 · 用有界双线性相容性及乘积积分合并两个实积分](/?file=src%2FLib%2FWeil%2FConstruction%2FDataProduct.lean&view=source&end=102#L98)
+由有界双线性，对已积分数据的直积可写成逐项直积的二重积分。两个积分变量在各自坐标块上的实 Heisenberg 位移，按 L85 正好拼成原空间上的一次位移。乘积积分的系数是两个 Fock 点值的乘积，即实 Fock 直积的点值。因此合并后的积分以实 Fock 直积为系数，以原始数据直积为输入。 [正交和上积分的张量积公式](/proof/notes?file=src%2FLib%2FWeil%2FConstruction%2FOrthogonalSum.lean#l109-heisenbergrepintegrated_tmul) · [Lean 源码 · 用有界双线性相容性及乘积积分合并两个实积分](/?file=src%2FLib%2FWeil%2FConstruction%2FDataProduct.lean&view=source&end=102#L98)
 
 ### L109 weilMultiplier_fromBlocks
 

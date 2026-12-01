@@ -14,7 +14,7 @@
 \]
 单位对属于 $S$。在 $S$ 上取两类左乘算子，分别由 $(A(k(a)),A'(j(a)))$ 及 $(0,A'(a)-A'(b'))$ 给出，第二类只取 $sA'(a)=A'(b')s$ 的指标对。第一类保持 $S$，因为可将左乘因子移入 $t$，而 $Q$ 对它封闭。第二类的右迹差为零，因为迹可循环、相关因子互相交换且满足扭曲关系。两类左乘算子彼此交换。泛函 $(x,y)\mapsto\operatorname{tr}((xA(b))|_U)$ 在单位对取非零值，故其核是 $S$ 的真子空间。
 
-由 exists_eigenvector_of_commute，取这些左乘算子的共同广义特征系统 $\lambda$，其联合广义特征空间有元素 $(x,y)$ 在该核外。若某第一类 $\lambda_a\ne\theta_a$，则 $xA(b)U$ 同时落入 $A(k(a))$ 对 $\lambda_a$ 和 $\theta_a$ 的广义特征空间，故为零，和迹非零矛盾。第二类左分量为零，同理其 $\lambda$ 必须为零。第一分量的广义特征方程还表明 $x$ 的全像在 $U$，因此 $\operatorname{tr}(xA(b))$ 等于其在 $U$ 的限制迹。将 $t=(A(b),A'(i))$ 代入迹等式，由 $c\ne0$ 得 $yA'(i)\ne0$。
+用交换算子族的共同广义特征分解，取广义特征值组 $\lambda$，使相应联合广义特征空间有元素 $(x,y)$ 在该核之外。若某个第一类特征值 $\lambda_a\ne\theta_a$，则 $xA(b)U$ 同时落在 $A(k(a))$ 的 $\lambda_a$ 和 $\theta_a$ 广义特征空间内，故为零，与限制迹非零矛盾。对第二类算子，左分量为零，而 $\lambda$ 的广义特征方程在左分量上有非零解，因此第二类特征值为零。第一分量的广义特征方程还给出 $x$ 的全像含于 $U$，故 $\operatorname{tr}(xA(b))$ 等于其在 $U$ 上的限制迹。将 $t=(A(b),A'(i))$ 代入迹等式，由 $c\ne0$ 得 $yA'(i)\ne0$。 [交换算子族的共同广义特征分解](/proof/notes?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FCommonEigenvectors.lean#l97-exists_eigenvector_of_commute)
 
 其像对所有 $A'(a)$ 稳定。再用 exists_eigenvector_of_commute，在其中取非零共同特征向量 $v=yA'(i)v_0=A'(i)yv_0$，特征值记 $\Theta_a$。因为 $v$ 也在 $y$ 的像内，第一类右分量的广义特征方程迫使 $\Theta_{j(a)}=\theta_a$。第二类右分量对 $v$ 的特征值是 $\Theta_a-\Theta_{b'}$，其广义特征方程给出该差为零。两次都使用不同广义特征空间的交为零。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FSmoothMatrices.lean&view=source&end=62#L24)
 
@@ -34,7 +34,7 @@
 
 ### L99 exists_pow_mul_norm_fourier_le
 
-对 $M$ 归纳，同时允许更换参数空间。$M=0$ 时，$c$ 在紧集 $\overline B_T(0,1)\times K$ 上范数有界，记上界为 $B$。傅里叶核的模为一，且被积函数在 $K$ 外为零，故积分的范数至多 $B\,\operatorname{vol}(K)D$。
+在 $a\ne0$、参数 $(s,a)$ 属于单位球且指数因子在 $K$ 上的模不超过 $D$ 时，对所要求的衰减次数 $M$ 归纳，同时允许更换参数空间。$M=0$ 时，$c$ 在紧集 $\overline B_T(0,1)\times K$ 上有范数上界 $B$。傅里叶核的模为一，且被积函数在 $K$ 外为零，故积分的范数至多 $B\,\operatorname{vol}(K)D$。
 
 归纳步取 $v=\|b\|^{-1}b$，在 $b=0$ 时该定义给零。将振幅替为
 \[

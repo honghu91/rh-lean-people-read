@@ -31,7 +31,7 @@ $$
 
 ### L45 flipCoords_map_omega
 
-令 $g\in U(V)(\mathbb A)$、$h\in U(W)(\mathbb A)$。在交换后的矩阵空间上作用为 $X\mapsto gXh^{-1}$。用 $\epsilon_W(h^{-1})^*=h\epsilon_W$、$g^*\epsilon_V=\epsilon_Vg^{-1}$，计算得
+令 $g\in U(V)(\mathbb A)$、$h\in U(W)(\mathbb A)$。反号空间 $V'$ 使用同一个幺正矩阵。在交换后的矩阵空间上作用为 $X\mapsto gXh^{-1}$。由 $\epsilon_W(h^{-1})^*=h\epsilon_W$ 和 $g^*\epsilon_V=\epsilon_Vg^{-1}$ 得到
 
 $$
 \phi(gXh^{-1})
@@ -39,7 +39,7 @@ $$
 =h\,\phi(X)\,g^{-1}.
 $$
 
-所以两边在 Heisenberg 变量上的作用相互交织。Weil 算子还带有归一化乘子。对有限部分，转置和重编号通过饱和矩阵的行列式给出同一乘子；对实部分，重编号及转置不改相应主子式的行列式。余下的乘子变化来自取逆并反转符号的公式，即在 $\operatorname{Hom}$ 的行列式上出现分裂特征标。将 $\det(h\,\cdot\,g^{-1})=(\det h)^{n_V}(\det g)^{-n_W}$ 代入，得到坐标变换后的算子是交换两群后的 Weil 算子乘 $\upsilon(\det g)^{n_W}\upsilon(\det h)^{-n_V}$。 [引用引理 · 反号与 Weil 乘子](/proof/notes?file=src%2FLib%2FWeil%2FDualPair%2FPairSumNegation.lean#l200-weilmultiplier_neg) · [Lean 源码 · 群作用交织、有限转置与实主子式](/?file=src%2FLib%2FWeil%2FDualPair%2FFlip.lean&view=source&end=56#L42)
+所以坐标映射从交换后的矩阵空间到原空间并交织群作用。数据沿该映射拉回，把原空间的 Weil 算子转到交换后的空间。为计算归一化乘子，有限处用饱和矩阵的乘子在转置及重编号下的相容性，无穷处用对应主子式的行列式在同样操作下不变。剩余变化由取逆并反转符号的 Weil 乘子公式给出。由 $\det(h\,\cdot\,g^{-1})=(\det h)^{n_V}(\det g)^{-n_W}$，拉回后的原 Weil 算子等于交换后 Weil 算子乘 $\upsilon(\det g)^{n_W}\upsilon(\det h)^{-n_V}$。 [沿坐标映射拉回 Weil 算子](/proof/notes?file=src%2FLib%2FWeil%2FMixedModel%2FNameWeilAction.lean#l80-std%CF%89_map) · [引用引理 · 反号与 Weil 乘子](/proof/notes?file=src%2FLib%2FWeil%2FDualPair%2FPairSumNegation.lean#l200-weilmultiplier_neg) · [Lean 源码 · 群作用交织、有限转置与实主子式](/?file=src%2FLib%2FWeil%2FDualPair%2FFlip.lean&view=source&end=56#L42)
 
 ### L60 flipSpace
 
@@ -55,7 +55,7 @@ $$
 Y\longmapsto J_V^{-1} Y^* J_W
 $$
 
-改写成另一矩阵空间上的有理矩阵。两个 $J$ 都定义在 $E$ 上，所以该映射保持有理性。框架等式恰将 adelic 的 $\phi$ 与这条有理格映射及作用 $(1,l)$ 匹配。由真空归一化的 theta 泛函唯一性，两边泛函相差某个模为 $1$ 的常数 $z_0$。 [引用引理 · 保持有理格的坐标变换给出 theta 泛函的比例](/proof/notes?file=src%2FLib%2FWeil%2FDualPair%2FPairSumNegation.lean#l115-stdexists_theta_omega_map) · [Lean 源码 · 核对伴随下的有理格和框架](/?file=src%2FLib%2FWeil%2FDualPair%2FFlip.lean&view=source&end=75#L65)
+这给出交换后空间的有理矩阵，因为两边的 Hermitian 形式均定义于 $E$。更具体地，令 $Z=x_W^{-1}Yx_V$ 为原来的标准坐标。由框架关系 $x_{V'}l=\bar u x_V$ 与 L39 的坐标式，得 $x_{V'}l\phi^{-1}(Z)x_W^{-1}=x_V\epsilon_V Z^*\epsilon_W x_W^{-1}$。两边的 Gram 等式将右端化为 $J_V^{-1}Y^*J_W$。这正表明先取 $\phi^{-1}$ 再作用 $(1,l)$，就把原有理格的标准坐标送到交换后的有理格。由真空归一化的 theta 泛函唯一性，两边泛函相差模为 $1$ 的常数 $z_0$。 [引用引理 · 保持有理格的坐标变换给出 theta 泛函的比例](/proof/notes?file=src%2FLib%2FWeil%2FDualPair%2FPairSumNegation.lean#l115-stdexists_theta_omega_map) · [Lean 源码 · 核对伴随下的有理格和框架](/?file=src%2FLib%2FWeil%2FDualPair%2FFlip.lean&view=source&end=75#L65)
 
 用上一节的 Weil 交织公式，将作用 $(g,h)$ 送到交换后的作用。交织因子与原核的特征标相乘，合成为新核的特征标 $b^{-1}\upsilon^{n_W}$、$a^{-1}\upsilon^{n_V}$，其中 $\upsilon$ 在这些表达式中限制到一维酉群。额外的 $(1,l)$ 只贡献常数 $(b^{-1}\upsilon^{n_W})(\det l)$。所以换向等式中的常数为该值除以 $z_0$，模仍为 $1$，且与 datum、两个变量及 $a$ 无关。 [Lean 源码 · 合并特征标并给出模一常数](/?file=src%2FLib%2FWeil%2FDualPair%2FFlip.lean&view=source&end=79#L76)
 
@@ -67,4 +67,4 @@ $$
 
 ### L86 realMap_flipCoords_polyVector
 
-Fock 多项式向量由多项式在全纯坐标上的取值乘 Gaussian 构成。交换坐标保持 Gaussian，在全纯坐标上把变量 $X_{\tau,i,j}$ 换成 $-s_i t_j X_{\tau,j,i}$，其中 $s,t$ 是 $W,V$ 原来的符号。多项式求值保持加法与乘法，因此变量上的等式扩展到任意 $P$，得到其 Fock 向量被送到 $\operatorname{flipPoly}(P)$ 的 Fock 向量。 [Lean 源码 · 带符号转置的变量代换和 Fock 向量等式](/?file=src%2FLib%2FWeil%2FDualPair%2FFlip.lean&view=source&end=89#L81)
+Fock 多项式向量是多项式在全纯坐标上的取值乘 Gaussian。拉回保持 Gaussian。令 $t'=-t$ 为新目标的符号。结合两侧全纯坐标的定义，坐标拉回将 $X_{\tau,i,j}$ 送到 $(-t'_j)s_i X_{\tau,j,i}=t_js_i X_{\tau,j,i}$。对每个坐标，原来符号与新符号恰好相反，所以切换全纯坐标时的共轭与坐标映射里的共轭相消，只留下上述实符号。由多项式求值的加法和乘法规律，这个变量等式扩展到任意 $P$，得到其 Fock 向量被送到 $\operatorname{flipPoly}(t',s)(P)$ 的 Fock 向量。 [按符号定义全纯坐标](/proof/notes?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FHuaIntegral.lean#l40-holcoord_eq) · [Lean 源码 · 带符号转置的变量代换和 Fock 向量等式](/?file=src%2FLib%2FWeil%2FDualPair%2FFlip.lean&view=source&end=89#L81)

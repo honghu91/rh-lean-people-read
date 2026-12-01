@@ -27,7 +27,7 @@ $$
 
 ### L58 exists_lift_ofAlgForm_eq_smul
 
-设两个定号空间的权和参数适配，jet 尺度为 $c\ne0$。联合调和多项式在各无穷位的相应最高权线上唯一到标量。由阶梯型最高权向量判据，这个多项式是两个最高权向量之间的 Schur 矩阵系数乘固定标量 $\beta_0$。源码用行列式多项式的取值公式核对这一标量关系。 [Lean 源码 · 用唯一性和 Schur 矩阵系数识别调和多项式](/?file=src%2FLib%2FWeil%2FCompactLift%2FRallisFormula.lean&view=source&end=76#L64)
+设两定号空间的权与参数满足适配条件，jet 尺度为 $c\ne0$。在每个无穷位，相应最高权上的联合调和多项式唯一到标量。阶梯型最高权向量判据构造了一个这样的多项式。把它与两个最高权向量的 Schur 矩阵系数分别代入任意阵列，按子式行列式展开，可将两者识别到同一个固定标量 $\beta_0$。 [阶梯型联合调和最高向量](/proof/notes?file=src%2FLib%2FWeil%2FLift%2FStaircase.lean#l191-staircase_harmonic_highest) · [Lean 源码 · 用唯一性和 Schur 矩阵系数识别调和多项式](/?file=src%2FLib%2FWeil%2FCompactLift%2FRallisFormula.lean&view=source&end=76#L64)
 
 将提升积分写成源层 $K$ 的类积分。先用有限 datum 的开稳定子与核的自守性，保证被积函数满足这个换算的前提。再把上面的 Schur 矩阵系数取值代入，有限部分就是代数形式提升中使用的 jet 矩阵。令 $d$ 为权在目标秩上的格子数，则尺度 $c$ 给出分母 $c^d$。源权空间的矩阵系数积分给出分母 $\dim(\mathrm{WeylIndex})$，类积分换算给出分母 $[K_0:K]$。整理后原提升等于代数提升对应形式乘 $\beta/[K_0:K]$，其中 $\beta=\beta_0/(c^d\dim(\mathrm{WeylIndex}))$ 与有限 datum 和层无关。 [Lean 源码 · 将提升积分换成类积分并核对尺度](/?file=src%2FLib%2FWeil%2FCompactLift%2FRallisFormula.lean&view=source&end=87#L77)
 

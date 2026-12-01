@@ -52,7 +52,7 @@ $$
 \bigl(\iota(h_0)^{-1}u\iota(h_0)u_0,\ hh_0\bigr).
 $$
 
-紧因子的共轭保持选定的幺幂 Haar 测度，而幺幂和紧群测度分别在右平移下保持。因此此变换保持乘积测度，推前后就是图测度的右不变性。 [Lean 源码 · 在坐标下分解右平移并逐项验证保测性](/?file=src%2FNew%2FDiscreteSeries%2FBesselExistence.lean&view=source&end=63#L59)
+紧因子引起的共轭保持幺幂群的 Haar 测度。幺幂群和紧群各自的右平移也保测度。因此该变换保持乘积测度，推前后就是图测度的右不变性。 [Bessel 子群共轭保持幺幂 Haar 测度](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FBessel%2FRealMeasures.lean#l54-measurepreserving_conj_bessel) · [Lean 源码 · 在坐标下分解右平移并逐项验证保测性](/?file=src%2FNew%2FDiscreteSeries%2FBesselExistence.lean&view=source&end=63#L59)
 
 ### L67 besselGraph_fst_mem_besselS
 
@@ -66,7 +66,7 @@ $$
 \int\!\int_S f(xgy)\,d\lambda(g,h)\,d\nu(y)
 $$
 
-展开为对 $u,h,y$ 的三重积分。固定 $h$，把 $u,y$ 的两层积分按轨道积分公式合成整个群上的 $\int_{G_1} f(x\iota(h)z)\,dz$。左 Haar 不变性把它化为 $\int_{G_1}f(z)\,dz$。这个值与 $h$ 无关，而 $H$ 的测度总质量为一，故最后得到 $\int_{G_1}f(z)\,dz$。 [Lean 源码 · 先按图坐标展开，再沿幺幂子群作轨道积分](/?file=src%2FNew%2FDiscreteSeries%2FBesselExistence.lean&view=source&end=77#L70)
+展开为对 $u,h,y$ 的三重积分。固定 $h$，按轨道积分公式合并 $u,y$ 的积分，得 $\int_{G_1} f(x\iota(h)z)\,dz$。左 Haar 不变性给出 $\int_{G_1} f(z)\,dz$。因这个值与 $h$ 无关且 $H$ 上的测度总质量为一，外层积分也等于 $\int_{G_1}f(z)\,dz$。 [非负函数的轨道积分公式](/proof/notes?file=src%2FLib%2FAdelic%2FQuotientMeasure%2FPacking.lean#l91-lintegral_orbitmeasure_lintegral) · [Lean 源码 · 先按图坐标展开，再沿幺幂子群作轨道积分](/?file=src%2FNew%2FDiscreteSeries%2FBesselExistence.lean&view=source&end=77#L70)
 
 ### L83 besselGraph_trace_mul_sub_eq_zero
 
@@ -165,7 +165,7 @@ $$
 
 $D_x$ 有限测度，而且含单位元的一个开邻域，故测度为正。积分因此逐点存在且一致有界，联合可测的被积函数给出强可测的 $W$。 [引用引理 · proper 同态上的一致积分衰减界](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FHaar%2FRegularRepL2.lean#l66-integral_decay_le "从这组定义或引理的第一条中文小节开始") · [Lean 源码 · 控制积分范数和强可测性](/?file=src%2FNew%2FDiscreteSeries%2FBesselExistence.lean&view=source&end=203#L191)
 
-**验证变换律和卷积再生。** 对 $(g_0,h_0)\in S$，利用图测度的右不变性，在 $W(g_0y)$ 中以 $(g,h)(g_0,h_0)^{-1}$ 换元。相位的可加性和表示的乘法给出 $W(g_0y)=e^{\phi(g_0)}\rho(h_0)W(y)$。在幺幂元和紧酉元上分别取值，得到两条 Bessel 变换律。再展开 $W*e$，其中 $e=d\psi$。上一段的统一估计与 $e\in L^1$ 允许交换两层积分。内层卷积为 $\psi*e=\psi$，因为 $e$ 幂等且 $d>0$。因此 $W*e=W$。 [Lean 源码 · 图上的右平移给出向量变换律](/?file=src%2FNew%2FDiscreteSeries%2FBesselExistence.lean&view=source&end=215#L204) · [Lean 源码 · 交换积分并使用离散级数核的再生关系](/?file=src%2FNew%2FDiscreteSeries%2FBesselExistence.lean&view=source&end=222#L216)
+**验证变换律与卷积再生。** 对 $(g_0,h_0)\in S$，在 $W(g_0y)$ 中用图测度的右不变性，将积分变量替换为 $(g,h)(g_0,h_0)^{-1}$。由相位可加和表示的乘法，$W(g_0y)=e^{\phi(g_0)}\rho(h_0)W(y)$。分别取幺幂元与紧酉元，得到两条 Bessel 变换律。令 $e=d\psi$，展开 $W*e$。上面的统一积分估计与 $e\in L^1$ 允许交换积分。内层为 $\psi*e=\psi$，因为 $e$ 是幂等卷积核且 $d>0$。所以 $W*e=W$。 [离散级数的幂等卷积核](/proof/notes?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FFramedCoefficient.lean#l142-isidempotentkernel_psiinframe) · [Lean 源码 · 图上的右平移给出向量变换律](/?file=src%2FNew%2FDiscreteSeries%2FBesselExistence.lean&view=source&end=215#L204) · [Lean 源码 · 交换积分并使用离散级数核的再生关系](/?file=src%2FNew%2FDiscreteSeries%2FBesselExistence.lean&view=source&end=222#L216)
 
 **从 Laplace 积分读出峰值。** 在 $y=x$ 处取 $\langle v,W(x)\rangle$。酉性给出 $\langle v,\rho(h^{-1})v\rangle=\overline{\psi_u(h)}$，所以这个内积正是双因子 Laplace 积分。由 $\|v\|=1$ 与假设，
 

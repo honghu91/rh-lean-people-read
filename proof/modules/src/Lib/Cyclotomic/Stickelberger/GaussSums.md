@@ -52,7 +52,7 @@ $$
 $$
 于是 $\operatorname{ord}_B J(x)=\mathrm{floorDiff}_c(x)$。对任意复嵌入 $\tau$，对应于复共轭的 Galois 元素具有圆分特征值 $-1$，所以 $\tau j(-t)=\overline{\tau j(t)}$，进而 $|\tau J(x)|=1$。
 
-若 $q\mid p-1$ 是素数、$qb=0$，写 $b=S(s)$。在 $A$ 位于 $q$ 上方时，对 $\mathbb F_p^\times$ 的每个元素，$\chi_s$ 的值为 $q$ 次单位根，故由 L61 模 $A$ 约化为 $1$。逐项约化表明 $G(t+s)\equiv G(t)$。它们在 $A$ 为单位，所以商属于主单位群。将这个结论用于 $t,-t,ct,-ct$ 及相应的移位，就得到 $J(x+b)/J(x)$ 为主单位。
+设 $q\mid p-1$ 为素数，且 $qb=0$。由于 $q$ 整除 $n$，可写 $b=S(s)$，并有 $qs=0$。在 $q$ 上方的位点 $A$，对 $\mathbb F_p^\times$ 的每个元素，$\chi_s$ 的值为 $q$ 次单位根，故由 L61 约化为 $1$。逐项约化给出 $G(t+s)\equiv G(t)$。二者在 $A$ 处都是单位，所以其商为主单位。分别用移位 $s,-s,cs,-cs$ 比较 $t,-t,ct,-ct$ 处的 Gauss 和，便知 $J(x+b)/J(x)$ 是主单位。
 
 最后取 $r\mid M$ 且 $(c,r)=1$，令
 $$

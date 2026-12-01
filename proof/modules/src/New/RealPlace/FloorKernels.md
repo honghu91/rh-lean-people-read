@@ -6,7 +6,7 @@
 
 ### L18 Level.exists_ne_zero_of_pivotModulus
 
-若 $\int |k_{l+1}(\sigma g,\sigma y)|\,d\theta_l(\sigma)\ne0$，利用 $\theta_l$ 几乎处处落在 $H_l$，选到其中一项 $\sigma\in H_l$ 使 $k_{l+1}(\sigma g,\sigma y)\ne0$。由积分的模至多是模的积分，上段测度下有某个 $\tau\in H_{l+1}$ 使 $k(\tau\sigma g,\tau\sigma y)\ne0$。因 $H_{l+1}\subseteq H_l$，取 $\tau\sigma$ 即可。 [Lean 源码 · 连续两次从非零积分取见证](/?file=src%2FNew%2FRealPlace%2FFloorKernels.lean&view=source&end=21#L18)
+若 $\int |k_{l+1}(\sigma g,\sigma y)|\,d\theta_l(\sigma)\ne0$，由于 $\theta_l$ 几乎处处落在 $H_l$，可取 $\sigma\in H_l$ 使 $k_{l+1}(\sigma g,\sigma y)\ne0$。该核是对以上各层卷积测度取的积分，这些层的子群都包含在 $H_{l+1}$ 内。由积分的模至多是模的积分，可在 $H_{l+1}$ 中取 $\tau$ 使 $k(\tau\sigma g,\tau\sigma y)\ne0$。由 $H_{l+1}\subseteq H_l$，乘积 $\tau\sigma$ 就是所需见证。 [Lean 源码 · 连续两次从非零积分取见证](/?file=src%2FNew%2FRealPlace%2FFloorKernels.lean&view=source&end=21#L18)
 
 ### L23 Level.lintegral_upperPairing_sq_le
 
@@ -17,7 +17,7 @@ $$
 \le \frac{B_l(g)}{\mathcal P_l(g)}.
 $$
 
-[权的正性和左不变性](/proof/notes?file=src%2FNew%2FRealPlace%2FFlatCharts.lean#l72-levelfloorweight_ne_zero_and_ne_top) · [Lean 源码 · 舍去后续层的非负项](/?file=src%2FNew%2FRealPlace%2FFloorKernels.lean&view=source&end=26#L23)
+[权严格正且有限](/proof/notes?file=src%2FNew%2FRealPlace%2FFlatCharts.lean#l72-levelfloorweight_ne_zero_and_ne_top) · [权的左不变性](/proof/notes?file=src%2FNew%2FRealPlace%2FFlatCharts.lean#l76-levelfloorweight_mul_left) · [Lean 源码 · 舍去后续层的非负项](/?file=src%2FNew%2FRealPlace%2FFloorKernels.lean&view=source&end=26#L23)
 
 ### L32 Level.IsPairingKernel.stronglyMeasurable_upperPairing
 
@@ -47,7 +47,7 @@ $$
 
 ### L53 Level.IsPairingKernel.upperPairing_invariant
 
-主张当 $j\le l$、$s\in Q_l\cap H_j$ 时，$k_l(sg,sy)=k_l(g,y)$。从卷积已经空的层向下归纳。起点处平均核等于 $k$，$s$ 在整个幺幂群中。核的变换律中，扭转元与 $s$ 交换，故同移两变量产生的字符是 $\psi(0)=1$。 [Lean 源码 · 在顶层利用相位抵消](/?file=src%2FNew%2FRealPlace%2FFloorKernels.lean&view=source&end=57#L53)
+要证 $j\le l$、$s\in Q_l\cap H_j$ 时，$k_l(sg,sy)=k_l(g,y)$。从上段卷积为空的层向下归纳。起点处平均核等于 $k$，而 $s$ 在整个 Bessel 幺幂群中。扭转元与 $s$ 交换，核的变换律中两个简单根和抵消，留下 $\psi(0)=1$。 [Lean 源码 · 在顶层利用相位抵消](/?file=src%2FNew%2FRealPlace%2FFloorKernels.lean&view=source&end=57#L53)
 
 递推时展开 $k_l$。其右边的被积函数 $f(\sigma)=k_{l+1}(\sigma g,\sigma y)$ 按归纳在 $Q_{l+1}\cap H_j$ 左不变。又 $H_l\subseteq H_j$，所以对任意可测的非负测试函数，层测度的右移引理说明 $f(\sigma s)$ 与 $f(\sigma)$ 的推前测度相同。故两者的复值积分也相同。 [层测度的右移引理](/proof/notes?file=src%2FNew%2FRealPlace%2FLevelGauge.lean#l159-levellintegral_floormeasure_mul_right) · [Lean 源码 · 比较右移后的分布](/?file=src%2FNew%2FRealPlace%2FFloorKernels.lean&view=source&end=61#L58)
 
@@ -69,7 +69,7 @@ $$
 
 ### L84 Level.IsPairingKernel.pivotModulus_sq_le
 
-假定在 $H_l$ 上 $|k_{l+1}(\sigma g,\sigma y)|^2\le u(\sigma g)v(\sigma)$。平均核的模只在 $\sigma g$ 为第 $l+1$ 层近点时可能非零，故可以把 $\theta_l$ 限制在此集合。设这份限制测度为 $\theta_l'$。取平方根后用 Cauchy–Schwarz 得
+设 $u,v$ 非负可测，且在 $H_l$ 上有 $|k_{l+1}(\sigma g,\sigma y)|^2\le u(\sigma g)v(\sigma)$。平均核的模只在 $\sigma g$ 满足第 $l+1$ 层近点条件时可能非零。因此可将 $\theta_l$ 限制在这个集合，记为 $\theta_l'$，积分值不变。在 $H_l$ 的全测度集合上应用平方根后的点态界，再用非负积分的 Cauchy–Schwarz 不等式，得到
 
 $$
 \left(\int |k_{l+1}(\sigma g,\sigma y)|\,d\theta_l'(\sigma)\right)^2
@@ -77,11 +77,11 @@ $$
     \left(\int v(\sigma)\,d\theta_l'(\sigma)\right).
 $$
 
-第一因子由层质量条件限在 $K$，第二因子至多是原层测度下的积分。 [Lean 源码 · 限制积分域后用 Cauchy–Schwarz](/?file=src%2FNew%2FRealPlace%2FFloorKernels.lean&view=source&end=91#L81)
+第一因子至多为层质量界 $K$。第二因子将限制测度放宽为原层测度，得 $\operatorname{pivotModulus}^2\le K\int v\,d\theta_l$。 [近点上的层质量界](/proof/notes?file=src%2FNew%2FRealPlace%2FLevelGauge.lean#l238-levelfloormassle) · [Lean 源码 · 限制积分域后用 Cauchy–Schwarz](/?file=src%2FNew%2FRealPlace%2FFloorKernels.lean&view=source&end=91#L81)
 
 ### L93 Level.IsPairingKernel.selfNorm_eq_add_succ
 
-设 $Z_l=\int B_l\,d(\theta_{l-1}*\cdots*\theta_0)$。将 $B_l$ 展开并把对 $\theta_l$ 的平均并入卷积，得到 $Z_l=\int (A_l+B_{l+1})\,d(\theta_l*\cdots*\theta_0)$。拆开非负积分，第二项即 $Z_{l+1}$，所以两层的差由第 $l$ 层的加权平方项给出。 [Lean 源码 · 将平均并入卷积后拆成两项](/?file=src%2FNew%2FRealPlace%2FFloorKernels.lean&view=source&end=95#L93)
+当 $l\le\varrho$ 时，记 $Z_l=\int B_l\,d(\theta_{l-1}*\cdots*\theta_0)$。展开 $B_l$，把对 $\theta_l$ 的平均并入卷积，得到 $Z_l=\int (A_l+B_{l+1})\,d(\theta_l*\cdots*\theta_0)$。用非负积分的可加性，右侧等于第 $l$ 层的加权平方项在新卷积下的积分加上 $Z_{l+1}$。 [Lean 源码 · 将平均并入卷积后拆成两项](/?file=src%2FNew%2FRealPlace%2FFloorKernels.lean&view=source&end=95#L93)
 
 ### L97 Level.IsPairingKernel.selfNorm_le_selfNorm_zero
 

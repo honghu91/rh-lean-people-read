@@ -16,7 +16,7 @@
 
 ### L40 Space.Splitting.radicalCentre_mem
 
-若 $M$ 来自有理矩阵，则 $-2jM$ 同样来自有理矩阵，余空间参数为零也有理。幺幂元的有理嵌入公式据此给 $z_H(M)\in W(E)$。 [数学证明 · 有理幺幂坐标给出有理群元](/proof/notes?file=src%2FLib%2FWeil%2FMixedModel%2FZeroTerm.lean#l301-spacesplittingradicalelt_mem_gamma) · [Lean 源码 · 对有理中心参数应用该公式](/?file=src%2FLib%2FSiegelWeil%2FSingularForms%2FAdaptedHom.lean&view=source&end=41#L40)
+若 $M$ 来自有理矩阵，则 $-2jM$ 同样来自有理矩阵，余空间参数为零也有理。幺幂元的有理嵌入公式据此给 $z_H(M)\in U(W)(E)$。 [数学证明 · 有理幺幂坐标给出有理群元](/proof/notes?file=src%2FLib%2FWeil%2FMixedModel%2FZeroTerm.lean#l301-spacesplittingradicalelt_mem_gamma) · [Lean 源码 · 对有理中心参数应用该公式](/?file=src%2FLib%2FSiegelWeil%2FSingularForms%2FAdaptedHom.lean&view=source&end=41#L40)
 
 ### L43 Space.Splitting.continuous_radicalCentre
 
@@ -28,7 +28,7 @@
 
 ### L52 Space.Splitting.iwasawa_of_witt
 
-在给定环读数下，仍记各向同性框架为 $k$。设每个有左逆的框架经右乘块上三角可逆矩阵后都能满足性质 $P$，且满足 $P$ 的全各向同性框架可由指定集合 $C$ 的保型元互相送达。将前一性质分别用于 $k$ 与 $u^{-1}k$，得到 $kb_1$ 与 $u^{-1}kb_u$。两者的左逆由 $k^\flat$、$k^\flat u$ 给出，Gram 均为零，因为 $u$ 保型，$k$ 全各向同性。由后一性质，选 $\kappa\in C$ 将 $kb_1$ 送到 $u^{-1}kb_u$。移项得 $u\kappa k=kb_u b_1^{-1}$。块上三角群对乘逆封闭，因而该右因子仍属同一抛物群。 [Lean 源码 · 先标准化两个标架，再用 Witt 型传递性](/?file=src%2FLib%2FSiegelWeil%2FSingularForms%2FAdaptedHom.lean&view=source&end=60#L51)
+在给定环读数下，仍记各向同性框架为 $k$。设每个有左逆的框架经右乘块上三角可逆矩阵后都能满足性质 $P$，且满足 $P$ 的全各向同性框架可由指定集合 $C$ 的保型元互相送达。将前一性质分别用于 $k$ 与 $u^{-1}k$，得到 $kb_1$ 与 $u^{-1}kb_u$。两个原框架的左逆由 $k^\flat$、$k^\flat u$ 给出。因为 $u$ 保型而 $k$ 全各向同性，换基后的 Gram 矩阵均为零。由后一性质，选 $\kappa\in C$ 将第一个换基后的标架送到第二个。移项得 $u\kappa k=kb_u b_1^{-1}$。块上三角群对乘逆封闭，因而该右因子仍属同一抛物群。 [各向同性标架的坐标左逆](/proof/notes?file=src%2FLib%2FWeil%2FMixedModel%2FZeroTerm.lean#l115-spacesplittingkcoord) · [Lean 源码 · 先标准化两个标架，再用 Witt 型传递性](/?file=src%2FLib%2FSiegelWeil%2FSingularForms%2FAdaptedHom.lean&view=source&end=60#L51)
 
 ### L65 Space.Splitting.iwasawa
 

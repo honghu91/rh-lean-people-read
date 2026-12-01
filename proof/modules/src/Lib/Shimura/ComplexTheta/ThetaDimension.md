@@ -2,7 +2,7 @@
 
 ### L28 exists_factor_of_automorphy
 
-写 $g_l(z)=f(l+z)/f(z)$，并选出题设的复线性泛函 $a_l$。恒等式 $g_{l+m}(z)=g_m(z)g_l(m+z)$ 在零点求导。用平移的链式法则和乘积法则，并除以非零的 $g_{l+m}(0)$，得到 $a_{l+m}=a_l+a_m$。满秩格的整数基同时给出 $V$ 的实基，将 $l\mapsto a_l$ 沿这组基实线性延拓，记相应双线性形式为 $B$。函数 $g_l(z)\exp(-B(l,z))$ 的全导数恒为零，由 is_const_of_fderiv_eq_zero 等于其在 $0$ 的值 $f(l)/f(0)$，给出自动因子公式。对 $l,m\in L$，交换顺序用公式计算 $f(l+m)$，约掉 $f(l)f(m)/f(0)$，得 $\exp B(l,m)=\exp B(m,l)$，故实部相等。用 $L$ 实张成 $V$ 及双线性，将该对称式推广到任意两向量。 [Lean 源码](/?file=src%2FLib%2FShimura%2FComplexTheta%2FThetaDimension.lean&view=source&end=40#L28)
+设函数处处非零。写 $g_l(z)=f(l+z)/f(z)$，并取常数对数导数条件 $Dg_l(z)=g_l(z)a_l$ 中的复线性泛函 $a_l$。恒等式 $g_{l+m}(z)=g_m(z)g_l(m+z)$ 在零点求导。用平移的链式法则和乘积法则，并除以非零的 $g_{l+m}(0)$，得到 $a_{l+m}=a_l+a_m$。满秩格的整数基同时给出 $V$ 的实基，将 $l\mapsto a_l$ 沿这组基实线性延拓，记相应双线性形式为 $B$。函数 $g_l(z)\exp(-B(l,z))$ 的全导数恒为零，由 is_const_of_fderiv_eq_zero 等于其在 $0$ 的值 $f(l)/f(0)$，给出自动因子公式。对 $l,m\in L$，交换顺序用公式计算 $f(l+m)$，约掉 $f(l)f(m)/f(0)$，得 $\exp B(l,m)=\exp B(m,l)$，故实部相等。用 $L$ 实张成 $V$ 及双线性，将该对称式推广到任意两向量。 [Lean 源码](/?file=src%2FLib%2FShimura%2FComplexTheta%2FThetaDimension.lean&view=source&end=40#L28)
 
 ### L42 类型类实例 L42
 
@@ -42,15 +42,15 @@ $$
 
 ### L105 IsAppellHumbert.summable_and_analyticAt_tsum
 
-写 $q=(c,\xi,u,z)$，把指数记为 $X(q,l)$。$T_c$ 在 $b$ 连续，这是逐点解析性经 continuousAt_clm_apply 在有限维空间上的结论。在 $\mathbb R\times V$ 的单位球面上考虑
+假设对每个向量，$T_c x$ 在 $b$ 附近关于参数解析，且对非零 $x$ 有 $\operatorname{Re}B(x,T_b x)>0$。记 $q=(c,\xi,u,z)$，并写指数 $X(q,l)=\xi(u+T_c l)-B(l,z)-B(l,T_c l)/2$。$T_c$ 在 $b$ 连续，这是逐点解析性经 continuousAt_clm_apply 在有限维空间上的结论。在 $\mathbb R\times V$ 的单位球面上考虑下式。
 $$
 \operatorname{Re}X((c,(s\delta)(\xi,u,z)),x)+s\delta\|x\|<s^2.
 $$
-当 $\delta=0$、$c=b$ 时，左边是 $-\operatorname{Re}B(x,T_bx)/2$。若 $x\ne0$ 它严格负，若 $x=0$ 则 $s^2>0$。由连续性和球面紧性，可固定 $\delta>0$，使不等式在 $(b,\xi,u,z)$ 的一个邻域内对整张球面成立。将 $(\delta^{-1},l)$ 归一化并乘回范数平方，得到 $\operatorname{Re}X(q,l)+\|l\|\le\delta^{-2}$。由于 $|\chi(l)|=1$，各项由 $\exp(\delta^{-2})\exp(-\|l\|)$ 支配。离散格的范数沿余有限滤子趋于无穷，指数衰减快于格上可和的 $\|l\|^{-\operatorname{rank}L-1}$，故支配序列可和。这也给出基点处的收敛。在该邻域内结合 $T_c$ 的逐点解析性，每一项复可微。将和写成计数测度的积分，应用 eventually_differentiableAt_integral 和 analyticAt_of_eventually_differentiable，得到总和的解析性。 [Lean 源码](/?file=src%2FLib%2FShimura%2FComplexTheta%2FThetaDimension.lean&view=source&end=123#L105)
+当 $\delta=0$、$c=b$ 时，左边是 $-\operatorname{Re}B(x,T_bx)/2$。若 $x\ne0$ 它严格负，若 $x=0$ 则 $s^2>0$。由连续性和球面紧性，可固定 $\delta>0$，使不等式在 $(b,\xi,u,z)$ 的一个邻域内对整张球面成立。将 $(\delta^{-1},l)$ 归一化。指数对格变量和后三个参数同时缩放为二次齐次，范数项也如此，故乘回范数平方得到 $\operatorname{Re}X(q,l)+\|l\|\le\delta^{-2}$。由于 $|\chi(l)|=1$，各项由 $\exp(\delta^{-2})\exp(-\|l\|)$ 支配。离散格的范数沿余有限滤子趋于无穷，指数衰减快于格上可和的 $\|l\|^{-\operatorname{rank}L-1}$，故支配序列可和。这也给出基点处的收敛。在该邻域内结合 $T_c$ 的逐点解析性，每一项复可微。将和写成计数测度的积分，应用 eventually_differentiableAt_integral 和 analyticAt_of_eventually_differentiable，得到总和的解析性。 [Lean 源码](/?file=src%2FLib%2FShimura%2FComplexTheta%2FThetaDimension.lean&view=source&end=123#L105)
 
 ### L128 IsAppellHumbert.poincareSeries_spec
 
-在 L105 中取 $T=1$ 及参数 $(\xi,u,z)=(B(x,-),y-x,y)$，得到逐点可和性、两变量联合连续性及第二变量全纯性。对 $m\in L$，展开第 $l$ 项在 $z+m$ 的值，用 $\chi$ 的半特征律及 $B(m,l)-B(l,m)=2\pi iE(m,l)$，它等于在 $z$ 的第 $m+l$ 项乘 $\chi(m)\exp(B(m,z)+B(m,m)/2)$。以格的加法双射重排，得到 theta 变换律。对角处的第 $l$ 项为 $\mathbf e(E(x,l))\exp(-B(l,l)/2)/\chi(l)$。由 isPosRiemann_of_re_pos 得正 Riemann 形式，再用 L61 的对偶特征族与 tsum_coeff_eq_quotMean，平均值只取 $l=0$ 的系数 $\chi(0)^{-1}$。该系数非零，故存在对角点的值非零。 [Lean 源码](/?file=src%2FLib%2FShimura%2FComplexTheta%2FThetaDimension.lean&view=source&end=139#L128)
+在 L105 中取 $T=1$ 及参数 $(\xi,u,z)=(B(x,-),y-x,y)$，得到逐点可和性、两变量联合连续性及第二变量全纯性。对 $m\in L$，展开第 $l$ 项在 $z+m$ 的值，用 $\chi$ 的半特征律及 $B(m,l)-B(l,m)=2\pi iE(m,l)$，它等于在 $z$ 的第 $m+l$ 项乘 $\chi(m)\exp(B(m,z)+B(m,m)/2)$。以格的加法双射重排，得到 theta 变换律。对角处的第 $l$ 项为 $\mathbf e(E(x,l))\exp(-B(l,l)/2)/\chi(l)$。由 isPosRiemann_of_re_pos 得正 Riemann 形式，再用 L61 的对偶特征族与 tsum_coeff_eq_quotMean，平均值只取 $l=0$ 的系数 $\chi(0)^{-1}$。该系数非零，故存在对角点的值非零。 [对偶特征展开的常数项与商平均](/proof/notes?file=src%2FLib%2FGeneral%2FAnalysis%2FFundamentalDomain.lean#l50-isdualfamilytsum_coeff_eq_quotmean) · [Lean 源码](/?file=src%2FLib%2FShimura%2FComplexTheta%2FThetaDimension.lean&view=source&end=139#L128)
 
 ### L148 IsAppellHumbert.finrank_sq_eq_relIndex
 
@@ -58,7 +58,7 @@ $$
 $$
 T(u,v)=\tfrac i2(B(iu,v)+iB(u,v)).
 $$
-由 $B$ 的实部对称性和第二变量的复线性，$T$ 对称且复双线性。$B+T$ 和 $B$ 给出同一 Riemann 形式及同一 $\chi$，并且 $\operatorname{Re}(B+T)(u,u)=\pi E(u,iu)>0$（$u\ne0$）。L128 给出 $K_{B+T}(w,w)\ne0$。由 of_riemannForm_eq，乘以 $\exp(-T(z,z)/2)$ 把 $K_{B+T}(w,z)$ 转到 $\mathcal H$，所得 $f$ 仍满足 $f(w)\ne0$。
+由 $B$ 的实部对称性和第二变量的复线性，$T$ 对称且复双线性。$B+T$ 和 $B$ 给出同一 Riemann 形式及同一 $\chi$，并且 $\operatorname{Re}(B+T)(u,u)=\pi E(u,iu)>0$（$u\ne0$）。L128 给出 $K_{B+T}(w,w)\ne0$。由 of_riemannForm_eq，乘以 $\exp(-T(z,z)/2)$ 把 $K_{B+T}(w,z)$ 转到 $\mathcal H$，所得 $f$ 仍满足 $f(w)\ne0$。 [在 Riemann 形式相同时转换 theta 函数](/proof/notes?file=src%2FLib%2FShimura%2FUniformisation%2FLieExponential.lean#l183-isappellhumbertof_riemannform_eq)
 
 对任意线性无关的 $s_1,\ldots,s_r\in\mathcal H$ 和 $r$ 元组 $t$，定义
 $$
@@ -67,7 +67,7 @@ m(s,t;b)=\int_{V/L}P(s,t;b,x)\,dx,
 $$
 其中积分取归一化的商测度。扭平移在 $(x,b)$ 连续。沿 $L$ 平移 $x$ 时，两个 theta 因子各得同一个单位模因子，一个取共轭，故乘积周期。积分函数在商上联合连续，并对 $b$ 逐点全纯，故由 isAnalyticFamily_of_differentiable 和 analyticAt_integral，$m$ 对 $b$ 全纯。将积分变量平移 $b$，展开扭平移，并用 $\operatorname{Re}B(u,v)=\operatorname{Re}B(v,u)$，得到 $P(t,s;-b,x+b)=\overline{P(s,t;b,x)}$，从而 $m(t,s;-b)=\overline{m(s,t;b)}$。于是 $\exp(-m(s,t;-b)m(t,s;b))$ 是模长至多 $1$ 的整函数。若 $m(s,t;0)=0$，由 Liouville 定理它恒等于 $1$。取模得 $m(t,s;b)=0$ 对所有 $b$ 成立。
 
-对每个 $q\in Q$ 固定代表 $\dot q$。映射 $\Psi(t)(q)=m(\tau_{\dot q}s,t;0)$ 对 $t$ 线性。证明它单射时，设 $\Psi(t)=0$。给定 $a\in L^\vee$，其代表写作 $a+l$，$l\in L$，由上一段知 $m(t,\tau_{a+l}s;b-a)=0$。将 $\tau_{a+l}$ 改成 $\tau_a$ 时，只差一个非零的格平移标量。再用 thetaShift_comm 将 $\tau_a$ 移过 $\tau_x$，在 $b-a$ 求值回到 $b$。此时积分函数是 $\mathbf e(E(x,a))P(t,s;b,x)$ 乘与 $x$ 无关的非零因子。故对所有 $a$，$P(t,s;b,-)$ 的对应 Fourier 系数为零。由 L61 的对偶族及 eq_zero_of_coeff，它恒为零。在 $b=X-y$ 和 $x=y$ 求值，约掉指数因子，得到 $\sum_i\overline{t_i(y)}s_i(X)=0$ 对所有 $X$ 成立。$s_i$ 线性无关，故 $t_i(y)=0$ 对一切 $i,y$ 成立。
+对每个 $q\in Q$ 固定代表 $\dot q$。映射 $\Psi(t)(q)=m(\tau_{\dot q}s,t;0)$ 对 $t$ 线性。证明它单射时，设 $\Psi(t)=0$。给定 $a\in L^\vee$，其代表写作 $a+l$，$l\in L$，由上一段知 $m(t,\tau_{a+l}s;b-a)=0$。将 $\tau_{a+l}$ 改成 $\tau_a$ 时，只差一个非零的格平移标量。再用 thetaShift_comm 将 $\tau_a$ 移过 $\tau_x$，在 $b-a$ 求值回到 $b$。此时积分函数是 $\mathbf e(E(x,a))P(t,s;b,x)$ 乘与 $x$ 无关的非零因子。故对所有 $a$，$P(t,s;b,-)$ 的对应 Fourier 系数为零。由 L61 的对偶族及 eq_zero_of_coeff，它恒为零。在 $b=X-y$ 和 $x=y$ 求值，约掉指数因子，得到 $\sum_i\overline{t_i(y)}s_i(X)=0$ 对所有 $X$ 成立。$s_i$ 线性无关，故 $t_i(y)=0$ 对一切 $i,y$ 成立。 [扭平移的交换公式](/proof/notes?file=src%2FLib%2FShimura%2FUniformisation%2FLieExponential.lean#l170-isappellhumbertthetashift_comm) · [全部 Fourier 系数为零推出函数为零](/proof/notes?file=src%2FLib%2FGeneral%2FAnalysis%2FFundamentalDomain.lean#l85-isdualfamilyeq_zero_of_coeff)
 
 $L$ 与 $L^\vee$ 满秩，故 $Q$ 有限。先以单个 $f$ 作线性无关族，单射把 $\mathcal H$ 嵌入 $\mathbb C^Q$，得 $\mathcal H$ 有限维。设其维数为 $d$，再以基作 $s$，同一单射给出 $d^2\le |Q|$。
 

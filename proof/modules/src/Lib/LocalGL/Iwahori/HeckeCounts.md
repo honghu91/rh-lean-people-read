@@ -10,7 +10,7 @@ $$
 d(t)=\prod_{a<b}|t_b/t_a|_w.
 $$
 
-局部绝对值归一化为 $|\varpi|_w=q^{-1}$。在占优情形，各比值 $t_a/t_b$ 整，这些因子恰为相应主理想的指数。 [Lean 源码 · 对严格上三角指标取模之积](/?file=src%2FLib%2FLocalGL%2FIwahori%2FHeckeCounts.lean&view=source&end=24#L22)
+局部绝对值归一化为 $|\varpi|_w=q^{-1}$。参数占优且 $a<b$ 时，比值 $t_a/t_b$ 整，各因子是对应主理想的指数。 [Lean 源码 · 对严格上三角指标取模之积](/?file=src%2FLib%2FLocalGL%2FIwahori%2FHeckeCounts.lean&view=source&end=24#L22)
 
 ### L29 hecke_dominant_eq_iwahoriDegree_smul
 
@@ -64,7 +64,7 @@ $j=0$ 时基本双陪集就是 $K$，只给格 $\Lambda$，包含任意指定基
 
 ### L115 partialHecke_hyperplane_count
 
-设 $x$ 被 $K$ 固定。以 $0$ 开始编号，取 $b=D_t$，其中 $t_r=\varpi$ 且其他坐标为 $1$。对线性映射 $\psi$ 假设它在左边对按下述方式改动第 $r$ 行的 $I$ 元素不变。要证明
+设 $x$ 被 $K$ 固定。用从零开始的编号，取 $b=D_t$，其中 $t_r=\varpi$ 且其余坐标为 $1$。设线性映射 $\psi$ 满足 $\psi\rho(k^{-1})=\psi$，其中 $k^{-1}\in I$ 且 $k$ 在第 $r$ 行之外没有非对角项。所证等式为
 
 $$
 q^{N-1-r}\psi\big(\rho(b)T_j^{r+1}x\big)
@@ -75,7 +75,7 @@ $$
 
 在剩余域中选行向量 $u$，其前 $r$ 项为零、第 $r$ 项为 $1$，之后任取。用 $u$ 替换单位矩阵的第 $r$ 行，取相应整提升 $n(u)\in I$。共有 $q^{N-1-r}$ 个选择。由 $\psi$ 的不变性，对每个这样的 $u$ 可将 $\rho(b)$ 换成 $\rho(n(u)^{-1}b)$。用格判据将这些和合并后，固定格 $M$ 的重数是满足 $u|_{\bar M}=0$ 的行 $u$ 的数目。 [Lean 源码 · 对所有后缀行求和，再按格整理](/?file=src%2FLib%2FLocalGL%2FIwahori%2FHeckeCounts.lean&view=source&end=143#L123)
 
-若 $\bar M$ 含 $e_r$，不存在所需的 $u$。否则，在 $\bar M$ 的湮灭子空间上，取第 $r$ 个坐标是非零线性映射。该空间维数为 $j+1$，前 $r$ 项已由 $\bar M$ 含前 $r$ 个基向量自动为零。因此第 $r$ 项为 $1$ 的纤维大小为 $q^j$，恰为 $\dim j$ 的核的大小。出现的格正是 $T_{j+1}^r$ 中剔除 $T_{j+1}^{r+1}$ 的那些，得公式。 [Lean 源码 · 用对偶子空间的坐标泛函和核维数计数](/?file=src%2FLib%2FLocalGL%2FIwahori%2FHeckeCounts.lean&view=source&end=152#L136)
+若 $\bar M$ 含 $e_r$，不存在所需的 $u$。否则，在 $\bar M$ 的湮灭子空间上，取第 $r$ 个坐标是非零线性映射。该空间维数为 $j+1$，前 $r$ 项已经由 $\bar M$ 含前 $r$ 个基向量而自动为零。第 $r$ 项为 $1$ 的纤维大小为 $q^j$，就是维数 $j$ 的核的大小。出现的格正是 $T_{j+1}^r$ 中剔除 $T_{j+1}^{r+1}$ 的那些，得公式。 [Lean 源码 · 用对偶子空间的坐标泛函和核维数计数](/?file=src%2FLib%2FLocalGL%2FIwahori%2FHeckeCounts.lean&view=source&end=152#L136)
 
 [Lean 源码](/?file=src%2FLib%2FLocalGL%2FIwahori%2FHeckeCounts.lean&view=source&end=152#L115)
 
@@ -87,7 +87,7 @@ $$
 \ell(T_j^r x)=q^{-\binom{j}{2}} e_j(a_r,\ldots,a_{N-1})\,\ell(x)
 $$
 
-对 $0\le r\le N$ 成立。由 $T^r_0x=x$ 得 $j=0$，由全格只允许零指标得 $r=N$。对 $r<N$，$T_j^{r+1}x$ 被稳定前 $r+1$ 维的抛物型子群固定。对这个向量应用单项式平移公式，所需的非占优差只发生在该子群允许的同一块内，故
+结论对 $0\le r\le N$ 成立。由 $T^r_0x=x$ 得 $j=0$ 的情形，且在 $r=N$ 时只有零余维的格。设 $r<N$。向量 $T_j^{r+1}x$ 被前述抛物型子群固定。对角元 $b$ 的非占优指标对都在该群所保持的前 $r+1$ 维块内，且赋值恰差一步。因此单项式平移公式给出
 $\ell(\rho(b)T_j^{r+1}x)=a_r q^{-(N-1-r)}\ell(T_j^{r+1}x)$。
 
 代入上一条，并约去非零的 $q$ 的幂，得到

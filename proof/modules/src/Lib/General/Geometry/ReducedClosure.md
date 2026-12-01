@@ -42,7 +42,7 @@
 
 ### L47 LineBundle
 
-指定开盖 $U_i$ 和过渡函数 $g_{ij}$。要求这些函数在重叠处与换环相容，在 $U_i$ 上有 $g_{ii}=1$，在三重重叠上有 $g_{ij}g_{jk}=g_{ik}$。这些式子也给出默认验证。由原开盖取交所得的覆盖用上确界的分配律，有限个覆盖的组合用有限分配律。在重叠处对各因子使用原过渡律与正则性，再合并乘积。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FGeometry%2FReducedClosure.lean&view=source&end=58#L47)
+指定开盖 $U_i$ 和过渡函数 $g_{ij}$。它们在二重重叠处与换环相容，在 $U_i$ 上满足 $g_{ii}=1$，在三重重叠上满足 $g_{ij}g_{jk}=g_{ik}$。令第三个指标等于第一个，得到 $g_{ij}g_{ji}=1$，所以过渡函数在二重重叠上可逆。原开盖的有限交覆盖由上确界与有限交的分配律得到，相应乘积过渡函数逐因子满足这些条件。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FGeometry%2FReducedClosure.lean&view=source&end=58#L47)
 
 ### L65 PointFn.pull
 
@@ -82,11 +82,11 @@
 
 ### L99 LineBundle.H0
 
-在所有图上点函数族组成的 $R$-模中，取满足 L88 的条件、且在各自图外取零的族。零函数族满足这些条件。加法与标量乘法保持正则性，因为取值是环同态并与结构标量相容。重叠等式对这两种运算也封闭，由分配律和标量与过渡函数的交换性可见。图外取零在两种运算下保持。因此该集合是子模。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FGeometry%2FReducedClosure.lean&view=source&end=101#L99)
+在各图的点函数族所成 $R$-模中，取满足 L88 且在各自图外取零的族。零族满足这些条件。换环映射保持加法，并与结构标量相容，所以加法及标量乘法保持正则性。分配律及标量与过渡函数的交换性保持重叠等式，图外的值在两种运算下仍为零。因此该集合是子模。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FGeometry%2FReducedClosure.lean&view=source&end=101#L99)
 
 ### L105 exists_lift_of_dense_preimage
 
-设 $\mathcal I$ 为闭浸入 $i$ 的定义理想层。其支集对应 $i$ 的闭像。拉回的定义理想在 $f^{-1}(\mathrm{im}\,i)$ 上的零点集合稠密，而该零点集合是闭的，故覆盖整个 $X$。由 `support_eq_top_iff`，约化的 $X$ 上该理想为零。用理想层逆像和像之间的伴随关系改写，这恰给出 `IsClosedImmersion.lift_fac` 的分解条件，所以 $f$ 经 $i$ 分解。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FGeometry%2FReducedClosure.lean&view=source&end=108#L105)
+设 $\mathcal I$ 是闭浸入 $i$ 的定义理想层，且 $X$ 约化。拉回理想的零点集合是 $f^{-1}(\mathrm{im}\,i)$。它是闭集且由假设稠密，因此等于整个 $X$。在 $X$ 的每个仿射开上，拉回理想的元素都落在所有素理想中。由于坐标环约化，零理想的根基为零，故拉回理想为零。因此 $f$ 杀掉 $\mathcal I$，由闭浸入的泛性质，$f$ 经 $i$ 分解。 [Lean 源码](/?file=src%2FLib%2FGeneral%2FGeometry%2FReducedClosure.lean&view=source&end=108#L105)
 
 ### L111 IsDenseFamily
 

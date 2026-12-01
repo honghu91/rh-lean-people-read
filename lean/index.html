@@ -9,6 +9,7 @@
   <script defer src="../vendor.js"></script>
   <script defer src="../markdown.js"></script>
   <script defer src="../queries.js"></script>
+  <script defer src="../i18n.js"></script>
   <script defer src="../site.js" data-mode="static"></script>
   <script defer src="../app.js"></script>
 </head>
@@ -16,20 +17,24 @@
   <header class="topbar">
     <a class="brand" href="./" id="home">
       <span class="brand-mark" aria-hidden="true">∑</span>
-      <span><strong>Lean 引用浏览器</strong><small id="project-name">grh-compact</small></span>
+      <span><strong data-i18n>Lean 引用浏览器</strong><small id="project-name">grh-compact</small></span>
     </a>
     <div class="search-box">
       <label class="search-field" for="query">
         <span class="search-icon" aria-hidden="true"></span>
-        <span class="visually-hidden">查找文件、定理或定义</span>
+        <span class="visually-hidden" data-i18n>查找文件、定理或定义</span>
         <input id="query" type="search" placeholder="查找文件、定理或定义" autocomplete="off"
-          aria-controls="search-results" aria-expanded="false">
+          aria-controls="search-results" aria-expanded="false" data-i18n-attributes="placeholder">
         <kbd aria-hidden="true">⌘ K</kbd>
       </label>
-      <div class="search-results" id="search-results" hidden aria-label="搜索结果"></div>
+      <div class="search-results" id="search-results" hidden aria-label="搜索结果" data-i18n-attributes="aria-label"></div>
     </div>
     <div class="header-actions">
-      <a class="header-link" href="../">证明全文</a>
+      <a class="header-link" href="../" data-i18n>证明全文</a>
+      <select class="language-select" id="site-language" aria-label="语言" data-i18n-attributes="aria-label">
+        <option value="zh" lang="zh-CN">中文</option>
+        <option value="en" lang="en">English</option>
+      </select>
       <p class="project-count" id="project-count"></p>
     </div>
   </header>
@@ -37,46 +42,46 @@
   <main class="layout">
     <aside class="rail">
       <details class="reference-panel" id="reference-panel" open>
-        <summary class="rail-heading">引用树</summary>
+        <summary class="rail-heading" data-i18n>引用树</summary>
         <div class="tree-controls">
-          <div class="segmented" role="group" aria-label="引用层级">
-            <button type="button" data-scope="file" aria-pressed="true">文件</button>
-            <button type="button" data-scope="declaration" aria-pressed="false">声明</button>
+          <div class="segmented" role="group" aria-label="引用层级" data-i18n-attributes="aria-label">
+            <button type="button" data-scope="file" aria-pressed="true" data-i18n>文件</button>
+            <button type="button" data-scope="declaration" aria-pressed="false" data-i18n>声明</button>
           </div>
           <label class="direction">
-            <span class="visually-hidden">引用方向</span>
+            <span class="visually-hidden" data-i18n>引用方向</span>
             <select id="direction">
-              <option value="outgoing">引用</option>
-              <option value="incoming">被引用</option>
+              <option value="outgoing" data-i18n>引用</option>
+              <option value="incoming" data-i18n>被引用</option>
             </select>
           </label>
         </div>
         <div class="tree-root-actions">
-          <button class="plain-button" type="button" id="reroot" hidden>将当前项设为起点</button>
+          <button class="plain-button" type="button" id="reroot" hidden data-i18n>将当前项设为起点</button>
         </div>
-        <nav class="tree" id="tree" aria-label="引用节点"></nav>
-        <p class="tree-note" id="tree-note" hidden>按源码名称静态识别声明引用。</p>
+        <nav class="tree" id="tree" aria-label="引用节点" data-i18n-attributes="aria-label"></nav>
+        <p class="tree-note" id="tree-note" hidden data-i18n>按源码名称静态识别声明引用。</p>
       </details>
     </aside>
 
-    <section class="reading" aria-label="文档">
+    <section class="reading" aria-label="文档" data-i18n-attributes="aria-label">
       <div class="reader-toolbar">
         <p class="breadcrumb" id="breadcrumb"></p>
-        <div class="segmented display-mode" role="group" aria-label="文档视图" id="display-mode" hidden>
-          <button type="button" data-display="markdown" aria-pressed="true">数学说明</button>
-          <button type="button" data-display="source" aria-pressed="false">Lean 源码</button>
+        <div class="segmented display-mode" role="group" aria-label="文档视图" id="display-mode" hidden data-i18n-attributes="aria-label">
+          <button type="button" data-display="markdown" aria-pressed="true" data-i18n>数学说明</button>
+          <button type="button" data-display="source" aria-pressed="false" data-i18n>Lean 源码</button>
         </div>
       </div>
       <div class="reader-grid">
         <div class="reader-body">
-          <p class="reader-status" id="reader-status" role="status">正在加载项目…</p>
-          <article class="paper" id="paper" hidden aria-label="数学说明"></article>
-          <pre class="source-code" id="source-code" hidden aria-label="Lean 源码"></pre>
+          <p class="reader-status" id="reader-status" role="status" data-i18n>正在加载项目…</p>
+          <article class="paper" id="paper" hidden aria-label="数学说明" data-i18n-attributes="aria-label"></article>
+          <pre class="source-code" id="source-code" hidden aria-label="Lean 源码" data-i18n-attributes="aria-label"></pre>
         </div>
         <aside class="outline-panel" id="outline-panel" hidden>
           <details id="outline-details" open>
-            <summary>本页声明 <span id="outline-count"></span></summary>
-            <nav class="outline" id="outline" aria-label="本页声明"></nav>
+            <summary><span class="outline-label" data-i18n>本页声明</span> <span id="outline-count"></span></summary>
+            <nav class="outline" id="outline" aria-label="本页声明" data-i18n-attributes="aria-label"></nav>
           </details>
         </aside>
       </div>

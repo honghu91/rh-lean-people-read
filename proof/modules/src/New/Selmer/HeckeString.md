@@ -27,13 +27,13 @@ $$
 
 ### L52 isRoot_hecke_string
 
-设本征形式的归一化表示 $N(g)=\chi(g)R(g)$ 对每个 $g$ 都有特征值 $1$。在题设的分裂非 $\ell$ 位点 $w$，以 $q$ 表示位点范数，以 $\phi$ 表示几何 Frobenius。局部整体相容给 $\iota_\ell(S)(R(\phi))=0$。归一化字符满足 $\chi(\phi)=\iota_\ell(\nu)^{-1}$，其中 $\nu$ 是该处的自守 Frobenius 标量，故 $N(\phi)$ 的根 $1$ 给出 $S(\nu)=0$。 [Lean 源码 · 把特征根 $1$ 送到 Hecke 多项式](/?file=src%2FNew%2FSelmer%2FHeckeString.lean&view=source&end=62#L49) · [归一化字符的 Frobenius 值](/proof/notes?file=src%2FNew%2FSelmer%2FAptTupleDefs.lean#l73-chioneinv_spec)
+设本征形式的归一化表示 $N(g)=\chi(g)R(g)$ 对每个 $g$ 都有特征值 $1$。在分裂且不在 $\ell$ 上方的位点 $w$，记位点范数为 $q$，几何 Frobenius 为 $\phi$。球形局部整体相容给出 $\iota_\ell(S)(R(\phi))=0$。归一化字符满足 $\chi(\phi)=\iota_\ell(\nu)^{-1}$，其中 $\nu$ 为该处的自守 Frobenius 标量。因此 $N(\phi)$ 的特征值 $1$ 对应于 $R(\phi)$ 的特征值 $\iota_\ell(\nu)$，得到 $S(\nu)=0$。 [球形局部整体相容性](/proof/notes?file=src%2FLib%2FGaloisRep%2FMain%2FSphericalAllRanks.lean#l16-sphericalcompat_std) · [Lean 源码 · 把特征根 $1$ 送到 Hecke 多项式](/?file=src%2FNew%2FSelmer%2FHeckeString.lean&view=source&end=62#L49) · [归一化字符的 Frobenius 值](/proof/notes?file=src%2FNew%2FSelmer%2FAptTupleDefs.lean#l73-chioneinv_spec)
 
 局部表示的酉性和非零球形本征向量允许应用根串引理。写 $t=\#n-\#r$，自守标量的定义给 $|\nu|^2 q^t=q^{\#n}$，这里用复绝对值。根串引理于是推出 $\nu,\nu q,\ldots,\nu q^{t-1}$ 都是 $S$ 的根。 [酉球形表示的根串引理](/proof/notes?file=src%2FLib%2FLocalGL%2FTadic%2FChainLemma.lean#l166-isroot_string_of_norm)
 
 ### L68 eventually_heckePoly_eq_string_mul
 
-在通常的几何 Frobenius $\phi$ 上，取 $d=\iota_\ell^{-1}(\chi(\phi))^{-1}$。前一引理给 $H(dX)$ 的根 $q^i$，$0\le i<t$。因为 $q>1$，这些线性因子两两互素，故
+在 Frobenius 滤子中取同时满足局部整体相容的系数估计和分裂、非 $\ell$ 条件的位点。记其几何 Frobenius 为 $\phi$，取 $d=\iota_\ell^{-1}(\chi(\phi))^{-1}$。根串引理给出 $H(dX)$ 的根 $q^i$，$0\le i<t$。由于 $q>1$，这些线性因子两两互素，得到
 
 $$
 H(dX)=\left(\prod_{0\le i<t}(X-q^i)\right)T(X).

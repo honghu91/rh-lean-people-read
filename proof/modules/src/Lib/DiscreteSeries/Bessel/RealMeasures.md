@@ -24,7 +24,7 @@ $u\in\mathcal U$ 的条件是 $\operatorname{lev}(j)\le\operatorname{lev}(i)$ �
 
 设 $S$ 由指定若干矩阵项等于单位阵对应项定义，并由 $\mathcal S$ 正规化。$S$ 是闭子群。对正规化 $S$ 的元素 $g$，共轭推前的 Haar 测度与原 Haar 测度 $\mu$ 相差正因子 $\chi(g)$，且 $\chi$ 乘法相容。取 $B=\{v\in S:\|v\|\le2\}$。它是含单位元邻域的紧集，故 $0<\mu(B)<\infty$。 [Lean 源码 · 定义正规化作用的 Haar 比例并取正有限的范数球](/?file=src%2FLib%2FDiscreteSeries%2FBessel%2FRealMeasures.lean&view=source&end=63#L51)
 
-对任意 $s\in\mathcal S$，分解成 $s=u\iota(h)$，其中 $u\in\mathcal U$。令 $T=\|u\|\ge1$，用 L36 的 $d$。因为对角共轭保持指定项为零与对角项为一的条件，$d$ 正规化 $S$。所以 $u'=d^{-1}ud$ 与 $u$ 的 $\chi$ 值相同。$\|u'\|\le1+r^2$，且左乘 Euclidean 酉矩阵 $\iota(h)$ 保持范数。于是 $s'=\iota(h)u'$ 满足
+对任意 $s\in\mathcal S$，写成 $s=u\iota(h)$，其中 $u\in\mathcal U$。取 $T=\|u\|\ge1$，用 L36 的 $d$。对角共轭把每个非对角条目乘以非零标量，并保持对角项，故 $d$ 正规化 $S$。所以 $u'=d^{-1}ud$ 与 $u$ 的 $\chi$ 值相同。$\|u'\|\le1+r^2$。左乘关于 Euclidean 内积的酉矩阵 $\iota(h)$ 保持范数，且 Hermitian 对合矩阵 $J_1$ 给出 $g^{-1}=J_1g^*J_1$，故群元及其逆的算子范数相等。因此 $s'=\iota(h)u'$ 满足
 
 $$
 \chi(s')=\chi(s),\qquad \|s'\|=\|(s')^{-1}\|\le1+r^2 .
@@ -48,7 +48,7 @@ $$
 
 另设 $S\le\mathcal U$ 并由 $\mathcal S$ 正规化，自由项映射 $f$ 单射且将 $\nu$ 推为 Lebesgue 测度。闭子群 $S$ 局部紧且为标准 Borel 空间，单射可测的 $f$ 是可测嵌入，因此 $\nu$ 是 $\sigma$ 有限的。对 $g\in S$，L75 给出 $f(ug)=T_g(f(u))$，且 $T_g$ 保 Lebesgue 测度。两份测度 $\nu$ 与右平移后的 $\nu$ 沿 $f$ 的推前相同，由可测嵌入可知它们相等。 [Lean 源码 · 用自由坐标推前的单射性证明右不变性](/?file=src%2FLib%2FDiscreteSeries%2FBessel%2FRealMeasures.lean&view=source&end=101#L91)
 
-取 $S$ 上通常的左 Haar 测度。L54 使它也在 $S$ 的共轭下保持，而右平移是一次共轭再接左平移，故它还是右 Haar 测度。由右不变测度的唯一性，$\nu$ 是它的比例倍数。把自由坐标中的归一化 Gaussian 拉回，$\nu$ 下的积分为一，这保证比例因子严格为正且有限。于是 $\nu$ 为双侧 Haar 测度，反演也保测。闭子群对 $G_1$ 的左作用是 proper 的，因为 $(s,g)\mapsto(sg,g)$ 的像由 $xg^{-1}\in S$ 刻画，因而是闭嵌入。沿这个作用应用截断存在引理，得到剩余的轨道归一条件。 [Lean 源码 · 比较 Haar 测度、用 Gaussian 确认正比例并取得轨道截断](/?file=src%2FLib%2FDiscreteSeries%2FBessel%2FRealMeasures.lean&view=source&end=104#L94)
+取 $S$ 上的左 Haar 测度。L54 使它也在 $S$ 的共轭下保持，而右平移可写成先共轭再左平移，故它也是右 Haar 测度。由右不变测度的唯一性，$\nu$ 是它的比例倍数。把自由坐标中的归一化 Gaussian 拉回，$\nu$ 下的积分为一，所以该比例因子严格为正且有限。于是 $\nu$ 为双侧 Haar 测度，反演也保测。闭子群对 $G_1$ 的左作用是 proper 的，因为 $(s,g)\mapsto(sg,g)$ 的像由 $xg^{-1}\in S$ 刻画，这个映射是闭嵌入。沿此作用应用截断存在引理，得到所需的轨道归一化。 [适当作用的截断函数存在性](/proof/notes?file=src%2FLib%2FAdelic%2FQuotientMeasure%2FUnimodular.lean#l43-hascutoff_of_proper) · [Lean 源码 · 比较 Haar 测度、用 Gaussian 确认正比例并取得轨道截断](/?file=src%2FLib%2FDiscreteSeries%2FBessel%2FRealMeasures.lean&view=source&end=104#L94)
 
 [Lean 源码](/?file=src%2FLib%2FDiscreteSeries%2FBessel%2FRealMeasures.lean&view=source&end=104#L91)
 
@@ -62,7 +62,7 @@ $$
 
 ### L121 besselHaar₀_spec
 
-在参数 $(A,B)$ 中，固定框架的自由项是全部 $A$ 项、$C=S(B)-AA^*/2$ 的严格上三角项和对角虚部。$B$ 到 $S(B)$ 的这些独立实坐标是保测实线性同构。具体地，非对角的每对实坐标通过带 $1/\sqrt2$ 的正交变换成为一个复数的实部和虚部，对角坐标直接成为虚部。固定 $A$ 后，将 $S(B)$ 换成 $C$ 只平移这组坐标。于是从 $(A,B)$ 到自由项是保测且单射的。由于 $\nu_0$ 本来就是参数测度经 $U(A,B)$ 的推前，且这个参数化覆盖 $\mathcal U^0$，自由项确定群元素并将 $\nu_0$ 推回 Lebesgue 测度。 [Lean 源码 · 验证坐标平方和保持，并将二次项处理成纤维平移](/?file=src%2FLib%2FDiscreteSeries%2FBessel%2FRealMeasures.lean&view=source&end=143#L116)
+在参数 $(A,B)$ 中，自由项由全部 $A$ 项、$C=S(B)-AA^*/2$ 的严格上三角项和对角虚部组成。把实矩阵 $B$ 变为 $S(B)$ 的这些独立坐标，是保测实线性同构。对于每个非对角指标对，两个实参数经带 $1/\sqrt2$ 的正交变换成为一个复数的实部和虚部，对角参数直接成为虚部。固定 $A$ 后，换用 $C$ 只平移这些坐标。故参数到自由项是保测且单射的。参数化 $U(A,B)$ 覆盖 $\mathcal U^0$，所以自由项确定群元素，并将坐标测度 $\nu_0$ 推前为 Lebesgue 测度。 [斜 Hermitian 矩阵的实坐标](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FHaar%2FUnitaryNorm.lean#l27-skewofreal) · [Lean 源码 · 验证坐标平方和保持，并将二次项处理成纤维平移](/?file=src%2FLib%2FDiscreteSeries%2FBessel%2FRealMeasures.lean&view=source&end=143#L116)
 
 ### L145 isUnimodularHaar_besselHaar₀
 
@@ -116,7 +116,7 @@ $$
 
 ### L197 measurePreserving_freeEntries_besselHaar
 
-$\mathcal U$ 的坐标测度由 $(x,u_0)\mapsto u_0\widetilde x$ 推前。自由项中属于框架的部分，由于 $u_0$ 固定框架，正好恢复 $x$。其他自由项对应固定框架子群的坐标条件。对固定 $x$，L75 表明从 $u_0$ 的自由项到 $u_0\widetilde x$ 的这些自由项是保测变换。于是先对固定 $x$ 的纤维使用 L121，再对 $x$ 积分，所得全部自由项的分布为 Lebesgue 测度。 [Lean 源码 · 将自由项拆成框架部分与固定框架部分，并逐纤维推前](/?file=src%2FLib%2FDiscreteSeries%2FBessel%2FRealMeasures.lean&view=source&end=207#L192)
+将框架坐标 $x$ 的 Lebesgue 测度与固定框架的测度的乘积沿 $(x,u_0)\mapsto u_0\widetilde x$ 推前，得到 $\mathcal U$ 的坐标测度。因 $u_0$ 固定框架，矩阵在框架上的自由项恰好恢复 $x$。其余自由项对应固定框架子群的坐标条件。对固定 $x$，L75 表明从 $u_0$ 的自由项到 $u_0\widetilde x$ 的这些项是保测变换。先在每个纤维上用 L121，再对 $x$ 积分，得到全体自由项的 Lebesgue 测度。 [Lean 源码 · 将自由项拆成框架部分与固定框架部分，并逐纤维推前](/?file=src%2FLib%2FDiscreteSeries%2FBessel%2FRealMeasures.lean&view=source&end=207#L192)
 
 ### L209 整个 Bessel 幺幂群的 Haar 测度
 

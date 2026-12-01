@@ -44,7 +44,7 @@
 
 ### L68 IsProfiniteRing.eqLocus
 
-当 $m=0$ 时，同余级条件给出迹为 $1$ 的元素 $e$。令 $P(x)=\sum_{i<p}\sigma^i(ex)$。周期加法和说明 $P(x)$ 被 $\sigma$ 固定。若 $x$ 已固定，$P(x)=(\sum_i\sigma^i(e))x=x$。所以 $P$ 是到不变子环的加法收缩，由收缩引理得不变子环仍有唯一超滤极限性质。 [Lean 源码 · 将带权迹用作收缩](/?file=src%2FLib%2FGaloisRep%2FHilbert90%2FTameDescent.lean&view=source&end=71#L66)
+在 $m=0$ 时，温和条件给迹为 $1$ 的 $e$。令 $P(x)=\sum_{i<p}\sigma^i(ex)$，周期加法和使其被 $\sigma$ 固定。若 $x$ 已固定，则 $P(x)=(\sum_i\sigma^i(e))x=x$。因此 $P$ 是到固定子环的加法收缩，固定子环继承唯一超滤极限性质。 [加法收缩传递极限性质](/proof/notes?file=src%2FLib%2FGaloisRep%2FHilbert90%2FTameDescent.lean#l56-isprofiniteringof_retract) · [Lean 源码 · 将带权迹用作收缩](/?file=src%2FLib%2FGaloisRep%2FHilbert90%2FTameDescent.lean&view=source&end=71#L66)
 
 ### L77 IsTameAtLevel.of_map
 
@@ -84,7 +84,7 @@ $$
 
 是一个不动矩阵，且 $g_0\equiv(\sum_{i<p}\sigma^i(e))I\equiv I\pmod m$。 [Lean 源码 · 迭代公式与第一个同余不动矩阵](/?file=src%2FLib%2FGaloisRep%2FHilbert90%2FTameDescent.lean&view=source&end=139#L130)
 
-先设 $R$ 为 Artinian 环。其极大理想只有有限个。在不动且模 $m$ 同余于 $I$ 的矩阵中选 $g$，使集合 $\{Q : Q\text{ 极大且 }\det g\notin Q\}$ 极大。若 $\det g=d$ 不是单位，取一个含 $d$ 的极大理想 $P$。必有 $m\notin P$，因为否则 $g\equiv I\pmod P$。将局部张成引理用于列向量上的作用 $v\mapsto c\sigma(v)$，找到 $r\notin P$，使每个 $r e_i$ 都是不动列的线性组合，其中 $e_i$ 是标准基。逐列展开这些组合的行列式 $r^n$。它模 $P$ 非零，故至少有一个由不动列组成的矩阵 $v$ 满足 $\det v\notin P$。 [Lean 源码 · 选极大矩阵并从不动列选出可逆的剩余矩阵](/?file=src%2FLib%2FGaloisRep%2FHilbert90%2FTameDescent.lean&view=source&end=151#L135) · [Mathlib 源码 · 极大谱的有限性](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/RingTheory/Artinian/Module.lean#L514-L518)
+先设 $R$ 为 Artinian 环。其极大理想只有有限个。在不动且模 $m$ 同余于 $I$ 的矩阵中选 $g$，使集合 $\{Q\in\operatorname{MaxSpec}(R):\det g\notin Q\}$ 极大。若 $\det g=d$ 不是单位，取一个含 $d$ 的极大理想 $P$。必有 $m\notin P$，因为否则 $g\equiv I\pmod P$。将局部张成引理用于列向量上的作用 $v\mapsto c\sigma(v)$，找到 $r\notin P$，使每个 $r e_i$ 都是不动列的线性组合，其中 $e_i$ 是标准基。逐列展开这些组合的行列式 $r^n$。它模 $P$ 非零，故至少有一个由不动列组成的矩阵 $v$ 满足 $\det v\notin P$。 [Lean 源码 · 选极大矩阵并从不动列选出可逆的剩余矩阵](/?file=src%2FLib%2FGaloisRep%2FHilbert90%2FTameDescent.lean&view=source&end=151#L135) · [Mathlib 源码 · 极大谱的有限性](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/RingTheory/Artinian/Module.lean#L514-L518)
 
 为把 $v$ 在 $P$ 处拼入 $g$，利用 Artinian 性取 $k,y$ 使 $d^{k+1}y=d^k$。令
 
@@ -96,7 +96,7 @@ $$
 
 令 $g'=g+N(v-g)$。它仍被 $\tau$ 固定，且仍模 $m$ 同余于 $I$。对原有的每个好极大理想 $Q$，$g'\equiv g\pmod Q$；在 $P$ 处 $g'\equiv v\pmod P$，所以新矩阵在更多极大理想处的行列式非零。与极大选择矛盾，故 $g$ 已可逆。 [Lean 源码 · 拼入新矩阵并得到极大性矛盾](/?file=src%2FLib%2FGaloisRep%2FHilbert90%2FTameDescent.lean&view=source&end=156#L149)
 
-若 $R$ 满足超滤极限性质，把数据降到每个有限环 $R/(j!R)$，它们都是 Artinian 环。同余级条件与扭转范数等式随同态传下去。逐级得到可逆且满足所求等式的 $g_j$，再经上面的 $R$-代数同态 $\Lambda$ 逐矩阵项送回 $R$。$\Lambda$ 保持可逆性、同余与作用的交织关系，因此送回的矩阵满足原等式。 [Lean 源码 · 从有限商拼回原环](/?file=src%2FLib%2FGaloisRep%2FHilbert90%2FTameDescent.lean&view=source&end=129#L120)
+若 $R$ 满足超滤极限性质，将数据降到有限环 $R/(j!R)$，它们都是 Artinian。温和性及扭曲范数等式传到各商。逐商取满足等式和同余的可逆矩阵 $g_j$，对其各项及逆矩阵应用 $R$-代数同态 $\Lambda$。乘法保证保持可逆性，$R$-线性保持同余，交织性保证所得矩阵满足原扭曲等式。 [与作用交织的有限商回升映射](/proof/notes?file=src%2FLib%2FGaloisRep%2FHilbert90%2FTameDescent.lean#l84-istameatlevelexists_alghom_of_finite_quotients) · [Lean 源码 · 从有限商拼回原环](/?file=src%2FLib%2FGaloisRep%2FHilbert90%2FTameDescent.lean&view=source&end=129#L120)
 
 [Lean 源码](/?file=src%2FLib%2FGaloisRep%2FHilbert90%2FTameDescent.lean&view=source&end=156#L120)
 
@@ -108,7 +108,7 @@ $$
 
 ### L170 IsTameAtLevel.exists_norm
 
-先设 $R$ 有限。记 $H=\{z\in R^\times:z\equiv1\pmod m\}$。这是被 $\sigma$ 保持的有限交换群。定义同态 $D(z)=z/\sigma(z)$ 及 $N(z)=\prod_{i<p}\sigma^i(z)$。有 $\ker D=H^\sigma$，周期乘积说明 $\operatorname{im}N\subset H^\sigma$。消去相邻因子得 $N(D(z))=1$。单位版 Hilbert 90 给出反向包含，于是 $\ker N=\operatorname{im}D$。所以
+先设 $R$ 有限。令 $H=\{z\in R^\times:z\equiv1\pmod m\}$，是被 $\sigma$ 保持的有限交换群。定义 $D(z)=z/\sigma(z)$ 及 $N(z)=\prod_{i<p}\sigma^i(z)$。有 $\ker D=H^\sigma$，周期乘积说明 $\operatorname{im}N\subset H^\sigma$。相邻项相消给 $N(D(z))=1$，单位 Hilbert 90 给反向包含，所以 $\ker N=\operatorname{im}D$。因此
 
 $$
 |\operatorname{im}N|
@@ -117,7 +117,7 @@ $$
 =|\ker D|.
 $$
 
-这证明 $\operatorname{im}N=H^\sigma$。给定固定单位 $x\in H$，取 $z\in H$ 使 $N(z)=x$。其逆同样在 $H$，因为 $z^{-1}-1=-z^{-1}(z-1)$ 可被 $m$ 整除。 [Lean 源码 · 同余单位群、核与像的有限指数](/?file=src%2FLib%2FGaloisRep%2FHilbert90%2FTameDescent.lean&view=source&end=187#L178)
+由像的包含及基数相等，$\operatorname{im}N=H^\sigma$。对固定单位 $x\in H$，取 $z\in H$ 使 $N(z)=x$。其逆仍在 $H$，亦可直接由 $z^{-1}-1=-z^{-1}(z-1)$ 被 $m$ 整除看出。 [同余单位的 Hilbert 90](/proof/notes?file=src%2FLib%2FGaloisRep%2FHilbert90%2FTameDescent.lean#l161-istameatlevelhilbert90_unit) · [Lean 源码 · 同余单位群、核与像的有限指数](/?file=src%2FLib%2FGaloisRep%2FHilbert90%2FTameDescent.lean&view=source&end=187#L178)
 
 若 $R$ 满足超滤极限性质，在每个有限商中对 $x$ 的像应用有限环结论。经 $\Lambda$ 送回各商中选定的单位，得到原环的单位。因为 $\Lambda$ 是 $R$-代数同态且交织作用，它保持这两个同余及范数等式，结论成立。 [Lean 源码 · 用有限商与交织同态传回范数](/?file=src%2FLib%2FGaloisRep%2FHilbert90%2FTameDescent.lean&view=source&end=177#L170)
 

@@ -42,7 +42,7 @@ $0<\lambda_1(g)\le1$，所以正倒数 $\operatorname{ht}(g)$ 至少为 $1$。 [
 
 ### L59 Space.rapidFunctions
 
-取所有连续、左有理不变、有限右开层不变且快速衰减的函数。若两函数的开稳定子不同，线性组合可用两开子群的交。三角不等式保留每个固定衰减阶的有界性，故它们构成复子空间。有限群右平移保持自守性，并由 L50 保持快速衰减，因此这个空间是有限右平移表示的子表示。 [Lean 源码 · 验证线性组合和有限右平移封闭性](/?file=src%2FLib%2FAdelic%2FCuspForms%2FDefinite.lean&view=source&end=63#L57)
+取连续、左有理不变、在某个有限阿代尔开子群右作用下不变且快速衰减的函数。两个函数的线性组合由其开稳定子的交固定。三角不等式保留每个固定衰减阶的有界性，所以这些函数构成复子空间。有限阿代尔群右平移保持自守性，因为开右稳定子平移后变成其共轭。右平移也保持快速衰减，故此空间是有限阿代尔群右平移表示的子表示。 [右平移保持快速衰减](/proof/notes?file=src%2FLib%2FAdelic%2FCuspForms%2FDefinite.lean#l50-spaceisrapidcomp_mul_right) · [Lean 源码 · 验证线性组合和有限右平移封闭性](/?file=src%2FLib%2FAdelic%2FCuspForms%2FDefinite.lean&view=source&end=63#L57)
 
 ### L69 Space.isRapid_of_isCocompact
 

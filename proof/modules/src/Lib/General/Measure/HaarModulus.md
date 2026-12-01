@@ -8,7 +8,7 @@
 
 ### L27 map_restrict_haar_eq
 
-设 $\pi:Z\to G$ 是可测同态，$\mu$ 在 $Z$ 上双侧不变，$\eta$ 在 $G$ 上左不变，$O\subseteq Z$ 可测。题设保证每个 $b\in G$ 有一个提升 $g_b$，且两侧乘 $g_b$ 都保持 $O$。所以 $\lambda=\pi_*(\mu|_O)$ 双侧不变，因为在限制测度中可作这两个换元。令 $C=\pi^{-1}(K)\cap O$，则 $\lambda(K)=\mu(C)$。 [Lean 源码 · 用提升的平移证明限制测度的推前不变](/?file=src%2FLib%2FGeneral%2FMeasure%2FHaarModulus.lean&view=source&end=35#L24)
+设 $\pi:Z\to G$ 为可测同态，$\mu$ 在 $Z$ 上双侧不变，$\eta$ 在 $G$ 上左不变。两测度都为可数个有限测度之和。设 $O\subseteq Z$ 可测，且每个 $b\in G$ 有一个提升 $g_b$，左右乘 $g_b$ 都保持 $O$。因此可在限制测度中作这些换元，得到推前 $\lambda=\pi_*(\mu|_O)$ 双侧不变。对于可测集 $K$，令 $C=\pi^{-1}(K)\cap O$，则 $\lambda(K)=\mu(C)$。 [Lean 源码 · 用提升的平移证明限制测度的推前不变](/?file=src%2FLib%2FGeneral%2FMeasure%2FHaarModulus.lean&view=source&end=35#L24)
 
 对非负可测 $f$，考虑
 
@@ -22,7 +22,7 @@ $$
 
 ### L43 inv_distribHaarChar_eq_relIndex_div
 
-设 $L$ 为紧开加法子群，$K=gL$，$C=L\cap K$。$C$ 紧开，在 $L,K$ 中指数有限。平移不变性给出 $\mu(L)=[L:C]\mu(C)$ 与 $\mu(K)=[K:C]\mu(C)$。若 $g$ 把体积缩放 $d$ 倍，则 $\mu(K)=d\mu(L)$。因此 $d^{-1}=[L:C]/[K:C]$。 [Lean 源码 · 以交子群的体积表示两个相对指数](/?file=src%2FLib%2FGeneral%2FMeasure%2FHaarModulus.lean&view=source&end=49#L40)
+设 $L$ 为紧开加法子群，$K=gL$，$C=L\cap K$。$C$ 紧开，在 $L,K$ 中的指数有限，且 Haar 体积有限并为正。对陪集用平移不变性得 $\mu(L)=[L:C]\mu(C)$ 与 $\mu(K)=[K:C]\mu(C)$。若 $g$ 把体积缩放 $d$ 倍，则 $\mu(K)=d\mu(L)$。取比值并约去交子群的体积，得 $d^{-1}=[L:C]/[K:C]$。 [Lean 源码 · 以交子群的体积表示两个相对指数](/?file=src%2FLib%2FGeneral%2FMeasure%2FHaarModulus.lean&view=source&end=49#L40)
 
 ### L57 map_haar_eq_smul_of_semiconj
 
@@ -62,7 +62,7 @@ $A x$ 的每个坐标是矩阵项与向量项乘积的有限和。矩阵坐标�
 
 ### L98 distribHaarChar_GL_eq_det
 
-先对整可逆矩阵 $V$。它保持紧开格 $O^n$，所以在向量空间上的 Haar 模为一，$[\det V]$ 也为一。对任意可逆矩阵 $A$，赋值环对上的 Smith 分解给出
+先看整可逆矩阵 $V$。它保持紧开格 $O^n$，所以在向量空间上的 Haar 模为一。按 L92，$[\det V]$ 也为一。对任意可逆矩阵 $A$，赋值环对上的 Smith 分解给出下式。 [赋值环对上的 Smith 分解](/proof/notes?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FColumnLattices.lean#l23-isvaluationpairsmith_normal_form)
 
 $$
 A=U\operatorname{diag}(d_1,\ldots,d_n)V,\qquad U,V\in\mathrm{GL}_n(O).

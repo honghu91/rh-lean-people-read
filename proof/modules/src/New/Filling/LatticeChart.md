@@ -51,7 +51,7 @@ $$
 
 ### L67 reduction_inclHFin_eq_one_iff
 
-在辅助位点 $w$，$w$ 不在 $N$ 上方，故 $p,\bar p$ 都是单位。右侧的列缩放在剩余域可逆，左侧 $C$ 的前 $k$ 行构成可逆对角矩阵。因此 $C(k-I)D_{\bar p}^{-1}$ 约化为零，当且仅当 $k-I$ 约化为零。用全格与标准格的约化定义，得到两个单位条件的等价。 [Lean 源码 · 在辅助位点用单位缩放消去换基](/?file=src%2FNew%2FFilling%2FLatticeChart.lean&view=source&end=72#L67)
+辅助位点 $w$ 不在 $N$ 上方，故 $p,\bar p$ 都是单位。右侧列缩放在剩余域可逆，而 $C$ 的 $X_0$ 行块在剩余域是可逆对角矩阵。因此 $C(k-I)D_{\bar p}^{-1}$ 约化为零，当且仅当 $k-I$ 约化为零。用全格与标准格的约化定义，得到两个单位条件的等价。 [Lean 源码 · 在辅助位点用单位缩放消去换基](/?file=src%2FNew%2FFilling%2FLatticeChart.lean&view=source&end=72#L67)
 
 ### L74 classSum_eq_sum
 

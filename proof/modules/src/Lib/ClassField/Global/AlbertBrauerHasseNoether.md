@@ -78,7 +78,7 @@ n b_v\le d\operatorname{Re}\!\sum_f f(\bar\varpi_v).
 
 用 `exists_galois_restrict` 取连续同态 $\phi:\Gamma'\to\Gamma$，使 $j(\phi(s)z)=s\,j(z)$。这是因为 $j$ 把 $K$ 的像送进 $L$ 的像，后者被 $\Gamma'$ 固定。由 $j$ 单射和 $\Gamma$ 作用忠实，给定的等变关系推出 $\phi(g')=g$。
 
-固定 $\Gamma$ 上的连续特征 $\chi$。比较 $a\mapsto\chi(\operatorname{Art}_K(Na))$ 与 $a\mapsto(\chi\circ\phi)(\operatorname{Art}_L(a))$。它们都是连续同态，所以相等处是闭子群。对只在 $w$ 处分量为 $x$ 的伊代尔，取 $w$ 上方的选定处 $A$，以 $s$ 代表其局部符号；$j^{-1}(A)$ 位于 $w|_K$ 之上，因为 $j$ 延拓底域嵌入。由 `IsPlaceOver.localArtin_adeleNorm`，$N_{L_w/K_{w|_K}}(x)$ 的局部符号由 $\phi(s)$ 代表。配合 `adeleNorm_locIdele`、`artinMap_locIdele` 和 `IsPlaceOver.artinAt_eq_of_localArtin_eq`，两边在该伊代尔上的值都是 $\chi(\phi(s))$。由 `mem_of_locIdele_mem`，二者在所有有限伊代尔上一致。
+固定 $\Gamma$ 上的连续特征 $\chi$。比较 $a\mapsto\chi(\operatorname{Art}_K(Na))$ 与 $a\mapsto(\chi\circ\phi)(\operatorname{Art}_L(a))$。二者都是连续同态，所以相等处是闭子群。对只在 $w$ 处分量为 $x$ 的伊代尔，取 $w$ 上方的选定处 $A$，以 $s$ 代表其局部符号。$j^{-1}(A)$ 位于 $w|_K$ 之上，因为 $j$ 延拓底域嵌入。由 `IsPlaceOver.localArtin_adeleNorm`，$N_{L_w/K_{w|_K}}(x)$ 的局部符号由 $\phi(s)$ 代表。配合 `adeleNorm_locIdele`、`artinMap_locIdele` 和 `IsPlaceOver.artinAt_eq_of_localArtin_eq`，二者在该伊代尔上的值都是 $\chi(\phi(s))$。由 `mem_of_locIdele_mem`，二者在所有有限伊代尔上一致。 [局部 Artin 映射与范数的相容性](/proof/notes?file=src%2FLib%2FClassField%2FLocal%2FArtinMapAtPlace.lean#l76-isplaceoverlocalartin_adelenorm)
 
 取 $a=y$ 并代入 $\operatorname{Art}_L(y)=[g']$，得到 $\chi(\operatorname{Art}_K(Ny))=\chi([\phi(g')])=\chi([g])$。用 `QZChar.abelianization_ext` 即得所求等式。 [Lean 源码](/?file=src%2FLib%2FClassField%2FGlobal%2FAlbertBrauerHasseNoether.lean&view=source&end=179#L169)
 
@@ -110,7 +110,7 @@ n b_v\le d\operatorname{Re}\!\sum_f f(\bar\varpi_v).
 
 **化到素指数。** 令 $W$ 是 $U$ 的正规核。它闭且有限指数，因而开；沿 $W\le U$ 限制，$\alpha$ 在 $W$ 上为零。对零子群应用 `mem_of_prime_step`。在其一步中，取含 $W$ 的开子群 $U'$ 及正规素指数子群 $V\le U'$，其中 $V$ 含 $W$，并假定 $\alpha|_V=0$。在 $U'$ 的固定域上，有限处的分解群是原分解群与 $U'$ 的交；由限制的传递性（`resH2_swap`），$\alpha|_{U'}$ 在这些分解群上仍为零。若 $g$ 在 $U'$ 中是复共轭，则任意 $bgb^{-1}$ 仍是 $\Gamma$ 中的复共轭：若 $j$ 实现 $g$ 的复共轭作用，就以 $j\circ b^{-1}$ 实现该共轭元的作用。故每个 $bgb^{-1}\in U$，从而 $g\in W\le V$。所以把素指数情形用于 $\alpha|_{U'}$ 和 $V$，就得到 $\alpha|_{U'}=0$。这验证归约引理的一步，以下可设 $U$ 正规且指数 $\ell$ 为素数。
 
-**循环类与有限处。** $\Gamma/U$ 为素数阶循环群，由 `exists_ker_eq_of_isCyclic` 取 $\chi$ 使 $\ker\chi=U$。设 $L=\Omega^U$，则 $[L:K]=\ell$。由 `QZChar.cyclicClass_spec`，可写 $\alpha=(\chi,x)$，其中 $x\in K^\times$。目标变为 $x\in N_{L/K}(L^\times)$（`cyclicClass_eq_zero_iff_norm`）。有限处限制为零，经 `IsPlaceOver.abelianLift_artinAt_eq_one_iff` 得到每个 $v$ 的局部特征值 $\chi(\operatorname{Art}_v(x))$ 为 $1$。
+**循环类与有限处。** $\Gamma/U$ 为素数阶循环群，由 `exists_ker_eq_of_isCyclic` 取 $\chi$ 使 $\ker\chi=U$。设 $L=\Omega^U$，则 $[L:K]=\ell$。由 `QZChar.cyclicClass_spec`，可写 $\alpha=(\chi,x)$，其中 $x\in K^\times$。目标变为 $x\in N_{L/K}(L^\times)$（`cyclicClass_eq_zero_iff_norm`）。有限处限制为零，经 `IsPlaceOver.abelianLift_artinAt_eq_one_iff` 得到每个 $v$ 的局部特征值 $\chi(\operatorname{Art}_v(x))$ 为 $1$。 [循环类为零的范数判据](/proof/notes?file=src%2FLib%2FClassField%2FGaloisCohomology%2FCyclicNorm.lean#l164-cyclicclass_eq_zero_iff_norm)
 
 **选取有限集与伊代尔指数。** 用 `exists_idele_classGroup_hom` 为 $L$ 取从有限伊代尔到理想类群的映射，其核是主伊代尔乘处处为整单位的伊代尔。对每个达到的理想类取一个代表。选取有限集 $S$，包含 $\chi$ 的分歧处、$x$ 非整单位的处，以及上述代表的范数非整单位的处。这些集合有限，因为类群有限且每个伊代尔几乎处处为整单位。用 `exists_sup_idelesUnitOff_eq_top` 扩大 $S$，使 $K$ 的主伊代尔子群 $P$ 和 $J=\operatorname{idelesUnitOff}(S)$ 生成整个有限伊代尔群。令 $T$ 是 $S$ 在 $L$ 中的原像，$E_S,E_T$ 是两域的 $S,T$-单位群；$T$ 也有限。由于 $S$ 外惯性被 $\chi$ 杀掉，`IsPlaceOver.ramification_in_tower` 给出 $T$ 外分歧指数为 $1$。所以这些处的归一化赋值在底域上相同。
 

@@ -12,7 +12,7 @@ theta 的可积上界来自阿代尔格点积分，零项的局部上界则用�
 
 ### L27 Lagrangian
 
-称 $L\subset S$ 为 拉格朗日子空间，若 $L=L^\perp$，正交补按 Hermitian 型 $x^*J_Sy$ 计算。 [Lean 源码 · 用逐向量正交条件定义 $L=L^\perp$](/?file=src%2FLib%2FSiegelWeil%2FFormula%2FZeroTermHeight.lean&view=source&end=27#L25)
+称 $L\subseteq S$ 为拉格朗日子空间，若 $L=L^\perp$，正交补按 Hermitian 型 $x^*J_Sy$ 计算。 [Lean 源码 · 用逐向量正交条件定义 $L=L^\perp$](/?file=src%2FLib%2FSiegelWeil%2FFormula%2FZeroTermHeight.lean&view=source&end=27#L25)
 
 ### L29 sourceTerm_zero
 
@@ -40,7 +40,7 @@ theta 的可积上界来自阿代尔格点积分，零项的局部上界则用�
 
 ### L64 Lagrangian.completeSplitting
 
-从 $L$ 取一组基作 $k$ 标架。$L\subset L^\perp$ 使其 Gram 矩阵为零，故可应用双曲平面分裂引理，构造对偶标架和正交余空间。余空间中的任意向量与 $k$ 正交，因 $L^\perp=L$ 而属于 $L$。它又与对偶标架正交，所以它在 $k$ 中的坐标为零。余空间因此为零，所得完整分解的 $k$ 列空间就是 $L$。 [Lean 源码 · 从 $L$ 的一组基出发并消去余空间](/?file=src%2FLib%2FSiegelWeil%2FFormula%2FZeroTermHeight.lean&view=source&end=71#L62)
+从 $L$ 取一组基作 $k$ 标架。$L\subseteq L^\perp$ 使其 Gram 矩阵为零，故可应用双曲平面分裂引理，构造对偶标架和正交余空间。余空间中的任意向量与 $k$ 正交，因 $L^\perp=L$ 而属于 $L$。它又与对偶标架正交，所以它在 $k$ 中的坐标为零。余空间因此为零，所得完整分解的 $k$ 列空间就是 $L$。 [Lean 源码 · 从 $L$ 的一组基出发并消去余空间](/?file=src%2FLib%2FSiegelWeil%2FFormula%2FZeroTermHeight.lean&view=source&end=71#L62)
 
 ### L75 Lagrangian.zeroTerm
 
@@ -74,7 +74,7 @@ theta 的可积上界来自阿代尔格点积分，零项的局部上界则用�
 
 ### L118 normalisedTorus
 
-记 $d$ 为无穷位数，$m=\dim T$，$D_x=\operatorname{diag}(2_\infty^{x_i})$。归一化算子定义为 $A_x=2^{-dm\sum_i x_i}\omega(\operatorname{levi}(D_x,1),1)$。前面的因子是 Levi 行列式尺度的倒数。 [Lean 源码 · 归一化伸缩作用](/?file=src%2FLib%2FSiegelWeil%2FFormula%2FZeroTermHeight.lean&view=source&end=119#L116)
+记 $d$ 为无穷位数，$m=\dim T$。对非负整数指数记 $D_x=\operatorname{diag}(2_\infty^{x_i})$。归一化算子定义为 $A_x=2^{-dm\sum_i x_i}\omega(\operatorname{levi}(D_x,1),1)$。前面的因子是 Levi 行列式尺度的倒数。 [Lean 源码 · 归一化伸缩作用](/?file=src%2FLib%2FSiegelWeil%2FFormula%2FZeroTermHeight.lean&view=source&end=119#L116)
 
 ### L121 normalisedTorus_zero
 
@@ -104,7 +104,7 @@ $$
 
 ### L174 exists_zeroTerm_normalisedTorus_le
 
-记 $D_x=\operatorname{diag}(2_\infty^{x_i})$，$P'$ 的标架为 $k'$。设 $Zk'=1$，$g$ 在紧集 $K$ 内，并且 $ZgkD_x=ZgkD_u$。对 $g\operatorname{levi}(D_x,1)$ 作 $P'$ 的 Iwasawa 分解。取 $\kappa$ 在标准紧群中，使右乘 $\kappa$ 后在 $k'$ 上按 $a$ 作用。左乘 $Z$，再用 Levi 元在 $l,k$ 上分别按 $D_x^{-*},D_x$ 作用，得到
+记 $D_x=\operatorname{diag}(2_\infty^{x_i})$，$P'$ 的标架为 $k'$。指数取非负整数。设 $Zk'=1$，$g$ 在紧集 $K$ 内，并且 $ZgkD_x=ZgkD_u$。对 $g\operatorname{levi}(D_x,1)$ 作 $P'$ 的 Iwasawa 分解。取 $\kappa$ 在标准紧群中，使右乘 $\kappa$ 后在 $k'$ 上按 $a$ 作用。左乘 $Z$，再用 Levi 元在 $l,k$ 上分别按 $D_x^{-*},D_x$ 作用，得到
 
 $$
 a=Zg lD_x^{-*}l^{\flat}\kappa k'

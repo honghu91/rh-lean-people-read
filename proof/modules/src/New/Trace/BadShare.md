@@ -22,7 +22,7 @@
 
 ### L64 exists_labelIdem_eq_off_irreducible
 
-设 $r=3^{a+1}$、$q\equiv1\pmod9$，$S,T$ 各至多一个元素。若 $c$ 已是本原标签，取其本原根 $\xi$。对底域三个三次单位根 $u$，考虑把 $c$ 的根全部乘以 $u$ 得到的三个标签。它们仍本原，因为 $3^2\mid q-1$。
+设 $r=3^{a+1}$、$q\equiv1\pmod9$，且 $S,T$ 各至多一个元素。先设 $c$ 是本原标签，取其本原根 $\xi$。底域的单位群为循环群，故恰有三个三次单位根 $u$。对每个 $u$ 把 $c$ 的根全乘以 $u$。因为 $3^2\mid q-1$，三种缩放所得标签仍本原。 [缩放保持标签本原](/proof/notes?file=src%2FNew%2FTrace%2FBadShare.lean#l35-isprimitivelabelscaleroots)
 
 若两个缩放后的标签相同，缩放后的两根满足 $u\xi=(v\xi)^{q^i}$，其中 $0\le i<r$。两边立方得到 $\xi^3=(\xi^3)^{q^i}$。已知 $\xi^3$ 的 Frobenius 周期恰为 $r$，故 $i=0$，继而 $u=v$。于是三个标签互异，总可选出一个 $P$ 避开 $S\cup T$。[幂根的 Frobenius 周期](/proof/notes?file=src%2FLib%2FLocalGL%2FGreen%2FLabelIdempotents.lean#l26-frobenius_conj_pow_injon) · [Lean 源码 · 选出避开的标签](/?file=src%2FNew%2FTrace%2FBadShare.lean&view=source&end=79#L64)
 
@@ -38,7 +38,7 @@ $$
 
 ### L92 bad_share_le
 
-设有 $f$ 个大小相同为 $q$ 的域，$1<r<q$、$M\ge1$。令 $\mu=(1-r/q)/q^r$，这是每个合法标签在单位元处的投影系数下界。设 $(1+M+2r)/q\le\varepsilon\le1$，且 $2r(2r\log q+1)L\le f$。
+设有 $f$ 个大小同为 $q$ 的有限域，$1<r<q$ 且 $M\ge1$。设 $(1+M+2r)/q\le\varepsilon\le1$，$2r(2r\log q+1)L\le f$。记 $\mu=(1-r/q)/q^r\ge0$。Green 次数界给每个合法标签在单位元的投影系数至少为 $\mu$，因为该系数是表示次数的平方除以群阶。 [Green 字符次数的界](/proof/notes?file=src%2FLib%2FLocalGL%2FGreen%2FLabelDegree.lean#l35-labelchar_degree_bounds)
 
 **剔除不合法分量。** 每个位置有 $q^r$ 个首一多项式。应排除的底域根包括 $0$ 和至多 $M$ 个 $M$ 次单位根。每个根令多项式含指定线性因子，至多对应 $q^{r-1}$ 个多项式。若多项式非平方自由，可写成 $A^2 B$，其中 $\deg A\ge1$，且两因子首一。固定 $\deg B$ 后，因 $\deg A+\deg B\le r-1$，这样的乘积至多有 $q^{r-1}$ 个。对至多 $r$ 种次数求和。因此合法数 $N_{\mathrm{ok}}$ 满足
 

@@ -20,7 +20,7 @@
 
 ### L42 HCParam.analyticAt_dsCoeff
 
-令 $a(x)$ 为符号块对角投影，它是连续复线性，因而解析，并在 $g$ 处满足上一条的取值条件。紧参数上的积分保持解析性，除以固定的 $K$ 型平方范数后仍解析，因此 $\psi_\lambda$ 在每个酉矩阵处解析。 [Lean 源码 · 取标准分解并积分解析族](/?file=src%2FLib%2FDiscreteSeries%2FFlenstedJensen%2FFlenstedJensenInvariance.lean&view=source&end=43#L40)
+令 $a(x)$ 为符号块对角投影。它连续复线性，因而解析，且在 $g$ 处满足上一条的取值条件。对紧参数积分保持解析性，再除以固定的 $K$ 型平方范数，得 $\psi_\lambda$ 在每个酉矩阵处解析。 [紧参数全纯积分定理](/proof/notes?file=src%2FLib%2FGeneral%2FAnalysis%2FHolomorphicIntegral.lean#l22-isanalyticfamilyanalyticat_integral) · [Lean 源码 · 取标准分解并积分解析族](/?file=src%2FLib%2FDiscreteSeries%2FFlenstedJensen%2FFlenstedJensenInvariance.lean&view=source&end=43#L40)
 
 ### L49 HCParam.HasGap.paramAddRho_lt_iff
 
@@ -44,7 +44,7 @@ $$
 
 ### L67 flenstedJensen_eq_of_accretive
 
-固定 $g$，设 $a,b$ 都是符号块对角矩阵，且 $a^{-1}g,b^{-1}g$ 严格增生。严格增生的矩阵及其逆都严格增生，故 $g$ 可逆，两个矩阵都在凸集 $\mathcal C=\{A:g^{-1}A\text{ 严格增生}\}$ 的块对角部分内。用反权主子式的逆矩阵公式和 $k^*=k^{-1}$，把积分写成
+固定 $g$。设 $a,b$ 都是符号块对角矩阵，且 $a^{-1}g,b^{-1}g$ 严格增生。严格增生性使这两个乘积可逆，因此 $a,b,g$ 可逆。两个乘积的逆仍严格增生，故 $a,b$ 都在 $\mathcal C=\{A:\operatorname{Re}(g^{-1}A)\succ0\}$ 的块对角部分。用反权主子式的逆矩阵公式和 $k^*=k^{-1}$ 将积分改写为 [严格增生性与取逆](/proof/notes?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FExpSurjective.lean#l221-matrixisaccretivedet_ne_zero_and_inv_mul)
 
 $$
 \frac1{c_\Lambda}\int_K\Phi(A,k)\,dk,\qquad
@@ -54,9 +54,9 @@ $$
 
 集合 $\mathcal C$ 凸，因为严格正的 Hermitian 实部在正凸组合下保持。只需证明这个积分在每个块对角方向的导数为零。紧参数的解析族可以先微分为连续函数值，再施加积分泛函，故允许在积分号下计算。 [Lean 源码 · 改写积分、构造凸域并将微分移入积分](/?file=src%2FLib%2FDiscreteSeries%2FFlenstedJensen%2FFlenstedJensenInvariance.lean&view=source&end=87#L64)
 
-固定方向 $X$，写 $Y=(Ak)^{-1}Xk$。它仍是符号块对角的，且 $X=\sum_{ij}Y_{ij}AkE_{ij}k^{-1}$。对于同号并满足 $l_j\le l_i$ 的矩阵单位，令 $A$ 沿 $A+tAkE_{ij}k^{-1}$ 变化。分子和分母的对应矩阵都右乘 $I+tE_{ij}$。由于 $\Lambda,\mu$ 对 $-l$ 优势，权主子式的三角变换律给相对字符 $\Lambda-\mu=-2\rho_c$。该部分的方向导数只有对角项，和为 $-\Phi(A,k)\sum_i2\rho_{c,i}Y_{ii}$。 [Lean 源码 · 将方向按矩阵单位展开并代入三角变换律](/?file=src%2FLib%2FDiscreteSeries%2FFlenstedJensen%2FFlenstedJensenInvariance.lean&view=source&end=116#L107)
+固定方向 $X$，记 $Y=(Ak)^{-1}Xk$。它仍是符号块对角的，且 $X=\sum_{ij}Y_{ij}AkE_{ij}k^{-1}$。同号且 $l_j\le l_i$ 的单位方向取曲线 $A+tAkE_{ij}k^{-1}$。分子和分母中相应矩阵都右乘 $I+tE_{ij}$。因 $\Lambda,\mu$ 对 $-l$ 优势，三角群变换律给出相对权 $\Lambda-\mu=-2\rho_c$。只有对角方向产生一阶项，总和为 $-\Phi(A,k)\sum_i2\rho_{c,i}Y_{ii}$。 [权主子式的三角群变换律](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FHolomorphic%2FMinorEquivariance.lean#l26-iskdominantweightminors_mul_borel) · [Lean 源码 · 将方向按矩阵单位展开并代入三角变换律](/?file=src%2FLib%2FDiscreteSeries%2FFlenstedJensen%2FFlenstedJensenInvariance.lean&view=source&end=116#L107)
 
-对同号且 $l_i<l_j$ 的另一半矩阵单位，令 $P_{ij}(k)=\Phi(A,k)Y_{ij}(k)$。$\int_K P_{ij}(kb)\,dk$ 对 $b\in K$ 为常数。它在单位矩阵附近解析，故沿紧 Lie 代数的复化方向 $E_{ij}$ 的导数也为零。对 $b=I+tE_{ij}$，用相反三角群的主子式变换律，有 $\Phi(A,kb)=\Phi(Ak b k^{-1},k)$。同时
+对同号且 $l_i<l_j$ 的另一半矩阵单位，定义 $P_{ij}(k)=\Phi(A,k)Y_{ij}(k)$。Haar 右不变性使 $\int_K P_{ij}(kb)\,dk$ 在 $b\in K$ 时为常数。积分在单位矩阵附近解析，其复导数在紧群的 Lie 方向为零，而这些方向的复线性张成含 $E_{ij}$，故该方向的导数也为零。取 $b=I+tE_{ij}$，用相反三角群的变换律得到 $\Phi(A,kb)=\Phi(Ak b k^{-1},k)$。同时 [权主子式的相反三角群变换律](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FHolomorphic%2FMinorEquivariance.lean#l34-iskdominantweightminors_oppborel_mul)
 
 $$
 Y_{ij}(kb)=(b^{-1}Yb)_{ij}

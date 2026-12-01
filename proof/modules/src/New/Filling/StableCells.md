@@ -26,7 +26,7 @@
 
 ### L34 IsNormalForm.inv
 
-设 $\gamma$ 的正规形条件用同一个 $c$，其中 $c\bar c=1$。对每个 $a\ge j$，有 $F x=\gamma F y$，$x_a=c$、$y_a=1$，更高坐标均为零。作用 $\gamma^{-1}$ 并乘 $\bar c$，得
+设 $\gamma$ 满足正规形条件，共用系数 $c$ 满足 $c\bar c=1$。每个 $a\ge j$ 都有见证 $F x=\gamma F y$，其中 $x_a=c$、$y_a=1$，两向量的更高坐标均为零。作用 $\gamma^{-1}$ 并乘 $\bar c$，得 [正规形的共用系数和共同框架向量](/proof/notes?file=src%2FNew%2FFilling%2FCrudeBoundDefs.lean#l61-isnormalform)
 
 $$
 F(\bar c y)=\gamma^{-1}F(\bar c x).
@@ -36,7 +36,7 @@ $$
 
 ### L38 Filling.exists_frameImage_eq_of_isNormalForm
 
-给定系数向量 $y$。从最高框架指标往下调整 $\gamma F$ 一侧的系数。在最高指标以上要求为空，取两侧系数均为零。若已经有 $F x=\gamma F y'$ 且严格高于 $a$ 的坐标均与 $y$ 相同，取正规形在 $a$ 处的见证 $F x_a=\gamma F z_a$，其中 $z_a$ 在 $a$ 处的系数为 $1$，更高坐标全为零。两边分别加上 $(y(a)-y'(a))x_a$、$(y(a)-y'(a))z_a$ 对应的框架向量，既保留等式与更高坐标，也使 $y'$ 在 $a$ 处变成 $y(a)$。一直调整到 $j$，即得所需两向量。 [Lean 源码 · 在框架指标上作逆向归纳](/?file=src%2FNew%2FFilling%2FStableCells.lean&view=source&end=44#L38)
+给定系数向量 $y$，从最高框架指标往下调整 $\gamma F$ 一侧的系数。开始时更高坐标的条件为空，两侧都取零向量。设已有 $F x=\gamma F y'$，且严格高于 $a$ 的坐标与 $y$ 相同。取正规形见证 $F x^{(a)}=\gamma F z^{(a)}$，其中 $z^{(a)}$ 在 $a$ 处为 $1$、更高坐标为零。给等式两侧对应加上 $(y(a)-y'(a))x^{(a)}$、$(y(a)-y'(a))z^{(a)}$ 的框架像，保留等式和更高坐标，同时将 $y'$ 的第 $a$ 项改为 $y(a)$。降到 $j$ 即得到所需两向量。 [Lean 源码 · 在框架指标上作逆向归纳](/?file=src%2FNew%2FFilling%2FStableCells.lean&view=source&end=44#L38)
 
 ### L46 IsNormalForm.besselU_mul
 
@@ -52,13 +52,13 @@ $$
 
 ### L64 Filling.isStable_hasLevel
 
-分层条件要求正规形、第 $j$ 个前导子式非零，以及判别量非零当且仅当 $j>o$。正规形在左乘幺幂元时保持，而取逆也保持正规形，故右乘幺幂元同样保持。前导子式与判别量由前述不变性保持。因此 $u^{-1}\gamma u'$ 属于第 $j$ 层当且仅当 $\gamma$ 属于第 $j$ 层，反向用两个逆幺幂元。 [Lean 源码 · 同时传递正规形、前导子式和判别量](/?file=src%2FNew%2FFilling%2FStableCells.lean&view=source&end=67#L64)
+第 $j$ 层条件要求正规形、阶数 $j$ 的前导子式非零，以及判别量非零恰当 $j>o$。左乘幺幂元保持正规形。由于取逆也保持正规形，对逆元左乘再取逆，说明右乘幺幂元同样保持正规形。前导子式与判别量在两侧幺幂作用下都不变。因此 $u^{-1}\gamma u'$ 属于第 $j$ 层恰当 $\gamma$ 属于该层，反向用逆幺幂元。 [填充论证中的层条件](/proof/notes?file=src%2FNew%2FFilling%2FCrudeBoundDefs.lean#l92-fillinghaslevel) · [Lean 源码 · 同时传递正规形、前导子式和判别量](/?file=src%2FNew%2FFilling%2FStableCells.lean&view=source&end=67#L64)
 
 ## 链接的正交性与大胞的中间块
 
 ### L71 mem_link_iff_orthogonal
 
-在 $V\oplus V$ 上取形式 $J\oplus(-J)$，设 $L_\gamma=\{(\gamma v,v):v\in V\}$。因为 $\gamma$ 酉，$\langle\gamma v,\gamma w\rangle-\langle v,w\rangle=0$，所以 $L_\gamma$ 全各向同性。它的维数是 $\dim V$，恰为总维数的一半，故 $L_\gamma^\perp=L_\gamma$。又设 $I=A\oplus A$，则 $I^\perp=A^\perp\oplus A^\perp$，且 $I^\perp/I$ 与带形式 $J_W\oplus(-J_W)$ 的 $W\oplus W$ 同构。由链接的坐标描述，$\mathrm{link}(\gamma)$ 正是 $L_\gamma\cap I^\perp$ 在这个商中的像。 [Lean 源码 · 用酉等式证明链接中的向量彼此正交](/?file=src%2FNew%2FFilling%2FStableCells.lean&view=source&end=74#L69)
+现在在填充数据的 CM 域上工作，$J$ 是非退化的。在 $V\oplus V$ 上取 $J\oplus(-J)$，令 $L_\gamma=\{(\gamma v,v):v\in V\}$。酉性给 $\langle\gamma v,\gamma w\rangle-\langle v,w\rangle=0$，故 $L_\gamma$ 全各向同性。其维数为 $\dim V$，是总维数的一半，于是 $L_\gamma^\perp=L_\gamma$。令 $I=A\oplus A$，则 $I^\perp=A^\perp\oplus A^\perp$，而 $I^\perp/I$ 与带 $J_W\oplus(-J_W)$ 的 $W\oplus W$ 同构。由坐标描述，$\mathrm{link}(\gamma)$ 是 $L_\gamma\cap I^\perp$ 在该商中的像，因而也是全各向同性的。 [链接的坐标描述](/proof/notes?file=src%2FNew%2FFilling%2FStableCells.lean#l28-mem_link) · [Lean 源码 · 用酉等式证明链接中的向量彼此正交](/?file=src%2FNew%2FFilling%2FStableCells.lean&view=source&end=74#L69)
 
 若 $p$ 与链接中每个向量正交，取它的提升 $\tilde p\in I^\perp$。那么 $\tilde p$ 与 $L_\gamma\cap I^\perp$ 正交。有限维非退化空间中有
 
@@ -66,7 +66,7 @@ $$
 (L_\gamma\cap I^\perp)^\perp=L_\gamma^\perp+(I^\perp)^\perp=L_\gamma+I .
 $$
 
-故 $\tilde p=\ell+i$，$\ell\in L_\gamma,\ i\in I$。由于 $\tilde p,i\in I^\perp$，也有 $\ell\in I^\perp$。因此 $p$ 来自 $L_\gamma\cap I^\perp$，即属于链接。Lean 将这步写成同时指定两个中间投影的线性方程，并用湮灭子条件求解。 [Lean 源码 · 由正交条件求得两个投影的共同提升](/?file=src%2FNew%2FFilling%2FStableCells.lean&view=source&end=79#L75)
+因此 $\tilde p=\ell+i$，其中 $\ell\in L_\gamma$、$i\in I$。由于 $\tilde p,i\in I^\perp$，也有 $\ell\in I^\perp$。这样 $p$ 来自 $L_\gamma\cap I^\perp$，即属于链接。Lean 中的等价表述是同时指定两个中间投影，再用湮灭子条件解出共同提升。 [由湮灭子条件解联立线性方程](/proof/notes?file=src%2FLib%2FGeneral%2FLinearAlgebra%2FAdelicRingDefs.lean#l37-exists_mulvec_eq_of_annihilator) · [Lean 源码 · 由正交条件求得两个投影的共同提升](/?file=src%2FNew%2FFilling%2FStableCells.lean&view=source&end=79#L75)
 
 [Lean 源码](/?file=src%2FNew%2FFilling%2FStableCells.lean&view=source&end=79#L71)
 
@@ -82,4 +82,4 @@ $$
 
 ### L96 Filling.link_big_cell_eq_iff
 
-将 $\gamma=w_p\sigma$ 代入链接的坐标描述。$\sigma$ 固定双曲对并保持 $W$，而 $w_p$ 将 $A$ 的第 $a$ 个坐标乘 $p_a$ 送到 $A^*$，并固定 $W$。因此 $\gamma(a,p_R,0)$ 的末块为 $\operatorname{diag}(p_a)a$，中间块为 $\sigma p_R$。末块为零迫使 $a=0$，剩下的条件是 $p_L=\sigma p_R$。所以链接是 $\sigma|_W$ 的图像。两个这样的链接相同当且仅当两个中间块相同；两矩阵在双曲对上的作用本来都为恒等，所以这也等价于 $\sigma=\tau$。 [Lean 源码 · 消去 Weyl 参数并辨认中间块](/?file=src%2FNew%2FFilling%2FStableCells.lean&view=source&end=100#L93)
+将 $\gamma=w_p\sigma$ 代入链接的坐标描述。$\sigma$ 固定双曲对并保持 $W$，而 $w_p$ 将 $A$ 的第 $a$ 个坐标乘单位 $p_a$ 送到 $A^*$，并固定 $W$。因此 $\gamma(a,p_R,0)$ 的末块为 $\operatorname{diag}(p_a)a$，中间块为 $\sigma p_R$。末块为零迫使 $a=0$，只剩条件 $p_L=\sigma p_R$。所以链接是 $\sigma|_W$ 的图像。两个这样的图像相同恰当中间作用相同；两者在双曲对上都已取恒等，故等价于 $\sigma=\tau$。 [Lean 源码 · 消去 Weyl 参数并辨认中间块](/?file=src%2FNew%2FFilling%2FStableCells.lean&view=source&end=100#L93)

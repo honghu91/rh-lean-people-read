@@ -40,9 +40,9 @@ $$
 
 ### L70 matchingPairs.exists_linear_factor
 
-设 $\Lambda$ 为线性映射，满足 $\chi(\det g)\Lambda(\Phi(g\,\cdot))=\Lambda(\Phi)$，其中 $\Phi$ 是支持在有右逆矩阵上的 Schwartz–Bruhat 函数。对每个转置本原的 $x$，选择 $k_x$ 使 $x=x_{k_x}$。给定 $\Psi$，在这样的 $x$ 处取 $\chi(\det k_x)\breve\Psi(y_{k_x})$，其余处取零。对此函数应用 $\Lambda$ 定义 $T(\Psi)$。若 $(\Phi,\Psi)$ 相配，则进入 $\Lambda$ 的函数恰是 $\breve\Phi$ 截到转置本原矩阵后的函数。
+设 $\Lambda$ 是定义在全体函数上的线性映射，且对支撑在有右逆行矩阵上的 Schwartz–Bruhat 函数 $\Phi$ 满足 $\chi(\det g)\Lambda(\Phi(g\,\cdot))=\Lambda(\Phi)$。对每个转置本原的 $x$ 选择 $k_x$ 使 $x=x_{k_x}$。给定 $\Psi$，定义一个函数，在这些点取 $\chi(\det k_x)\breve\Psi(y_{k_x})$，其余处取零。对此函数作用 $\Lambda$ 得 $T(\Psi)$，它随 $\Psi$ 线性。若 $(\Phi,\Psi)$ 相配，该函数恰是 $\breve\Phi$ 在转置本原集合上的截断。
 
-为证明该截断截面与 $\Phi$ 在 $\Lambda$ 下同值，按满足 $x^{\mathsf T}r_q^{-1}$ 本原的唯一 $q$ 分割 $\Phi$ 的非零支撑。各部分开闭，故仍是 Schwartz–Bruhat 数据。紧支撑给出有限子覆盖，只需有限多个 $\Phi_q$。用等变性把 $\Lambda(\Phi_q)$ 写成 $\chi(\det r_q)\Lambda(\Phi_q(r_q^{\mathsf T}\,\cdot))$。换元后的支持转置本原。逐点求和，恰在本原列上给出 $\breve\Phi$ 的各非零项。由线性性得 $T(\Psi)=\Lambda(\Phi)$。[Lean 源码 · 构造因子、有限支撑分割与换元](/?file=src%2FNew%2FExchange%2FBlockPartners.lean&view=source&end=89#L67)
+在 $\Phi$ 的非零支撑上，按使 $x^{\mathsf T}r_q^{-1}$ 本原的唯一 $q$ 作分割。各部分在开闭集合上截断，故是 Schwartz–Bruhat 数据。非零集合因局部常值而闭，又包含于紧支撑，因此有限子覆盖给出有限多个 $\Phi_q$。用等变性把 $\Lambda(\Phi_q)$ 写成 $\chi(\det r_q)\Lambda(\Phi_q(r_q^{\mathsf T}\,\cdot))$。换元后的支撑只含转置本原矩阵。在这些点逐项比较，这些函数的加权和就是 $\breve\Phi$ 的截断。线性性给出 $T(\Psi)=\Lambda(\Phi)$。 [两套陪集代表及唯一性](/proof/notes?file=src%2FNew%2FExchange%2FBlockPartners.lean#l20-exists_common_coset_reps) · [本原矩阵集合开闭](/proof/notes?file=src%2FNew%2FExchange%2FBlockPartners.lean#l60-tamelocalcharisclopen_primitive) · [Lean 源码 · 构造因子、有限支撑分割与换元](/?file=src%2FNew%2FExchange%2FBlockPartners.lean&view=source&end=89#L67)
 
 ### L94 partner_block
 

@@ -4,7 +4,7 @@
 
 ### L44 BaseLevel.weightedSum_ext
 
-设 $\rho$ 是局部有限群 $\Gamma$ 的作用，$c:\Gamma\to\mathbb Z/\ell^\nu\mathbb Z$ 是角色。固定特征系统 $x$ 的向量 $y$，要检验以 $g(v)=f(v-k)-if(v)$ 加权得到的两个算子相等。它们都对 $f$ 线性，故可在有限加法群的复角色基上检验。对 $f=\psi$，加权和有因子 $\psi(-k)-i$。因子为零时两侧都为零。其余情形，用左乘重排群和知其向量按 $\psi^{-1}\circ c$ 变换，并仍在系统 $x$ 中。若该向量非零，题设的等式正好适用。由特征系统张成整个层空间，所求算子等式成立。 [Lean 源码 · 逐特征系统、逐加法角色检验](/?file=src%2FNew%2FPatching%2FOnePrimeTie.lean&view=source&end=59#L40)
+设 $\rho$ 是局部有限群 $\Gamma$ 的作用，$c:\Gamma\to\mathbb Z/\ell^\nu\mathbb Z$ 是角色。在特征系统 $x$ 的向量 $y$ 上，检验以 $g(v)=f(v-k)-if(v)$ 加权所得的算子等式。两边对 $f$ 线性，可取复角色基中的 $f=\psi$。此时加权和有因子 $\psi(-k)-i$。因子为零时两边都为零。否则，左乘重排群和知加权后的向量按 $\psi^{-1}\circ c$ 变换，且局部算子保持特征系统 $x$。因为 $\psi^{-1}(k)=\psi(-k)$，该向量非零时恰可使用给定的等式。再用特征系统张成层空间，得算子等式。 [角色加权群和的左乘公式](/proof/notes?file=src%2FNew%2FPatching%2FOnePrime.lean#l64-mul_weightedsum) · [Lean 源码 · 逐特征系统、逐加法角色检验](/?file=src%2FNew%2FPatching%2FOnePrimeTie.lean&view=source&end=59#L40)
 
 ### L66 BaseLevel.charpoly_mem_heckeAlgebra
 
@@ -16,7 +16,7 @@
 
 ### L96 BaseLevel.exists_tie
 
-固定辅助位点 $j$，简写其剩余域范数为 $q$，几何 Frobenius 为 $\phi$，温和惯性生成元为 $\tau$。写 $m=\ell^\nu$，在使 $m=0$ 的环中验证关系。设旧层中被 Hecke 元素 $T$ 保留的系统都具有从 $1$ 到 $q^{t-1}$ 的归一化根串，余因子整除给定 $e$，且 $t>0$。记 $\Gamma_j$ 为该处有限一般线性群，$M_j$ 为它的全群和。目标是构造局部整算子 $F_j$，同时得到 $F_j$ 的群作用差和惯性到 Frobenius 的迹关系。 [Lean 源码 · 单位点关系的假设和结论](/?file=src%2FNew%2FPatching%2FOnePrimeTie.lean&view=source&end=103#L91)
+固定辅助位点 $j$，记其剩余域大小为 $q$，几何 Frobenius 为 $\phi$，温和惯性生成元为 $\tau$。写 $m=\ell^\nu$，在使 $m=0$ 的环中检验同余。设在旧层上，凡 Hecke 元素 $T$ 非零的系统，归一化多项式都有从 $1$ 到 $q^{t-1}$ 的根串，剩余因子整除给定的 $e$，且 $t>0$。记 $\Gamma_j$ 为此处有限一般线性群，$M_j$ 为它的全群和。要构造保持整格的局部算子 $F_j$，使其群作用差和惯性迹分别满足下面的一阶关系。 [Lean 源码 · 单位点关系的假设和结论](/?file=src%2FNew%2FPatching%2FOnePrimeTie.lean&view=source&end=103#L91)
 
 **把整 Hecke 算子施到直线角色加权和。** 用局部 Artin 对应取实现 $\tau$ 的单位及实现 $\phi$ 的均匀化元 $\varpi$。取直线稳定子 $H$ 和对数角色 $b$，其转移由行列式决定。令
 
@@ -36,7 +36,7 @@ $$
 
 ### L190 BaseLevel.exists_diagOp_mem_ellIntegralForms
 
-设 $y$ 的特征系统支撑在 $\mathcal X$ 内，且在 $p(b(x))\ne0$ 的系统上与旧层形式 $l$ 一致，某个整数 $d$ 满足 $dl$ 整。要构造一个共同对角算子 $s$，在指定系统 $\pi$ 上保住所需赋值预算，同时使 $dc\,s(y)$ 整。 [Lean 源码 · 所需同余和分母界](/?file=src%2FNew%2FPatching%2FOnePrimeTie.lean&view=source&end=201#L185)
+取旧层形式 $l,y$，设 $y$ 支撑在 $\mathcal X$ 内，且在 $p(b(x))\ne0$ 的系统上与 $l$ 一致，又有自然数 $d$ 使 $dl$ 整。要构造共同的对角算子 $s$，在所选系统 $\pi$ 上满足 $v_\ell(m s(\pi))\le\gamma$，并使 $dc\,s(y)$ 整。 [Lean 源码 · 所需同余和分母界](/?file=src%2FNew%2FPatching%2FOnePrimeTie.lean&view=source&end=201#L185)
 
 **构造迹理想并筛到所需的系统。** 在 Hecke 代数上添变量 $X_j$，令理想由 $\ell^\nu$ 倍的迹和各个惯性迹减去 $X_j$ 倍的相应 Frobenius 迹生成。迹函数与特征多项式系数已在 Hecke 代数，故这个理想满足 Ribet 引理的假设。它给出多项式 $f$，满足 $bf$ 属于此理想。在 $\mathcal X$ 上，$b=0$ 且 $f$ 的每个真整除 $X^o=\prod_jX_j$ 的单项式系数为零。顶系数 $f_o(\pi)$ 带有给定赋值界。对每个可用 Hecke 元素 $u_x$ 使 $u_x(x)=0$ 且 $|u_x(\pi)|_\ell\ge1$ 的系统 $x$，选一个这样的 $u_x$。令
 
@@ -51,17 +51,17 @@ $T(x)\ne0$ 时正好可以对旧层系统应用题设根串条件。定义 $s=A^
 $$
 \sigma(r)\sigma(\mathcal N)z=0
 \quad\Longleftrightarrow\quad
-\ell^\nu V l=c\,r(y)\ \text{ 对某个 } V\in\mathcal E .
+\exists V\in\mathcal E,\quad \ell^\nu V l=c\,r(y).
 $$
 
 此处 Hecke 元素在两边均按相应对角算子作用。 [Lean 源码 · 商模和零元判据](/?file=src%2FNew%2FPatching%2FOnePrimeTie.lean&view=source&end=237#L220)
 
 **按系数组装局部算子。** 对每个 $j$ 用单点引理取 $F_j$，记 $M_j$ 为该处全群和。不同位点的算子交换。对指数向量 $e$，令 $\Theta_e$ 是各位点对应算子的乘积后取 $\sigma$，按 $e_j=0,1$ 分别用 $F_j,M_j$，其他取零。则 $\Theta_o=\sigma(\mathcal N)$。若 $F_j t=M_j r$ 且 $M_jt=0$ 在商环中成立，这些定义给 $\Theta_e t=\Theta_{e+\mathbf e_j}r$。此处及下文省略商模上标量和算子的 $\sigma$ 记号。 [Lean 源码 · 不同位点交换及位点指数递推](/?file=src%2FNew%2FPatching%2FOnePrimeTie.lean&view=source&end=263#L238) · [单点算子的构造](#l96-baselevelexists_tie)
 
-**消去低次项。** 证明当 $n+\deg e\ge k$ 且 $\Theta_o T v=0$ 时，$P^n\Theta_e v=0$。$n=0$ 时 $\deg e\ge k>|J|$，已知 $\Theta_e=0$。归纳时设 $W=P^n\Theta_e c$。利用单点算子对 $\rho_j(g)-1$ 的关系，把 $W(\rho_j(g)-1)$ 写成 $P^n\Theta_{e+\mathbf e_j}Z_g$。单点条件给 $\Theta_o T Z_g=0$，而指数已升一，归纳假设表明这个算子为零。因此 $W$ 右乘任意全群元都保持。对 Higman 平均左乘 $W$，得 $Wc=W\Psi\Theta_o$。用它作用于 $Tv$，并代入 $P=c^2T$，得到 $P^{n+1}\Theta_e v=0$。 [Lean 源码 · 消去条件的归纳和 Higman 平均](/?file=src%2FNew%2FPatching%2FOnePrimeTie.lean&view=source&end=279#L264)
+**消去低次项。** 要证若 $n+\deg e\ge k$ 且 $\Theta_o T v=0$，则 $P^n\Theta_e v=0$。$n=0$ 时，由 $\deg e\ge k>|J|$ 得 $\Theta_e=0$。从 $n$ 到 $n+1$，令 $W=P^n\Theta_e c$。若 $e_j=0$，单点群作用差给 $W(\rho_j(g)-1)=P^n\Theta_{e+\mathbf e_j}Z_g$，且 $\Theta_o T Z_g=0$。指数增加一，故归纳假设使右侧为零。若 $e_j=1$，该处群和右乘作用差为零。若 $e_j>1$，该项本已为零。因此 $W$ 右乘任意群元不变。在 Higman 平均式左乘 $W$ 得 $Wc=W\Psi\Theta_o$。作用于 $Tv$，由 $P=c^2T$ 得 $P^{n+1}\Theta_e v=0$。 [Lean 源码 · 消去条件的归纳和 Higman 平均](/?file=src%2FNew%2FPatching%2FOnePrimeTie.lean&view=source&end=279#L264)
 
-**只留下顶系数。** 令线性求值 $\mathcal L(\sum_e f_eX^e)=\sum_e\Theta_e\sigma(f_e)$。对迹理想的每个生成元乘任意单项式，$\kappa\mathcal L$ 都为零，其中 $\kappa=2n!$ 用目标秩 $n$。对 $\ell^\nu$ 倍的迹，这是商模定义。对惯性与 Frobenius 的差，用单点迹关系及上述位点指数递推。这证明 $\kappa\mathcal L$ 消去整个迹理想。令 $C_0=(p(0)c^2)^k$。由多项式常数项，$P^k-C_0 A^k=bv_0$。又有 $w\kappa C_0=\ell^\nu$，来自模数的整除假设。把消去式用在 $v_0bf$ 上并乘 $w$，得 $w\kappa P^k\mathcal L(f)=0$，因为 $w\kappa C_0 A^k\mathcal L(f)$ 已被模数杀掉。 [Lean 源码 · 迹理想的消去和模数的整除](/?file=src%2FNew%2FPatching%2FOnePrimeTie.lean&view=source&end=291#L280) · [Lean 源码 · 取差的因子 $b$](/?file=src%2FNew%2FPatching%2FOnePrimeTie.lean&view=source&end=223#L216)
+**只留下顶系数。** 定义 $\mathcal L(\sum_e f_eX^e)=\sum_e\Theta_e\sigma(f_e)$，并记 $\kappa=2n!$，其中 $n$ 为目标秩。迹理想的生成元乘任意带系数单项式后都被 $\kappa\mathcal L$ 消去。对于 $\ell^\nu$ 倍的迹，由商模定义即得。对于惯性与 Frobenius 的差，使用单点迹关系与位点指数递推；Hecke 系数与各局部算子交换。因此 $\kappa\mathcal L$ 消去整个迹理想。令 $C_0=(p(0)c^2)^k$。由多项式常数项得 $P^k-C_0 A^k=bv_0$。模数整除条件给 $w\kappa C_0=\ell^\nu$。将消去式用于 $v_0bf$ 并乘 $w$，得 $w\kappa P^k\mathcal L(f)=0$，因为 $w\kappa C_0 A^k\mathcal L(f)$ 已被模数杀掉。 [Lean 源码 · 迹理想的消去和模数的整除](/?file=src%2FNew%2FPatching%2FOnePrimeTie.lean&view=source&end=291#L280) · [Lean 源码 · 取差的因子 $b$](/?file=src%2FNew%2FPatching%2FOnePrimeTie.lean&view=source&end=223#L216)
 
-在 $z$ 上求值。对 $e<o$，$f_e$ 在 $\mathcal X$ 上为零，故 $Tf_e(y)=0$。商模判据给 $\Theta_o T\sigma(f_e)z=0$，消去归纳给 $P^k\Theta_e\sigma(f_e)z=0$。因此只剩 $\Theta_o$ 的项，商模判据给 $\ell^\nu Vl=cw\kappa P^k f_o(y)$。在 $y$ 的支撑上 $b=0$，所以 $P^kf_o(y)=C_0 A^k f_o(y)=C_0s(y)$，右边就成为 $\ell^\nu c\,s(y)$。在原形式空间约去非零模数，得 $Vl=c\,s(y)$。因为 $V$ 保整且 $dl$ 整，得 $dc\,s(y)$ 整。 [Lean 源码 · 顶系数与整性恢复](/?file=src%2FNew%2FPatching%2FOnePrimeTie.lean&view=source&end=304#L292)
+在 $z$ 上求值。对 $e<o$，$f_e$ 在 $\mathcal X$ 上为零，故 $Tf_e(y)=0$。商模判据给 $\Theta_o T\sigma(f_e)z=0$，消去归纳给 $P^k\Theta_e\sigma(f_e)z=0$。若 $e$ 不逐坐标小于等于 $o$，则 $\Theta_e$ 本身为零。于是只剩 $\Theta_o$ 的项，商模判据给 $\ell^\nu Vl=cw\kappa P^k f_o(y)$。在 $y$ 的支撑上 $b=0$，所以 $P^kf_o(y)=C_0 A^k f_o(y)=C_0s(y)$，右边成为 $\ell^\nu c\,s(y)$。在原形式空间约去非零模数，得 $Vl=c\,s(y)$。因为 $V$ 保整且 $dl$ 整，故 $dc\,s(y)$ 整。 [Lean 源码 · 顶系数与整性恢复](/?file=src%2FNew%2FPatching%2FOnePrimeTie.lean&view=source&end=304#L292)
 
 [Lean 源码](/?file=src%2FNew%2FPatching%2FOnePrimeTie.lean&view=source&end=304#L190)

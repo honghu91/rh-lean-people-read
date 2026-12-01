@@ -187,7 +187,7 @@ $$
 
 ### L275 IntegralPlace.IsStdLevel.lintegral_shells_le
 
-令 $s$ 为层的体积指数，$n=o+1$，$\Gamma$ 为深度 $\alpha$ 的大小函数，$\Lambda=2/\mathrm{md}(\alpha)$。设 $f$ 在逐层积分的绝对值主界 $\mathrm{formMajorant}$ 之下。另给定 $e$，若 $e<1$，假设在位置集上 $f^2\le e^{2s}\mathcal D_j$，其中 $\mathcal D_j$ 是本层两配对核的加权自范数乘积。目标为
+令 $s$ 为层的体积指数，$n=o+1$，$\Gamma$ 为整自伴深度 $\alpha$ 的大小函数，$\Lambda=2/\mathrm{md}(\alpha)$。设 $j\le o$，$p,q$ 在此大小函数下都满足长为 $j$ 的头条件，且当 $j\ne0$ 时 $g^{-1}$ 有大小一。设非负函数 $f$ 受逐层积分的绝对值主界 $\mathrm{formMajorant}$ 控制。另给定 $e$，若 $e<1$，假设在位置集上 $f^2\le e^{2s}\mathcal D_j$，其中 $\mathcal D_j$ 是本层两配对核的加权自范数乘积。目标为
 
 $$
 \kappa_j(p,q)\int f\,dM
@@ -230,7 +230,7 @@ $$
 
 令 $f=\mathrm{formModulus}$，用积分的三角不等式将所求形式的绝对值界为 $\kappa_j\int f$，并有 $f\le\mathrm{formMajorant}$。主界处处为零即可结束。否则取同时适合两个头参数的深度 $\alpha$，令 $\beta=\alpha^{200n^2}$。要将频率 $\xi$ 的界送入壳层估计，需要控制局部频率和分母。 [引用引理 · 形式的绝对值由模积分控制](/proof/notes?file=src%2FNew%2FRealPlace%2FLocalTheorem.lean#l178-levelenorm_floorform_le) · [Lean 源码 · 选适合头参数的深度](/?file=src%2FNew%2FFilling%2FTopFloor.lean&view=source&end=359#L349)
 
-在相邻头参数不等的情形，$\xi=g^{-1}(p_i^{-1}-q_i^{-1})$，取 $\eta=\xi$、$w=\beta$。深度的定义给出 $\xi w\in R$，而不等头参数的局部引理给出 $f^2\le[\eta]^{|\iota|}\mathcal D_j$。在字符权重的情形，用赋值对引理取 $x,e_0\in R$，使 $\eta=\xi+(1-x)e_0\beta$ 与 $\xi^{-1}x$ 互逆，且 $w=\xi^{-1}x\beta\in R$。于是 $\eta-\xi\in\beta R$、$\xi/\eta=x\in R$、$\xi w\in R$。在大小 $200n^2$ 的参数上，$\eta-\xi$ 乘该参数整，故两者给出相同的加法特征。用局部字符估计仍得 $f^2\le[\eta]^{|\iota|}\mathcal D_j$。两种取法都满足
+设频率 $\xi\in A^\times$。若权重恒为一、$j=i+1$ 且末头参数给出$\xi=g^{-1}(p_i^{-1}-q_i^{-1})$，取 $\eta=\xi$、$w=\beta$。深度的定义给出 $\xi w\in R$，而不等头参数的局部引理给出 $f^2\le[\eta]^{|\iota|}\mathcal D_j$。在字符权重的情形，用赋值对引理取 $x,e_0\in R$，使 $\eta=\xi+(1-x)e_0\beta$ 与 $\xi^{-1}x$ 互逆，且 $w=\xi^{-1}x\beta\in R$。于是 $\eta-\xi\in\beta R$、$\xi/\eta=x\in R$、$\xi w\in R$。在大小 $200n^2$ 的参数上，$\eta-\xi$ 乘该参数整，故两者给出相同的加法特征。用局部字符估计仍得 $f^2\le[\eta]^{|\iota|}\mathcal D_j$。两种取法都满足
 
 $$
 \bigl(\min(1,\sqrt{[\eta]})\bigr)^2
@@ -315,7 +315,7 @@ $$
 
 ### L474 IntegralPlace.IsStdLevel.eventually_sum_packets_le_energy
 
-设有限个 $\ell_\theta$ 都送 $e$ 到 $z$，且若 $\ell_\theta\ell_{\theta'}^{-1}\in C$ 并且坐标 $n_\theta=n_{\theta'}$，则 $\theta=\theta'$。记 $v_\theta(p)=\mathcal J(\omega_p,\ell_\theta)_{n_\theta}$。对于靠近 $e$ 的轨道点 $x=k y$，其中 $k\in\mathcal H\cap C$，先选一个参考 $\ell_0$。因 $\ell_0 x$ 接近 $z$，其 $z$ 坐标是 $A$ 的单位。Eichler 轨道公式给出接近恒等的变换 $a$，把 $\ell_0 x$ 送回 $z$。置 $r=\ell_0^{-1}a\ell_0$，于是 $r x=e$，且 $r$ 在顶层群内，趋于一。可取邻域使所有有限个 $\omega_p$ 的相关张量都满足上条的局部常值结论。 [引用引理 · Eichler 轨道公式](/proof/notes?file=src%2FLib%2FAdelic%2FAdeles%2FFinitePlaceDensity.lean#l263-integralplaceexists_eichler_orbitpoint_eq) · [Lean 源码 · 构造接近单位元的统一轨道移动](/?file=src%2FNew%2FFilling%2FTopFloor.lean&view=source&end=499#L483)
+假设 $A$ 的单位集开，且求逆在单位元处连续。设有限个 $\ell_\theta$ 都送 $e$ 到 $z$，且若 $\ell_\theta\ell_{\theta'}^{-1}\in C$ 并且坐标 $n_\theta=n_{\theta'}$，则 $\theta=\theta'$。记 $v_\theta(p)=\mathcal J(\omega_p,\ell_\theta)_{n_\theta}$。对于靠近 $e$ 的轨道点 $x=k y$，其中 $k\in\mathcal H\cap C$，先选一个参考 $\ell_0$。因 $\ell_0 x$ 接近 $z$，其 $z$ 坐标是 $A$ 的单位。Eichler 轨道公式给出接近恒等的变换 $a$，把 $\ell_0 x$ 送回 $z$。置 $r=\ell_0^{-1}a\ell_0$，于是 $r x=e$，且 $r$ 在顶层群内，趋于一。可取邻域使所有有限个 $\omega_p$ 的相关张量都满足上条的局部常值结论。 [引用引理 · Eichler 轨道公式](/proof/notes?file=src%2FLib%2FAdelic%2FAdeles%2FFinitePlaceDensity.lean#l263-integralplaceexists_eichler_orbitpoint_eq) · [Lean 源码 · 构造接近单位元的统一轨道移动](/?file=src%2FNew%2FFilling%2FTopFloor.lean&view=source&end=499#L483)
 
 对任一满足 $\ell y=z$ 的代表 $\ell$，令 $m_\theta=\ell_\theta r k$。它也把 $y$ 送到 $z$，因此 $h_\theta=m_\theta\ell^{-1}\in\mathcal H$。当 $h\in(\mathcal H\cap C)h_\theta$ 时，$h\ell=c\ell_\theta r k$，$c\in\mathcal H\cap C$。$W_Z$ 在 $\mathcal H\cap C$ 左乘下不变。利用这一点、$k$ 和 Weyl 元可交换、以及 Haar 积分可作左换元，可去掉 $c,k$ 对相关张量的影响。再由局部常值去掉 $r$，得到第 $n_\theta$ 个能量坐标正为 $v_\theta$ 所给的值。 [Lean 源码 · 相关张量在这些整陪集上恒定](/?file=src%2FNew%2FFilling%2FTopFloor.lean&view=source&end=508#L500)
 

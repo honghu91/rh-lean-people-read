@@ -48,7 +48,7 @@
 
 ### L106 AuxPair.chosenGLRep
 
-在 $\pi$ 的辅助层角色空间上，以 L40 的块扩充的整提升作右作用，再乘 $\prod_{w\mid M}\psi_w(\det g_w)$。在 $M$ 位点，块扩充共轭固定列子群到自身；在 $Q$ 位点它是单位，故保持层角色。不同整提升之商在主同余核中，作用相同。有限层作用与行列式角色均保乘法，故合成给群表示。[Lean 源码 · 检查层稳定及表示乘法](/?file=src%2FNew%2FRows%2FStackedDeterminants.lean&view=source&end=111#L104)
+在 $\pi$ 的辅助层角色空间上，用 L40 的块扩充的整提升作用，再乘 $\prod_{w\mid M}\psi_w(\det g_w)$。在 $M$ 位点，块扩充在共轭下保持固定指定列的子群。在 $Q$ 位点它是单位矩阵，所以保持层及层角色。两个整提升之商属于主同余核，核上的层角色为一，故两个提升作用相同。有限层作用与行列式角色都保乘法，合成给出表示。 [有限约化作用如何下降到层空间](/proof/notes?file=src%2FLib%2FWeil%2FUnramified%2FSphericalHecke.lean#l205-levelrep) · [Lean 源码 · 检查层稳定及表示乘法](/?file=src%2FNew%2FRows%2FStackedDeterminants.lean&view=source&end=111#L104)
 
 ### L115 AuxPair.formAction
 
@@ -112,7 +112,7 @@
 
 ### L186 AuxPair.Lifts
 
-要求在辅助层之外的每个分裂位点，形式 $y$ 是球面型，Hecke 多项式为
+要求对每个自身与共轭位点均避开辅助层的分裂位点，形式 $y$ 是球面型，且 Hecke 多项式为
 
 $$
 \left(\prod_{j=0}^{t-1}(1-q^j\nu T)\right)
@@ -143,11 +143,11 @@ $M^2Q$ 是 $M^2$ 乘一个整理想，故 $M^2Q\subseteq M^2$。[Lean 源码 · 
 
 ### L216 liftMod_mem_supportedOn
 
-对 $R_0$ 上的可逆矩阵，有限层提升在模 $M^2$ 的支撑之外按定义为单位。由 L208，该支撑恰是所选的 $M$ 位点。[Lean 源码 · 有限层提升的支撑](/?file=src%2FNew%2FRows%2FStackedDeterminants.lean&view=source&end=217#L216)
+对 $R_0$ 上的可逆矩阵，有限酉群提升在模 $M^2$ 的支撑及其共轭之外取单位矩阵。由 L208，该模数的支撑正是所选的 $M$ 位点。 [有限酉群的支撑条件](/proof/notes?file=src%2FLib%2FAdelic%2FUnitary%2FSpaceDefs.lean#l170-gfsupportedon) · [Lean 源码 · 有限层提升的支撑](/?file=src%2FNew%2FRows%2FStackedDeterminants.lean&view=source&end=217#L216)
 
 ### L224 atPlace_twistPlace_eq_one
 
-有限阿代尔元素只在 $M$ 上有支撑。两族位点不交，故在任何扭转位点的分量为一。[Lean 源码 · 支撑不交](/?file=src%2FNew%2FRows%2FStackedDeterminants.lean&view=source&end=225#L224)
+有限酉元在 $M$ 的所选位点及其共轭之外局部分量为单位矩阵。扭转位点避开所选位点及其共轭，因此在每个扭转位点的局部分量都是单位矩阵。 [Lean 源码 · 支撑不交](/?file=src%2FNew%2FRows%2FStackedDeterminants.lean&view=source&end=225#L224)
 
 ### L229 DividedSplitting
 
@@ -201,7 +201,7 @@ $$
 \det([X\ Z]_e)=\gamma\det(YX)=\gamma\det((YX)^{\mathsf T}).
 $$
 
-取 $X=U_1$，两组列正交，所以左边的模平方是 $\det(U_1^*U_1)\det(Z^*Z)$。右边为 $|\gamma|^2\det(U_1^*U_1)^2$。由于 $U_1$ 的 Gram 行列式为正，约去一次便得到要求的界，实际有等号。[Lean 源码 · 清列、分块行列式与 Gram 比较](/?file=src%2FNew%2FRows%2FStackedDeterminants.lean&view=source&end=313#L304)
+取 $X=U_1$。两组列彼此正交，故左端模平方为 $\det(U_1^*U_1)\det(Z^*Z)$，右端为 $|\gamma|^2\det(U_1^*U_1)^2$。因 $U_1$ 的列独立，$\det(U_1^*U_1)>0$。两边除以此数，得到 $|\gamma|^2\det(YY^*)=\det(Z^*Z)$，故所要的 Gram 界成立，即使 $Z$ 秩不足也适用。 [可逆换基消列](/proof/notes?file=src%2FLib%2FAdelic%2FWitt%2FFrameAction.lean#l85-isvaluationpairexists_mul_clear_cols) · [Lean 源码 · 清列、分块行列式与 Gram 比较](/?file=src%2FNew%2FRows%2FStackedDeterminants.lean&view=source&end=313#L304)
 
 ### L317 twoSidedSubst
 

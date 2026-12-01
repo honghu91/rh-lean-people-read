@@ -48,7 +48,7 @@ $$
 2\phi(c(c_0))^{p^n}-1=\chi_K(p)^n e\,\phi(\omega).
 $$
 
-左边要等于 $2\phi(c_0)-1=\phi(\omega)$。由于 $2$ 在 $R$ 中可逆，这恰是第二个条件。两个条件合起来等价于原同态等式。 [数学证明 · 二次整数上的迭代 Frobenius](/proof/notes?file=src%2FLib%2FGeneral%2FNumberTheory%2FQuadFieldSplitting.lean#l54-quadfieldeq_map_c₀_pow_iff) · [Lean 源码 · 第二个生成元的等式](/?file=src%2FNew%2FData%2FWeilDataOfE.lean&view=source&end=56#L52)
+左侧应等于 $2\phi(c_0)-1=\phi(\omega)$。因 $2$ 在 $R$ 中可逆，对 $c_0$ 的同态等式恰好等价于 $\chi_K(p)^n e\,\phi(\omega)=\phi(\omega)$。和 $\zeta$ 上的等式合起来，就等价于两个同态在整个整数环上相等。 [位点命名与圆分根上的作用](/proof/notes?file=src%2FNew%2FData%2FDifferent.lean#l206-parametersgalofplace_placeofint_zeta) · [数学证明 · 二次整数上的迭代 Frobenius](/proof/notes?file=src%2FLib%2FGeneral%2FNumberTheory%2FQuadFieldSplitting.lean#l54-quadfieldeq_map_c₀_pow_iff) · [Lean 源码 · 第二个生成元的等式](/?file=src%2FNew%2FData%2FWeilDataOfE.lean&view=source&end=56#L52)
 
 [Lean 源码](/?file=src%2FNew%2FData%2FWeilDataOfE.lean&view=source&end=56#L46)
 
@@ -56,7 +56,7 @@ $$
 
 再设 $R$ 为整环，且 $p\nmid N_1d$。$\phi(\omega)^2=-d$ 非零，故可在第二个条件中消去 $\phi(\omega)$。因为 $p$ 奇、$\chi_K(p)$ 与 $e$ 都为 $\pm1$，所得条件正是 $e=\chi_K(p)^n$。
 
-在特征 $p$ 下，$X^{N_1}-1$ 的导数在其根上非零，所以这个多项式的各圆分因子没有公共根。$\phi(\zeta)$ 是 $\Phi_{N_1}$ 的根，它的阶仍为 $N_1$。因此第一个条件使 $v$ 的圆分指数等于 $e p^n\bmod N_1$。代入 $e=\chi_K(p)^n$，得到 $v$ 是由 $\chi_K(p)p$ 命名的位点的第 $n$ 次幂。两条件合在一起就是
+在特征 $p$ 中，因 $p\nmid N_1$，$X^{N_1}-1$ 的导数在它的根上不为零，所以各圆分因子没有公共根。$\phi(\zeta)$ 是 $\Phi_{N_1}$ 的根。若它的阶是 $N_1$ 的真因子，则它也属于某个真因子对应的圆分多项式，矛盾。所以它的阶仍为 $N_1$。第一个生成元条件于是说 $v$ 的圆分指数为 $e p^n\bmod N_1$。代入 $e=\chi_K(p)^n$，即 $v$ 为整数 $\chi_K(p)p$ 所命名位点的第 $n$ 次幂。将两个条件合起来得到
 
 $$
 (v,e)=\bigl(\operatorname{placeOfInt}(\chi_K(p)p),\,\chi_K(p)\bigr)^n.
@@ -158,7 +158,7 @@ $\alpha^{-1}$ 的各分量是 $y$ 或 $1$。两者都是整元，所以 $\alpha^
 
 因为 $c_0+\bar c_0=1$，没有素理想同时包含 $c_0,\bar c_0$。在 $w$ 包含 $c_0$ 的情形，$\alpha$ 用 $y^{-1}$ 而 $\bar\alpha$ 为 $1$，所以 $\alpha\bar\alpha y$ 的分量为 $1$。在 $w$ 包含 $\bar c_0$ 的情形，分量为 $y/\bar y$，由共轭下的主理想不变性，它的赋值也为单位赋值。
 
-若 $w$ 两者都不包含，证明 $y$ 已是局部单位。否则 $y\in w$，而 $y\mid N_1$ 推出 $N_1\in w$。设剩余特征为 $p$，于是 $p\mid N_1$，从而 $p\mid(d+1)/4$。因此 $c_0\bar c_0=(d+1)/4\in w$，素理想性给出其中一个因子在 $w$，矛盾。所以在每个 $w$，$\alpha\bar\alpha y$ 的分量都为单位。 [Lean 源码 · 比较两组共轭位点以及两者之外的位点](/?file=src%2FNew%2FData%2FWeilDataOfE.lean&view=source&end=217#L209)
+若 $w$ 不含两者中的任何一个，假设 $y\in w$。由 $y\mid N_1$ 有 $N_1\in w$。其剩余特征 $p$ 整除 $N_1$，因而整除 $(d+1)/4$。于是 $c_0\bar c_0=(d+1)/4\in w$，由素理想性至少一项属于 $w$，矛盾。因此在该情形 $y$ 是局部单位。综上对每个 $w$，$\alpha\bar\alpha y$ 的分量都是单位。 [相对不同理想的生成元整除圆分模数](/proof/notes?file=src%2FNew%2FData%2FDifferent.lean#l319-parametersreldifferentgen_dvd_n%E2%82%81) · [Lean 源码 · 比较两组共轭位点以及两者之外的位点](/?file=src%2FNew%2FData%2FWeilDataOfE.lean&view=source&end=217#L209)
 
 ### L219 Parameters.N₁_mul_α_mem
 
@@ -178,6 +178,6 @@ $$
 \bar u=(-i_0)(\zeta^{-1}-1)=\zeta^{-1}u.
 $$
 
-$E$ 中所有单位根都是 $\zeta^k$，故取 $\delta=u^k$ 就有 $\delta/\bar\delta=\zeta^k$、$N_{E/K}(\delta)=1$。范数为 $1$ 也就是所选复嵌入的乘积为 $1$。于是可应用分裂特征标的存在定理。最后，CM 范数定理给出该特征标在每个 $w=\bar w$ 的均匀化元上取值 $-1$。所有字段均具备，得到 $E$ 的 Weil 数据。 [引用引理 · 从单位根的比取得分裂特征标](/proof/notes?file=src%2FLib%2FClassField%2FHeckeCharacter%2FSplittingCharExists.lean#l19-nonempty_splittingchar) · [引用引理 · 共轭不动位点的特征标值](/proof/notes?file=src%2FLib%2FClassField%2FGlobal%2FCMNorms.lean#l35-exists_eq_principalidele_mul_norm) · [Lean 源码 · 用 $u^k$ 验证单位根条件](/?file=src%2FNew%2FData%2FWeilDataOfE.lean&view=source&end=243#L233)
+$E$ 中的单位根全为 $\zeta^k$。取 $\delta=u^k$，则 $\delta/\bar\delta=\zeta^k$，且 $N_{E/K}(\delta)=1$，等价于所选复嵌入的乘积为 $1$。于是可用分裂特征标存在定理。最后，CM 范数定理给出它在每个 $w=\bar w$ 的一致化元上取值 $-1$，从而得到 $E$ 的 Weil 数据。 [圆分根的幂给出全部单位根](/proof/notes?file=src%2FNew%2FData%2FDifferent.lean#l239-parametersexists_zeta_pow_eq) · [引用引理 · 从单位根的比取得分裂特征标](/proof/notes?file=src%2FLib%2FClassField%2FHeckeCharacter%2FSplittingCharExists.lean#l19-nonempty_splittingchar) · [引用引理 · 共轭不动位点的特征标值](/proof/notes?file=src%2FLib%2FClassField%2FGlobal%2FCMNorms.lean#l35-exists_eq_principalidele_mul_norm) · [Lean 源码 · 用 $u^k$ 验证单位根条件](/?file=src%2FNew%2FData%2FWeilDataOfE.lean&view=source&end=243#L233)
 
 [Lean 源码](/?file=src%2FNew%2FData%2FWeilDataOfE.lean&view=source&end=243#L225)

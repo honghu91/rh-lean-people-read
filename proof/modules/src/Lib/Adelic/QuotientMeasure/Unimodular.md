@@ -93,7 +93,7 @@ $$
 
 ### L135 weak_transference_covering_radius
 
-对维数 $m$ 归纳。零维取零向量。若 $m\ge1$，由弱传递定理取非零 $b\in\Lambda$，满足 $\|b\|<2m/\rho$。把 $\Lambda$ 正交投影到 $b^\perp$。如果 $y\in b^\perp$ 对投影格的内积都是整数，则对原格的内积也都是整数，因为与投影前后的差都正交。因此投影群在 $b^\perp$ 内的对偶也有非零长度下界 $\rho$。由归纳，给定 $u$ 的投影可由某个 $x\in\Lambda$ 的投影逼近至 $(m-1)^2/\rho$。 [Lean 源码 · 投影到短向量的正交补并应用归纳](/?file=src%2FLib%2FAdelic%2FQuotientMeasure%2FUnimodular.lean&view=source&end=143#L135)
+对维数 $m$ 归纳。零维取零向量。若 $m\ge1$，由弱传递定理取非零 $b\in\Lambda$，满足 $\|b\|<2m/\rho$。将 $\Lambda$ 正交投影到 $b^\perp$。若 $y\in b^\perp$ 与投影子群的各向量的内积均为整数，则它与原子群的各向量的内积也为整数，因为投影前后的差与 $y$ 正交。因此投影子群在 $b^\perp$ 内的对偶也有非零长度下界 $\rho$。由归纳，给定 $u$ 的投影与某个 $x\in\Lambda$ 的投影之差的长度至多为 $(m-1)^2/\rho$。 [Lean 源码 · 投影到短向量的正交补并应用归纳](/?file=src%2FLib%2FAdelic%2FQuotientMeasure%2FUnimodular.lean&view=source&end=143#L135)
 
 沿 $b$ 的方向，把 $u-x$ 的坐标四舍五入到最近的整数倍 $k b$。剩余误差至多 $\|b\|/2<m/\rho$。因此
 

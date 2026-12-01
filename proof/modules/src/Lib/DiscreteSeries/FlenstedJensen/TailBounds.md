@@ -1,6 +1,6 @@
 # 离散级数系数的 Lipschitz 界与 Haar 尾积分
 
-设矩阵大小 $N\ge1$，参数 $\ell$ 满足大的间隙条件，并且 $|\ell_i|\le L$。记 $\psi$ 为最低 $K$ 型系数，$d$ 为形式次数，$\beta=N+L+1$。矩阵范数取算子范数。先在单位元附近给出 $\psi$ 的非零下界，再把它变成对范数球体积及尾积分的估计。 [数学证明 · 从范数球增长推出尾积分](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FHaar%2FRegularRepL2.lean#l66-integral_decay_le)
+设矩阵大小 $N\ge1$，参数 $\ell$ 满足大间隙条件，且 $|\ell_i|\le L$。记 $\psi$ 为最低 $K$ 型系数，$d$ 为形式次数，$\beta=N+L+1$。矩阵用算子范数。以下由 $\psi$ 在单位元附近的下界推出范数球体积和尾积分的估计。 [数学证明 · 从范数球增长推出尾积分](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FHaar%2FRegularRepL2.lean#l66-integral_decay_le)
 
 ### L18 norm_dsCoeff_sub_le
 
@@ -36,11 +36,11 @@ $$
 \le (2000\beta^6R^2)^{2N^2}\int_S4|\psi(j(s))|^2\,d\nu(s).
 $$
 
-[数学证明 · 由小邻域覆盖整个范数球](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FHaar%2FRegularRepL2.lean#l39-measure_ball_le_covering) · [Lean 源码 · 用系数的平方积分控制小球体积](/?file=src%2FLib%2FDiscreteSeries%2FFlenstedJensen%2FTailBounds.lean&view=source&end=55#L49)
+[单位元附近系数的半下界](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FFlenstedJensen%2FTailBounds.lean#l44-half_le_norm_dscoeff) · [数学证明 · 由小邻域覆盖整个范数球](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FHaar%2FRegularRepL2.lean#l39-measure_ball_le_covering) · [Lean 源码 · 用系数的平方积分控制小球体积](/?file=src%2FLib%2FDiscreteSeries%2FFlenstedJensen%2FTailBounds.lean&view=source&end=55#L49)
 
 ### L59 integral_tail_le
 
-将上一条用在酉群自身及恒等同态上。形式次数满足 $\int |\psi|^2=1/d$，故对 $u(g)=\|g\|\ge1$，
+把上一条用于酉群及其恒等同态。由形式次数 $d$ 为正且定义为系数平方积分的倒数，有 $\int |\psi|^2=1/d$。于是对 $u(g)=\|g\|\ge1$ 有
 
 $$
 \operatorname{vol}\{u\le R\}\le (2000\beta^6 R^2)^{2N^2}\frac{4}{d}.
@@ -53,4 +53,4 @@ $$
 \le 8(2000\beta^6)^{2N^2}2^c .
 $$
 
-因此这个衰减函数可积，所需常数也显式给出。 [数学证明 · 将次水平集的多项式体积界积分](/proof/notes?file=src%2FLib%2FAdelic%2FQuotientMeasure%2FPacking.lean#l97-integral_rpow_neg_le_of_layers) · [Lean 源码 · 用形式次数归一小球控制并应用分层公式](/?file=src%2FLib%2FDiscreteSeries%2FFlenstedJensen%2FTailBounds.lean&view=source&end=66#L57)
+因此这个衰减函数可积，所需常数也显式给出。 [形式次数的定义](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FFlenstedJensen%2FRepresentationDefs.lean#l118-hcparamformaldegree) · [形式次数为正](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FCuspKernel%2FSchurOrthogonality.lean#l104-formaldegree_pos) · [数学证明 · 将次水平集的多项式体积界积分](/proof/notes?file=src%2FLib%2FAdelic%2FQuotientMeasure%2FPacking.lean#l97-integral_rpow_neg_le_of_layers) · [Lean 源码 · 用形式次数归一小球控制并应用分层公式](/?file=src%2FLib%2FDiscreteSeries%2FFlenstedJensen%2FTailBounds.lean&view=source&end=66#L57)

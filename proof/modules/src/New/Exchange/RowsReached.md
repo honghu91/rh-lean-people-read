@@ -4,7 +4,7 @@
 
 ### L21 Data.iotaPlus_adjoint_weightedChain
 
-固定网格和扭转。令 $a_i$、$d_i$ 是首列第 $i$ 步的提升和下降，令 $w_i$ 为该步的三角形剩余环一般线性群阶。写 $U_0=y$、$U_{i+1}=w_i a_i U_i$，并记 $I_i\phi=\mathrm{iotaPlus}(\vartheta,z,i)\phi$。当 $i<m$ 时，下降递归给 $I_i\phi=w_i d_i I_{i+1}\phi$。对互补型核使用提升积分换边公式，在双线性积分中移动 $w_i$，得到
+固定网格与扭转。令 $a_i,d_i$ 为首列第 $i$ 步的提升与下降，$w_i$ 为该步的三角形剩余环一般线性群阶。记 $U_0=y$、$U_{i+1}=w_i a_i U_i$ 与 $I_i\phi=\mathrm{iotaPlus}(\vartheta,z,i)\phi$。当 $i<m$ 时，下降递归给 $I_i\phi=w_i d_i I_{i+1}\phi$。对互补型核，提升积分换边公式与双线性积分中的标量移动给出 [提升积分的双线性换边](/proof/notes?file=src%2FLib%2FWeil%2FLift%2FArrow.lean#l80-isarrowintegral_mul_formlift_swap)
 
 $$
 \int I_{i+1}\phi\,U_{i+1}
@@ -29,7 +29,7 @@ $$
 
 ### L67 eq_zero_of_petersson_restrict_eq_zero
 
-设小空间的秩为 $n$，在大空间添一条正线。假设两侧型参数有定理所列的间隙，小侧权的绝对值至多 $L$，并满足
+设小空间的秩为 $n$，大空间由它添一条正线得到。两侧型参数分别满足尺度 $4A,2A$ 的大间隙条件，小侧参数的绝对值至多 $L$。假设
 
 $$
 8(n+1)^2<A,\quad N<A,\quad 2f(n+1)+2\le A,\quad
@@ -46,7 +46,7 @@ $$
 J:=\int B\ \le\ \frac{m}{16\beta\,(\beta^N(2\beta)^{3A})^f}.
 $$
 
-**第一极小值较大时。** 令 $\lambda(x)$ 是移到 $x$ 的格第一极小值，取 $\delta=m^{-2}$。若 $\lambda(x)\ge(\delta/(g_{\rm prod}\kappa^2))^n$，则 $\lambda(x)m^{3n+2}\ge m^2$。因此深层 Poincaré 周期估计可取误差参数 $m$。对任一大侧实点 $\alpha$，用大侧型核的 Poincaré 形式测试。其限制周期为零；将误差估计除以正的层体积，得到
+**第一极小值较大时。** 记 $\lambda(x)$ 为移到 $x$ 后的格第一极小值，取 $\delta=m^{-2}$。若 $\lambda(x)\ge(\delta/(g_{\rm prod}\kappa^2))^n$，由 $g_{\rm prod}\kappa^2\le\beta\le m$ 得 $\lambda(x)m^{3n+2}\ge m^2$。因此深层 Poincaré 周期估计可取误差参数 $m$。对任意大侧实点 $\alpha$，以大侧型核的 Poincaré 形式测试。其限制周期由正交假设为零。将误差界除以正的层体积得到
 
 $$
 \bigl|R(C_{\alpha,\omega})y(x)\bigr|
@@ -77,4 +77,4 @@ $$
 
 ### L142 Data.eq_zero_of_orthogonal_gridLevelForms
 
-在 L67 取 $V=Y_0$，按 $\mathrm{gridSigns\_zero}$ 识别 $Z_{0,0}=Y_0\oplus\langle1\rangle$。取 $n=r$、$A=r^4$、$\beta=(\sqrt{g_{\rm prod}})^{\lceil x\rceil}$，并可取 $m=\beta^{20A(f+1)}$ 作为解析估计的尺度。权的上界取自网格参数估计，参数间隙给两个尖点型核。由 $\pi_G\bar\pi_G=g_{\rm prod}$ 和主同余层的生成元，结合数据中的尺度不等式，得到 L67 所要求的深度。两侧参数具有陡峭性，所以同符号的嵌入空间上可用两因子限制构造；取其给出的点 $\omega_w$，用参数 $r^7$ 的 Laplace 估计把重叠积分的模下界为 $v/\beta^N$，并由该构造的矩阵范数估计得 $\|\omega_w\|^2\le\beta$。L67 遂给出一个实点检测全部所选层的 $Y_0$ 形式。[网格参数的陡峭性](/proof/notes?file=src%2FNew%2FExchange%2FSteepParameters.lean#l13-dataexists_issteep) · [Lean 源码 · 令参数满足缩半引理并代入 Laplace 下界](/?file=src%2FNew%2FExchange%2FRowsReached.lean&view=source&end=162#L137)
+在 L67 取 $V=Y_0$，由 $\mathrm{gridSigns\_zero}$ 识别 $Z_{0,0}=Y_0\oplus\langle1\rangle$。令 $n=r$、$A=r^4$、$N=20(2r+1)^2$、$\beta=(\sqrt{g_{\rm prod}})^{\lceil x\rceil}$、$m=\beta^{20A(f+1)}$。网格参数界给权上界和两侧型核的间隙。主层生成元是 $\bar\pi_G^{b_1}$，由 $\pi_G\bar\pi_G=g_{\rm prod}$ 与数据的尺度比较，得每个无穷位的生成元绝对值至少为 $m^{3r+2}$。两侧参数陡峭，故可用两因子限制构造取 $\omega_w$。用间隙参数 $r^7$ 的 Laplace 估计给重叠积分模下界 $v/\beta^N$，该构造的矩阵范数估计给 $\|\omega_w\|^2\le\beta$。应用 L67，得到检测所选层全部 $Y_0$ 形式的实点。 [两因子限制的构造](/proof/notes?file=src%2FNew%2FDiscreteSeries%2FRestrictionLemma.lean#l200-issteepexists_istwofactor_restriction) · [重叠积分的 Laplace 下界](/proof/notes?file=src%2FNew%2FDiscreteSeries%2FRestrictionLemma.lean#l134-istwofactorlaplace_method) · [网格参数的陡峭性](/proof/notes?file=src%2FNew%2FExchange%2FSteepParameters.lean#l13-dataexists_issteep) · [Lean 源码 · 令参数满足缩半引理并代入 Laplace 下界](/?file=src%2FNew%2FExchange%2FRowsReached.lean&view=source&end=162#L137)

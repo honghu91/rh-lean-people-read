@@ -47,7 +47,7 @@ $$
 =F(1)|m(h)|^2.
 $$
 
-再对 $h$ 积分即得 $\int F\bar m=(\int |m|^2)F(1)$。当 $F(1)\ne0$，右侧的平方积分有限，因为圆周平均可积。当 $F(1)=0$，圆周平均恒为零。 [数学证明 · 对保测圆周作用先取平均](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FCuspKernel%2FCircleMean.lean#l153-integral_eq_of_circle_mean) · [Lean 源码 · 将全群积分化为圆周平均并求和](/?file=src%2FLib%2FDiscreteSeries%2FHolomorphic%2FHolomorphicMinor.lean&view=source&end=63#L53)
+再对 $h$ 积分。若 $F(1)\ne0$，圆周平均可积，从上式除以这个非零常数可知平方积分有限。若 $F(1)=0$，圆周平均恒为零，左侧全群积分就是零，右侧在 Lean 的全定义 Bochner 积分约定下也为零。两种情形均得 $\int F\bar m=(\int |m|^2)F(1)$。 [数学证明 · 对保测圆周作用先取平均](/proof/notes?file=src%2FLib%2FDiscreteSeries%2FCuspKernel%2FCircleMean.lean#l153-integral_eq_of_circle_mean) · [Lean 源码 · 将全群积分化为圆周平均并求和](/?file=src%2FLib%2FDiscreteSeries%2FHolomorphic%2FHolomorphicMinor.lean&view=source&end=63#L53)
 
 ### L67 IsHolOfWeight.eq_holMinorsPi_mul
 

@@ -4,7 +4,7 @@
 
 ### L18 tableau_col_injective
 
-若某列的两个位置选择同一行，该列子式有两行相等，成为零多项式。整个填表的子式乘积也会为零。但标准基元在整数系数环中线性无关，不能有零基元。因此每个填表列中的行指标互异。 [Lean 源码 · 用基元非零排除子式的重复行](/?file=src%2FLib%2FGLn%2FSchurModule%2FHook.lean&view=source&end=20#L18)
+若某列的两个位置选择同一行，该列的子式有两行相等，成为零多项式。于是整个填表的子式乘积也为零。但在整数系数环上，标准基元线性无关，故每个基元非零。因此每个填表列中的行指标互异。 [标准子式积的线性无关性](/proof/notes?file=src%2FLib%2FGLn%2FSchurModule%2FSchurMatrix.lean#l42-linearindependent_nablabasis) · [Lean 源码 · 用基元非零排除子式的重复行](/?file=src%2FLib%2FGLn%2FSchurModule%2FHook.lean&view=source&end=20#L18)
 
 ### L25 sum_tableauWeight
 
@@ -22,7 +22,7 @@
 
 ### L47 schur_mulVec_weylEval
 
-对 Schur 矩阵每一行的基展开在 $y$ 处求值。等式的一侧是新评价向量 $\operatorname{ev}_{Zy}$ 的该坐标，另一侧是 $S_\kappa(Z)\operatorname{ev}_y$ 的该坐标乘以公共因子 $D(y)=\prod_\tau\det(y_\tau)^{d_\tau}$。逐坐标合并便得 $D(y)S_\kappa(Z)\operatorname{ev}_y=\operatorname{ev}_{Zy}$。 [Lean 源码 · 对矩形 Schur 基展开逐项求值](/?file=src%2FLib%2FGLn%2FSchurModule%2FHook.lean&view=source&end=50#L44)
+设源秩与目标秩满足适配条件。将 Schur 矩阵每一行的基展开在 $y$ 处求值。等式的一侧是新评价向量 $\operatorname{ev}_{Zy}$ 的该坐标，另一侧是 $S_\kappa(Z)\operatorname{ev}_y$ 的该坐标乘以公共因子 $D(y)=\prod_\tau\det(y_\tau)^{d_\tau}$，其中 $y_\tau$ 取该位点的源秩方块，$d_\tau$ 是相应的附加行列式指数。逐坐标合并，得 $D(y)S_\kappa(Z)\operatorname{ev}_y=\operatorname{ev}_{Zy}$。 [Schur 基展开](/proof/notes?file=src%2FLib%2FGLn%2FSchurModule%2FSchurMatrix.lean#l148-sum_schur_smul_nablabasis) · [秩的适配条件](/proof/notes?file=src%2FLib%2FGeneral%2FAlgebra%2FZerosCostDegree.lean#l130-fitsranks) · [Lean 源码 · 对矩形 Schur 基展开逐项求值](/?file=src%2FLib%2FGLn%2FSchurModule%2FHook.lean&view=source&end=50#L44)
 
 ### L52 schur_mulVec_weylEval_of_detExp_zero
 
@@ -30,7 +30,7 @@
 
 ### L56 weylKernel_mem_nablaFam
 
-Weyl 核 $K(X,y)$ 是对最高权子式乘积作一次按颜色的行代换。该乘积本身有图形权的半不变性，行代换保持此权，所以 $X\mapsto K(X,y)$ 属于同一半不变模。 [Lean 源码 · 将 Weyl 核的半不变性归约到最高权子式及行代换](/?file=src%2FLib%2FGLn%2FSchurModule%2FHook.lean&view=source&end=57#L56)
+Weyl 核 $K(X,y)$ 来自对最高权子式乘积的一次有色行代换。该乘积有图形权的半不变性，而有色行代换保持此权。因此 $X\mapsto K(X,y)$ 属于同一半不变模。 [填表子式积的半不变性](/proof/notes?file=src%2FLib%2FGLn%2FSchurModule%2FSchurMatrix.lean#l25-prod_tableaupoly_mem_nabla) · [保持半不变权的行代换](/proof/notes?file=src%2FLib%2FGLn%2FSchurModule%2FNabla.lean#l38-rowsubst_mem_nabla) · [Lean 源码 · 将 Weyl 核的半不变性归约到最高权子式及行代换](/?file=src%2FLib%2FGLn%2FSchurModule%2FHook.lean&view=source&end=57#L56)
 
 ### L59 PolyRep.eval_weylKernel_permArray
 
@@ -50,13 +50,13 @@ $$
 
 ### L80 schur_one_row_eq_symPowMatrix
 
-只有一个位点，且在正高度中只有高度 $1$ 的列有贡献，共 $a$ 列。每个子式只是变量第一列的一个条目，所以标准基元是次数 $a$ 的单项式。线性无关保证不同基元的单项式不同。反过来，任一次数 $a$ 的第一列单项式具有所需 Borel 权，因为上三角变换将第一列乘以其首个对角元。由标准基张成，这个单项式必出现于基中。沿给定坐标双射，于是标准填表指标与次数 $a$ 的单项式指标一一对应。
+设只有一个位点、秩大于一，正高度的列全为高度 $1$，共有 $a$ 列。每个子式只是变量第一列的一个条目，所以每个标准基元是次数 $a$ 的一个单项式。线性无关性给出不同基元对应不同单项式。反过来，任一次数 $a$ 的第一列单项式都有指定的 Borel 权，因为上三角变换将第一列乘以首个对角元。用标准基展开这个单项式，然后取它自身的单项式系数。该系数为一，所以展开中的某个基元必是这个单项式。沿给定坐标双射，得到标准填表指标与次数 $a$ 的单项式指标的双射。
 
 Schur 矩阵第 $i$ 行展开第 $i$ 个输入单项式在行代换后的系数。通常的对称幂矩阵则把同一展开的系数放在输入指标对应的列，并用线性代换矩阵的转置来描述行变量代换。故在该指标双射下，Schur 作用是 $\operatorname{Sym}^a(Z^{\mathsf T})$ 的转置。若先将 $Z$ 乘以 $c$，每个单项式的总次数 $a$ 给出因子 $c^a$，即得带标量的等式。 [Lean 源码 · 建立单项式指标双射并比较代换矩阵的系数](/?file=src%2FLib%2FGLn%2FSchurModule%2FHook.lean&view=source&end=98#L77)
 
 ### L105 hookNumber_pos
 
-最高权多项式 $F$ 在标准置换阵上的所有主子式均为 $1$，所以 $F$ 非零。它有整数系数，系数共轭固定它。Fischer 配对在这种序结构下满足 $\langle F,F\rangle>0$，故所定义的 hook number 为正。 [Lean 源码 · 以一个非零评价证明多项式非零，再用 Fischer 正性](/?file=src%2FLib%2FGLn%2FSchurModule%2FHook.lean&view=source&end=107#L103)
+最高权多项式 $F$ 在标准置换阵列上的所有主子式均为 $1$，故 $F$ 非零。其系数为整数，系数共轭固定它。由 Fischer 配对的正性，$\langle F,F\rangle>0$，即 hook number 为正。 [Fischer 配对的正性](/proof/notes?file=src%2FLib%2FGLn%2FSchurModule%2FNabla.lean#l67-fockpairing_star_self_pos) · [Lean 源码 · 以一个非零评价证明多项式非零，再用 Fischer 正性](/?file=src%2FLib%2FGLn%2FSchurModule%2FHook.lean&view=source&end=107#L103)
 
 ### L109 hookNumber_ne_zero
 

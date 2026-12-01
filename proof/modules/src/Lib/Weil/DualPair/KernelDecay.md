@@ -38,7 +38,7 @@
 
 设 $f_0$ 属于有限部分，置 $f_P=\operatorname{name}_P(\Psi)f_0$。固定群元 $g,h$，记 $L=\ell\circ\omega_{a,b}(g,h)$，假设 $\|L\|\le Y(\rho H)^A$，其中 $\rho\ge1,H>0$。取实 Fock 泛函 $J(v)=L(I(v,f_P))$，其中 $I$ 是无穷积分作用。积分算子的范数界给出 $\|J\|\le C_0(\rho H)^A$。要用小位移引理在阶数 $N+A$ 控制 $J$，取半径 $t=C_1\rho/H$，其中 $C_1\ge2$。只在 $t<1$ 时需要验证小位移条件，此时 $H>2$，所以适用假设给出的短矩阵 $d,c$。 [数学证明 · 小位移界推出任意阶矩估计](/proof/notes?file=src%2FLib%2FWeil%2FFock%2FFockHarmonicCoeff.lean#l19-exists_enorm_le_mul_weightednorm_of_sub) · [Lean 源码 · 选取缩小半径并归约到 Fock 泛函的差分估计](/?file=src%2FLib%2FWeil%2FDualPair%2FKernelDecay.lean&view=source&end=99#L74)
 
-写 $d',c'$ 为移动后的标准坐标，令 $K(z)=d' z(c')^*\varepsilon_S$。$d,c$ 中至少一个矩阵的列全各向同性，因此 $K$ 的像在 Hom Hermitian 型下完全各向同性，$K(z)$ 与 $K(w)$ 的 Heisenberg 因子为 $1$。故 $z\mapsto\varrho(K(z))$ 满足普通加法作用律。再由 Weil 协变性，有理参数 $z$ 的位移在 $\omega_{a,b}(g,h)$ 后变成假设中的有理方向。于是 $z\mapsto L(\varrho(K(z))f)$ 对有理矩阵周期，可取紧商 Haar 平均。 [Lean 源码 · 用全各向同性和有理不变性建立商周期函数](/?file=src%2FLib%2FWeil%2FDualPair%2FKernelDecay.lean&view=source&end=108#L100)
+记 $d',c'$ 为随群元移动后的标准坐标，置 $K(z)=d' z(c')^*\varepsilon_S$。至少有一个矩阵 $d,c$ 的列所张成的空间完全各向同性，所以 $K$ 的像在 Hom 形式下也完全各向同性，$K(z)$ 与 $K(w)$ 的 Heisenberg 因子为 $1$。因此 $z\mapsto\varrho(K(z))$ 满足加法作用律。由 Weil 协变性，有理参数 $z$ 的位移经 $\omega_{a,b}(g,h)$ 共轭成为假设中的有理方向。于是 $z\mapsto L(\varrho(K(z))f)$ 对有理矩阵周期，可在紧商上取 Haar 平均。 [Lean 源码 · 用全各向同性和有理不变性建立商周期函数](/?file=src%2FLib%2FWeil%2FDualPair%2FKernelDecay.lean&view=source&end=108#L100)
 
 在有限非零条件成立的一支，平均泛函
 
