@@ -10,7 +10,7 @@
 
 ### L52 Std.vacuumFn_apply
 
-阿代尔真空系数是实 Gaussian 和有限真空系数的积。前者由 $A$ 保持。有限真空支撑是整格，故由 $B$ 保持。格上将自配对变号使有限相位取逆，而有限真空相位的平方为 $1$，所以相位不变。由此得到 $e(\phi x)=e(x)$。 [引用引理 · 整格上有限相位的平方](/proof/notes?file=src%2FLib%2FWeil%2FConstruction%2FFiniteVacuum.lean#l55-stdlatticefinvac_add "从这组定义或引理的第一条中文小节开始") · [Lean 源码 · 分别比较真空的实及有限部分](/?file=src%2FLib%2FWeil%2FMixedModel%2FNameWeilAction.lean&view=source&end=55#L50)
+阿代尔真空系数是实 Gaussian 和有限真空系数的积。前者由 $A$ 保持。有限真空支撑是整格，故由 $B$ 保持。格上将自配对变号使有限相位取逆，而有限真空相位的平方为 $1$，所以相位不变。由此得到 $e(\phi x)=e(x)$。 [整格上的真空半字符平方为一](/proof/notes?file=src%2FLib%2FWeil%2FConstruction%2FFiniteVacuum.lean#l59-stdlatticesemichar_mul_self) · [Lean 源码 · 分别比较真空的实及有限部分](/?file=src%2FLib%2FWeil%2FMixedModel%2FNameWeilAction.lean&view=source&end=55#L50)
 
 ### L57 Std.apply_finVec
 
@@ -30,7 +30,7 @@
 
 ### L80 Std.ω_map
 
-假设 $\phi g=g_1\phi$，且 $\sigma(\Delta(g_1))=c\,\Delta(g)$。展开两侧的 Weil 作用为带真空规范化乘子的积分。保真空的加法同构保持归一化 Haar 测度，可在积分内用 $\phi$ 换元。$\sigma$ 与对应积分相容，并把字符变回原模型字符。由 $\phi g=g_1\phi$，数据在积分中的自变量也一致，所剩的尺度为乘子比 $c$。因此 $(\omega(g_1)f)^\phi=c\,\omega(g)(f^\phi)$。 [引用引理 · 换坐标与复数扭转下的积分](/proof/notes?file=src%2FLib%2FWeil%2FFock%2FFockTensor.lean#l119-heisenbergisvacuummeasurepreserving_equiv "从这组定义或引理的第一条中文小节开始") · [Lean 源码 · 展开 Weil 积分并提出乘子比](/?file=src%2FLib%2FWeil%2FMixedModel%2FNameWeilAction.lean&view=source&end=85#L78)
+假设 $\phi g=g_1\phi$，且 $\sigma(\Delta(g_1))=c\,\Delta(g)$。展开两侧的 Weil 作用为带真空规范化乘子的积分。保真空的加法同构保持归一化 Haar 测度，可在积分内用 $\phi$ 换元。$\sigma$ 与对应积分相容，并把字符变回原模型字符。由 $\phi g=g_1\phi$，数据在积分中的自变量也一致，所剩的尺度为乘子比 $c$。因此 $(\omega(g_1)f)^\phi=c\,\omega(g)(f^\phi)$。 [换坐标和复数扭转下的积分公式](/proof/notes?file=src%2FLib%2FWeil%2FFock%2FFockTensor.lean#l126-heisenbergisvacuummap_integral_and_map_vacuum) · [Lean 源码 · 展开 Weil 积分并提出乘子比](/?file=src%2FLib%2FWeil%2FMixedModel%2FNameWeilAction.lean&view=source&end=85#L78)
 
 ### L89 Std.realMap
 
@@ -38,11 +38,11 @@
 
 ### L91 Std.map_integrated
 
-将实数据 $v$ 与阿代尔数据 $f$ 的积分操作展开为实变量上以 $v(y)$ 加权的 Heisenberg 积分。用 $A$ 在实变量中换元，$\sigma$ 将权函数变成 $\mathrm{realMap}(v)$。上一条的 Heisenberg 相容性把被积向量变成 $\mathrm{map}(f)$ 的对应位移，故先积分再搬运等于对两个搬运后的因子积分。 [Lean 源码 · 对实积分换元并移入对应的 Heisenberg 平移](/?file=src%2FLib%2FWeil%2FMixedModel%2FNameWeilAction.lean&view=source&end=96#L91)
+将实数据 $v$ 与阿代尔数据 $f$ 的积分操作展开为实变量上以 $v(y)$ 加权的 Heisenberg 积分。用 $A$ 在实变量中换元，$\sigma$ 将权函数变成 $\mathrm{realMap}(v)$。L69 的 Heisenberg 相容性把被积向量变成 $\mathrm{map}(f)$ 的对应位移，故先积分再搬运等于对两个搬运后的因子积分。 [Lean 源码 · 对实积分换元并移入对应的 Heisenberg 平移](/?file=src%2FLib%2FWeil%2FMixedModel%2FNameWeilAction.lean&view=source&end=96#L91)
 
 ### L100 Std.starCoordEquiv
 
-给定指标双射 $e$ 与单位 $u_i$，定义 $x\mapsto (u_i\,\overline{x_{e(i)}})_i$。逆向先按原指标找回第 $i$ 项，乘 $u_i^{-1}$，再取共轭。两向由逐项运算构成，都是连续加法映射，互相复合为恒等。 [Lean 源码 · 给出含单位乘子和共轭的坐标同构](/?file=src%2FLib%2FWeil%2FMixedModel%2FNameWeilAction.lean&view=source&end=102#L98)
+用上横线记拓扑环的连续对合。给定指标双射 $e$ 与单位 $u_i$，定义 $x\mapsto (u_i\,\overline{x_{e(i)}})_i$。逆向按逆指标重排取回第 $i$ 项，乘 $u_i^{-1}$，再取对合。两向均由逐项运算构成，因而连续可加，互相复合为恒等。 [Lean 源码 · 给出含单位乘子和共轭的坐标同构](/?file=src%2FLib%2FWeil%2FMixedModel%2FNameWeilAction.lean&view=source&end=102#L98)
 
 ### L112 finVec_zero
 
@@ -50,7 +50,7 @@
 
 ### L117 Std.map_name
 
-设 $B$ 将 $S'$ 及 $S'\cup\bar S'$ 的坐标投影分别对应到 $S$ 及 $S\cup\bar S$。将 $\Psi$ 展开成 $S$ 上整盒指示函数的有限个 Schrödinger 平移。沿 $B$ 拉回时，$S$ 的盒指标成为 $S'$ 的盒指标，平移参数由 $y$ 变成 $B^{-1}y$。字符按 $\sigma$ 扭转，而有限线性组合的系数也应用 $\sigma$。因此 $\sigma\circ\Psi\circ B$ 具有同样的平移展开。用搬运的真空和 Heisenberg 相容性，逐项对应这些数据，得到
+假设两组位点都与各自共轭不交，且测试函数属于 Schwartz–Bruhat 空间。设 $B$ 将 $S'$ 及 $S'\cup\bar S'$ 的坐标投影分别对应到 $S$ 及 $S\cup\bar S$。将 $\Psi$ 展开成 $S$ 上整盒指示函数的有限个 Schrödinger 平移。沿 $B$ 拉回时，$S$ 的盒指标成为 $S'$ 的盒指标，平移参数由 $y$ 变成 $B^{-1}y$。字符按 $\sigma$ 扭转，而有限线性组合的系数也应用 $\sigma$。因此 $\sigma\circ\Psi\circ B$ 具有同样的平移展开。用搬运的真空和 Heisenberg 相容性，逐项对应这些数据，得到
 
 $$
 (\Psi\otimes v_1)^\phi=(\sigma\circ\Psi\circ B)\otimes v .
@@ -68,11 +68,11 @@ $$
 
 ### L142 Space.boxProd_name
 
-把两个测试函数 $\Psi,\Psi'$ 分别写成整盒指标的有限平移之和。由双线性，只需比较一个平移对。两空间的真空直积为直和真空，两侧 Heisenberg 平移同时作用就变成拼接向量的 Heisenberg 平移。两个盒指标的乘积是直和盒指标，字符也按直和配对分解为乘积。因此新函数为 $\Theta(x)=\Psi(x_1)\Psi'(x_2)$ 的局部替换数据。 [Lean 源码 · 对两个有限平移展开逐项拼接](/?file=src%2FLib%2FWeil%2FMixedModel%2FNameWeilAction.lean&view=source&end=150#L140)
+假设所选位点集与其共轭不交，且两个测试函数均为该集合上的 Schwartz–Bruhat 函数。把两个测试函数 $\Psi,\Psi'$ 分别写成整盒指标的有限平移之和。由双线性，只需比较一个平移对。两空间的真空直积为直和真空，两侧 Heisenberg 平移同时作用就变成拼接向量的 Heisenberg 平移。两个盒指标的乘积是直和盒指标，字符也按直和配对分解为乘积。因此新函数为 $\Theta(x)=\Psi(x_1)\Psi'(x_2)$ 的局部替换数据。 [整盒的单次 Schrödinger 平移与局部替换](/proof/notes?file=src%2FLib%2FWeil%2FMixedModel%2FNames.lean#l85-spacename_schrodingeract_boxindicator) · [Lean 源码 · 对两个有限平移展开逐项拼接](/?file=src%2FLib%2FWeil%2FMixedModel%2FNameWeilAction.lean&view=source&end=150#L140)
 
 ### L164 Space.name_union
 
-设 $S,T$ 不交，且 $S\cup T$ 与其共轭不交。将 $\Psi,\Psi'$ 各自展开成对应整盒指标的有限个平移。对一个平移对，两个支撑方向连同其共轭互不相交，字符配对没有交叉项。它们的指标函数相乘等于并集的整盒指标。投影也满足 $P^{S\cup T}=P^SP^T$，且一侧的平移与另一侧的投影交换。因此先在 $T$ 替换为 $\Psi'$，再在 $S$ 替换为 $\Psi$，等于在并集一次替换为 $\Psi\Psi'$。线性性推出一般情形。 [Lean 源码 · 在分开的支撑上合并平移与投影](/?file=src%2FLib%2FWeil%2FMixedModel%2FNameWeilAction.lean&view=source&end=173#L161)
+设 $S,T$ 不交，且 $S\cup T$ 与其共轭不交。将 Schwartz–Bruhat 函数 $\Psi,\Psi'$ 各自展开成对应整盒指标的有限个平移。对一个平移对，两个支撑方向连同其共轭互不相交，字符配对没有交叉项。它们的指标函数相乘等于并集的整盒指标。投影也满足 $P^{S\cup T}=P^SP^T$，且一侧的平移与另一侧的投影交换。因此先在 $T$ 替换为 $\Psi'$，再在 $S$ 替换为 $\Psi$，等于在并集一次替换为 $\Psi\Psi'$。线性性推出一般情形。 [不交支集上的投影复合](/proof/notes?file=src%2FLib%2FWeil%2FConstruction%2FProjections.lean#l164-spaceprojon_union) · [Lean 源码 · 在分开的支撑上合并平移与投影](/?file=src%2FLib%2FWeil%2FMixedModel%2FNameWeilAction.lean&view=source&end=173#L161)
 
 ### L180 Space.omega_name
 
@@ -94,7 +94,7 @@ $$
 u=\Delta_f(g)\,P^S((1_S\circ g)\otimes f).
 $$
 
-要计算右侧，投影是自伴的，可用数据内积与任意测试向量比较。局部替换的数据内积公式把局部因子化成标准整格和 $g^{-1}$ 拉回整格的交的体积，即 $|\Delta_{\rm GL}(a)|^{-2}$。所以投影后的向量等于这个因子乘 $P^Sf$。另一方面 $g$ 在共轭位置由酉条件决定，有限乘子公式给出
+要计算右侧，投影是自伴的，可用数据内积与任意测试向量比较。局部替换的数据内积公式把局部因子化成标准整格与其在 $a^{-1}$ 下的像的交的体积，即 $|\Delta_{\rm GL}(a)|^{-2}$。所以投影后的向量等于这个因子乘 $P^Sf$。另一方面 $g$ 在共轭位置由酉条件决定，有限乘子公式给出
 
 $$
 \Delta_f(g)=|\Delta_{\rm GL}(a)|^2\overline{\chi_f(\det a)}.

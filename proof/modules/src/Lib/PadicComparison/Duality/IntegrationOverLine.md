@@ -10,11 +10,11 @@
 
 ### L37 TorsionCoeff.HasLineFormula.bijective_iff_of_hasUnivPoints
 
-用 lerayHirsch_naturality 形成比较方块，两个基元素的相容性来自 L27。源端逐分量的比较由 $k$ 在全度 Ext 上给出的双射得到，目标端的双射由 $k$ 在点范畴上的比较得到。由 Comparison.bijective_iff_of_comm_sq，两横向 Leray–Hirsch 映射的双射性等价。 [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FDuality%2FIntegrationOverLine.lean&view=source&end=41#L37)
+用 lerayHirsch_naturality 形成比较方块，两个基元素的相容性来自 L27。源端逐分量的比较由 $k$ 在全度 Ext 上给出的双射得到，目标端的双射由 $k$ 在点范畴上的比较得到。由 Comparison.bijective_iff_of_comm_sq，两横向 Leray–Hirsch 映射的双射性等价。 [Leray–Hirsch 映射的自然性](/proof/notes?file=src%2FLib%2FCohomology%2FDuality%2FContraction.lean#l88-lerayhirsch_naturality) · [交换方块里的双射判据](/proof/notes?file=src%2FLib%2FGeneral%2FAlgebra%2FCechDescent.lean#l58-comparisonbijective_iff_of_comm_sq) · [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FDuality%2FIntegrationOverLine.lean&view=source&end=41#L37)
 
 ### L43 TorsionCoeff.HasLineFormula.onElements
 
-由 lerayHirsch_bijective_of_repr，检验点范畴的代表函子即可。对任意代表点，hasUnivPoints_reprBy_elements 给出 L37 的通用点比较，遂把原来的射影直线公式移到所需代表函子上。 [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FDuality%2FIntegrationOverLine.lean&view=source&end=45#L43)
+由 lerayHirsch_bijective_of_repr，检验点范畴的代表函子即可。对任意代表点，hasUnivPoints_reprBy_elements 给出 L37 的通用点比较，遂把原来的射影直线公式移到所需代表函子上。 [在代表函子上检验 Leray–Hirsch 双射](/proof/notes?file=src%2FLib%2FCohomology%2FDuality%2FContraction.lean#l172-lerayhirsch_bijective_of_repr) · [点范畴的代表函子具有通用点](/proof/notes?file=src%2FLib%2FCohomology%2FDuality%2FContraction.lean#l238-hasunivpoints_reprby_elements) · [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FDuality%2FIntegrationOverLine.lean&view=source&end=45#L43)
 
 ### L49 TorsionCoeff.HasLineFormula.integrate
 
@@ -50,7 +50,7 @@
 
 ### L110 finite_of_exact
 
-由精确性，$g$ 的核包含于有限集 $f(K)$，因而有限。$g$ 的像包含于有限群 $P$。应用 finite_iff_finite_ker_range。 [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FDuality%2FIntegrationOverLine.lean&view=source&end=112#L110)
+由正合性，$g$ 的核等于有限集 $f(K)$。$g$ 的像包含于有限群 $P$。应用 finite_iff_finite_ker_range。 [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FDuality%2FIntegrationOverLine.lean&view=source&end=112#L110)
 
 ### L121 ComparedTheory.IsGood
 
@@ -58,7 +58,7 @@
 
 ### L123 ComparedTheory.isClosedClass_isGood
 
-对恒等态射为零的函子，Leray–Hirsch 性由 isClosedClass_lerayHirsch 给出，各次 Ext 由 H.subsingleton_of_id_eq_zero 平凡。对短正合列且第一项满足 IsGood，第二、三项的 Leray–Hirsch 性等价仍由该引理给出。局部常值系数的全度 Ext 正合三角分别把第二项群、第三项群夹在另两个群之间，逐向用 L110 得第二、三项的有限性等价。 [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FDuality%2FIntegrationOverLine.lean&view=source&end=126#L123)
+对恒等态射为零的函子，Leray–Hirsch 性由 isClosedClass_lerayHirsch 给出，各次 Ext 由 H.subsingleton_of_id_eq_zero 平凡。对短正合列且第一项满足 IsGood，第二、三项的 Leray–Hirsch 性等价仍由该引理给出。局部常值系数的全度 Ext 正合三角分别把第二项群、第三项群夹在另两个群之间，逐向用 L110 得第二、三项的有限性等价。 [Leray–Hirsch 性质在短正合列中的封闭性](/proof/notes?file=src%2FLib%2FCohomology%2FDuality%2FContraction.lean#l154-isclosedclass_lerayhirsch) · [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FDuality%2FIntegrationOverLine.lean&view=source&end=126#L123)
 
 ### L128 ComparedTheory.isGood_of_shortExact
 
@@ -70,7 +70,7 @@
 
 ### L140 ComparedTheory.isGood_of_retract
 
-写 $L$ 为局部常值系数，$B_M$ 为 $D.b$ 在 $M$ 上的比较，$Q=N/\ell N$。在常值理论和 $D$ 中，各取无参数的阶段。每个自然运算都与比较交换，因 lerayHirsch_naturality 可逐个用 $b_i$ 的相容性建立交换式。由 $N$ 取值平坦及系数的扭性质，comp_abCoker_surjective 使两种理论中的 $\pi^*$ 都满射，这里 $\pi:N\to Q$。
+写 $L$ 为局部常值系数，$B_M$ 为 $D.b$ 在 $M$ 上的比较，$Q=N/\ell N$。在常值理论和 $D$ 中，各取无参数的阶段。每个自然运算都与比较交换，因 lerayHirsch_naturality 可逐个用 $b_i$ 的相容性建立交换式。由 $N$ 取值平坦及系数的扭性质，comp_abCoker_surjective 使两种理论中的 $\pi^*$ 都满射，这里 $\pi:N\to Q$。 [沿模素数商拉回的满射性](/proof/notes?file=src%2FLib%2FCohomology%2FDuality%2FContraction.lean#l462-torsioncoeffcomp_abcoker_surjective)
 
 先证 $B_N$ 满射。任意目标类写作 $\pi^*x$，按假设等于 $\sum_i\rho_i(r_i(x))$。各 $r_i(x)$ 属于 $B_{N'}$ 的像，比较与 $\rho_i$ 交换，故每个和项和总和都属于 $B_N$ 的像。
 
@@ -80,14 +80,14 @@
 
 ### L163 ComparedTheory.isGood_of_integrate_params
 
-对参数数目 $d$ 归纳。$d=0$ 时，取从 $N$ 返回到 $Q=\operatorname{relFreeAb}(I.\mathrm{topPoints})$ 的自然运算为与限制后的 $\beta_i$ 复合。限制可沿组合函子合并，所以这些运算自然。要用 L140，只需验证运算总和等于从 $Q/\ell Q$ 沿商映射拉回。由 isBijective_relFreeAb_taut，可限制到 $(\mathbf P^1)^m$ 的点范畴并取其典范截面检查。自然性把总和及商映射都移到该阶段，此时所需等式正是给定公式在零参数下的情形。
+对参数数目 $d$ 归纳。$d=0$ 时，取从 $N$ 返回到 $Q=\operatorname{relFreeAb}(I.\mathrm{topPoints})$ 的自然运算为与限制后的 $\beta_i$ 复合。限制可沿组合函子合并，所以这些运算自然。要用 L140，只需验证运算总和等于从 $Q/\ell Q$ 沿商映射拉回。由 isBijective_relFreeAb_taut，可限制到 $(\mathbf P^1)^m$ 的点范畴并取其典范截面检查。自然性把总和及商映射都移到该阶段，此时所需等式正是给定公式在零参数下的情形。 [在典范截面上检验比较](/proof/notes?file=src%2FLib%2FCohomology%2FDuality%2FContraction.lean#l253-isbijective_relfreeab_taut)
 
 从 $d$ 到 $d+1$ 时，积分掉首参数，并将 $\sigma$ 改为 $j\mapsto\sigma(j+1)$。比较积分后的等式时，L52 及 lerayHirsch_mapRange_comp 允许把与 $\beta_i$、与截面限制映射的复合移到积分号内，积分也可越过有限和。在首个参数取直线点范畴的典范点后，给定公式识别积分号内的两边。把右端折叠分离出首因子，其余因子及商映射所给的拉回均来自基底，由限制保持复合及 etaAt 的自然性可一并拉回。首因子是杯积类加上来自 $q'_{\sigma(0)}$ 的基底类，故 L56 的积分留下其余因子的产物。这恰是归纳假设要求的公式。 [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FDuality%2FIntegrationOverLine.lean&view=source&end=187#L163)
 
 ### L194 ComparedTheory.isGood_topPoints_of_surjective
 
-令 $X=(\mathbf P^1)^m$ 的点函子，$Q=\operatorname{relFreeAb}(I.\mathrm{topPoints})$。先在带两个 $X$ 点的测试范畴中应用 IdealFamily.exists_move_kernel。该引理要求极大理想可实现为测试态射的核。对它应用 TestOver.exists_quotient 并把两个点沿商态射送下去，因极大理想等于自身根，所得核恰为该极大理想。坐标逐点取值的相容条件由 $X$ 的逐坐标定义给出。取两组典范点为移动参数，取 $I.\mathrm{constToZeros}$ 的态射类沿商投影的拉回为初始核。
+令 $X=(\mathbf P^1)^m$ 的点函子，$Q=\operatorname{relFreeAb}(I.\mathrm{topPoints})$。先在带两个 $X$ 点的测试范畴中应用 IdealFamily.exists_move_kernel。该引理要求极大理想可实现为测试态射的核。对它应用 TestOver.exists_quotient 并把两个点沿商态射送下去，因极大理想等于自身根，所得核恰为该极大理想。坐标逐点取值的相容条件由 $X$ 的逐坐标定义给出。取两组典范点为移动参数，取 $I.\mathrm{constToZeros}$ 的态射类沿商投影的拉回为初始核。 [移动核的构造与证明](/proof/notes?file=src%2FLib%2FPadicComparison%2FDuality%2FMovingKernel.lean#l46-idealfamilyexists_move_kernel) · [极大理想的测试商](/proof/notes?file=src%2FLib%2FCohomology%2FDuality%2FContraction.lean#l368-testoverexists_quotient)
 
 在第二个点范畴取典范截面的限制是全度 Ext 上的双射，由 isBijective_relFreeAb_taut 给出。它与假设的满射复合仍满射，因此移得的核可写成某个有限支撑族 $\beta$ 的 Leray–Hirsch 像再取典范截面。对支撑中的 $i$ 定义运算 $T_i$，先用 extendToZeros 在第一组参数处把输入类延拓到零点系数，再与限制后的 $\theta_i$ 复合。zerosEquiv 的定义及限制与复合相容，给出这些运算的自然性。
 
-对任意阶段及第二组截面 $q'$，把关于 $i$ 的和按复合的分配律合并成移得的核与延拓类的复合。由 zerosEquiv 的逆性质，延拓类沿原核拉回后，等于原输入经商投影及第一组截面拉回。故移动引理对该阶段给出 L163 所需的等式，坐标配对是恒等置换。应用 L163 即得 $D$ 在 $Q$ 上的 IsGood 性质。 [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FDuality%2FIntegrationOverLine.lean&view=source&end=220#L194)
+对任意阶段及第二组截面 $q'$，把关于 $i$ 的和按复合的分配律合并成移得的核与延拓类的复合。由 zerosEquiv 的逆性质，延拓类沿原核拉回后，等于原输入经商投影及第一组截面拉回。故移动引理对该阶段给出 L163 所需的等式，坐标配对是恒等置换。应用 L163 即得 $D$ 在 $Q$ 上的 IsGood 性质。 [零点系数的等价与限制](/proof/notes?file=src%2FLib%2FPadicComparison%2FDuality%2FMovingKernel.lean#l33-idealfamilyzerosequiv) · [Lean 源码](/?file=src%2FLib%2FPadicComparison%2FDuality%2FIntegrationOverLine.lean&view=source&end=220#L194)

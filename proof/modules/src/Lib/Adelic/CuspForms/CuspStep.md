@@ -62,7 +62,9 @@ $$
 记 $f$ 为无穷处数，$n$ 为矩阵秩，$\operatorname{rd}(E)$ 为根判别式。定义
 $$
 \kappa=8fn\,\operatorname{rd}(E)+48n^6f^2N+1 .
-$$ [Lean 源码](/?file=src%2FLib%2FAdelic%2FCuspForms%2FCuspStep.lean&view=source&end=63#L62)
+$$
+
+[Lean 源码](/?file=src%2FLib%2FAdelic%2FCuspForms%2FCuspStep.lean&view=source&end=63#L62)
 
 ### L65 one_le_cuspConst
 

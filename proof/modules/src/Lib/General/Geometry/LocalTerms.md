@@ -61,7 +61,9 @@
 对每个 $c$，将重合点记作带标记的对 $(i,y)$，其中 $i\in\operatorname{supp}(a)$，$y$ 是满足 $c(y)=u_i(y)$ 的 $k$ 值点。若为每个这样的对指定了一个 $d$ 维切空间多项式 $P_{i,y}$，且都满足 $P_{i,y}(1)\ne0$，就要求重合集有限，并有
 $$
 \sum_{(i,y)} a_i\,\frac{[t^h]P_{i,y}(t)}{P_{i,y}(1)}=0 .
-$$ [Lean 源码](/?file=src%2FLib%2FGeneral%2FGeometry%2FLocalTerms.lean&view=source&end=88#L85)
+$$
+
+[Lean 源码](/?file=src%2FLib%2FGeneral%2FGeometry%2FLocalTerms.lean&view=source&end=88#L85)
 
 ### L92 CongruenceRelation
 

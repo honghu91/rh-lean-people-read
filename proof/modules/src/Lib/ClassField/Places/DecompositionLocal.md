@@ -59,7 +59,9 @@
 记 $y=x(\gamma^{-1})$，假设 $a(g)y=y$，则 $x(g\gamma^{-1})=x(g)+y$。把余循环公式先用于 $(1,g\gamma^{-1})$，再用于 $(1,\gamma^{-1})$，两式相减并利用标量作用可加，得 $x(g)=a(1)x(g)$。对 $(1,g)$ 用同一公式并消去 $x(g)$，得 $x(1)=0$。因此 $x(\gamma)+a(\gamma)y=x(\gamma\gamma^{-1})=0$。最后展开
 $$
 x(\gamma g\gamma^{-1})=x(\gamma)+a(\gamma)\bigl(x(g)+y\bigr)=a(\gamma)x(g).
-$$ [Lean 源码](/?file=src%2FLib%2FClassField%2FPlaces%2FDecompositionLocal.lean&view=source&end=101#L100)
+$$
+
+[Lean 源码](/?file=src%2FLib%2FClassField%2FPlaces%2FDecompositionLocal.lean&view=source&end=101#L100)
 
 ### L116 IsPlaceOver.decompGroup_spec
 

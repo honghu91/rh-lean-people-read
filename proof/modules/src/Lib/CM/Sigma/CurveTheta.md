@@ -110,7 +110,7 @@ $\xi(0)=0$，且 $t$ 是非零二阶格类，故由 L53 得 $\wp'(t)=0$，代入
 
 ### L159 exists_lattice_of_g₂_g₃
 
-设 $D=a^3-27b^2\ne0$，取权 $12$ 模形式 $g=E_4^3-(12a)^3\Delta/D$。若 $g(\tau)=0$，用 L144 构造基 $\tau w,w$。在 $a\ne0$ 时选 $c=2\pi/w$ 使 $c^4=12a/E_4(\tau)$，其 $g_2=a$；由等式 $g(\tau)=0$ 及判别式公式，$g_3^2=b^2$。必要时将 $c$ 改为 $ic$，保持四次幂而翻转六次幂。若 $a=0$，则 $E_4(\tau)=0$，此时 $E_6(\tau)\ne0$ 且 $b\ne0$，直接选 $c^6=216b/E_6(\tau)$。所以若无所求周期基，$g$ 在上半平面处处非零。$1/g$ 因而解析且按权 $-12$ 变换；在尖点 $E_4$ 趋于 $1$、$\Delta$ 趋于零，故 $1/g$ 有界。levelOne_neg_weight_eq_zero 迫使 $1/g$ 为零，与任一点的非零取值矛盾。 [Lean 源码](/?file=src%2FLib%2FCM%2FSigma%2FCurveTheta.lean&view=source&end=175#L159)
+设 $D=a^3-27b^2\ne0$，取权 $12$ 模形式 $g=E_4^3-(12a)^3\Delta/D$。若 $g(\tau)=0$，用 L144 计算对应周期基 $\tau w,w$。在 $a\ne0$ 时，由 $g$ 在该处为零且 $\Delta(\tau)$ 非零可知 Eisenstein 值非零。取 $c=2\pi/w$ 使 $c^4=12a/E_4(\tau)$，所取的非零根给出 $g_2=a$。由等式 $g(\tau)=0$ 及判别式公式，$g_3^2=b^2$。必要时将 $c$ 改为 $ic$，保持四次幂而翻转六次幂。若 $a=0$，则 $E_4(\tau)=0$，此时 $E_6(\tau)\ne0$ 且 $b\ne0$，直接选 $c^6=216b/E_6(\tau)$。两种情形的 $c$ 均非零，从而确定非零的 $w$。由于 $\tau$ 在上半平面，这两个周期实线性无关。所以若无所求周期基，$g$ 在上半平面处处非零。$1/g$ 因而解析且按权 $-12$ 变换。在尖点 $E_4$ 趋于 $1$、$\Delta$ 趋于零，故 $1/g$ 有界。一级模群的尖点只有一个等价类。levelOne_neg_weight_eq_zero 迫使 $1/g$ 为零，与任一点的非零取值矛盾。 [Lean 源码](/?file=src%2FLib%2FCM%2FSigma%2FCurveTheta.lean&view=source&end=175#L159)
 
 ### L178 CMLattice.latticeModule
 
@@ -156,11 +156,11 @@ $\xi(0)=0$，且 $t$ 是非零二阶格类，故由 L53 得 $\wp'(t)=0$，代入
 
 ### L266 CMLattice.θ_mem
 
-扭曲平移保持整性并按 thetaShift_mem 将乘子改为 C.multiplier。再以在零处的非零值作常数归一化，不改变变换律，故属于一次截面。 [Lean 源码](/?file=src%2FLib%2FCM%2FSigma%2FCurveTheta.lean&view=source&end=267#L266)
+扭曲平移保持函数为整函数，并由 thetaShift_mem 将乘子改为 C.multiplier。再除以零处的非零值归一化，变换律保持，所以所得函数是一次截面。 [Lean 源码](/?file=src%2FLib%2FCM%2FSigma%2FCurveTheta.lean&view=source&end=267#L266)
 
 ### L269 CMLattice.differentiable_θ
 
-一次截面的定义含整性，从 θ_mem 取此条件。 [Lean 源码](/?file=src%2FLib%2FCM%2FSigma%2FCurveTheta.lean&view=source#L269)
+一次截面的定义要求函数为整函数，从 θ_mem 取这一条件。 [Lean 源码](/?file=src%2FLib%2FCM%2FSigma%2FCurveTheta.lean&view=source#L269)
 
 ### L274 CMLattice.θ_zero
 
@@ -172,7 +172,7 @@ $\xi(0)=0$，且 $t$ 是非零二阶格类，故由 L53 得 $\wp'(t)=0$，代入
 
 ### L284 CMLattice.multiplier_eq_neg_sigmaSign
 
-对格内的 $2t,z$ 用 sigmaSign 的 Appell–Humbert 乘法律。$t$ 在格外，故 $\operatorname{sigmaSign}(2t)=-1$；乘法律的交叉相位正是 $z$ 对 $t$ 的相位，解出所求符号。 [Lean 源码](/?file=src%2FLib%2FCM%2FSigma%2FCurveTheta.lean&view=source&end=285#L284)
+对格内的 $2t,z$ 用 sigmaSign 的 Appell–Humbert 乘法律。因 $t$ 在格外，$\operatorname{sigmaSign}(2t)=-1$。交叉相位正是 $z$ 对 $t$ 的相位。解出相位与格变量的符号之积，得 $\chi(z)=-\operatorname{sigmaSign}(2t+z)$。 [Lean 源码](/?file=src%2FLib%2FCM%2FSigma%2FCurveTheta.lean&view=source&end=285#L284)
 
 ### L288 CMLattice.θ_neg
 
@@ -240,7 +240,7 @@ $\wp'$ 在 $t$ 解析，$\xi$ 在零处解析；平移、线性组合与除以�
 
 ### L369 CMLattice.mul_mem_or_mul_sub_t_mem
 
-在 $\frac12\Lambda/\Lambda$ 中考虑 $[ax]$。对 $2x,2t,2(x-t)$ 用 L363 和 L284，分别知 $ax+t,at+t,a(x-t)+t$ 在格外。$[t]$ 和 $[at]$ 是相异非零类，故四个格类为 $0,[t],[at],[t]+[at]$。已排除 $[ax]=[t]$ 和 $[ax]=[t]+[at]$，余下两项正是 $ax\in\Lambda$ 或 $a(x-t)\in\Lambda$。 [Lean 源码](/?file=src%2FLib%2FCM%2FSigma%2FCurveTheta.lean&view=source&end=373#L369)
+设 $2x\in\Lambda$。因乘 $a$ 保持格，可在 $\frac12\Lambda/\Lambda$ 中取类 $[ax]$。对 $2x,2t,2(x-t)$ 用 L363 和 L284，分别知 $ax+t,at+t,a(x-t)+t$ 在格外。CM 数据保证 $t$ 和 $at$ 均在格外，而 $at+t$ 在格外说明它们的类不同。故 $[t]$ 和 $[at]$ 是相异非零类，商群的四个元素是 $0,[t],[at],[t]+[at]$。第一个和第三个格外条件排除 $[ax]=[t]$ 与 $[ax]=[t]+[at]$，剩下两类给出 $ax\in\Lambda$ 或 $a(x-t)\in\Lambda$。 [CM 数据中的二阶点条件](/proof/notes?file=src%2FLib%2FCM%2FSigma%2FCurveTheta.lean#l83-cmlattice) · [Lean 源码](/?file=src%2FLib%2FCM%2FSigma%2FCurveTheta.lean&view=source&end=373#L369)
 
 ### L377 CMLattice.multiplier_eq_canonicalMultiplier
 

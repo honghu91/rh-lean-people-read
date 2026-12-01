@@ -6,7 +6,7 @@
 
 ### L22 relFreeAb.isCohomEquiv_iff_subsingleton
 
-对 relFreeAb.shortExact 给出的短正合列应用 isCohomEquiv_iff_subsingleton。于是 $\mathbb Z[U]\to\mathbb Z[V]$ 在每阶反变 Ext 上诱导双射，恰当且仅当每阶 $\operatorname{Ext}^n(\mathbb Z[V]/\mathbb Z[U],F)$ 都只有零元。 [Lean 源码](/?file=src%2FLib%2FCohomology%2FEtale%2FRelativeChains.lean&view=source&end=23#L22)
+对 relFreeAb.shortExact 给出的短正合列应用 isCohomEquiv_iff_subsingleton。于是 $\mathbb Z[U]\to\mathbb Z[V]$ 在每阶反变 Ext 上诱导双射，恰当且仅当每阶 $\operatorname{Ext}^n(\mathbb Z[V]/\mathbb Z[U],F)$ 都只有零元。 [上同调等价与余项的 Ext 消失](/proof/notes?file=src%2FLib%2FGeneral%2FAlgebra%2FCechDescent.lean#l135-iscohomequiv_iff_subsingleton) · [Lean 源码](/?file=src%2FLib%2FCohomology%2FEtale%2FRelativeChains.lean&view=source&end=23#L22)
 
 ### L27 relFreeAb.mk_eq_zero
 
@@ -42,17 +42,17 @@
 
 ### L61 locallyZero
 
-把使 $s\in N(A)$ 变成零的态射看作可表函子的子函子。零元的此子函子为整个可表函子，由 IsCohomDense.of_top_le 稠密。若 $s,t$ 的此子函子都对 $F$ 稠密，则交仍稠密（IsCohomDense.inf），交中的每个态射都杀掉 $s-t$。由密度的单调性，杀掉差的子函子也稠密。零与差的封闭性给出加法子群。 [Lean 源码](/?file=src%2FLib%2FCohomology%2FEtale%2FRelativeChains.lean&view=source&end=63#L61)
+把使 $s\in N(A)$ 变成零的态射看作可表函子的子函子。零元的此子函子为整个可表函子，由 IsCohomDense.of_top_le 稠密。若 $s,t$ 的此子函子都对 $F$ 稠密，则交仍稠密（IsCohomDense.inf），交中的每个态射都杀掉 $s-t$。由密度的单调性，杀掉差的子函子也稠密。零与差的封闭性给出加法子群。 [两个上同调稠密子函子的交](/proof/notes?file=src%2FLib%2FCohomology%2FEtale%2FPartitions.lean#l64-iscohomdenseinf) · [Lean 源码](/?file=src%2FLib%2FCohomology%2FEtale%2FRelativeChains.lean&view=source&end=63#L61)
 
 ### L66 cohomology_eq_zero_of_locallyZero
 
 对所有这样的 $N$ 同时按 $n$ 作强归纳。令 $M=\mathbb Z[N]/\mathbb Z[\{0\}]$，把生成元 $[s]$ 送到 $s$，得到逐点满射 $M\to N$，记核为 $K$。零截面在 $N$ 中稠密，因为沿每个点的拉回正是杀掉该点的态射。由 IsCohomDense.isCohomEquiv 与 relFreeAb.isCohomEquiv_iff_subsingleton，$M$ 在各阶的 Ext 都为零。
  
-每个商生成元 $[s]$ 在杀掉 $s$ 的稠密子函子上变零，故局部为零。由 relFreeAb.mem_of_mk_mem，$M$ 的全部截面局部为零。$K$ 的截面沿同一批态射变零，因为核嵌入逐点单射。对 $m<n$，归纳给出 $\operatorname{Ext}^m(K,F)=0$，因而长正合列中 $\operatorname{Ext}^m(M,F)\to\operatorname{Ext}^m(K,F)$ 满射，零元可取零作原像。由 LongExactSeq.f_injective_of_g_surjective，$\operatorname{Ext}^n(N,F)\to\operatorname{Ext}^n(M,F)$ 单射，其中 $n=0$ 时低阶条件为空。目标为零，所给类也为零。 [Lean 源码](/?file=src%2FLib%2FCohomology%2FEtale%2FRelativeChains.lean&view=source&end=73#L66)
+每个商生成元 $[s]$ 在杀掉 $s$ 的稠密子函子上变零，故局部为零。由 relFreeAb.mem_of_mk_mem，$M$ 的全部截面局部为零。$K$ 的截面沿同一批态射变零，因为核嵌入逐点单射。对 $m<n$，归纳给出 $\operatorname{Ext}^m(K,F)=0$，因而长正合列中 $\operatorname{Ext}^m(M,F)\to\operatorname{Ext}^m(K,F)$ 满射，零元可取零作原像。由 LongExactSeq.f_injective_of_g_surjective，$\operatorname{Ext}^n(N,F)\to\operatorname{Ext}^n(M,F)$ 单射，其中 $n=0$ 时低阶条件为空。目标为零，所给类也为零。 [由低阶满射推出长正合列中的单射](/proof/notes?file=src%2FLib%2FGeneral%2FAlgebra%2FCechDescent.lean#l123-longexactseqf_injective_of_g_surjective) · [Lean 源码](/?file=src%2FLib%2FCohomology%2FEtale%2FRelativeChains.lean&view=source&end=73#L66)
 
 ### L77 LocalIso.isCohomEquiv
 
-将 $\alpha$ 分解成逐点满射 $M\to I$ 和包含 $I\hookrightarrow N$，其中 $I=\ker(N\to\operatorname{coker}\alpha)$。第一箭头确实逐点满，由商的 eq_zero_iff。其核正是 $\ker\alpha$，由第一假设和核嵌入的逐点单射性，核中所有截面都局部为零。余核每个截面都有 $N$ 中代表，故第二假设给出余核也局部为零。用 cohomology_eq_zero_of_locallyZero 消去两者的各阶 Ext。再对 $0\to\ker\alpha\to M\to I\to0$ 用 isCohomEquiv_quotient_of_acyclic，对 $0\to I\to N\to\operatorname{coker}\alpha\to0$ 用 isCohomEquiv_iff_subsingleton，复合即得结论。 [Lean 源码](/?file=src%2FLib%2FCohomology%2FEtale%2FRelativeChains.lean&view=source&end=84#L77)
+将 $\alpha$ 分解成逐点满射 $M\to I$ 和包含 $I\hookrightarrow N$，其中 $I=\ker(N\to\operatorname{coker}\alpha)$。第一箭头确实逐点满，由商的 eq_zero_iff。其核正是 $\ker\alpha$，由第一假设和核嵌入的逐点单射性，核中所有截面都局部为零。余核每个截面都有 $N$ 中代表，故第二假设给出余核也局部为零。用 cohomology_eq_zero_of_locallyZero 消去两者的各阶 Ext。再对 $0\to\ker\alpha\to M\to I\to0$ 用 isCohomEquiv_quotient_of_acyclic，对 $0\to I\to N\to\operatorname{coker}\alpha\to0$ 用 isCohomEquiv_iff_subsingleton，复合即得结论。 [局部为零推出 Ext 消失](/proof/notes?file=src%2FLib%2FCohomology%2FEtale%2FRelativeChains.lean#l66-cohomology_eq_zero_of_locallyzero) · [由核的上同调消失得到商上的等价](/proof/notes?file=src%2FLib%2FGeneral%2FAlgebra%2FCechDescent.lean#l142-iscohomequiv_quotient_of_acyclic) · [Lean 源码](/?file=src%2FLib%2FCohomology%2FEtale%2FRelativeChains.lean&view=source&end=84#L77)
 
 ### L89 exists_transfer_map
 

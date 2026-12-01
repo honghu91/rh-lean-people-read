@@ -35,7 +35,9 @@ $$
 $$
 (c^{e+1}-1)\sum_t \chi(t)t^{e+1}
  \equiv (e+1)c^e f\sum_t k_t\,t^e\chi(t)\pmod{f^2O}.
-$$ [Lean 源码](/?file=src%2FLib%2FCyclotomic%2FVoronoi%2FStickelbergerInteger.lean&view=source&end=66#L58)
+$$
+
+[Lean 源码](/?file=src%2FLib%2FCyclotomic%2FVoronoi%2FStickelbergerInteger.lean&view=source&end=66#L58)
 
 ### L70 exists_isStickelbergerBound
 

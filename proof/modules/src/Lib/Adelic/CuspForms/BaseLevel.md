@@ -60,7 +60,9 @@
 $$
 f\in X\quad\Longleftrightarrow\quad
 f\in W_w(t_X(w))\text{ 对几乎所有 }w\text{ 成立。}
-$$ [Lean 源码](/?file=src%2FLib%2FAdelic%2FCuspForms%2FBaseLevel.lean&view=source&end=85#L84)
+$$
+
+[Lean 源码](/?file=src%2FLib%2FAdelic%2FCuspForms%2FBaseLevel.lean&view=source&end=85#L84)
 
 ### L87 Isotypic.map_mem
 

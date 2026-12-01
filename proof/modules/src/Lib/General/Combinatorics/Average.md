@@ -47,7 +47,9 @@ $\prod_{t\in x_{j,\sigma}}(1-c_{i,\sigma}(\alpha)t)$ 展开为 $\sum_{k=0}^a c_{
 $$
 f(1)\operatorname{avg}_{t}\bigl(\overline{f(t)}h(ty)\bigr)
 =\langle f,h\rangle f(y).
-$$ [Lean 源码](/?file=src%2FLib%2FGeneral%2FCombinatorics%2FAverage.lean&view=source&end=94#L93)
+$$
+
+[Lean 源码](/?file=src%2FLib%2FGeneral%2FCombinatorics%2FAverage.lean&view=source&end=94#L93)
 
 ### L101 finMean_eq
 
