@@ -16,12 +16,12 @@ const site = (() => {
   }
   const language = requestedLanguage === "en" || requestedLanguage === "zh"
     ? requestedLanguage
-    : savedLanguage === "en" ? "en" : "zh";
+    : savedLanguage === "zh" ? "zh" : "en";
   const { t, locale, localize } = i18n.create(language);
   let searchIndex;
 
   function addLanguage(params) {
-    if (language === "en" || requestedLanguage === "zh") params.set("lang", language);
+    params.set("lang", language);
     return params;
   }
 
