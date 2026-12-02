@@ -179,6 +179,7 @@ const site = (() => {
   });
   for (const link of document.querySelectorAll('.header-actions a[href]:not([href^="#"]), .brand[href], .proof-index-link')) {
     const url = new URL(link.getAttribute("href"), location.href);
+    if (url.origin !== location.origin) continue;
     addLanguage(url.searchParams);
     link.setAttribute("href", url.pathname + url.search + url.hash);
   }

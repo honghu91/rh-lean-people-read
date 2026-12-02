@@ -4,6 +4,7 @@ const i18n = (() => {
   const messages = {
     "语言": "Language",
     "文档操作": "Document actions",
+    "点个 Star": "Star me",
     "目录": "Contents",
     "证明章节": "Proof sections",
     "本文目录": "On this page",
